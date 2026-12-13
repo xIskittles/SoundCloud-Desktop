@@ -8,9 +8,20 @@ import { useStations, type WaveFeed } from './wave/stations';
 import { useStationTabs } from './wave/useStationTabs';
 import { WaveTabs } from './wave/WaveTabs';
 
-const NARROW = '@min-[1180px]:hidden';
+const NARROW = '[@media(min-width:1180px)]:hidden';
 
-export function DeckAside({ feed, idle }: { feed: WaveFeed; idle: boolean }) {
+export function DeckAside({
+  feed,
+  idle,
+  onOpenQueue,
+  wide = true,
+}: {
+  feed: WaveFeed;
+  idle: boolean;
+  onOpenQueue?: () => void;
+  /** Широкая раскладка: справа есть «Далее». В узком окне её нет. */
+  wide?: boolean;
+}) {
   const { t } = useTranslation();
   const panelId = useId();
   const upcoming = useUpcoming();
@@ -23,7 +34,7 @@ export function DeckAside({ feed, idle }: { feed: WaveFeed; idle: boolean }) {
     setStation(id);
   };
   const { wave, stations } = useStationTabs(ids, choose);
-  const queued = !idle && upcoming.length > 0;
+  const queued = wide && !idle && upcoming.length > 0;
   const onNext = queued && saved === 'next';
   const next = {
     id: 'next',
@@ -32,8 +43,8 @@ export function DeckAside({ feed, idle }: { feed: WaveFeed; idle: boolean }) {
   };
 
   return (
-    <div className={`flex flex-col gap-4 ${idle ? NARROW : ''}`}>
-      <div className={NARROW}>
+    <div className={`flex min-h-0 flex-1 flex-col gap-4 ${idle ? NARROW : ''}`}>
+      <div className="hidden" aria-hidden>
         <WaveTabs
           heads={queued ? [next, wave] : [wave]}
           stations={stations}
@@ -42,11 +53,13 @@ export function DeckAside({ feed, idle }: { feed: WaveFeed; idle: boolean }) {
         />
       </div>
       {!onNext && (
-        <div id={panelId} role="tabpanel" className={NARROW}>
+        <div id={panelId} role="tabpanel" className="hidden" aria-hidden>
           <StationList station={active} feed={feed} framed />
         </div>
       )}
-      {!idle && <UpNext id={onNext ? panelId : undefined} entries={upcoming} narrow={onNext} />}
+      {wide && !idle && (
+        <UpNext id={onNext ? panelId : undefined} entries={upcoming} narrow={false} onOpen={onOpenQueue} />
+      )}
     </div>
   );
 }

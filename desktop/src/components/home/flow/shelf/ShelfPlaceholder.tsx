@@ -39,7 +39,8 @@ export function ShelfPlaceholder({ feed, hint }: { feed: Feed; hint: string }) {
       {Array.from({ length: 10 }, (_, i) => (
         <div key={`sk-${i}`} className="w-[92px] shrink-0">
           <Skeleton className="aspect-square w-full" rounded="lg" />
-          <Skeleton className="mt-2.5 h-3.5 w-3/4" rounded="sm" />
+          <Skeleton className="mt-2 h-3.5 w-3/4" rounded="sm" />
+          <Skeleton className="mt-1.5 h-3 w-1/2" rounded="sm" />
         </div>
       ))}
     </div>

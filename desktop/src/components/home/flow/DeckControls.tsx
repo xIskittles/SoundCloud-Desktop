@@ -12,24 +12,22 @@ import {
   TransportButtons,
   Zone,
 } from '../../layout/player/PlayerButtons';
-import { DeckSeek } from './DeckSeek';
+import { DeckSeek, DeckTimeNow, DeckTimeTotal } from './DeckSeek';
 
-const LEFT = 'col-start-1 flex items-center gap-2.5 justify-self-end';
-const RIGHT = 'col-start-3 flex items-center gap-2.5 justify-self-start';
 const TRAY_GROUP = 'flex flex-wrap items-center justify-center gap-2.5';
 
-const SEEK_MIN = 260;
-const GAP = 10;
-const FLANK_SIZES = [46, 40];
+const SEEK_MIN = 110;
+const GAP = 8;
+const FLANK_SIZES = [32, 28, 26];
 const FLANK_MAX_ITEMS = 4;
-const TRAY_SIZE = 40;
+const TRAY_SIZE = 28;
 const NEAR_STEPS = [
-  { size: 40, gap: 0 },
-  { size: 34, gap: 8 },
-  { size: 30, gap: 4 },
+  { size: 32, gap: 0 },
+  { size: 28, gap: 8 },
+  { size: 24, gap: 4 },
 ];
-const PREV = 48;
-const PLAY = 76;
+const PREV = 32;
+const PLAY = 48;
 const WIDE_ITEM = '[data-ui="player-quality"]';
 
 interface Fit {
@@ -67,13 +65,16 @@ function span(group: GroupSize, size: number, gap: number) {
 }
 
 function sideFit(width: number, left: GroupSize, right: GroupSize) {
-  const tray = { tray: true, size: TRAY_SIZE, side: 0 };
-  if (Math.max(left.items, right.items) > FLANK_MAX_ITEMS) return tray;
+  if (Math.max(left.items, right.items) > FLANK_MAX_ITEMS && width < 260) {
+    return { tray: true, size: TRAY_SIZE, side: 0 };
+  }
   for (const size of FLANK_SIZES) {
     const side = Math.max(span(left, size, GAP), span(right, size, GAP));
     if (2 * side + SEEK_MIN + 2 * GAP <= width) return { tray: false, size, side };
   }
-  return tray;
+  const minSize = FLANK_SIZES[FLANK_SIZES.length - 1];
+  const minSide = Math.max(span(left, minSize, GAP), span(right, minSize, GAP));
+  return { tray: false, size: minSize, side: minSide };
 }
 
 function nearFit(width: number, between: number, before: GroupSize, after: GroupSize) {
@@ -99,7 +100,7 @@ function sameFit(a: Fit, b: Fit) {
   );
 }
 
-function useDeckFit() {
+function useDeckFit(threeCol = true) {
   const ref = useRef<HTMLDivElement>(null);
   const layout = usePlacement('deck');
   const [width, setWidth] = useState(0);
@@ -132,7 +133,7 @@ function useDeckFit() {
       ...nearFit(width, between, zone('before'), zone('after')),
     };
     setFit((prev) => (sameFit(prev, next) ? prev : next));
-  }, [width, layout]);
+  }, [width, layout, threeCol]);
 
   return { ref, fit };
 }
@@ -140,11 +141,13 @@ function useDeckFit() {
 export function DeckControls({
   ctx,
   onContextMenu,
+  threeCol = true,
 }: {
   ctx: PlayerContext;
   onContextMenu: MouseEventHandler;
+  threeCol?: boolean;
 }) {
-  const { ref, fit } = useDeckFit();
+  const { ref, fit } = useDeckFit(threeCol);
   const style = {
     '--deck-btn': `${fit.size}px`,
     '--deck-near': `${fit.near}px`,
@@ -158,29 +161,28 @@ export function DeckControls({
       data-fit={fit.tray ? 'tray' : 'flank'}
       onContextMenu={onContextMenu}
       style={style}
-      className="deck-round relative mt-[clamp(12px,1.8vh,18px)] flex w-full max-w-[1080px] flex-col items-center gap-[clamp(14px,2vh,20px)]"
+      className="deck-round relative mt-[var(--space-5)] flex w-full max-w-[1080px] flex-col items-center gap-[clamp(6px,1vh,10px)]"
     >
       {fit.tray ? (
-        <div className="w-full max-w-[520px]">
+        <div className="w-full max-w-[360px] mx-auto">
           <DeckSeek />
         </div>
       ) : (
-        <div
-          className="grid w-full items-center gap-2.5"
-          style={{
-            gridTemplateColumns: `minmax(${fit.side}px, 1fr) minmax(${SEEK_MIN}px, 520px) minmax(${fit.side}px, 1fr)`,
-          }}
-        >
-          <Zone zone="left" ctx={ctx} className={LEFT} />
-          <DeckSeek />
-          <Zone zone="right" ctx={ctx} className={RIGHT} />
+        <div data-ui="deck-pill" className="deck-pill deck-pill-line">
+          <Zone zone="left" ctx={ctx} className="deck-pill-side" />
+          <DeckTimeNow />
+          <div className="deck-pill-seek">
+            <DeckSeek withTime={false} />
+          </div>
+          <DeckTimeTotal />
+          <Zone zone="right" ctx={ctx} className="deck-pill-side" />
         </div>
       )}
       <TransportButtons ctx={ctx} />
       {fit.tray && (
         <div
           data-ui="deck-tray"
-          className="flex w-full flex-wrap items-center justify-center gap-x-7 gap-y-3"
+          className="flex w-full flex-wrap items-center justify-center gap-x-3.5 gap-y-3"
         >
           <Zone zone="left" ctx={ctx} className={TRAY_GROUP} />
           <Zone zone="right" ctx={ctx} className={TRAY_GROUP} />

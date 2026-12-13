@@ -16,6 +16,7 @@ import { FlowDeck } from '../flow/FlowDeck';
 import type { WaveFeed, WaveTrouble } from '../flow/wave/stations';
 
 const WAVE_CARDS = 5;
+const WAVE_LIST_LIMIT = 20;
 const NO_TRACKS: Track[] = [];
 
 export const RiverFlow = React.memo(function RiverFlow() {
@@ -69,7 +70,7 @@ export const RiverFlow = React.memo(function RiverFlow() {
 
   const shownWave = useMemo(() => {
     const source = liveWave.length >= WAVE_CARDS ? liveWave : playQueue;
-    return source.slice(0, WAVE_CARDS);
+    return source.slice(0, WAVE_LIST_LIMIT);
   }, [liveWave, playQueue]);
 
   const empty = !isLoading && clusters.length === 0;

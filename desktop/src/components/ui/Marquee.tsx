@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
+﻿import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../lib/reduced-motion';
 
 interface Props {
@@ -11,22 +11,31 @@ interface Props {
   hold?: boolean;
 }
 
-function useOverflow() {
+function useOverflow(label: string) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const copyRef = useRef<HTMLSpanElement>(null);
-  const [overflow, setOverflow] = useState(false);
+  const [metrics, setMetrics] = useState({ overflow: false, copyWidth: 0 });
   useLayoutEffect(() => {
     const root = rootRef.current;
     const copy = copyRef.current;
     if (!root || !copy) return;
-    const measure = () => setOverflow(copy.scrollWidth > root.clientWidth + 1);
+    const measure = () => {
+      const rootW = root.clientWidth;
+      const copyW = copy.scrollWidth;
+      const nextOverflow = rootW > 0 && copyW > rootW + 2;
+      setMetrics((prev) =>
+        prev.overflow === nextOverflow && Math.abs(prev.copyWidth - copyW) < 2
+          ? prev
+          : { overflow: nextOverflow, copyWidth: copyW },
+      );
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     observer.observe(copy);
     return () => observer.disconnect();
-  }, []);
-  return { rootRef, copyRef, overflow };
+  }, [label]);
+  return { rootRef, copyRef, ...metrics };
 }
 
 export function Marquee({
@@ -35,15 +44,19 @@ export function Marquee({
   className = '',
   durationSec = 8,
   delaySec = 0,
-  gapPx = 32,
-  hold = false,
+  gapPx = 36,
+  hold = true,
 }: Props) {
-  const { rootRef, copyRef, overflow } = useOverflow();
+  const { rootRef, copyRef, overflow, copyWidth } = useOverflow(label);
   const reduced = useReducedMotion();
+  // Fork: в light-режиме бегущая строка не крутится.
   const moving = overflow && !reduced;
+  // Постоянная комфортная скорость (~38 px/сек) вне зависимости от длины названия.
+  const speedDuration = copyWidth > 0 ? (copyWidth + gapPx) / 38 : durationSec;
+  const effectiveDuration = Math.max(durationSec, Math.round(speedDuration * 10) / 10);
   const style = {
     '--marquee-gap': `${gapPx}px`,
-    '--marquee-duration': `${durationSec}s`,
+    '--marquee-duration': `${effectiveDuration}s`,
     '--marquee-delay': `${delaySec}s`,
   } as CSSProperties;
 
@@ -57,23 +70,24 @@ export function Marquee({
       className={`block min-w-0 max-w-full overflow-hidden whitespace-nowrap ${className}`}
     >
       <span
+        key={label}
         data-running={moving}
         data-hold={hold}
         style={style}
-        className={moving ? 'marquee-track' : 'block'}
+        className={moving ? 'marquee-track' : 'block max-w-full overflow-hidden text-ellipsis whitespace-nowrap'}
       >
         <span
           ref={copyRef}
           className={
             moving
-              ? 'shrink-0'
-              : 'inline-block max-w-full overflow-hidden text-ellipsis align-bottom'
+              ? 'inline-block shrink-0 whitespace-nowrap'
+              : 'inline-block max-w-full overflow-hidden text-ellipsis align-bottom whitespace-nowrap'
           }
         >
           {children}
         </span>
         {moving && (
-          <span aria-hidden inert className="shrink-0">
+          <span aria-hidden inert className="inline-block shrink-0 whitespace-nowrap">
             {children}
           </span>
         )}

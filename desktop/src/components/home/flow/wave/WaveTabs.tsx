@@ -17,10 +17,10 @@ interface Props {
   panelId: string;
 }
 
-const HEAD = 'text-[22px] font-bold tracking-[-0.025em]';
-const STATION = 'text-[12.5px] font-semibold';
-const PARENT = 'text-ink-60 hover:text-ink-80';
-const IDLE = 'text-ink-40 hover:text-ink-80';
+const HEAD = 'text-[length:var(--text-body-l)] leading-[1.2] tracking-[-0.02em]';
+const STATION = 'text-[14px] leading-[1.2] tracking-[-0.015em]';
+const PARENT = 'font-medium text-ink-50 hover:text-ink-80';
+const IDLE = 'font-medium text-ink-40 hover:text-ink-80';
 
 function walkTabs(event: KeyboardEvent<HTMLElement>) {
   const tabs = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')];
@@ -63,7 +63,7 @@ function Tab({
       tabIndex={selected ? 0 : -1}
       onClick={tab.pick}
       className={`shrink-0 cursor-pointer whitespace-nowrap outline-none transition-colors focus-visible:underline focus-visible:decoration-accent focus-visible:decoration-2 focus-visible:underline-offset-[6px] ${look} ${
-        selected ? 'text-ink' : tone
+        selected ? 'font-semibold text-ink' : tone
       }`}
     >
       {tab.label}
@@ -82,7 +82,7 @@ function StationStrip({ active, children }: { active: string; children: ReactNod
     <div
       ref={ref}
       role="presentation"
-      className="station-strip scrollbar-hide relative flex min-w-0 flex-1 items-baseline gap-3.5 overflow-x-auto"
+      className="station-strip scrollbar-hide relative flex min-w-0 flex-1 items-center gap-3.5 overflow-x-auto"
     >
       {children}
     </div>
@@ -97,7 +97,7 @@ export function WaveTabs({ heads, stations, value, panelId }: Props) {
   if (heads.length + stations.length === 1) {
     return (
       <>
-        <h2 onContextMenu={menu.onContextMenu} className={`${HEAD} text-ink`}>
+        <h2 onContextMenu={menu.onContextMenu} className={`${HEAD} font-semibold text-ink`}>
           {heads[0].label}
         </h2>
         {menu.menu}
@@ -113,7 +113,7 @@ export function WaveTabs({ heads, stations, value, panelId }: Props) {
         aria-label={t('flowRedesign.waveTitle')}
         onKeyDown={walkTabs}
         onContextMenu={menu.onContextMenu}
-        className="flex items-baseline gap-3.5"
+        className="flex items-center gap-3.5"
       >
         {heads.map((tab) => (
           <Tab

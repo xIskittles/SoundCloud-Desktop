@@ -63,7 +63,6 @@ function Body() {
       <TrackPanel
         key="superliked"
         tracks={superliked.tracks}
-        removes="superlike"
         onPlay={armSuperlikesContinuation}
         onEnd={feed.more}
       />
@@ -97,11 +96,12 @@ function Body() {
 }
 
 export function HomeShelf() {
-  const open = useSettingsStore((s) => s.homeShelfOpen);
   return (
     <section data-ui="home-shelf" className="flex flex-col gap-2.5">
       <ShelfTabs />
-      {open && <Body />}
+      <div className="h-[154px] overflow-hidden">
+        <Body />
+      </div>
     </section>
   );
 }

@@ -17,7 +17,7 @@ interface Props {
   framed?: boolean;
 }
 
-export function TrackRow({ track, onPlay, artist, framed = false }: Props) {
+export function TrackRow({ track, onPlay, artist }: Props) {
   const current = usePlayerStore((s) => s.currentTrack?.urn === track.urn);
   const playing = usePlayerStore((s) => s.isPlaying && s.currentTrack?.urn === track.urn);
   const clusterId = useClusterFeedback();
@@ -35,15 +35,13 @@ export function TrackRow({ track, onPlay, artist, framed = false }: Props) {
       type="button"
       aria-current={current || undefined}
       onClick={pick}
-      className={`group flex h-[66px] w-full cursor-pointer items-center gap-3 rounded-[13px] border px-2.5 text-left outline-none transition-colors focus-visible:border-accent/60 ${
-        current
-          ? 'border-ink/[0.2] bg-ink/[0.09]'
-          : `${framed ? 'border-ink/[0.1]' : 'border-transparent'} bg-ink/[0.03] hover:border-ink/[0.14] hover:bg-ink/[0.06]`
+      className={`group flex h-[52px] w-full cursor-pointer items-center gap-[var(--space-3)] rounded-xl px-[var(--space-2)] text-left outline-none transition-colors duration-[var(--duration-fast)] focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+        current ? 'bg-accent/[0.08]' : 'hover:bg-[var(--state-hover)]'
       }`}
     >
       <span
-        className={`relative size-[46px] shrink-0 overflow-hidden bg-ink/[0.06] ${
-          artist ? 'rounded-full' : 'rounded-[9px]'
+        className={`relative size-10 shrink-0 overflow-hidden rounded-[8px] bg-ink/[0.06] ${
+          artist ? 'rounded-full' : ''
         }`}
       >
         {cover && (
@@ -63,15 +61,15 @@ export function TrackRow({ track, onPlay, artist, framed = false }: Props) {
         </span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13.5px] font-semibold leading-tight text-ink-90">
+        <span className="block truncate text-[length:var(--text-body)] font-semibold leading-tight text-ink-90">
           {artist?.artist_name ?? track.title}
         </span>
-        <span className="mt-1 block truncate text-[12.5px] leading-tight text-ink-50">
+        <span className="mt-0.5 block truncate text-[length:var(--text-label)] leading-tight text-ink-50">
           {artist ? track.title : track.user?.username}
         </span>
       </span>
       <TrackRating meta={track._scd_meta} videos={track.videos} />
-      <span className="shrink-0 pr-0.5 font-mono text-[11.5px] tabular-nums text-ink-35">
+      <span className="shrink-0 pr-0.5 font-mono text-[length:var(--text-label)] tabular-nums text-ink-35">
         {dur(track.duration)}
       </span>
     </button>

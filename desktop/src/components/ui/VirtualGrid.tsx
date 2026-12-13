@@ -61,7 +61,7 @@ export function VirtualGrid<T>({
     count: rowCount,
     getScrollElement: () => scrollElement,
     estimateSize: () => rowHeight,
-    overscan,
+    overscan: Math.max(overscan, 6),
     scrollMargin,
   });
 
@@ -94,7 +94,7 @@ export function VirtualGrid<T>({
     <div
       ref={containerRef}
       className={className}
-      style={{ height: totalHeight, position: 'relative', width: '100%' }}
+      style={{ height: totalHeight, position: 'relative', width: '100%', contain: 'layout style' }}
     >
       {virtualRows.map((virtualRow) => {
         const startIndex = virtualRow.index * columns;
@@ -109,7 +109,8 @@ export function VirtualGrid<T>({
               left: 0,
               width: '100%',
               height: cellHeight,
-              transform: `translateY(${virtualRow.start - scrollMargin}px)`,
+              transform: `translate3d(0, ${virtualRow.start - scrollMargin}px, 0)`,
+              contain: 'layout style paint',
             }}
           >
             {rowItems.map((item, columnIndex) => {

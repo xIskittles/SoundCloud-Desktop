@@ -13,9 +13,11 @@ const ROUND =
 export function WaveSettings({
   spinning,
   onRefresh,
+  embedded = false,
 }: {
   spinning: boolean;
   onRefresh: () => void;
+  embedded?: boolean;
 }) {
   const { t } = useTranslation();
   const hideListened = useSettingsStore((s) => s.soundwaveHideListened);
@@ -26,6 +28,25 @@ export function WaveSettings({
   const setGenres = useSettingsStore((s) => s.setSoundwaveGenres);
   const languages = useSettingsStore((s) => s.soundwaveLanguages);
   const setLanguages = useSettingsStore((s) => s.setSoundwaveLanguages);
+
+  if (embedded) {
+    return (
+      <div
+        data-ui="wave-settings-inline"
+        role="group"
+        aria-label={t('flowRedesign.waveSettings')}
+        className="flex flex-col gap-2 border-b border-ink/[0.07] pb-3"
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
+          <HideListenedToggle value={hideListened} onChange={setHideListened} />
+          <HideLikedToggle value={hideLiked} onChange={setHideLiked} />
+          <GenreFilter selected={genres} onChange={setGenres} />
+          <LanguageFilter selected={languages} onChange={setLanguages} />
+          <VibeButton />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

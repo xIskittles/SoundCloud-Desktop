@@ -1,5 +1,5 @@
-import { useVirtualizer } from '@tanstack/react-virtual';
-import React, { useRef } from 'react';
+﻿import { useVirtualizer } from '@tanstack/react-virtual';
+import React, { useCallback, useRef } from 'react';
 import { useMainScroll } from './useMainScroll';
 
 interface VirtualListProps<T> {
@@ -15,7 +15,7 @@ interface VirtualListProps<T> {
 export function VirtualList<T>({
   items,
   rowHeight,
-  overscan = 6,
+  overscan = 8,
   className,
   disabled = false,
   getItemKey,
@@ -23,12 +23,22 @@ export function VirtualList<T>({
 }: VirtualListProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollElement, scrollMargin } = useMainScroll(containerRef);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+  const keyFnRef = useRef(getItemKey);
+  keyFnRef.current = getItemKey;
+
+  const itemKey = useCallback((index: number) => {
+    const item = itemsRef.current[index];
+    return item !== undefined ? keyFnRef.current(item, index) : index;
+  }, []);
 
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => scrollElement,
     estimateSize: () => rowHeight,
-    overscan,
+    getItemKey: itemKey,
+    overscan: Math.max(overscan, 12),
     scrollMargin,
   });
 
@@ -49,13 +59,13 @@ export function VirtualList<T>({
     <div
       ref={containerRef}
       className={className}
-      style={{ height: totalHeight, position: 'relative', width: '100%' }}
+      style={{ height: totalHeight, position: 'relative', width: '100%', contain: 'layout style' }}
     >
       {virtualItems.map((virtualItem) => {
         const item = items[virtualItem.index];
         return (
           <div
-            key={getItemKey(item, virtualItem.index)}
+            key={virtualItem.key}
             data-index={virtualItem.index}
             style={{
               position: 'absolute',
@@ -63,7 +73,8 @@ export function VirtualList<T>({
               left: 0,
               width: '100%',
               height: virtualItem.size,
-              transform: `translateY(${virtualItem.start - scrollMargin}px)`,
+              transform: `translate3d(0, ${virtualItem.start - scrollMargin}px, 0)`,
+              contain: 'layout style',
             }}
           >
             {renderItem(item, virtualItem.index)}

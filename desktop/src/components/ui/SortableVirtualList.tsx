@@ -18,10 +18,16 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type React from 'react';
-import { useMemo, useState } from 'react';
+import { createContext, useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GripVertical } from '../../lib/icons';
 import { VirtualList } from './VirtualList';
+
+const SortableActiveContext = createContext(false);
+
+export function useSortableActive(): boolean {
+  return useContext(SortableActiveContext);
+}
 
 export const LIFTED_ROW_STYLE: React.CSSProperties = {
   transform: 'rotate(1.5deg)',
@@ -73,31 +79,33 @@ export function SortableVirtualList<T>({
   const activeIndex = activeId ? ids.indexOf(activeId) : -1;
 
   return (
-    <DndContext
-      sensors={sensors}
-      accessibility={accessibility}
-      collisionDetection={closestCenter}
-      onDragStart={(event) => setActiveId(String(event.active.id))}
-      onDragEnd={(event) => {
-        setActiveId(null);
-        onDragEnd(event);
-      }}
-      onDragCancel={() => setActiveId(null)}
-    >
-      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <VirtualList
-          items={items}
-          rowHeight={rowHeight}
-          overscan={overscan}
-          className={className}
-          getItemKey={getId}
-          renderItem={renderItem}
-        />
-      </SortableContext>
-      <DragOverlay>
-        {activeIndex >= 0 ? renderOverlay(items[activeIndex], activeIndex) : null}
-      </DragOverlay>
-    </DndContext>
+    <SortableActiveContext.Provider value={activeId !== null}>
+      <DndContext
+        sensors={sensors}
+        accessibility={accessibility}
+        collisionDetection={closestCenter}
+        onDragStart={(event) => setActiveId(String(event.active.id))}
+        onDragEnd={(event) => {
+          setActiveId(null);
+          onDragEnd(event);
+        }}
+        onDragCancel={() => setActiveId(null)}
+      >
+        <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+          <VirtualList
+            items={items}
+            rowHeight={rowHeight}
+            overscan={overscan}
+            className={className}
+            getItemKey={getId}
+            renderItem={renderItem}
+          />
+        </SortableContext>
+        <DragOverlay>
+          {activeIndex >= 0 ? renderOverlay(items[activeIndex], activeIndex) : null}
+        </DragOverlay>
+      </DndContext>
+    </SortableActiveContext.Provider>
   );
 }
 

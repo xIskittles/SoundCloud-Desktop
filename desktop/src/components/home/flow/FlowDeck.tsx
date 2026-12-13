@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useOutletContext } from 'react-router-dom';
 import { usePlayerStore } from '../../../stores/player';
@@ -11,11 +12,13 @@ import { DeckHeading } from './DeckHeading';
 import { DeckIdle } from './DeckIdle';
 import { LyricInline, LyricNext } from './DeckLyrics';
 import { DeckTitle } from './DeckTitle';
-import { WaveSettings } from './WaveSettings';
 import type { WaveFeed } from './wave/stations';
 import { WavePane } from './wave/WavePane';
 
 const NO_QUEUE: PlayerContext = { onQueueToggle: () => {}, queueOpen: false };
+// Минимальная ширина самой секции soundwave (с учётом раскрытого сайдбара и паддингов),
+// при которой помещаются 3 колонки (Волна + Плеер + Далее) без зажима плеера.
+const THREE_COL_MIN_WIDTH = 1040;
 
 interface Props {
   feed: WaveFeed;
@@ -30,37 +33,90 @@ export function FlowDeck({ feed, canPlay, onPlayWave, spinning, onRefresh }: Pro
   const ctx = useOutletContext<PlayerContext | undefined>() ?? NO_QUEUE;
   const track = usePlayerStore((s) => s.currentTrack);
   const menu = useLayoutMenu('deck');
+  const queueBesideActive = Boolean(ctx.queueOpen && (ctx.queueBeside ?? true));
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [sectionWidth, setSectionWidth] = useState(() =>
+    typeof window === 'undefined' ? 1280 : window.innerWidth - 140,
+  );
+  const [viewportWideForQueue, setViewportWideForQueue] = useState(() =>
+    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1500px)').matches,
+  );
+
+  useLayoutEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const measure = () => setSectionWidth(Math.round(el.clientWidth));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const mq = window.matchMedia('(min-width: 1500px)');
+    const apply = () => setViewportWideForQueue(mq.matches);
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
+
+  // Трёхколоночный режим активен только когда секции хватает реальной ширины
+  // (с учётом открытого сайдбара) и очередь не сжимает страницу на <1500px.
+  const threeCol =
+    sectionWidth >= THREE_COL_MIN_WIDTH && (!queueBesideActive || viewportWideForQueue);
 
   return (
-    <section data-ui="soundwave" className="@container relative isolate">
-      <div className="grid items-start gap-y-10 @min-[1180px]:grid-cols-[minmax(256px,326px)_minmax(0,1fr)_minmax(256px,326px)] @min-[1180px]:gap-x-[clamp(16px,2vw,34px)]">
-        <WavePane feed={feed} current={track} />
-        <div className="flex min-w-0 flex-col items-center @min-[1180px]:col-start-2 @min-[1180px]:row-start-1">
+    <section
+      ref={sectionRef}
+      data-ui="soundwave"
+      data-layout={threeCol ? 'wide' : 'stacked'}
+      data-queue-open={queueBesideActive ? '1' : undefined}
+      className="@container relative isolate"
+    >
+      {/* Сетка деки: data-layout="wide" — три колонки (волна / дека / «Далее»),
+          data-layout="stacked" — вертикальный стек (дека сверху, волна + настройки под ней). */}
+      <div className="deck-grid relative z-[1] grid items-start gap-y-[var(--space-6)]">
+        {/* Левая колонка: единая «Волна» (настройки открываются из шапки). */}
+        <div
+          data-part="wave"
+          className="flex w-full min-w-0 flex-col gap-3"
+        >
+          <WavePane feed={feed} current={track} spinning={spinning} onRefresh={onRefresh} />
+        </div>
+        <div data-part="deck" className="flex min-w-0 flex-col items-center">
           {track ? (
-            <>
+            <div className="flex w-full max-w-[560px] min-w-0 flex-col items-center gap-[var(--space-3)]">
               <DeckHeading track={track} />
               <DeckCover track={track} title={track.title} />
-              <ZoneBoard surface="deck">
-                <DeckTitle
-                  track={track}
-                  fallback={t('flowRedesign.idleTitle')}
-                  ctx={ctx}
-                  onContextMenu={menu.onContextMenu}
-                />
-                <DeckControls ctx={ctx} onContextMenu={menu.onContextMenu} />
-              </ZoneBoard>
-              {menu.menu}
-              <LyricInline track={track} />
-            </>
+              <div className="flex w-full min-w-0 flex-col items-center">
+                <ZoneBoard surface="deck">
+                  <DeckTitle
+                    track={track}
+                    fallback={t('flowRedesign.idleTitle')}
+                    ctx={ctx}
+                    onContextMenu={menu.onContextMenu}
+                    threeCol={threeCol}
+                  />
+                  <DeckControls ctx={ctx} onContextMenu={menu.onContextMenu} threeCol={threeCol} />
+                </ZoneBoard>
+                {menu.menu}
+                <LyricInline track={track} stacked={!threeCol} />
+              </div>
+            </div>
           ) : (
             <DeckIdle tracks={feed.tracks} canPlay={canPlay} onPlay={onPlayWave} />
           )}
         </div>
-        <aside className="flex w-full max-w-[550px] min-w-0 flex-col gap-3 justify-self-center @min-[1180px]:col-start-3 @min-[1180px]:row-start-1 @min-[1180px]:max-w-[326px] @min-[1180px]:self-center @min-[1180px]:justify-self-end">
-          <DeckAside feed={feed} idle={!track} />
-          <WaveSettings spinning={spinning} onRefresh={onRefresh} />
-          {track && <LyricNext track={track} />}
-        </aside>
+        {threeCol && (
+          <aside
+            data-part="aside"
+            className="deck-aside flex w-full min-w-0 flex-col gap-3"
+          >
+            <DeckAside feed={feed} idle={!track} onOpenQueue={ctx.onQueueToggle} wide={threeCol} />
+            {track && <LyricNext track={track} />}
+          </aside>
+        )}
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export function CoverFade({
     <div
       data-ui={ui}
       data-scheme="dark"
-      className="absolute inset-x-6 bottom-3 z-10 flex items-center rounded-full bg-black/45 px-3 py-2 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover/art:opacity-100 focus-within:opacity-100"
+      className="absolute inset-x-6 bottom-3 z-10 flex items-center rounded-full border border-white/[0.08] bg-[rgb(12_12_15/0.82)] px-3 py-2 opacity-0 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] transition-opacity duration-300 group-hover/art:opacity-100 focus-within:opacity-100"
     >
       <input
         type="range"

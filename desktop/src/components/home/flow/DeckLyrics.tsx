@@ -46,7 +46,7 @@ export function LyricNext({ track }: { track: Track }) {
   return (
     <div
       data-ui="deck-lyric-next"
-      className="mt-3 hidden min-h-[3.6em] border-t border-ink/[0.08] pt-6 @min-[1180px]:block"
+      className="mt-3 hidden min-h-[3.6em] border-t border-ink/[0.08] pt-6 [@media(min-width:1180px)]:block"
     >
       {next && (
         <p
@@ -60,13 +60,14 @@ export function LyricNext({ track }: { track: Track }) {
   );
 }
 
-export function LyricInline({ track }: { track: Track }) {
+export function LyricInline({ track, stacked = false }: { track: Track; stacked?: boolean }) {
   const { line, next } = useLyricLine(track);
+  if (!stacked) return null;
   return (
     <div
       data-ui="deck-lyrics"
       aria-live="polite"
-      className="mt-5 flex h-12 w-full max-w-[560px] flex-col items-center justify-center gap-0.5 text-center @min-[1180px]:hidden"
+      className="mt-5 flex h-12 w-full max-w-[560px] flex-col items-center justify-center gap-0.5 text-center"
     >
       {line && (
         <LitText

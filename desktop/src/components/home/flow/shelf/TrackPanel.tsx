@@ -3,16 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { art } from '../../../../lib/formatters';
 import { Heart, pauseWhite12, playWhite12 } from '../../../../lib/icons';
 import { setTrackLiked } from '../../../../lib/like-toggle';
-import { removeSuperlike } from '../../../../lib/superlike-actions';
+import { useTrackContextMenu } from '../../../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../../../lib/useTrackPlay';
 import type { Track } from '../../../../stores/player';
 import { usePlayerStore } from '../../../../stores/player';
-import { SuperHeart } from '../../../music/superlike/SuperHeart';
 import { TrackRating } from '../../../music/TrackRating';
 import { ShelfAction, ShelfCard } from './ShelfCard';
 import { ShelfScroll } from './ShelfScroll';
 
-type Removes = 'like' | 'superlike';
+type Removes = 'like';
 
 interface CardProps {
   track: Track;
@@ -23,6 +22,7 @@ interface CardProps {
 
 function TrackShelfCard({ track, queue, onPlay, removes }: CardProps) {
   const { isThisPlaying, isThis, togglePlay, mark } = useTrackPlay(track, queue, onPlay);
+  const onContextMenu = useTrackContextMenu(track);
   return (
     <ShelfCard
       scrollKey={track.urn}
@@ -32,6 +32,9 @@ function TrackShelfCard({ track, queue, onPlay, removes }: CardProps) {
       active={isThis}
       coverLabel={track.title}
       onOpen={togglePlay}
+      onContextMenu={onContextMenu}
+      titleHref={`/track/${encodeURIComponent(track.urn)}`}
+      subtitleHref={track.user?.urn ? `/user/${encodeURIComponent(track.user.urn)}` : undefined}
       mark={mark}
       overlay={
         <>
@@ -50,21 +53,14 @@ function TrackShelfCard({ track, queue, onPlay, removes }: CardProps) {
           </span>
         </>
       }
-      action={removes && <RemoveAction track={track} removes={removes} />}
+      action={removes === 'like' && <RemoveAction track={track} />}
     />
   );
 }
 
-function RemoveAction({ track, removes }: { track: Track; removes: Removes }) {
+function RemoveAction({ track }: { track: Track }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  if (removes === 'superlike') {
-    return (
-      <ShelfAction label={t('superlike.remove')} onClick={() => void removeSuperlike(track)}>
-        <SuperHeart size={13} />
-      </ShelfAction>
-    );
-  }
   return (
     <ShelfAction
       label={t('flowRedesign.removeLiked')}
