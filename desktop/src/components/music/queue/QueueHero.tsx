@@ -1,15 +1,12 @@
 import React, { type CSSProperties } from 'react';
-import { useTranslation } from 'react-i18next';
 import { art } from '../../../lib/formatters';
-import { Music, Pause, Play } from '../../../lib/icons';
+import { Music } from '../../../lib/icons';
 import { usePerfMode } from '../../../lib/perf';
 import { useReducedMotion } from '../../../lib/reduced-motion';
 import { useArtistLinkItems, useDisplayTitle } from '../../../lib/track-display';
 import { type Track, usePlayerStore } from '../../../stores/player';
 import { Marquee } from '../../ui/Marquee';
 import { ArtistNameLinks } from '../ArtistNameLinks';
-import { LikeButton } from '../LikeButton';
-import { HeroProgress } from './HeroProgress';
 
 function HeroGlow({ cover, playing }: { cover: string | null; playing: boolean }) {
   const perf = usePerfMode();
@@ -39,17 +36,14 @@ function HeroGlow({ cover, playing }: { cover: string | null; playing: boolean }
 }
 
 function HeroCover({ track, playing }: { track: Track; playing: boolean }) {
-  const { t } = useTranslation();
   const cover = art(track.artwork_url || track.user?.avatar_url, 't500x500');
   return (
     <div className="queue-hero-art relative">
       <HeroGlow cover={cover} playing={playing} />
-      <button
-        type="button"
+      {/* Обложка — статичный арт: без play/pause по клику и без play-оверлея. */}
+      <div
         data-paused={!playing}
-        aria-label={playing ? t('queue.pause') : t('queue.play')}
-        onClick={() => usePlayerStore.getState().togglePlay()}
-        className="queue-cover group relative block aspect-square w-full cursor-pointer overflow-hidden bg-ink/[0.06] outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        className="queue-cover relative block aspect-square w-full overflow-hidden bg-ink/[0.06]"
       >
         {cover ? (
           <img src={cover} alt="" decoding="async" className="size-full object-cover" />
@@ -58,19 +52,7 @@ function HeroCover({ track, playing }: { track: Track; playing: boolean }) {
             <Music size={56} />
           </span>
         )}
-        <span
-          data-scheme="dark"
-          className="absolute inset-0 flex items-center justify-center bg-shade-25 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          <span className="queue-hero-disc flex items-center justify-center rounded-full bg-shade-45 text-ink ring-1 ring-ink/25">
-            {playing ? (
-              <Pause size={24} fill="currentColor" strokeWidth={0} />
-            ) : (
-              <Play size={24} fill="currentColor" strokeWidth={0} className="ml-1" />
-            )}
-          </span>
-        </span>
-      </button>
+      </div>
     </div>
   );
 }
@@ -92,9 +74,6 @@ function HeroTitle({ track }: { track: Track }) {
           <ArtistNameLinks items={links} linkClassName="cursor-pointer transition-colors" />
         </p>
       </div>
-      <span className="-mr-1.5 shrink-0 [&>button]:opacity-100">
-        <LikeButton track={track} />
-      </span>
     </div>
   );
 }
@@ -111,9 +90,6 @@ export const QueueHero = React.memo(function QueueHero({
     <section data-ui="queue-hero" className="queue-hero relative">
       <HeroCover track={track} playing={playing} />
       <HeroTitle track={track} />
-      <div className="queue-hero-progress">
-        <HeroProgress />
-      </div>
       <div ref={sentinelRef} className="absolute inset-x-0 bottom-0 h-px" aria-hidden />
     </section>
   );

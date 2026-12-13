@@ -62,8 +62,8 @@ const FullscreenLikeButton = React.memo(({track}: { track: Track }) => {
             type="button"
             {...gesture.handlers}
             title={heartTitle(t, liked, superliked)}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer hover:bg-ink/[0.06] outline-none ${
-                liked ? 'text-accent' : 'text-ink-30 hover:text-ink-60'
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer hover:bg-white/[0.08] outline-none ${
+                liked ? 'text-white' : 'text-white/45 hover:text-white/85'
             }`}
         >
             <HoldHeart liked={liked} superliked={superliked} size={20} gesture={gesture}/>
@@ -85,8 +85,8 @@ const FullscreenDislikeButton = React.memo(({track}: { track: Track }) => {
             type="button"
             onClick={toggle}
             title={disliked ? t('track.removeDislike') : t('track.dislike')}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer hover:bg-ink/[0.06] outline-none ${
-                disliked ? 'text-rose-400' : 'text-ink-30 hover:text-ink-60'
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer hover:bg-white/[0.08] outline-none ${
+                disliked ? 'text-rose-400' : 'text-white/45 hover:text-white/85'
             }`}
         >
             <ThumbsDown size={18} fill={disliked ? 'currentColor' : 'none'}/>
@@ -106,7 +106,7 @@ const FullscreenOpenTrackButton = React.memo(({track}: { track: Track }) => {
                 navigate(`/track/${encodeURIComponent(track.urn)}`);
             }}
             title={t('track.openTrackPage')}
-            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-150 cursor-pointer hover:bg-ink/[0.06] text-ink-30 hover:text-ink-60 outline-none"
+            className="w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer hover:bg-white/[0.08] text-white/45 hover:text-white/85 outline-none"
         >
             <ExternalLink size={18}/>
         </button>
@@ -128,51 +128,55 @@ export const Controls = React.memo(({track}: { track: Track }) => {
         );
 
     const ctrl =
-        'w-10 h-10 rounded-full flex items-center justify-center transition-all duration-150 cursor-pointer hover:bg-ink/[0.06] outline-none';
+        'w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer hover:bg-white/[0.08] outline-none';
     const small =
-        'w-9 h-9 rounded-full flex items-center justify-center transition-all duration-150 cursor-pointer hover:bg-ink/[0.06] outline-none';
+        'w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-150 cursor-pointer hover:bg-white/[0.08] outline-none';
     const remote = !isLocalUrn(track.urn);
 
     return (
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-1.5">
             {remote && (
                 <>
                     <AddToPlaylistButton
                       track={track}
-                      size={20}
-                      className={`${small} text-ink-30 hover:text-ink-60`}
+                      size={18}
+                      className={`${small} text-white/45 hover:text-white/85`}
                     />
                     <FullscreenLikeButton track={track}/>
                 </>
             )}
             <button
                 type="button"
+                aria-label="Shuffle"
                 onClick={toggleShuffle}
-                className={`${small} ${shuffle ? 'text-accent' : 'text-ink-35 hover:text-ink-60'}`}
+                className={`${small} ${shuffle ? 'text-white' : 'text-white/45 hover:text-white/85'}`}
             >
                 {shuffleIcon16}
             </button>
             <button
                 type="button"
+                aria-label="Previous"
                 onClick={handlePrev}
-                className={`${ctrl} text-ink-60 hover:text-ink`}
+                className={`${ctrl} text-white/70 hover:text-white`}
             >
                 <SkipBack size={20} fill="currentColor"/>
             </button>
             <button
                 type="button"
+                aria-label={isPlaying ? 'Pause' : 'Play'}
                 onClick={togglePlay}
-                className="w-14 h-14 rounded-full bg-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-lg outline-none"
+                className="w-13 h-13 mx-1 rounded-full bg-[#f5f5f7] hover:bg-white flex items-center justify-center transition-colors duration-150 cursor-pointer shadow-[0_8px_24px_rgb(0_0_0/0.4)] outline-none"
             >
                 {isPlaying ? pauseBlack18 : playBlack18}
             </button>
-            <button type="button" onClick={next} className={`${ctrl} text-ink-60 hover:text-ink`}>
+            <button type="button" aria-label="Next" onClick={next} className={`${ctrl} text-white/70 hover:text-white`}>
                 <SkipForward size={20} fill="currentColor"/>
             </button>
             <button
                 type="button"
+                aria-label="Repeat"
                 onClick={toggleRepeat}
-                className={`${small} ${repeat !== 'off' ? 'text-accent' : 'text-ink-35 hover:text-ink-60'}`}
+                className={`${small} ${repeat !== 'off' ? 'text-white' : 'text-white/45 hover:text-white/85'}`}
             >
                 {repeat === 'one' ? repeat1Icon16 : repeatIcon16}
             </button>

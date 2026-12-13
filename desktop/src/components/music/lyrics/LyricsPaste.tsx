@@ -8,8 +8,6 @@ import {
   type OwnLyricsCheck,
   ownLyricsInput,
 } from '../../../lib/own-lyrics-text';
-import { isMac } from '../../../lib/platform';
-import { KeyCaps } from '../../ui/KeyCap';
 
 function selectLine(area: HTMLTextAreaElement, line: number) {
   const rows = area.value.split('\n');
@@ -116,9 +114,6 @@ export const LyricsPaste = React.memo(
               onLine={(line) => areaRef.current && selectLine(areaRef.current, line)}
             />
           </div>
-          <span className="shrink-0 hidden sm:inline-flex">
-            <KeyCaps size="sm" labels={[isMac() ? '⌘' : 'Ctrl', '↵']} />
-          </span>
           <button
             type="button"
             onClick={save}

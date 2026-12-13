@@ -7,8 +7,9 @@ import {
   useIsPreviewActive,
 } from '../../lib/audioPreview';
 import { art, dur, fc } from '../../lib/formatters';
-import { headphones11, heart11, Music, pauseWhite14, playWhite14 } from '../../lib/icons';
+import { Music, pauseWhite14, playWhite14 } from '../../lib/icons';
 import { useRowPick } from '../../lib/useRowPick';
+import { isMainScrolling, useScrollSafeHover } from '../../lib/scroll-activity';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
 import type { Track } from '../../stores/player';
@@ -46,6 +47,7 @@ export const LibraryTrackRow = React.memo(
     const columns = useTrackColumns();
     const pick = useRowPick(track);
     const previewing = useIsPreviewActive(track.urn);
+    const { hovered, onEnter: onHoverEnter, onLeave: onHoverLeave } = useScrollSafeHover();
 
     const cover = art(track.artwork_url, 't200x200');
 
@@ -56,30 +58,22 @@ export const LibraryTrackRow = React.memo(
           hardStopHoverPreview();
           onContextMenu(event);
         }}
-        onMouseEnter={
-          previewOnHover
-            ? () => {
-                preloadTrack(track);
-                startHoverPreview(track);
-              }
-            : undefined
-        }
-        onMouseLeave={
-          previewOnHover
-            ? () => {
-                cancelPreload();
-                stopHoverPreview();
-              }
-            : undefined
-        }
+        onMouseEnter={onHoverEnter}
+        onMouseLeave={onHoverLeave}
         {...pick}
-        className={`@container group flex items-center gap-4 px-4 py-3 rounded-2xl transition-colors duration-200 ${
-          isThis ? 'bg-accent/[0.07] ring-1 ring-accent/20' : 'hover:bg-ink/[0.04]'
-        }`}
+        style={{ contain: 'layout style paint' }}
+        className="group relative flex h-12 items-center gap-[var(--space-3)] rounded-lg px-[var(--space-3)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--state-hover)] active:bg-[var(--state-active)]"
       >
+        {/* Playing — акцентный маркер у края, а не заливка всей строки (DESIGN §9.2). */}
+        {isThis && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-accent"
+          />
+        )}
         {grip}
         <div
-          className="w-8 h-8 flex items-center justify-center shrink-0 cursor-pointer"
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center"
           onClick={() => {
             hardStopHoverPreview();
             togglePlay();
@@ -88,40 +82,54 @@ export const LibraryTrackRow = React.memo(
           onMouseLeave={cancelPreload}
         >
           {isThisPlaying ? (
-            <div className="w-8 h-8 rounded-full bg-accent text-accent-contrast flex items-center justify-center">
+            <div className="flex size-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
               {pauseWhite14}
             </div>
           ) : alwaysShowPlay ? (
-            <div className="flex w-8 h-8 rounded-full bg-ink/10 items-center justify-center text-ink-75 hover:bg-ink/20 transition-colors">
+            <div className="flex size-8 items-center justify-center rounded-full bg-ink/10 text-ink-75 transition-colors hover:bg-ink/20">
               {playWhite14}
             </div>
           ) : (
             <>
-              <span className="text-[13px] text-ink-20 tabular-nums font-medium group-hover:hidden">
+              <span className="text-[length:var(--text-label)] font-medium tabular-nums text-ink-20 group-hover:hidden">
                 {index + 1}
               </span>
-              <div className="hidden group-hover:flex w-8 h-8 rounded-full bg-ink/10 items-center justify-center hover:bg-ink/20 hover:scale-105 transition-all">
+              <div className="hidden size-8 items-center justify-center rounded-full bg-ink/10 transition-[transform,background-color] hover:scale-105 hover:bg-ink/20 group-hover:flex">
                 {playWhite14}
               </div>
             </>
           )}
         </div>
 
-        <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 ring-1 ring-ink/[0.08]">
+        <div
+          className="relative size-10 shrink-0 overflow-hidden rounded-[8px]"
+          onMouseEnter={() => {
+            if (previewOnHover && !isMainScrolling()) {
+              preloadTrack(track);
+              startHoverPreview(track);
+            }
+          }}
+          onMouseLeave={() => {
+            if (previewOnHover) {
+              cancelPreload();
+              stopHoverPreview();
+            }
+          }}
+        >
           {cover ? (
             <img
               data-ui="artwork"
               src={cover}
               alt=""
-              className="w-full h-full object-cover"
+              className="size-full object-cover"
               decoding="async"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-ink/[0.05] to-transparent">
+            <div className="flex size-full items-center justify-center bg-gradient-to-br from-ink/[0.05] to-transparent">
               <Music size={14} className="text-ink-20" />
             </div>
           )}
-          {previewing && <PreviewRing radius={12} />}
+          {previewing && <PreviewRing radius={19} />}
         </div>
 
         <TrackTitleArtist
@@ -135,54 +143,52 @@ export const LibraryTrackRow = React.memo(
 
         {columns.plays > 0 && (
           <span
-            className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink-30 tabular-nums"
+            className="shrink-0 text-right text-[length:var(--text-label)] text-ink-35 tabular-nums"
             style={{ width: columns.plays }}
           >
-            {track.playback_count != null && (
-              <>
-                {headphones11}
-                {fc(track.playback_count)}
-              </>
-            )}
+            {track.playback_count != null ? fc(track.playback_count) : ''}
           </span>
         )}
 
         {columns.likes > 0 && (
           <span
-            className="flex shrink-0 items-center gap-1.5 text-[11px] text-ink-30 tabular-nums"
+            className="shrink-0 text-right text-[length:var(--text-label)] text-ink-35 tabular-nums"
             style={{ width: columns.likes }}
           >
-            {heart11}
             {fc(track.favoritings_count ?? track.likes_count)}
           </span>
         )}
 
         <div
-          className="flex shrink-0 items-center justify-end gap-0.5"
+          className="flex shrink-0 items-center justify-end gap-0.5 opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100 group-focus-within:opacity-100"
           style={{ width: columns.actions }}
         >
-          <LikeButton track={track} />
-          <SaveOfflineRowButton track={track} />
+          {hovered && (
+            <>
+              <LikeButton track={track} />
+              <SaveOfflineRowButton track={track} />
 
-          <AddToPlaylistButton
-            track={track}
-            size={16}
-            className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.08] transition-all duration-200 shrink-0"
-          />
+              <AddToPlaylistButton
+                track={track}
+                size={16}
+                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+              />
 
-          <AlbumLinkButton
-            track={track}
-            className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.08] transition-all duration-200 shrink-0"
-          />
+              <AlbumLinkButton
+                track={track}
+                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+              />
 
-          <PlayNextButton
-            track={track}
-            size={16}
-            className="opacity-0 group-hover:opacity-100 w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.08] transition-all duration-200 shrink-0"
-          />
+              <PlayNextButton
+                track={track}
+                size={16}
+                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+              />
+            </>
+          )}
         </div>
 
-        <span className="text-[12px] text-ink-30 tabular-nums font-medium shrink-0 w-12 text-right">
+        <span className="w-11 shrink-0 text-right text-[length:var(--text-label)] font-medium tabular-nums text-ink-40">
           {dur(track.duration)}
         </span>
       </div>

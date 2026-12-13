@@ -81,9 +81,9 @@ export const SaveOfflineRowButton = React.memo(function SaveOfflineRowButton({
       disabled={saving}
       title={label}
       aria-label={label}
-      className={`group/offline relative cursor-pointer disabled:cursor-default w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 ${
-        saving ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-      } ${cached ? 'text-accent' : 'text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06]'}`}
+      className={`group/offline relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] transition-[opacity,color,background-color] duration-[var(--duration-fast)] disabled:cursor-default ${
+        saving ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+      } ${cached ? 'text-accent' : 'text-ink-30 hover:bg-[var(--state-hover)] hover:text-ink-80'}`}
     >
       {saving ? (
         <ProgressRing value={progress ?? 0} size={20} />

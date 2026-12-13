@@ -7,7 +7,11 @@ import { useVideoOpaque } from '../../../lib/video-element';
 import type { Track } from '../../../stores/player';
 import { useSettingsStore } from '../../../stores/settings';
 import { PlaybackRateSlider } from '../../layout/player/PlaybackRateSlider';
-import { ProgressSlider, ProgressTime } from '../../layout/player/ProgressSlider';
+import {
+  ProgressDuration,
+  ProgressElapsed,
+  ProgressSlider,
+} from '../../layout/player/ProgressSlider';
 import {
   ControlVolumeBtn,
   VolumeArea,
@@ -15,6 +19,7 @@ import {
   VolumeSlider,
 } from '../../layout/VolumeControls';
 import { CoverFade } from '../../ui/CoverFade';
+import { Marquee } from '../../ui/Marquee';
 import { AltUploadMark } from '../AltUploadMark';
 import { ArtistNameLinks } from '../ArtistNameLinks';
 import { Controls } from './LyricsControls';
@@ -65,13 +70,14 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
     };
   }, [isSwitching]);
 
-  const widthClass = `w-full ${maxArt ?? 'max-w-[360px]'}`;
+  const widthClass = `w-full ${maxArt ?? 'max-w-[min(360px,42vh)]'}`;
+  const artistLabel = artistLinks.map((item) => item.name).join(', ');
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-[clamp(8px,1.4vh,22px)] overflow-y-auto scrollbar-hide px-12 py-6">
+    <div className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-[clamp(10px,1.6vh,20px)] overflow-y-auto scrollbar-hide px-10 py-5">
       <div className={`${widthClass} aspect-square relative group/art`}>
         <div
-          className="size-full rounded-2xl overflow-hidden shadow-2xl shadow-black/60 ring-1 ring-ink/[0.08] relative transition-opacity duration-200"
+          className="size-full rounded-[20px] overflow-hidden shadow-[0_24px_64px_rgb(0_0_0/0.6)] relative transition-opacity duration-200"
           style={{ opacity: behind ? coverOpacity : 1 }}
         >
           {artwork500 ? (
@@ -150,36 +156,42 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
         </MediaView>
       )}
 
-      <div className={`${widthClass} text-center space-y-1`}>
+      <div className={`${widthClass} min-w-0 text-center space-y-1`}>
         <div className="flex items-center justify-center gap-2 min-w-0">
-          <p className="text-[18px] font-bold text-ink-95 truncate">{displayTitle}</p>
+          <div className="min-w-0 max-w-full text-[18px] font-semibold tracking-[-0.02em] text-white">
+            <Marquee label={displayTitle}>{displayTitle}</Marquee>
+          </div>
           <AltUploadMark urn={track.urn} size={14} />
         </div>
-        <p className="text-[14px] text-ink-40 truncate">
-          <ArtistNameLinks
-            items={artistLinks}
-            linkClassName="cursor-pointer transition-colors hover:text-ink-70"
-          />
-        </p>
+        <div className="min-w-0 text-[13.5px] font-medium text-white/50">
+          <Marquee label={artistLabel}>
+            <ArtistNameLinks
+              items={artistLinks}
+              linkClassName="cursor-pointer transition-colors hover:text-white/85"
+            />
+          </Marquee>
+        </div>
       </div>
 
-      <div className={widthClass}>
-        <ProgressSlider />
-        <div className="flex justify-center mt-1">
-          <ProgressTime />
+      <div className={`${widthClass} flex items-center gap-2.5`}>
+        <ProgressElapsed />
+        <div className="min-w-0 flex-1">
+          <ProgressSlider />
         </div>
+        <ProgressDuration />
       </div>
 
       <Controls track={track} />
 
       <div
-        className={`${widthClass} flex flex-col gap-2 rounded-[22px] border border-ink/[0.07] bg-black/30 p-3 shadow-[0_18px_60px_rgb(var(--shade)/calc(0.30*var(--shade-alpha)))] backdrop-blur-xl`}
+        className={`${widthClass} flex flex-col gap-2 rounded-[18px] border border-white/[0.055] bg-[rgb(12_12_15/0.58)] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]`}
       >
         <VolumeArea className="flex items-center gap-2">
           <ControlVolumeBtn size="sm" />
           <VolumeSlider className="flex-1" />
           <VolumeLabel />
         </VolumeArea>
+        <div className="h-px w-full bg-white/[0.055]" aria-hidden />
         <PlaybackRateSlider />
       </div>
     </div>

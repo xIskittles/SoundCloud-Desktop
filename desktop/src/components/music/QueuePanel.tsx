@@ -1,5 +1,6 @@
 import React, { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import { type CoverPalette, tintFromRgb, useCoverPalette } from '../../lib/cover-palette';
 import { QUEUE_DOCK_WIDTH } from '../../lib/queue-dock';
 import { usePlayerStore } from '../../stores/player';
@@ -7,7 +8,6 @@ import { QueueEmpty } from './queue/QueueEmpty';
 import { QueueHeader } from './queue/QueueHeader';
 import { QueueHero } from './queue/QueueHero';
 import { QueueList } from './queue/QueueList';
-import { useDockInset } from './queue/use-dock-inset';
 import { useHeroGone } from './queue/use-hero-gone';
 
 const EXIT_MS = 460;
@@ -45,7 +45,9 @@ function QueueFrame({
   const empty = usePlayerStore((s) => s.queue.length === 0 && !s.currentTrack);
   const palette = useCoverPalette(true);
   const { gone, sentinelRef } = useHeroGone(scrollRef);
-  const bottom = useDockInset(abovePlayer && !beside);
+  // На Главной шапка очереди дублирует деку — не рендерим её вовсе (раньше её
+  // прятал только пользовательский CSS, но обложка всё равно грузилась).
+  const onHome = useLocation().pathname === '/home';
 
   useEffect(() => {
     if (phase === 'open' && !beside) panelRef.current?.focus({ preventScroll: true });
@@ -56,7 +58,12 @@ function QueueFrame({
   return (
     <>
       {!beside && (
-        <div className="queue-scrim fixed inset-0 z-40" data-state={phase} onClick={onClose} />
+        <div
+          className="queue-scrim fixed"
+          data-state={phase}
+          style={{ '--queue-right': `${right}px` } as CSSProperties}
+          onClick={onClose}
+        />
       )}
       <div
         ref={panelRef}
@@ -69,12 +76,11 @@ function QueueFrame({
         style={
           {
             ...paletteStyle(palette),
-            '--queue-bottom': `${bottom}px`,
             '--queue-right': `${right}px`,
             width: beside ? QUEUE_DOCK_WIDTH : undefined,
           } as CSSProperties
         }
-        className="queue-panel fixed top-16 z-50 flex flex-col overflow-hidden outline-none"
+        className="queue-panel fixed flex flex-col overflow-hidden outline-none"
       >
         <div className="queue-bg absolute inset-0" />
         <div
@@ -93,8 +99,17 @@ function QueueFrame({
                 <QueueEmpty />
               ) : (
                 <div>
-                  <QueueHero sentinelRef={sentinelRef} />
-                  <div className="px-3 pb-3">
+                  {onHome ? (
+                    <div ref={sentinelRef} className="h-px" aria-hidden />
+                  ) : (
+                    <QueueHero sentinelRef={sentinelRef} />
+                  )}
+                  <div
+                    className="px-3 pb-3"
+                    style={{
+                      paddingBottom: abovePlayer ? 'calc(var(--dock-height, 104px) + 12px)' : undefined,
+                    }}
+                  >
                     <QueueList
                       playedOpen={playedOpen}
                       onPlayedToggle={() => setPlayedOpen((v) => !v)}
@@ -112,18 +127,22 @@ function QueueFrame({
 
 export const QueuePanel = React.memo(({ open, ...place }: Place & { open: boolean }) => {
   const [mounted, setMounted] = useState(open);
-  const [phase, setPhase] = useState<Phase>('closed');
+  const [phase, setPhase] = useState<Phase>(open ? 'open' : 'closed');
 
   useEffect(() => {
     if (open) {
       setMounted(true);
-      let inner = 0;
-      const outer = requestAnimationFrame(() => {
-        inner = requestAnimationFrame(() => setPhase('open'));
-      });
+      let cancelled = false;
+      const activate = () => {
+        if (!cancelled) setPhase('open');
+      };
+      const raf = requestAnimationFrame(activate);
+      // Fallback timer guarantees phase reaches 'open' even if rAF is throttled/skipped
+      const fallback = setTimeout(activate, 24);
       return () => {
-        cancelAnimationFrame(outer);
-        cancelAnimationFrame(inner);
+        cancelled = true;
+        cancelAnimationFrame(raf);
+        clearTimeout(fallback);
       };
     }
     setPhase('closed');

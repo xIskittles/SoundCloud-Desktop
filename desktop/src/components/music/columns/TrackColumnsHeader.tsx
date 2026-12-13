@@ -14,7 +14,7 @@ function Column({
   children: ReactNode;
 }) {
   return (
-    <div className="relative flex shrink-0 items-center gap-1.5 text-ink-30" style={{ width }}>
+    <div className="relative flex shrink-0 items-center gap-1.5 text-ink-40" style={{ width }}>
       <ColumnHandle id={id} width={width} />
       {children}
     </div>
@@ -33,8 +33,8 @@ export function TrackColumnsHeader({
   return (
     <div
       data-ui="track-columns"
-      className="mb-1 flex h-7 items-center px-4 select-none"
-      style={{ gap: shape.gap }}
+      className="mb-1 flex h-7 items-center select-none"
+      style={{ gap: shape.gap, paddingInline: shape.pad ?? 16 }}
     >
       <div className="flex-1" />
       <Column id="plays" width={layout.plays}>

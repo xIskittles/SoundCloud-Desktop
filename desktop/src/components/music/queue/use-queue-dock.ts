@@ -1,7 +1,8 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import { QUEUE_DOCK_WIDTH, queueFitsBeside } from '../../../lib/queue-dock';
-import { useChatDockWidth } from '../../chat/shell/useChatDockWidth';
 import { sidebarWidth, useSidebarCollapsed } from '../../layout/SidebarChrome';
+
+export const QUEUE_RIGHT_GAP = 12;
 
 function subscribeResize(onChange: () => void) {
   window.addEventListener('resize', onChange);
@@ -10,11 +11,14 @@ function subscribeResize(onChange: () => void) {
 
 export function useQueueDock(open: boolean) {
   const sidebar = sidebarWidth(useSidebarCollapsed());
-  const chat = useChatDockWidth();
+  const chat = 0;
   const beside = useSyncExternalStore(subscribeResize, () =>
     queueFitsBeside(window.innerWidth, sidebar, chat),
   );
-  const width = open && beside ? QUEUE_DOCK_WIDTH : 0;
+  // t191: при открытой панели место снова резервируется — контент (полка и
+  // прочие блоки) масштабируется; дека и «Волна» держат свой размер за счёт
+  // отдельных правил в queue.css.
+  const width = open && beside ? QUEUE_DOCK_WIDTH + QUEUE_RIGHT_GAP : 0;
   const total = chat + width;
 
   useLayoutEffect(() => {

@@ -46,7 +46,7 @@ export const LikeButton = React.memo(function LikeButton({
           aria-label={label}
           aria-pressed={liked}
           title={title}
-          className={`cursor-pointer w-8 h-8 rounded-full flex items-center justify-center group-hover:opacity-100 group-hover:backdrop-blur-md focus-visible:opacity-100 focus-visible:backdrop-blur-md transition-all duration-200 ${
+          className={`cursor-pointer w-8 h-8 rounded-full flex items-center justify-center group-hover:opacity-100 group-hover:backdrop-blur-md focus-visible:opacity-100 focus-visible:backdrop-blur-md active:scale-95 transition-[background-color,color,opacity,transform] duration-200 ${
             superliked || gesture.holding ? 'opacity-100 backdrop-blur-md' : 'opacity-0'
           } ${
             superliked
@@ -70,7 +70,7 @@ export const LikeButton = React.memo(function LikeButton({
       aria-label={label}
       aria-pressed={liked}
       title={title}
-      className={`cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 shrink-0 ${
+      className={`flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] transition-[opacity,color,transform] duration-[var(--duration-fast)] group-hover:opacity-100 focus-visible:opacity-100 active:scale-90 ${
         superliked || gesture.holding ? 'opacity-100' : 'opacity-0'
       } ${liked ? 'text-accent' : 'text-ink-20 hover:text-ink-50'}`}
     >

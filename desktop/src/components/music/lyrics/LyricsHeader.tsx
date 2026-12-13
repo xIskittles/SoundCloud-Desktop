@@ -18,10 +18,11 @@ const TabButton = React.memo(
         <button
             type="button"
             onClick={onClick}
-            className={`px-4 py-1.5 rounded-full text-[12.5px] font-semibold transition-all duration-200 cursor-pointer ${
+            aria-pressed={active}
+            className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors duration-150 cursor-pointer outline-none ${
                 active
-                    ? 'bg-ink/[0.14] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                    : 'text-ink-40 hover:text-ink-80 hover:bg-ink/[0.05]'
+                    ? 'bg-white/[0.13] text-white'
+                    : 'text-white/50 hover:text-white/85 hover:bg-white/[0.06]'
             }`}
         >
             {children}
@@ -30,7 +31,7 @@ const TabButton = React.memo(
 );
 
 const glassBtn =
-    'w-9 h-9 rounded-full flex items-center justify-center border border-ink/[0.08] bg-black/35 backdrop-blur-xl text-ink-55 hover:text-ink hover:bg-ink/[0.14] transition-all duration-200 cursor-pointer outline-none';
+    'w-8 h-8 rounded-full flex items-center justify-center text-white/55 hover:text-white hover:bg-white/[0.08] transition-colors duration-150 cursor-pointer outline-none';
 
 interface LyricsHeaderProps {
     track: Track;
@@ -54,7 +55,7 @@ export const LyricsHeader = React.memo(
             >
                 {/* centred tabs */}
                 <div
-                    className="absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-1 rounded-full border border-ink/[0.08] bg-black/35 backdrop-blur-xl p-1 shadow-[0_8px_30px_rgb(var(--shade)/calc(0.35*var(--shade-alpha)))]">
+                    className="absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-[rgb(12_12_15/0.58)] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]">
                     <TabButton
                         active={rightPanelOpen && tab === 'lyrics'}
                         onClick={() => onSelectTab('lyrics')}
@@ -70,18 +71,19 @@ export const LyricsHeader = React.memo(
                 </div>
 
                 {/* fixed right cluster — always top-right */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 rounded-full border border-white/[0.06] bg-[rgb(12_12_15/0.58)] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]">
                     <VideoToggle track={track} className={glassBtn}/>
                     <button
                         type="button"
                         onClick={onTogglePanel}
+                        aria-label={rightPanelOpen ? t('track.hidePanel') : t('track.showPanel')}
                         title={rightPanelOpen ? t('track.hidePanel') : t('track.showPanel')}
                         className={glassBtn}
                     >
-                        {rightPanelOpen ? <PanelLeftClose size={17}/> : <PanelLeftOpen size={17}/>}
+                        {rightPanelOpen ? <PanelLeftClose size={16}/> : <PanelLeftOpen size={16}/>}
                     </button>
-                    <button type="button" onClick={onClose} title={t('common.close')} className={glassBtn}>
-                        <X size={18}/>
+                    <button type="button" onClick={onClose} aria-label={t('common.close')} title={t('common.close')} className={glassBtn}>
+                        <X size={16}/>
                     </button>
                 </div>
             </div>

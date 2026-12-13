@@ -1,4 +1,4 @@
-import {memo, useMemo} from 'react';
+import { memo, useCallback, useMemo, useRef } from 'react';
 import {useTranslation} from 'react-i18next';
 import {dur, fc} from '../../lib/formatters';
 import {Calendar, ListMusic, Loader2, Music} from '../../lib/icons';
@@ -97,6 +97,9 @@ function ArtistTracksTabImpl({
   const tracks = query.data ?? [];
   const shape = useThemedShape(tracks[0]?.user?.urn);
   const { available, wanted } = useMemo(() => partition(tracks), [tracks]);
+  const availableRef = useRef(available);
+  availableRef.current = available;
+  const getAvailableQueue = useCallback(() => availableRef.current, []);
   const yearBuckets = useMemo(
     () => (view === 'years' ? groupByYear(available) : []),
     [view, available],
@@ -161,7 +164,7 @@ function ArtistTracksTabImpl({
             className="flex flex-col gap-1"
             getItemKey={(track) => track.urn}
             renderItem={(track, i) => (
-              <ThemedTrackRow track={track} index={i} queue={available} />
+              <ThemedTrackRow track={track} index={i} queue={getAvailableQueue} />
             )}
           />
         </TrackColumns>

@@ -1,7 +1,4 @@
-import './components/voice/lab/gate';
-import './components/chat/lab/gate';
-import { chatLabWanted } from './components/chat/lab/flag';
-import { QueryClientProvider } from '@tanstack/react-query';
+﻿import { QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
@@ -22,33 +19,27 @@ import {
 } from './lib/diagnostics';
 import { startDiag } from './lib/diag';
 import { initEdge } from './lib/edge';
-import { installFpsCap } from './lib/fps-cap';
 import { queryClient } from './lib/query-client';
 import { initReloadKeys } from './lib/reload';
 import { bootstrapPremium } from './lib/subscription';
-import { bootThemes } from './lib/themes/boot';
 import { initUiScale } from './lib/ui-scale';
 import './fonts';
 import './index.css';
+import './fork-theme.css';
 import './lib/scproxy';
 import { useSettingsStore } from './stores/settings';
 
-// Кап 60 fps: троттл requestAnimationFrame (см. lib/fps-cap.ts). На высокогерцовых
-// дисплеях убирает лишние кадры (CPU/GPU), на ≤60 Гц — no-op. Ставить максимально
-// рано, до первых rAF-циклов.
-installFpsCap(60);
+// Нативный VSync монитора (без искусственного капа rAF, который на 144/165 Гц
+// пропускал каждый второй кадр и делал прокрутку списков «дёрганой» на ~72 FPS).
 
-// Sync language from persisted settings → i18n after tauriStorage rehydration
+// Sync language from persisted settings в†’ i18n after tauriStorage rehydration
 useSettingsStore.persist.onFinishHydration((state) => {
   if (state.language) {
     void changeAppLanguage(state.language);
   }
 });
 
-const voiceLab =
-  import.meta.env.DEV && new URLSearchParams(window.location.search).has('voice-lab');
-
-if (import.meta.env.DEV && !voiceLab && !chatLabWanted) {
+if (import.meta.env.DEV) {
   const script = document.createElement('script');
   script.src = 'https://unpkg.com/react-scan/dist/auto.global.js';
   script.crossOrigin = 'anonymous';
@@ -83,7 +74,6 @@ function startDeferredRuntime() {
     void import('./lib/obs/bridge');
     void import('./lib/perf-probe').then((m) => {
       void m.probeSoftwareRendering();
-      m.probePerfMode();
     });
     void import('./lib/host-status').then((m) => m.initHostStatus());
     void import('./lib/own-lyrics').then((m) => m.startOwnLyricsSync());
@@ -93,32 +83,30 @@ function startDeferredRuntime() {
 
 async function bootstrap() {
   await useSettingsStore.persist.rehydrate();
-  if (import.meta.env.DEV && chatLabWanted) await import('./components/chat/lab/boot').then((m) => m.bootChatLab());
   await initUiScale();
   initReloadKeys();
 
   const settings = useSettingsStore.getState();
-  startDiag(settings.sendErrorReports);
+  startDiag(false);
   await changeAppLanguage(settings.language);
   initCloseAction();
   initAppIcon();
 
   const [staticPort, proxyPort] = await invoke<[number, number]>('get_server_ports');
   setServerPorts(staticPort, proxyPort);
-  await bootThemes();
 
-  // Вердикт транспорта (прямой / relay / воркеры) — до первого запроса,
-  // иначе забаненный юзер платит таймаутом на логине.
+  // Р’РµСЂРґРёРєС‚ С‚СЂР°РЅСЃРїРѕСЂС‚Р° (РїСЂСЏРјРѕР№ / relay / РІРѕСЂРєРµСЂС‹) вЂ” РґРѕ РїРµСЂРІРѕРіРѕ Р·Р°РїСЂРѕСЃР°,
+  // РёРЅР°С‡Рµ Р·Р°Р±Р°РЅРµРЅРЅС‹Р№ СЋР·РµСЂ РїР»Р°С‚РёС‚ С‚Р°Р№РјР°СѓС‚РѕРј РЅР° Р»РѕРіРёРЅРµ.
   await initEdge();
 
   // Seed the Rust-owned session into the frontend mirror + subscribe to
   // auth:changed before the first render so the shell/login gate is correct.
   await initAuthBridge();
 
-  // «Есть ли подписка?» — у ОБОИХ хостов сразу, до первого рендера. Первый
-  // рендер поднимает пачку запросов; если premium к этому моменту неизвестен,
-  // вся пачка уходит на main, и при сломанном main экран остаётся пустым.
-  // Ответ нужен до неё, поэтому дожидаемся (свой короткий бюджет внутри).
+  // В«Р•СЃС‚СЊ Р»Рё РїРѕРґРїРёСЃРєР°?В» вЂ” Сѓ РћР‘РћРРҐ С…РѕСЃС‚РѕРІ СЃСЂР°Р·Сѓ, РґРѕ РїРµСЂРІРѕРіРѕ СЂРµРЅРґРµСЂР°. РџРµСЂРІС‹Р№
+  // СЂРµРЅРґРµСЂ РїРѕРґРЅРёРјР°РµС‚ РїР°С‡РєСѓ Р·Р°РїСЂРѕСЃРѕРІ; РµСЃР»Рё premium Рє СЌС‚РѕРјСѓ РјРѕРјРµРЅС‚Сѓ РЅРµРёР·РІРµСЃС‚РµРЅ,
+  // РІСЃСЏ РїР°С‡РєР° СѓС…РѕРґРёС‚ РЅР° main, Рё РїСЂРё СЃР»РѕРјР°РЅРЅРѕРј main СЌРєСЂР°РЅ РѕСЃС‚Р°С‘С‚СЃСЏ РїСѓСЃС‚С‹Рј.
+  // РћС‚РІРµС‚ РЅСѓР¶РµРЅ РґРѕ РЅРµС‘, РїРѕСЌС‚РѕРјСѓ РґРѕР¶РёРґР°РµРјСЃСЏ (СЃРІРѕР№ РєРѕСЂРѕС‚РєРёР№ Р±СЋРґР¶РµС‚ РІРЅСѓС‚СЂРё).
   await bootstrapPremium();
 
   ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -145,8 +133,4 @@ function startApp() {
   });
 }
 
-if (voiceLab) {
-  void import('./components/voice/lab/boot').then((m) => m.mountVoiceLab());
-} else {
-  startApp();
-}
+startApp();

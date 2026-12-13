@@ -37,7 +37,7 @@ export const MediaView = React.memo(
     return createPortal(
       <div
         data-scheme="dark"
-        className="fixed inset-0 z-[220] flex items-center justify-center bg-black/90 p-8 backdrop-blur-xl sm:p-12"
+        className="fixed inset-0 z-[220] flex items-center justify-center bg-black/92 p-8 sm:p-12"
       >
         <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
         <button
@@ -56,7 +56,7 @@ export const MediaView = React.memo(
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-8 left-1/2 z-10 w-[min(560px,calc(100vw-3rem))] -translate-x-1/2 px-3">
-          <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-0.5 rounded-2xl border border-ink/10 bg-black/40 px-4 py-3 text-center shadow-[0_18px_60px_rgb(var(--shade)/calc(0.42*var(--shade-alpha)))] backdrop-blur-xl">
+          <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-0.5 rounded-2xl border border-white/[0.08] bg-[rgb(14_14_18/0.88)] px-4 py-3 text-center shadow-[0_18px_60px_rgb(0_0_0/0.6)]">
             <p className="max-w-[min(480px,calc(100vw-6rem))] truncate text-lg font-bold text-ink-95">
               {title}
             </p>

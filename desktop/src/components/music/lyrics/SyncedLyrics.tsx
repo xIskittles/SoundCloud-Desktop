@@ -3,7 +3,6 @@ import {listen} from '@tauri-apps/api/event';
 import React, {useEffect, useMemo, useRef} from 'react';
 import {getCurrentTime, seek} from '../../../lib/audio';
 import type {LyricLine} from '../../../lib/lyrics';
-import {usePerfMode} from '../../../lib/perf';
 import {subscribeVideoOpaque, videoOpaqueIn} from '../../../lib/video-element';
 import {usePlayerStore} from '../../../stores/player';
 import {useSettingsStore} from '../../../stores/settings';
@@ -123,9 +122,8 @@ function splitWordsForChars(cells: CharCell[]): CharCell[][] {
 }
 
 export const SyncedLyrics = React.memo(({lines}: { lines: LyricLine[] }) => {
-    const perf = usePerfMode();
     const highlight = useSettingsStore((s) => s.lyricsHighlight);
-    const perChar = perf.mode !== 'light' && highlight === 'word';
+    const perChar = highlight === 'word';
     const displayLines = useMemo(() => buildDisplayLines(lines), [lines]);
     const containerRef = useRef<HTMLDivElement>(null);
     const activeRef = useRef(-1);

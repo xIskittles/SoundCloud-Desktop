@@ -1,19 +1,11 @@
-import { useCallback, useEffect, useId, useMemo, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { type Track, usePlayerStore } from '../stores/player';
-import { rememberTracks } from './offline-index';
-import { mountTrack, TRACK_MARK } from './voice/screen/tracks';
+
+const EMPTY_MARK: Record<string, never> = {};
 
 /**
  * Optimized hook for track play/pause.
  * Only re-renders when THIS track's play state changes, not on every global isPlaying toggle.
- *
- * `queue` may be a thunk `() => Track[]` so a large grid can pass a STABLE prop
- * (and not defeat each tile's React.memo) while still resolving the live queue
- * lazily at play time.
- *
- * `onPlay` fires right AFTER a NEW track starts (the play branch, not resume) —
- * used to arm a queue-continuation source (см. lib/queue-continuation.ts), напр.
- * «лайки до конца». Pass a STABLE ref to keep memo'd tiles happy.
  */
 export function useTrackPlay(track: Track, queue?: Track[] | (() => Track[]), onPlay?: () => void) {
   const isThis = usePlayerStore((s) => s.currentTrack?.urn === track.urn);
@@ -21,14 +13,10 @@ export function useTrackPlay(track: Track, queue?: Track[] | (() => Track[]), on
 
   const trackRef = useRef(track);
   const queueRef = useRef(queue);
-    const onPlayRef = useRef(onPlay);
+  const onPlayRef = useRef(onPlay);
   trackRef.current = track;
   queueRef.current = queue;
-    onPlayRef.current = onPlay;
-
-  useEffect(() => {
-    void rememberTracks([track]);
-  }, [track]);
+  onPlayRef.current = onPlay;
 
   const start = useCallback(() => {
     const { currentTrack, isPlaying, play, resume } = usePlayerStore.getState();
@@ -47,11 +35,7 @@ export function useTrackPlay(track: Track, queue?: Track[] | (() => Track[]), on
     else start();
   }, [isThisPlaying, start]);
 
-  const id = useId();
-  useEffect(() => mountTrack(id, { track: () => trackRef.current, start }), [id, start]);
-  const mark = useMemo(() => ({ [TRACK_MARK]: id }), [id]);
-
-  return { isThis, isThisPlaying, togglePlay, mark };
+  return { isThis, isThisPlaying, togglePlay, mark: EMPTY_MARK };
 }
 
 /**

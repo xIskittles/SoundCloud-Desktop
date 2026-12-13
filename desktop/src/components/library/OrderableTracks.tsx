@@ -3,11 +3,13 @@ import { arrayMove } from '@dnd-kit/sortable';
 import { useQueryClient } from '@tanstack/react-query';
 import React from 'react';
 import type { ListOrder } from '../../lib/list-order';
+import { useScrollSafeHover } from '../../lib/scroll-activity';
 import type { Track } from '../../stores/player';
 import {
   DragGrip,
   LIFTED_ROW_STYLE,
   SortableVirtualList,
+  useSortableActive,
   useSortableRow,
 } from '../ui/SortableVirtualList';
 import { LibraryTrackRow } from './LibraryTrackRow';
@@ -17,6 +19,40 @@ type RowQueue = () => Track[];
 function urnOf(track: Track) {
   return track.urn;
 }
+
+const STATIC_GRIP = <DragGrip />;
+
+const ActiveSortableTrackRow = React.memo(function ActiveSortableTrackRow({
+  track,
+  index,
+  queue,
+  onPlay,
+  onLeave,
+}: {
+  track: Track;
+  index: number;
+  queue: RowQueue;
+  onPlay?: () => void;
+  onLeave: () => void;
+}) {
+  const sortable = useSortableRow(track.urn);
+  return (
+    <div
+      ref={sortable.ref}
+      data-ui="track-row"
+      style={sortable.style}
+      onPointerLeave={onLeave}
+    >
+      <LibraryTrackRow
+        track={track}
+        index={index}
+        queue={queue}
+        onPlay={onPlay}
+        grip={<DragGrip handle={sortable.handle} />}
+      />
+    </div>
+  );
+});
 
 const SortableTrackRow = React.memo(function SortableTrackRow({
   track,
@@ -29,15 +65,34 @@ const SortableTrackRow = React.memo(function SortableTrackRow({
   queue: RowQueue;
   onPlay?: () => void;
 }) {
-  const sortable = useSortableRow(track.urn);
+  const draggingAny = useSortableActive();
+  const { hovered: armed, onEnter: arm, onLeave: disarm } = useScrollSafeHover();
+
+  if (draggingAny || armed) {
+    return (
+      <ActiveSortableTrackRow
+        track={track}
+        index={index}
+        queue={queue}
+        onPlay={onPlay}
+        onLeave={disarm}
+      />
+    );
+  }
+
   return (
-    <div ref={sortable.ref} data-ui="track-row" style={sortable.style}>
+    <div
+      data-ui="track-row"
+      onPointerEnter={arm}
+      onPointerLeave={disarm}
+      onFocus={arm}
+    >
       <LibraryTrackRow
         track={track}
         index={index}
         queue={queue}
         onPlay={onPlay}
-        grip={<DragGrip handle={sortable.handle} />}
+        grip={STATIC_GRIP}
       />
     </div>
   );
@@ -85,8 +140,8 @@ export const OrderableTracks = React.memo(function OrderableTracks({
     <SortableVirtualList
       items={tracks}
       getId={urnOf}
-      rowHeight={68}
-      overscan={12}
+      rowHeight={48}
+      overscan={6}
       className="flex flex-col gap-1"
       onDragEnd={handleDragEnd}
       renderItem={(track, i) => (

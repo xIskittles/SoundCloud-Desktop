@@ -28,7 +28,7 @@ export const LyricsPanel = React.memo(() => {
   const splitRatio = useLyricsStore((s) => s.splitRatio);
   const setSplitRatio = useLyricsStore((s) => s.setSplitRatio);
   const track = usePlayerStore((s) => s.currentTrack);
-  const colorRef = useArtworkColor(track?.artwork_url ?? null);
+  const artworkColor = useArtworkColor(track?.artwork_url ?? null);
   const splitLayoutRef = useRef<HTMLDivElement>(null);
   const visualizerEnabled = useSettingsStore((s) => s.lyricsVisualizer);
   const videoBehind = useSettingsStore((s) => s.videoPlace) === 'background';
@@ -51,12 +51,12 @@ export const LyricsPanel = React.memo(() => {
     <div
       data-ui="lyrics"
       data-scheme="dark"
-      className="fixed inset-0 z-[60] flex flex-col overflow-hidden animate-fade-in-up bg-[#08080a]"
+      className="fixed inset-0 z-[65] flex flex-col overflow-hidden animate-fade-in-up bg-[#0a0a0c]"
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.dataset.settled = '';
       }}
     >
-        <LyricsBackdrop artworkSrc={artwork500} color={colorRef.current}/>
+        <LyricsBackdrop artworkSrc={artwork500} color={artworkColor}/>
         {videoBehind && <PlayerVideo track={track} host="player-background"/>}
         {visualizerEnabled && <LyricsVisualizer/>}
 
@@ -65,8 +65,12 @@ export const LyricsPanel = React.memo(() => {
             tab={tab}
             rightPanelOpen={rightPanelOpen}
             onSelectTab={(next) => {
-                setTab(next);
-                setRightPanelOpen(true);
+                if (rightPanelOpen && tab === next) {
+                    setRightPanelOpen(false);
+                } else {
+                    setTab(next);
+                    setRightPanelOpen(true);
+                }
             }}
             onTogglePanel={toggleRightPanel}
             onClose={close}
@@ -104,7 +108,7 @@ export const LyricsPanel = React.memo(() => {
             className="relative z-10 flex-1 flex items-center justify-center min-h-0 pt-16"
           style={{ isolation: 'isolate' }}
         >
-          <TrackColumn track={track} maxArt="max-w-[420px]" />
+          <TrackColumn track={track} maxArt="max-w-[min(400px,44vh)]" />
         </div>
       )}
     </div>

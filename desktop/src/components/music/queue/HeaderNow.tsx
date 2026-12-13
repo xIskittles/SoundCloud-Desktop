@@ -29,7 +29,7 @@ export function HeaderNow({ onTop }: { onTop: () => void }) {
       onClick={onTop}
       className="flex h-full w-full min-w-0 cursor-pointer items-center gap-3 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
     >
-      <RowCover track={track} now playing={playing} hover={false} />
+      <RowCover track={track} now playing={playing} />
       <NowText track={track} />
     </button>
   );

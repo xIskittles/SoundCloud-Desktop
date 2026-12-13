@@ -1,4 +1,4 @@
-import type { DragEndEvent } from '@dnd-kit/core';
+﻿import type { DragEndEvent } from '@dnd-kit/core';
 import * as Dialog from '@radix-ui/react-dialog';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,6 @@ import { PLAYLIST_KEYFRAMES } from '../components/playlist/keyframes';
 import { MoreCrates } from '../components/playlist/MoreCrates';
 import { PlaylistHero } from '../components/playlist/PlaylistHero';
 import { SequenceList } from '../components/playlist/SequenceList';
-import { SetRibbon } from '../components/playlist/SetRibbon';
 import { usePlaylistGenres } from '../components/playlist/usePlaylistGenres';
 import { WaitStrip } from '../components/sync-wait/WaitStrip';
 import { LoadErrorState, RefreshPendingHint } from '../components/ui/LoadErrorState';
@@ -302,15 +301,6 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
     armContinuation();
   }, [tracks, armContinuation]);
 
-  const handleJump = useCallback(
-    (index: number) => {
-      if (index < 0 || index >= tracks.length) return;
-      usePlayerStore.getState().play(tracks[index], tracks);
-      armContinuation();
-    },
-    [tracks, armContinuation],
-  );
-
   const handleTogglePin = useCallback(() => {
     if (!playlist) return;
     if (isPinned) {
@@ -470,7 +460,6 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
         <PlaylistHero
           playlist={playlist}
           tracks={ownTracks}
-          genres={genres}
           glow={glow}
           isOwner={isOwner}
           isPlaying={isPlayingFromThis}
@@ -489,14 +478,6 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
 
         <CrateLedger playlist={playlist} tracks={ownTracks} />
 
-        {tracks.length > 1 && (
-          <div className="panel rounded-3xl p-5 md:p-6">
-            <div className="flex items-center gap-2 mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-ink-45">
-              {t('playlist.theSet')}
-            </div>
-            <SetRibbon tracks={tracks} onJump={handleJump} />
-          </div>
-        )}
 
         <SequenceList
           tracks={tracks}

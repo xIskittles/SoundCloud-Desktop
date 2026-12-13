@@ -66,7 +66,7 @@ export function useTrackVideo(feed: VideoFeed): RefObject<HTMLDivElement | null>
       clock: () => feedRef.current.clock(),
       onSeek: current.onSeek,
     });
-  }, [owner, picked, still]);
+  }, [feed.host, feed.urn, owner, picked, still]);
 
   return slotRef;
 }

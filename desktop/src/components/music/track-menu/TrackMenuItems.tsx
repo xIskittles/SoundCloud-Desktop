@@ -27,9 +27,6 @@ import { setTrackLiked } from '../../../lib/like-toggle';
 import { useLiked } from '../../../lib/likes';
 import { LIKED_ORDER_SCOPE, likesOrder } from '../../../lib/likes-order';
 import { isLocalUrn } from '../../../lib/local-library';
-import { toggleSuperlike } from '../../../lib/superlike-actions';
-import { useSuperliked } from '../../../lib/superlikes';
-import { SUPERLIKED_ORDER_SCOPE, superlikesOrder } from '../../../lib/superlikes-order';
 import {
   copyTrackLabel,
   copyTrackLink,
@@ -46,13 +43,11 @@ import { usePlayerStore } from '../../../stores/player';
 import { useSearchPrefsStore } from '../../../stores/searchPrefs';
 import { type TrackMenuTarget, useTrackMenuStore } from '../../../stores/trackMenu';
 import { useTrackPicked, useTrackSelection } from '../../../stores/trackSelection';
-import { SuperHeart } from '../superlike/SuperHeart';
 import { MenuItem, MenuSeparator } from './MenuItem';
 import { BlockItems, DislikeItem } from './TasteItems';
 
-function orderOf(scope: string | undefined, liked: boolean, superliked: boolean) {
+function orderOf(scope: string | undefined, liked: boolean) {
   if (scope === LIKED_ORDER_SCOPE && liked) return likesOrder;
-  if (scope === SUPERLIKED_ORDER_SCOPE && superliked) return superlikesOrder;
   return null;
 }
 
@@ -62,13 +57,12 @@ export function TrackMenuItems({ target }: { target: TrackMenuTarget }) {
   const qc = useQueryClient();
   const { track, queueIndex } = target;
   const liked = useLiked(track.urn);
-  const superliked = useSuperliked(track.urn, track.user_superlike) && liked;
   const online = useAppMode() === 'online';
   const playable = getArtistDisplay(track).availability === 'indexed';
   const remote = !isLocalUrn(track.urn);
   const artistPath = getArtistTarget(track);
   const albumPath = getAlbumTarget(track);
-  const order = online ? orderOf(target.scope, liked, superliked) : null;
+  const order = online ? orderOf(target.scope, liked) : null;
   const chat = useChatStore(selectChatEnabled);
   const picked = useTrackPicked(track.urn);
 
@@ -157,15 +151,6 @@ export function TrackMenuItems({ target }: { target: TrackMenuTarget }) {
             icon={<Heart size={15} fill={liked ? 'currentColor' : 'none'} />}
             label={liked ? t('trackMenu.unlike') : t('trackMenu.like')}
             onSelect={run(() => void setTrackLiked(qc, track, !liked))}
-          />
-        ),
-        online && remote && playable && (
-          <MenuItem
-            key="superlike"
-            active={superliked}
-            icon={<SuperHeart size={15} />}
-            label={superliked ? t('trackMenu.removeSuperlike') : t('trackMenu.superlike')}
-            onSelect={run(() => toggleSuperlike(track))}
           />
         ),
         online && remote && playable && (

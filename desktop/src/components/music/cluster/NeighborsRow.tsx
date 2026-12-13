@@ -1,10 +1,11 @@
-import React, {useMemo} from 'react';
-import {ClusterFeedbackProvider} from '../../../lib/recsFeedback';
-import type {Track} from '../../../stores/player';
-import {HorizontalScroll} from '../../ui/HorizontalScroll';
-import {ClusterHeader} from './ClusterHeader';
-import {NeighborCard} from './NeighborCard';
-import type {ClusterHydrated, ClusterNeighborDto} from './types';
+import React, { useMemo } from 'react';
+import { ClusterFeedbackProvider } from '../../../lib/recsFeedback';
+import type { Track } from '../../../stores/player';
+import { HorizontalScroll } from '../../ui/HorizontalScroll';
+import { ClusterHeader } from './ClusterHeader';
+import { NeighborCard } from './NeighborCard';
+import type { ClusterHydrated, ClusterNeighborDto } from './types';
+import { useClusterCollapse } from './useClusterCollapse';
 
 interface Props {
   title: string;
@@ -23,7 +24,7 @@ export const NeighborsRow = React.memo(function NeighborsRow({
   icon,
   index,
   cluster,
-  cardWidth = 200,
+  cardWidth = 148,
   hideHeader = false,
 }: Props) {
   const tracksByUrn = useMemo(
@@ -43,24 +44,35 @@ export const NeighborsRow = React.memo(function NeighborsRow({
 
   const ctx = useMemo(() => ({ clusterId: String(cluster.id) }), [cluster.id]);
 
+  const { collapsed, action, panelId } = useClusterCollapse();
+
   if (pairs.length === 0) return null;
 
   return (
     <ClusterFeedbackProvider value={ctx}>
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-2">
         {!hideHeader && (
-          <ClusterHeader icon={icon} title={title} description={description} index={index} />
+          <ClusterHeader
+            icon={icon}
+            title={title}
+            description={description}
+            index={index}
+            action={action}
+          />
         )}
-        <HorizontalScroll>
-          {pairs.map(({ neighbor, track }) => (
-            <div key={neighbor.artist_id} className="shrink-0" style={{ width: cardWidth }}>
-              <NeighborCard
-                neighbor={neighbor}
-                track={track}
-              />
+        <div id={panelId}>
+          {!collapsed && (
+            <div style={{ ['--hscroll-cover-h']: `${cardWidth}px` } as React.CSSProperties}>
+              <HorizontalScroll className="gap-3">
+                {pairs.map(({ neighbor, track }) => (
+                  <div key={neighbor.artist_id} className="shrink-0" style={{ width: cardWidth }}>
+                    <NeighborCard neighbor={neighbor} track={track} />
+                  </div>
+                ))}
+              </HorizontalScroll>
             </div>
-          ))}
-        </HorizontalScroll>
+          )}
+        </div>
       </div>
     </ClusterFeedbackProvider>
   );

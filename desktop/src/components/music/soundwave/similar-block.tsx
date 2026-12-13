@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AudioLines,
@@ -20,6 +20,7 @@ import {
   waveQueue,
 } from '../cluster';
 import { useInfiniteWave } from './use-infinite-wave';
+import { CollapseToggle } from '../../ui/CollapseToggle';
 
 interface Props {
   trackUrn: string;
@@ -45,6 +46,9 @@ export const SoundWaveSimilarBlock = React.memo(function SoundWaveSimilarBlock({
   trackUrn,
 }: Props) {
   const { t } = useTranslation();
+  const [collapsedAll, setCollapsedAll] = useState(false);
+  const [selectedId, setSelectedId] = useState<ClusterId | null>(null);
+  const panelId = useId();
   const hideListened = useSettingsStore((s) => s.soundwaveHideListened);
 
   const { data, isLoading } = useClusterWave({
@@ -98,77 +102,102 @@ export const SoundWaveSimilarBlock = React.memo(function SoundWaveSimilarBlock({
 
   const showEmpty = !isLoading && orderedClusters.length === 0;
   const canPlay = playQueue.length > 0;
+  const activeCluster =
+    orderedClusters.find((c) => c.id === selectedId) ?? orderedClusters[0] ?? null;
 
   return (
-    <section className="panel select-none overflow-hidden">
-      <div className="flex items-center gap-3 p-3 md:gap-4 md:p-3.5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink/[0.06] text-accent">
-          <AudioLines size={18} />
-        </div>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <h2 className="truncate text-[14px] font-semibold leading-none tracking-tight text-ink">
-              {t('soundwave.similar.title')}
-            </h2>
-            <span className="shrink-0 rounded-full bg-ink/[0.07] px-1.5 py-[2px] text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-70">
-              AI
-            </span>
-          </div>
-          <p className="truncate text-[11px] text-ink-45">{t('soundwave.similar.desc')}</p>
+    <section className="panel select-none overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-center gap-2 px-3.5 py-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 pr-1 text-[13px] font-semibold tracking-tight text-ink">
+            <AudioLines size={14} className="shrink-0 text-ink-50" />
+            {t('soundwave.similar.title')}
+          </span>
+          {!isLoading &&
+            orderedClusters.length > 1 &&
+            orderedClusters.map((c) => {
+              const active = activeCluster?.id === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(c.id);
+                    if (collapsedAll) setCollapsedAll(false);
+                  }}
+                  className={`h-6 cursor-pointer rounded-full px-2.5 text-[11px] font-medium transition-colors ${
+                    active
+                      ? 'bg-ink text-paper'
+                      : 'text-ink-50 hover:bg-ink/[0.07] hover:text-ink'
+                  }`}
+                >
+                  {t(`soundwave.similar.cluster.${c.id}`)}
+                </button>
+              );
+            })}
         </div>
 
         <button
           type="button"
           onClick={handlePlay}
           disabled={!canPlay || isLoading}
-          className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-accent pl-1.5 pr-4 text-[12.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-accent pl-1.5 pr-3 text-[11.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-shade-15">
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-shade-15">
             {isPlayingFromWave ? pauseWhite14 : playWhite14}
           </span>
           <span className="whitespace-nowrap">
             {isPlayingFromWave ? t('track.pause') : t('soundwave.similar.playAll')}
           </span>
         </button>
+        <CollapseToggle
+          expanded={!collapsedAll}
+          onToggle={() => setCollapsedAll((v) => !v)}
+          controls={panelId}
+          label={
+            collapsedAll
+              ? t('soundwave.similar.expandAll')
+              : t('soundwave.similar.collapseAll')
+          }
+        />
       </div>
 
-      <div className="border-t border-ink/[0.08] p-5 md:p-6">
-        {isLoading ? (
-          <ClusterSkeletonState rows={2} itemsPerRow={6} />
-        ) : showEmpty ? (
-          <ClusterEmptyState
-            title={t('soundwave.similar.empty')}
-            description={t('soundwave.similar.emptyDesc')}
-          />
-        ) : (
-          <div className="flex flex-col gap-7">
-            {orderedClusters.map((c, idx) =>
-              c.id === 'featured_with' && c.neighbors ? (
-                <NeighborsRow
-                  key={c.id}
-                  title={t(`soundwave.similar.cluster.${c.id}`)}
-                  description={t(`soundwave.similar.cluster.${c.id}Desc`)}
-                  icon={CLUSTER_ICON[c.id]}
-                  index={idx}
-                  cluster={c}
-                />
-              ) : (
-                <ClusterRow
-                  key={c.id}
-                  clusterId={c.id}
-                  title={t(`soundwave.similar.cluster.${c.id}`)}
-                  description={t(`soundwave.similar.cluster.${c.id}Desc`)}
-                  icon={CLUSTER_ICON[c.id]}
-                  index={idx}
-                  tracks={c.tracks}
-                  queue={c.tracks}
-                />
-              ),
-            )}
-          </div>
-        )}
-      </div>
+      {!collapsedAll && (
+        <div id={panelId} className="px-3.5 pb-3 pt-1 transition-opacity duration-200">
+          {isLoading ? (
+            <ClusterSkeletonState rows={1} itemsPerRow={8} />
+          ) : showEmpty || !activeCluster ? (
+            <ClusterEmptyState
+              title={t('soundwave.similar.empty')}
+              description={t('soundwave.similar.emptyDesc')}
+            />
+          ) : activeCluster.id === 'featured_with' && activeCluster.neighbors ? (
+            <NeighborsRow
+              key={activeCluster.id}
+              title={t(`soundwave.similar.cluster.${activeCluster.id}`)}
+              description={t(`soundwave.similar.cluster.${activeCluster.id}Desc`)}
+              icon={CLUSTER_ICON[activeCluster.id]}
+              index={0}
+              cluster={activeCluster}
+              cardWidth={120}
+              hideHeader
+            />
+          ) : (
+            <ClusterRow
+              key={activeCluster.id}
+              clusterId={activeCluster.id}
+              title={t(`soundwave.similar.cluster.${activeCluster.id}`)}
+              description={t(`soundwave.similar.cluster.${activeCluster.id}Desc`)}
+              icon={CLUSTER_ICON[activeCluster.id]}
+              index={0}
+              tracks={activeCluster.tracks}
+              queue={activeCluster.tracks}
+              cardWidth={104}
+              hideHeader
+            />
+          )}
+        </div>
+      )}
     </section>
   );
 });

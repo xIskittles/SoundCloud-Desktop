@@ -1,4 +1,4 @@
-import {
+﻿import {
   closestCenter,
   DndContext,
   type DragEndEvent,
@@ -51,7 +51,7 @@ export const QueueList = React.memo(function QueueList({ playedOpen, onPlayedTog
     getScrollElement: () => scrollElement,
     estimateSize: (at) => items[at].size,
     getItemKey: (at) => items[at].key,
-    overscan: 8,
+    overscan: 10,
     scrollMargin,
   });
 
@@ -107,14 +107,18 @@ export const QueueList = React.memo(function QueueList({ playedOpen, onPlayedTog
           role="list"
           onKeyDown={queueKeyHandler(items, virtualizer, rootRef)}
           className="relative w-full"
-          style={{ height: virtualizer.getTotalSize() }}
+          style={{ height: virtualizer.getTotalSize(), contain: 'layout style' }}
         >
           {virtualizer.getVirtualItems().map((row) => (
             <div
               key={row.key}
               role="listitem"
               className="absolute top-0 left-0 w-full"
-              style={{ height: row.size, transform: `translateY(${row.start - scrollMargin}px)` }}
+              style={{
+                height: row.size,
+                transform: `translate3d(0, ${row.start - scrollMargin}px, 0)`,
+                contain: activeId ? undefined : 'layout style',
+              }}
             >
               {render(items[row.index], row.index)}
             </div>

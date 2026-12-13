@@ -1,26 +1,35 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {getWallpaperUrl} from '../../../lib/cache';
 import {coverSrc, extractPalette, type Rgb} from '../../../lib/cover-palette';
 import {usePerfMode} from '../../../lib/perf';
 import {useSettingsStore} from '../../../stores/settings';
 import {CrossfadeImage} from '../../ui/CrossfadeImage';
 
-const FALLBACK_COLOR: Rgb = [255, 85, 0];
+const FALLBACK_COLOR: Rgb = [110, 110, 125];
 
-export function useArtworkColor(artworkUrl: string | null) {
-    const colorRef = useRef<Rgb>(FALLBACK_COLOR);
+export function useArtworkColor(artworkUrl: string | null): Rgb {
+    const [color, setColor] = useState<Rgb>(FALLBACK_COLOR);
     const prevArtRef = useRef<string | null>(null);
 
     useEffect(() => {
         const src = coverSrc(artworkUrl);
-        if (!src || src === prevArtRef.current) return;
+        if (!src) {
+            prevArtRef.current = null;
+            setColor(FALLBACK_COLOR);
+            return;
+        }
+        if (src === prevArtRef.current) return;
         prevArtRef.current = src;
+        let cancelled = false;
         extractPalette(src).then((p) => {
-            colorRef.current = p?.average ?? FALLBACK_COLOR;
+            if (!cancelled) setColor(p?.average ?? FALLBACK_COLOR);
         });
+        return () => {
+            cancelled = true;
+        };
     }, [artworkUrl]);
 
-    return colorRef;
+    return color;
 }
 
 /* ── Immersive backdrop ────────────────────────────────────────

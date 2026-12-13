@@ -83,8 +83,8 @@ export const LikesTab = React.memo(function LikesTab({filter}: { filter: string 
                 ) : filtered.length > 0 ? (
                     <VirtualList
                         items={filtered}
-                        rowHeight={68}
-                        overscan={8}
+                        rowHeight={48}
+                        overscan={5}
                         className="flex flex-col gap-1"
                         disabled={filtered.length < 40}
                         getItemKey={(track) => track.urn}

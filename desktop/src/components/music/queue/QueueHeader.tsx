@@ -1,11 +1,10 @@
-import type { TFunction } from 'i18next';
+﻿import type { TFunction } from 'i18next';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListX, X } from '../../../lib/icons';
 import { usePlayerStore } from '../../../stores/player';
 import { clearQueueWithUndo } from './clear-queue';
 import { HeaderNow } from './HeaderNow';
-import { HeroProgress } from './HeroProgress';
 
 const MINUTE = 60_000;
 
@@ -92,7 +91,6 @@ export function QueueHeader({ compact, onClose, onTop }: Props) {
       <div
         className={`absolute inset-x-0 bottom-0 transition-opacity duration-300 ${compact ? '' : 'opacity-0'}`}
       >
-        <HeroProgress thin />
       </div>
     </header>
   );

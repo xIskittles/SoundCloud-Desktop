@@ -1,10 +1,11 @@
-import React, {useMemo} from 'react';
-import {ClusterFeedbackProvider} from '../../../lib/recsFeedback';
-import type {Track} from '../../../stores/player';
-import {HorizontalScroll} from '../../ui/HorizontalScroll';
-import {TrackCard} from '../TrackCard';
-import {ClusterHeader} from './ClusterHeader';
-import type {ClusterId} from './types';
+import React, { useMemo } from 'react';
+import { ClusterFeedbackProvider } from '../../../lib/recsFeedback';
+import type { Track } from '../../../stores/player';
+import { HorizontalScroll } from '../../ui/HorizontalScroll';
+import { TrackCard } from '../TrackCard';
+import { ClusterHeader } from './ClusterHeader';
+import type { ClusterId } from './types';
+import { useClusterCollapse } from './useClusterCollapse';
 
 interface Props {
   title: string;
@@ -27,23 +28,36 @@ export const ClusterRow = React.memo(function ClusterRow({
   tracks,
   queue,
   clusterId,
-  cardWidth = 168,
+  cardWidth = 128,
   hideHeader = false,
 }: Props) {
   const ctx = useMemo(() => ({ clusterId: String(clusterId) }), [clusterId]);
+  const { collapsed, action, panelId } = useClusterCollapse();
   return (
     <ClusterFeedbackProvider value={ctx}>
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-2">
         {!hideHeader && (
-          <ClusterHeader icon={icon} title={title} description={description} index={index} />
+          <ClusterHeader
+            icon={icon}
+            title={title}
+            description={description}
+            index={index}
+            action={action}
+          />
         )}
-        <HorizontalScroll>
-          {tracks.map((track) => (
-            <div key={track.urn} className="shrink-0" style={{ width: cardWidth }}>
-              <TrackCard track={track} queue={queue} />
+        <div id={panelId} className="flex flex-col gap-2">
+          {!collapsed && (
+            <div style={{ ['--hscroll-cover-h']: `${cardWidth}px` } as React.CSSProperties}>
+              <HorizontalScroll className="gap-3">
+                {tracks.map((track) => (
+                  <div key={track.urn} className="shrink-0" style={{ width: cardWidth }}>
+                    <TrackCard track={track} queue={queue} />
+                  </div>
+                ))}
+              </HorizontalScroll>
             </div>
-          ))}
-        </HorizontalScroll>
+          )}
+        </div>
       </div>
     </ClusterFeedbackProvider>
   );

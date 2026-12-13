@@ -1,8 +1,8 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CollapseToggle } from '../../ui/CollapseToggle';
 import {
   AudioLines,
-  ChevronDown,
   Compass,
   Disc3,
   pauseWhite14,
@@ -39,11 +39,12 @@ const CLUSTER_ICON: Partial<Record<ClusterId, React.ReactNode>> = {
 
 export const ArtistSoundWave = React.memo(function ArtistSoundWave({
   artistId,
-  artistName,
+  artistName: _artistName,
 }: Props) {
   const { t } = useTranslation();
   const collapsed = useSettingsStore((s) => s.artistWaveCollapsed);
   const setCollapsed = useSettingsStore((s) => s.setArtistWaveCollapsed);
+  const [selectedId, setSelectedId] = useState<ClusterId | null>(null);
   const hideListened = useSettingsStore((s) => s.soundwaveHideListened);
 
   const { data, isLoading } = useClusterWave({
@@ -98,35 +99,48 @@ export const ArtistSoundWave = React.memo(function ArtistSoundWave({
   const showEmpty = !isLoading && orderedClusters.length === 0;
   const canPlay = playQueue.length > 0;
   const playIcon = isPlayingFromWave ? pauseWhite14 : playWhite14;
+  const activeCluster =
+    orderedClusters.find((c) => c.id === selectedId) ?? orderedClusters[0] ?? null;
 
   return (
-    <section className="panel select-none overflow-hidden">
-      <div className="flex items-center gap-3 p-3 md:gap-4 md:p-3.5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink/[0.06] text-accent">
-          <AudioLines size={18} />
-        </div>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-[14px] font-semibold leading-none tracking-tight text-ink">
-              {t('artist.wave.title')}
-            </span>
-            <span className="shrink-0 rounded-full bg-ink/[0.07] px-1.5 py-[2px] text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-70">
-              AI
-            </span>
-          </div>
-          <p className="truncate text-[11px] text-ink-45" title={artistName}>
-            {t('artist.wave.desc', { name: artistName })}
-          </p>
+    <section className="panel select-none overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-center gap-2 px-3.5 py-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1.5 pr-1 text-[13px] font-semibold tracking-tight text-ink">
+            <AudioLines size={14} className="shrink-0 text-ink-50" />
+            {t('artist.wave.title')}
+          </span>
+          {!isLoading &&
+            orderedClusters.length > 1 &&
+            orderedClusters.map((c) => {
+              const active = activeCluster?.id === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(c.id);
+                    if (collapsed) setCollapsed(false);
+                  }}
+                  className={`h-6 cursor-pointer rounded-full px-2.5 text-[11px] font-medium transition-colors ${
+                    active
+                      ? 'bg-ink text-paper'
+                      : 'text-ink-50 hover:bg-ink/[0.07] hover:text-ink'
+                  }`}
+                >
+                  {t(`artist.wave.cluster.${c.id}`)}
+                </button>
+              );
+            })}
         </div>
 
         <button
           type="button"
           onClick={handlePlay}
           disabled={!canPlay || isLoading}
-          className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-accent pl-1.5 pr-4 text-[12.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-accent pl-1.5 pr-3 text-[11.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-shade-15">
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-shade-15">
             {playIcon}
           </span>
           <span className="whitespace-nowrap">
@@ -134,56 +148,46 @@ export const ArtistSoundWave = React.memo(function ArtistSoundWave({
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setCollapsed(!collapsed)}
-          aria-label={collapsed ? t('nav.expand') : t('nav.collapse')}
-          title={collapsed ? t('nav.expand') : t('nav.collapse')}
-          className="shell-btn shrink-0 rounded-full"
-        >
-          <ChevronDown
-            size={14}
-            className="transition-transform duration-300"
-            style={{ transform: collapsed ? 'rotate(0deg)' : 'rotate(180deg)' }}
-          />
-        </button>
+        <CollapseToggle
+          expanded={!collapsed}
+          onToggle={() => setCollapsed(!collapsed)}
+          label={collapsed ? t('nav.expand') : t('nav.collapse')}
+        />
       </div>
 
       {!collapsed && (
-        <div className="border-t border-ink/[0.08] p-5 md:p-6">
+        <div className="px-3.5 pb-3 pt-1">
           {isLoading ? (
-            <ClusterSkeletonState />
-          ) : showEmpty ? (
+            <ClusterSkeletonState rows={1} itemsPerRow={8} />
+          ) : showEmpty || !activeCluster ? (
             <ClusterEmptyState
               title={t('artist.wave.empty')}
               description={t('artist.wave.emptyDesc')}
             />
+          ) : activeCluster.id === 'neighbors' && activeCluster.neighbors ? (
+            <NeighborsRow
+              key={activeCluster.id}
+              title={t(`artist.wave.cluster.${activeCluster.id}`)}
+              description={t(`artist.wave.cluster.${activeCluster.id}Desc`)}
+              icon={CLUSTER_ICON[activeCluster.id]}
+              index={0}
+              cluster={activeCluster}
+              cardWidth={120}
+              hideHeader
+            />
           ) : (
-            <div className="flex flex-col gap-7">
-              {orderedClusters.map((c, idx) =>
-                c.id === 'neighbors' && c.neighbors ? (
-                  <NeighborsRow
-                    key={c.id}
-                    title={t(`artist.wave.cluster.${c.id}`)}
-                    description={t(`artist.wave.cluster.${c.id}Desc`)}
-                    icon={CLUSTER_ICON[c.id]}
-                    index={idx}
-                    cluster={c}
-                  />
-                ) : (
-                  <ClusterRow
-                    key={c.id}
-                    clusterId={c.id}
-                    title={t(`artist.wave.cluster.${c.id}`)}
-                    description={t(`artist.wave.cluster.${c.id}Desc`)}
-                    icon={CLUSTER_ICON[c.id]}
-                    index={idx}
-                    tracks={c.tracks}
-                    queue={c.tracks}
-                  />
-                ),
-              )}
-            </div>
+            <ClusterRow
+              key={activeCluster.id}
+              clusterId={activeCluster.id}
+              title={t(`artist.wave.cluster.${activeCluster.id}`)}
+              description={t(`artist.wave.cluster.${activeCluster.id}Desc`)}
+              icon={CLUSTER_ICON[activeCluster.id]}
+              index={0}
+              tracks={activeCluster.tracks}
+              queue={activeCluster.tracks}
+              cardWidth={104}
+              hideHeader
+            />
           )}
         </div>
       )}

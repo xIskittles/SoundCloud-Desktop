@@ -3,6 +3,7 @@ import type {Track} from '../stores/player';
 import {type LikedSnapshot, mergeLikedUrns} from './liked-merge';
 import type {OrderTarget} from './list-order';
 import {isLocalUrn} from './local-library';
+import {isMainScrolling} from './scroll-activity';
 
 const BASE_DIR = BaseDirectory.AppData;
 const INDEX_PATH = 'offline-index.json';
@@ -60,6 +61,36 @@ function cloneTrack(track: Track): Track {
   };
 }
 
+function trackChanged(prev: Track | undefined, next: Track): boolean {
+  if (!prev) return true;
+  return (
+    prev.title !== next.title ||
+    prev.artwork_url !== next.artwork_url ||
+    prev.duration !== next.duration ||
+    prev.user?.username !== next.user?.username ||
+    prev.playback_count !== next.playback_count
+  );
+}
+
+const MAX_ORPHAN_TRACKS = 250;
+
+function pruneOrphans(index: OfflineIndex): boolean {
+  const kept = new Set<string>([
+    ...index.likedUrns,
+    ...index.pinnedUrns,
+    ...index.cacheOrder,
+    ...Object.values(index.collections).flatMap((c) => c.trackUrns),
+  ]);
+  const allKeys = Object.keys(index.tracksByUrn);
+  const orphanKeys = allKeys.filter((urn) => !kept.has(urn));
+  if (orphanKeys.length <= MAX_ORPHAN_TRACKS) return false;
+  const dropCount = orphanKeys.length - MAX_ORPHAN_TRACKS;
+  for (let i = 0; i < dropCount; i++) {
+    delete index.tracksByUrn[orphanKeys[i]];
+  }
+  return true;
+}
+
 async function readIndexFile(): Promise<OfflineIndex> {
   await ensureDir();
 
@@ -70,7 +101,7 @@ async function readIndexFile(): Promise<OfflineIndex> {
 
     const raw = await readTextFile(INDEX_PATH, { baseDir: BASE_DIR });
     const parsed = JSON.parse(raw) as OfflineIndex;
-    return {
+    const index: OfflineIndex = {
       likedUrns: Array.isArray(parsed.likedUrns) ? parsed.likedUrns : [],
       tracksByUrn: parsed.tracksByUrn ?? {},
       updatedAt: parsed.updatedAt ?? null,
@@ -78,6 +109,10 @@ async function readIndexFile(): Promise<OfflineIndex> {
       collections: parsed.collections ?? {},
       pinnedUrns: Array.isArray(parsed.pinnedUrns) ? parsed.pinnedUrns : [],
     };
+    if (pruneOrphans(index)) {
+      schedulePersist();
+    }
+    return index;
   } catch {
     return emptyIndex();
   }
@@ -102,7 +137,25 @@ async function loadIndex(): Promise<OfflineIndex> {
   return loadPromise;
 }
 
-function schedulePersist() {
+const PERSIST_DEBOUNCE_MS = 2500;
+const SCROLL_DEFER_MS = 800;
+
+function flushPersistNow() {
+  if (!indexCache) return;
+  const snapshot = indexCache;
+  const run = () => {
+    void ensureDir().then(() =>
+      writeTextFile(INDEX_PATH, JSON.stringify(snapshot), { baseDir: BASE_DIR }).catch(() => {}),
+    );
+  };
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(run, { timeout: 2000 });
+  } else {
+    run();
+  }
+}
+
+function schedulePersist(delayMs = PERSIST_DEBOUNCE_MS) {
   if (persistTimer) {
     clearTimeout(persistTimer);
   }
@@ -110,11 +163,25 @@ function schedulePersist() {
   persistTimer = setTimeout(() => {
     persistTimer = null;
     if (!indexCache) return;
+    // Never run a multi-megabyte JSON.stringify while the user is scrolling.
+    if (isMainScrolling(300)) {
+      schedulePersist(SCROLL_DEFER_MS);
+      return;
+    }
+    flushPersistNow();
+  }, delayMs);
+}
 
-    void ensureDir().then(() =>
-      writeTextFile(INDEX_PATH, JSON.stringify(indexCache), { baseDir: BASE_DIR }).catch(() => {}),
-    );
-  }, 120);
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => {
+    if (persistTimer && indexCache) {
+      clearTimeout(persistTimer);
+      persistTimer = null;
+      void ensureDir().then(() =>
+        writeTextFile(INDEX_PATH, JSON.stringify(indexCache), { baseDir: BASE_DIR }).catch(() => {}),
+      );
+    }
+  });
 }
 
 export async function rememberTracks(tracks: Track[]) {
@@ -125,6 +192,7 @@ export async function rememberTracks(tracks: Track[]) {
 
   for (const track of tracks) {
     if (!track?.urn || isLocalUrn(track.urn)) continue;
+    if (!trackChanged(index.tracksByUrn[track.urn], track)) continue;
     index.tracksByUrn[track.urn] = cloneTrack(track);
     changed = true;
   }
@@ -136,15 +204,31 @@ export async function rememberTracks(tracks: Track[]) {
 
 export async function rememberLikedTracks(tracks: Track[], snapshot: LikedSnapshot) {
   const index = await loadIndex();
+  let changed = false;
+
   for (const track of tracks) {
     if (!track?.urn) continue;
+    if (!trackChanged(index.tracksByUrn[track.urn], track)) continue;
     index.tracksByUrn[track.urn] = cloneTrack(track);
+    changed = true;
   }
 
   const urns = tracks.filter((track) => track?.urn).map((track) => track.urn);
-  index.likedUrns = mergeLikedUrns(index.likedUrns, urns, snapshot);
-  if (snapshot.complete) index.updatedAt = Date.now();
-  schedulePersist();
+  const nextLiked = mergeLikedUrns(index.likedUrns, urns, snapshot);
+  if (
+    nextLiked.length !== index.likedUrns.length ||
+    nextLiked.some((u, i) => u !== index.likedUrns[i])
+  ) {
+    index.likedUrns = nextLiked;
+    changed = true;
+  }
+  if (snapshot.complete) {
+    index.updatedAt = Date.now();
+    changed = true;
+  }
+  if (changed) {
+    schedulePersist();
+  }
 }
 
 export async function rememberLikedUrn(urn: string, track?: Track) {

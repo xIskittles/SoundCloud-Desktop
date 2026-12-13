@@ -1,7 +1,7 @@
 export type QueueGroup = 'added' | 'context' | 'auto';
 export type RowTone = 'played' | 'now' | 'next';
 
-export const ROW_SIZE = 56;
+export const ROW_SIZE = 52;
 export const SECTION_SIZE = 44;
 export const PLAYED_SIZE = 46;
 export const HINT_SIZE = 40;

@@ -24,19 +24,21 @@ const TimedCommentCard = React.memo(
             <button
                 type="button"
                 onClick={() => onSeek(commentTime)}
-                className={`w-full text-left rounded-2xl border px-4 py-3 transition-all duration-300 cursor-pointer ${
+                className={`w-full text-left rounded-[16px] border px-4 py-3 transition-colors duration-200 cursor-pointer ${
                     state === 'active'
-                        ? 'bg-gradient-to-br from-ink/[0.14] to-ink/[0.08] border-ink/14 ring-1 ring-accent/25 shadow-[0_16px_36px_rgb(var(--shade)/calc(0.26*var(--shade-alpha)))]'
+                        ? 'bg-[rgb(22_22_27/0.78)] border-white/[0.12] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]'
                         : state === 'past'
-                            ? 'bg-ink/[0.025] border-ink/[0.035] hover:bg-ink/[0.04]'
-                            : 'bg-ink/[0.045] border-ink/[0.05] hover:bg-ink/[0.06]'
+                            ? 'bg-[rgb(12_12_15/0.45)] border-white/[0.04] hover:bg-[rgb(18_18_22/0.62)]'
+                            : 'bg-[rgb(12_12_15/0.55)] border-white/[0.055] hover:bg-[rgb(18_18_22/0.70)]'
                 }`}
             >
                 <div className="flex items-start gap-3">
                     <img
                         src={avatar ?? ''}
                         alt=""
-                        className="w-9 h-9 rounded-full shrink-0 ring-1 ring-ink/[0.08]"
+                        decoding="async"
+                        loading="lazy"
+                        className="w-9 h-9 rounded-full shrink-0 ring-1 ring-white/[0.08]"
                     />
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">

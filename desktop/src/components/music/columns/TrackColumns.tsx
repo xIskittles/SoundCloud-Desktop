@@ -18,13 +18,25 @@ export interface RowShape {
   actions: number;
   duration: number;
   tail: number;
+  /** Горизонтальные поля строки: шапка колонок выравнивается по ним. */
+  pad?: number;
 }
 
 export const THEMED_SHAPE: RowShape = { fixed: 184, gap: 16, actions: 136, duration: 48, tail: 0 };
 export const THEMED_OWNER_SHAPE: RowShape = { ...THEMED_SHAPE, actions: 170 };
 export const ALBUM_SHAPE: RowShape = { fixed: 176, gap: 16, actions: 134, duration: 48, tail: 0 };
-export const LIBRARY_SHAPE: RowShape = { fixed: 172, gap: 16, actions: 168, duration: 48, tail: 0 };
-export const LIBRARY_GRIP_SHAPE: RowShape = { ...LIBRARY_SHAPE, fixed: 204 };
+/* LIBRARY: 32px обложка, 28px действия, duration 40px и gap 12 — ровно те же
+   метрики, что у LibraryTrackRow (DESIGN §9.3). Иначе шапка колонок «плывёт»
+   относительно строк на 4–20px. */
+export const LIBRARY_SHAPE: RowShape = {
+  fixed: 180,
+  gap: 12,
+  actions: 176,
+  duration: 44,
+  tail: 0,
+  pad: 12,
+};
+export const LIBRARY_GRIP_SHAPE: RowShape = { ...LIBRARY_SHAPE, fixed: 212 };
 export const SEQUENCE_SHAPE: RowShape = {
   fixed: 160,
   gap: 14,

@@ -45,13 +45,15 @@ export const ContinueRow = memo(function ContinueRow({genre}: { genre?: string |
                     <ChevronRight size={14}/>
                 </Link>
             </div>
-            <HorizontalScroll>
-                {tracks.map((tr) => (
-                    <div key={tr.urn} className="w-[150px] shrink-0">
-                        <TrackCard track={tr} queue={tracks}/>
-                    </div>
-                ))}
-            </HorizontalScroll>
+            <div style={{'--hscroll-cover-h': '150px'} as React.CSSProperties}>
+                <HorizontalScroll>
+                    {tracks.map((tr) => (
+                        <div key={tr.urn} className="w-[150px] shrink-0">
+                            <TrackCard track={tr} queue={tracks}/>
+                        </div>
+                    ))}
+                </HorizontalScroll>
+            </div>
         </section>
     );
 });

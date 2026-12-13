@@ -13,17 +13,28 @@ interface TrackTitleArtistProps {
   className?: string;
 }
 
+/* Одна строка — одна мысль (DESIGN §9.5): название Body S/Label 600,
+   артист Caption 500 вторичным тоном. Размеры — ступени шкалы, не arbitrary. */
 const TITLE_CLS = {
-  sm: 'text-[13px]',
-  md: 'text-[14px]',
-  lg: 'text-[16px]',
+  sm: 'text-[length:var(--text-body-s)] font-semibold',
+  md: 'text-[length:var(--text-body)] font-semibold',
+  lg: 'text-[length:var(--text-body-l)] font-semibold',
 } as const;
 
 const ARTIST_CLS = {
-  sm: 'text-[11px]',
-  md: 'text-[12px]',
+  sm: 'text-[11.5px]',
+  md: 'text-[length:var(--text-label)]',
   lg: 'text-[13px]',
 } as const;
+
+const WantedSuffix = React.memo(function WantedSuffix() {
+  const { t } = useTranslation();
+  return (
+    <span className="ml-1 text-[length:var(--text-micro)] text-ink-35">
+      · {t('track.notFoundOnSc', 'not found on SoundCloud')}
+    </span>
+  );
+});
 
 export const TrackTitleArtist = React.memo(function TrackTitleArtist({
   track,
@@ -31,7 +42,6 @@ export const TrackTitleArtist = React.memo(function TrackTitleArtist({
   size = 'md',
   className,
 }: TrackTitleArtistProps) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const artistDisplay = useArtistDisplay(track);
   const displayTitle = useDisplayTitle(track);
@@ -42,9 +52,9 @@ export const TrackTitleArtist = React.memo(function TrackTitleArtist({
     <div className={`min-w-0 flex-1 ${className ?? ''}`}>
       <p
         data-ui="track-title"
-        className={`${TITLE_CLS[size]} font-medium truncate transition-colors duration-150 ${
+        className={`${TITLE_CLS[size]} truncate transition-colors duration-[var(--duration-fast)] ${
           highlight
-            ? 'text-accent drop-shadow-[0_0_8px_rgba(255,85,0,0.4)]'
+            ? 'text-accent'
             : isWanted
               ? 'text-ink-55'
               : 'text-ink-90 hover:text-ink cursor-pointer'
@@ -55,9 +65,9 @@ export const TrackTitleArtist = React.memo(function TrackTitleArtist({
       </p>
       <p
         data-ui="artist-name"
-        className={`${ARTIST_CLS[size]} truncate mt-0.5 flex items-center gap-1 ${
-          isWanted ? 'text-ink-30' : 'text-ink-40'
-        } transition-colors`}
+        className={`${ARTIST_CLS[size]} mt-0.5 flex items-center gap-1 font-medium ${
+          isWanted ? 'text-ink-30' : 'text-ink-55'
+        } truncate transition-colors duration-[var(--duration-fast)]`}
       >
         <UploadKindDot kind={artistDisplay.uploadKind} />
         <span className="truncate">
@@ -70,11 +80,7 @@ export const TrackTitleArtist = React.memo(function TrackTitleArtist({
             />
           )}
         </span>
-        {isWanted && (
-          <span className="text-[10px] text-ink-25 ml-1">
-            · {t('track.notFoundOnSc', 'not found on SoundCloud')}
-          </span>
-        )}
+        {isWanted && <WantedSuffix />}
       </p>
     </div>
   );
