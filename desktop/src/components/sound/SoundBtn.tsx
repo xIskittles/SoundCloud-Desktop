@@ -1,4 +1,4 @@
-import * as Popover from '@radix-ui/react-popover';
+﻿import * as Popover from '@radix-ui/react-popover';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SlidersVertical } from '../../lib/icons';
@@ -17,7 +17,8 @@ export const SoundBtn = memo(function SoundBtn() {
   const blur = usePerfMode().blur(28);
   const live = tokens.length > 0;
   const deck = button?.closest('[data-ui="deck-controls"]') ?? null;
-  const dock = deck ?? button?.closest('.npb-dock') ?? button;
+  const inDeck = !deck && !!button?.closest('[data-ui="soundwave"]');
+  const dock = deck ?? (inDeck ? button : null) ?? button?.closest('.npb-dock') ?? button;
   const anchor = useMemo(() => ({ current: dock as Element }), [dock]);
 
   useEffect(() => closeSound, []);
@@ -48,7 +49,7 @@ export const SoundBtn = memo(function SoundBtn() {
         <Popover.Content
           data-ui="sound-console"
           side="top"
-          align={deck ? 'center' : 'end'}
+          align={deck || inDeck ? 'center' : 'end'}
           sideOffset={14}
           collisionPadding={12}
           onOpenAutoFocus={(e) => e.preventDefault()}

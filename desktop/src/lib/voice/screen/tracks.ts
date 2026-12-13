@@ -1,4 +1,4 @@
-import type { Track } from '../../../stores/player';
+﻿import type { Track } from '../../../stores/player';
 
 export const TRACK_MARK = 'data-voice-track';
 

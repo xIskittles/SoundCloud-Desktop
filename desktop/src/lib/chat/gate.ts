@@ -1,4 +1,4 @@
-import type { DesktopOs } from '../platform';
+﻿import type { DesktopOs } from '../platform';
 import type { ChatPhase, KeyStorage, ResetPlan } from './types';
 
 export type Gate = 'keychain' | 'relogin' | 'revoked' | 'off' | 'limit' | 'loading' | 'open';

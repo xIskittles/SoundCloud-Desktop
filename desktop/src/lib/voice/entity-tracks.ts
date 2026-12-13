@@ -1,4 +1,4 @@
-import type { AlbumDetail } from '../../components/album/types';
+﻿import type { AlbumDetail } from '../../components/album/types';
 import type { Track } from '../../stores/player';
 import { usePlayerStore } from '../../stores/player';
 import { useSettingsStore } from '../../stores/settings';

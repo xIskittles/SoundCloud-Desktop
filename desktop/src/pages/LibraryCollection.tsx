@@ -11,7 +11,6 @@ import { LikesTab } from '../components/library/LikesTab';
 import { PinQuickButton } from '../components/library/PinQuickButton';
 import { PlaylistsTab } from '../components/library/PlaylistsTab';
 import { ProfileGate } from '../components/library/ProfileGate';
-import { StatsView } from '../components/library/stats/StatsView';
 import { SuperlikesOrderReset } from '../components/library/superlikes/SuperlikesOrderReset';
 import { SuperlikesTab } from '../components/library/superlikes/SuperlikesTab';
 import { useDislikedCount } from '../lib/dislikes';
@@ -110,7 +109,6 @@ export const LibraryCollection = React.memo(() => {
       {sec === 'playlists' && <PlaylistsTab filter={deferredFilter} />}
       {sec === 'following' && <FollowingTab filter={deferredFilter} />}
       {sec === 'history' && <HistoryTab />}
-      {sec === 'stats' && <StatsView />}
       {sec === 'dislikes' && <DislikesTab filter={deferredFilter} />}
       {sec === 'superlikes' && <SuperlikesTab filter={deferredFilter} />}
     </LibraryFrame>

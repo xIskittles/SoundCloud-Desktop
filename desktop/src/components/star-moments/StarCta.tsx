@@ -1,4 +1,4 @@
-import { memo } from 'react';
+﻿import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Star } from '../../lib/icons';
 import { type StarIntent, useOpenStar, useStarOffer } from '../../lib/star-offer';

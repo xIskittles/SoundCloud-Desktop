@@ -72,15 +72,6 @@ pub fn run() {
                 responder.respond(network::proxy::handle_uri(request).await);
             });
         })
-        .register_asynchronous_uri_scheme_protocol(
-            chat::media_scheme::SCHEME,
-            |ctx, request, responder| {
-                let app = ctx.app_handle().clone();
-                tauri::async_runtime::spawn(async move {
-                    responder.respond(chat::media_scheme::handle(&app, request).await);
-                });
-            },
-        )
         .setup(move |app| {
             #[cfg(windows)]
             app::webview2::exit_if_main_window_missing(app);
@@ -234,24 +225,10 @@ pub fn run() {
                 .effects
                 .set_premium(premium);
             app.manage(auth_state);
-            voice::init(
-                app.handle(),
-                &data_dir,
-                &cache_dir,
-                rt_handle.clone(),
-                premium,
-            );
-
-            chat::start(app.handle(), rt_handle.clone(), &data_dir);
-
             app.manage(Arc::new(pay_card::PayCard::new(
                 &data_dir,
                 rt_handle.clone(),
             )));
-
-            let call_state = network::call::CallState::init(data_dir.clone(), rt_handle);
-            network::call::manage_state(app.handle(), call_state.clone());
-            network::call::maybe_autostart(app.handle(), call_state);
 
             Ok(())
         })
@@ -278,9 +255,6 @@ pub fn run() {
             }
             tauri::WindowEvent::Focused(true) if window.label() == "main" => {
                 app::visibility::restore_focused_main(window);
-            }
-            tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) => {
-                chat::upload::dropped(window.app_handle(), paths);
             }
             // Transient popover (tray left-click) dismisses on blur; a pinned one
             // (opened from the "Mini player" menu) stays put — closed only by its ✕.
@@ -319,26 +293,6 @@ pub fn run() {
             app::render_mode::render_mode_restart,
             app::store_files::store_flush,
             app::hotkeys::hotkeys_apply,
-            voice::commands::voice_status,
-            voice::commands::voice_apply,
-            voice::commands::voice_start,
-            voice::commands::voice_stop,
-            voice::commands::voice_cancel,
-            voice::commands::voice_text,
-            voice::commands::voice_answer,
-            voice::commands::voice_done,
-            voice::commands::voice_headset_learn,
-            voice::commands::voice_reread,
-            voice::commands::voice_chat,
-            voice::commands::voice_chat_cancel,
-            voice::commands::voice_resolve,
-            voice::commands::voice_library,
-            voice::commands::voice_devices,
-            voice::commands::voice_meter,
-            voice::commands::voice_models,
-            voice::commands::voice_model_get,
-            voice::commands::voice_model_delete,
-            voice::commands::voice_preview,
             app::hotkeys::hotkeys_backend,
             app::updater::updater_info,
             app::updater::updater_install,
@@ -465,10 +419,6 @@ pub fn run() {
             video_cache::commands::video_cache_size,
             video_cache::commands::video_cache_clear,
             video_cache::commands::video_cache_enforce_limit,
-            network::call::call_set_enabled,
-            network::call::call_is_enabled,
-            network::call::call_device_id,
-            network::call::call_status,
             auth::auth_status,
             auth::auth_set_session,
             auth::auth_logout,
@@ -492,108 +442,12 @@ pub fn run() {
             network::wallpapers::wallpaper_search,
             app::desktop_wallpaper::desktop_wallpaper_found,
             app::desktop_wallpaper::desktop_wallpaper_sync,
-            chat::commands::chat_status,
-            chat::commands::chat_keychain_retry,
-            chat::commands::chat_keys_reset,
-            chat::commands::chat_keys_reset_plan,
-            chat::commands::chat_device_limit,
-            chat::commands::chat_config,
-            chat::commands::chat_login_begin,
-            chat::commands::chat_login_poll,
-            chat::commands::chat_link_create_pull,
-            chat::commands::chat_link_claim_push,
-            chat::commands::chat_link_poll,
-            chat::commands::chat_list,
-            chat::commands::chat_open,
-            chat::commands::chat_history,
-            chat::commands::chat_images,
-            chat::commands::chat_create,
-            chat::commands::chat_conversation_update,
-            chat::commands::chat_conversation_delete,
-            chat::commands::chat_set_ttl,
-            chat::commands::chat_send,
-            chat::commands::chat_edit,
-            chat::commands::chat_delete,
-            chat::commands::chat_react,
-            chat::commands::chat_pin,
-            chat::commands::chat_mark_read,
-            chat::commands::chat_typing,
-            chat::commands::chat_focus,
-            chat::commands::chat_draft_save,
-            chat::commands::chat_search,
-            chat::commands::chat_members,
-            chat::commands::chat_member_add,
-            chat::commands::chat_member_remove,
-            chat::commands::chat_member_role,
-            chat::commands::chat_accept,
-            chat::commands::chat_decline,
-            chat::commands::chat_requests,
-            chat::commands::chat_invite_create,
-            chat::commands::chat_invite_revoke,
-            chat::commands::chat_invite_join,
-            chat::commands::chat_block,
-            chat::commands::chat_unblock,
-            chat::commands::chat_report,
-            chat::commands::chat_settings_get,
-            chat::commands::chat_settings_put,
-            chat::commands::chat_user_card,
-            chat::commands::chat_devices,
-            chat::commands::chat_device_confirm,
-            chat::commands::chat_device_not_me,
-            chat::commands::chat_device_remove,
-            chat::commands::chat_public_open,
-            chat::commands::chat_public_moderator,
-            chat::commands::chat_public_mute,
-            chat::commands::chat_public_unmute,
-            chat::commands::chat_public_ban,
-            chat::commands::chat_public_unban,
-            chat::commands::chat_public_slow_mode,
-            chat::commands::chat_public_people,
-            chat::commands::chat_public_log,
-            chat::commands::chat_room_chat,
-            chat::commands::chat_room_preview,
-            chat::commands::chat_room_moderate,
-            chat::commands::chat_room_settings,
-            chat::commands::chat_room_suggest,
-            chat::commands::chat_logout,
-            chat::commands::chat_notify_prefs,
-            chat::commands::chat_embeds,
-            chat::commands::chat_media_usage,
-            chat::commands::chat_media_mine,
-            chat::commands::chat_media_delete,
-            chat::commands::chat_media_restore,
-            chat::commands::chat_media_urls,
-            chat::commands::chat_media_attach,
-            chat::commands::chat_media_attach_data,
-            chat::commands::chat_media_send,
-            chat::commands::chat_media_album_cancel,
-            chat::commands::chat_media_avatar,
-            chat::commands::chat_room_backdrop,
-            chat::commands::chat_room_backdrop_upload,
-            chat::commands::chat_room_backdrop_stored,
-            chat::commands::chat_backdrop_set,
-            chat::commands::chat_backdrop_upload,
-            chat::commands::chat_backdrop_stored,
-            chat::commands::chat_room_backdrop_stop,
-            chat::commands::chat_room_backdrop_report,
-            chat::commands::chat_media_known,
-            chat::commands::chat_media_uploads,
-            chat::commands::chat_media_parked,
-            chat::commands::chat_media_upload_retry,
-            chat::commands::chat_media_upload_cancel,
-            chat::commands::chat_media_cache_size,
-            chat::commands::chat_media_cache_clear,
-            chat::commands::chat_media_retry,
-            chat::login::chat_link_create_push,
-            chat::login::chat_auth_cancel,
-            chat::login::chat_link_claim_pull,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app, event| match event {
             tauri::RunEvent::Exit => {
                 app::themes::sentinel::clear_applying(app);
-                voice::quit(app);
             }
             #[cfg(target_os = "macos")]
             tauri::RunEvent::Reopen { .. } => app::visibility::show_main(app),

@@ -1,4 +1,4 @@
-import type { KeychainReason } from './gate';
+﻿import type { KeychainReason } from './gate';
 import type { ChatError } from './types';
 
 export function chatError(error: unknown): ChatError | null {

@@ -4,7 +4,6 @@ import { useParams } from 'react-router-dom';
 import { LoadErrorState, RefreshPendingHint } from '../components/ui/LoadErrorState';
 import { IdentityHub } from '../components/user/IdentityHub';
 import { USER_PAGE_KEYFRAMES } from '../components/user/keyframes';
-import { MyMusic } from '../components/user/MyMusic';
 import { TabDock, type TabId } from '../components/user/TabDock';
 import { UserSearchBox } from '../components/user/UserSearchBox';
 import {
@@ -146,9 +145,7 @@ export function UserPage() {
             onPickCustom={editable.onPickCustom}
           />
 
-          {isOwnProfile && <MyMusic />}
-
-          <div className="mt-10 mb-6 flex flex-col @min-[980px]:flex-row @min-[980px]:items-center @min-[980px]:justify-between gap-4">
+          <div className="mt-7 mb-5 flex flex-col @min-[980px]:flex-row @min-[980px]:items-center @min-[980px]:justify-between gap-4">
             <TabDock tabs={tabs} active={activeTab} onChange={setActiveTab} />
             <div className="w-full @min-[980px]:w-auto @min-[980px]:flex-1 @min-[980px]:min-w-56 @min-[980px]:max-w-80">
               <UserSearchBox

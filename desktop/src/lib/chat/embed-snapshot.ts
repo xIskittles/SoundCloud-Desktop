@@ -1,4 +1,4 @@
-import { type Track, usePlayerStore } from '../../stores/player';
+﻿import { type Track, usePlayerStore } from '../../stores/player';
 import { getCurrentTime } from '../audio';
 import type { Playlist } from '../hooks';
 import { type EntityKind, kindOf } from '../ids';

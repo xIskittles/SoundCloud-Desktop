@@ -1,6 +1,5 @@
-import React, { Fragment, type ReactNode, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 import { ArtistMiniCard } from '../components/library/ArtistMiniCard';
 import { CollectionRail } from '../components/library/CollectionRail';
 import { ContinueRow } from '../components/library/ContinueRow';
@@ -9,13 +8,9 @@ import { FreshDrops } from '../components/library/FreshDrops';
 import { LibraryFrame } from '../components/library/LibraryFrame';
 import { LocalFilesRail } from '../components/library/LocalFilesRail';
 import { ProfileGate } from '../components/library/ProfileGate';
-import { SoundPrintMasthead } from '../components/library/SoundPrintMasthead';
-import { StatsTeaser } from '../components/library/stats/StatsTeaser';
 import { SuperlikesRail } from '../components/library/superlikes/SuperlikesRail';
-import { useSoundprint } from '../components/library/useSoundprint';
 import { PlaylistCard } from '../components/music/PlaylistCard';
 import { TrackCard } from '../components/music/TrackCard';
-import { RecapTeaser } from '../components/recap/RecapTeaser';
 import type { WaitScope } from '../components/sync-wait/scope';
 import { WaitStrip } from '../components/sync-wait/WaitStrip';
 import { SyncNotice, syncNoticeOf } from '../components/ui/SyncNotice';
@@ -24,10 +19,8 @@ import { useLikedTracks, useMyFollowings, useMyLikedPlaylists, useMyPlaylists } 
 import { Bookmark, Disc3, Heart, ListMusic, Users } from '../lib/icons';
 import type { LayoutId } from '../lib/layout';
 import { likedTracksCount } from '../lib/likes';
-import { usePageGlow } from '../lib/page-glow';
 import { splitReleases } from '../lib/playlist-kind';
 import { armLikesContinuation } from '../lib/queue-continuation';
-import { recapYear } from '../lib/recap-window';
 import { waitKindOf } from '../lib/sync-wait';
 import { useVisibleBlocks } from '../lib/use-layout';
 import { useAuthStore } from '../stores/auth';
@@ -54,17 +47,9 @@ interface WaitQuery {
 export const Library = React.memo(() => {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
-  const { hash } = useLocation();
   const likesQuery = useLikedTracks();
   const likedTracks = likesQuery.tracks;
-  const [genre, setGenre] = useState<string | null>(null);
-  const sound = useSoundprint(likedTracks, genre);
-  usePageGlow(sound.tint);
-
-  useEffect(() => {
-    if (hash !== '#soundprint') return;
-    document.getElementById('soundprint')?.scrollIntoView({ block: 'start' });
-  }, [hash]);
+  const genre: string | null = null;
 
   const blocks = useVisibleBlocks('library');
   const showPlaylists = blocks.includes('playlists');
@@ -132,11 +117,10 @@ export const Library = React.memo(() => {
     );
   }
 
-  const recap = recapYear();
   const sections: Record<LayoutId<'library'>, ReactNode> = {
     fresh: <FreshDrops genre={genre} />,
     continue: <ContinueRow genre={genre} />,
-    stats: recap && !genre ? <RecapTeaser year={recap} /> : <StatsTeaser genre={genre} />,
+    stats: null,
     playlists: playlistPreview.length > 0 && (
       <CollectionRail
         icon={<ListMusic size={16} />}
@@ -229,9 +213,6 @@ export const Library = React.memo(() => {
   return (
     <LibraryFrame>
       <div className="space-y-9">
-        <div id="soundprint">
-          <SoundPrintMasthead user={user} sound={sound} selected={genre} onSelect={setGenre} />
-        </div>
 
         {libraryEmpty && (
           <div className="py-6">

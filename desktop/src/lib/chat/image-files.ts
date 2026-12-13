@@ -1,4 +1,4 @@
-export const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+﻿export const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
 
 export function isImagePath(path: string): boolean {
   const dot = path.lastIndexOf('.');

@@ -81,7 +81,7 @@ image = { version = "0.25", default-features = false, features = ["ico", "png"] 
 tokio = { version = "1", features = ["test-util"] }
 
 [profile.release]
-lto = true
+lto = "thin"
 
 [profile.dev.package.signalsmith-stretch]
 opt-level = 3

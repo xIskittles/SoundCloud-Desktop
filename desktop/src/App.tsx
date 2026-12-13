@@ -12,11 +12,10 @@ import { SessionRecoveryModal } from './components/SessionRecoveryModal';
 import { ThemeProvider } from './components/ThemeProvider';
 import { ApiError, getSessionId } from './lib/api';
 import { loadBlockedArtists } from './lib/blocked-artists';
-import { CHECK_UPDATES } from './lib/constants';
+import { CHECK_UPDATES as _CHECK_UPDATES } from './lib/constants';
 import { requestProbe } from './lib/host-status';
 import { usePerfMode } from './lib/perf';
 import { getAppMode, useAppMode, useAppStatusStore } from './stores/app-status';
-import { useAppUpdateStore } from './stores/app-update';
 import { useAuthStore } from './stores/auth';
 import { useImportStore } from './stores/import';
 import { type StartupPage, useSettingsStore } from './stores/settings';
@@ -57,24 +56,10 @@ const AlbumPage = lazy(() =>
 const Discover = lazy(() =>
   import('./pages/Discover').then((module) => ({ default: module.Discover })),
 );
-const StarPage = lazy(() =>
-  import('./pages/StarPage').then((module) => ({ default: module.StarPage })),
-);
-const Chats = lazy(() => import('./pages/Chats').then((module) => ({ default: module.Chats })));
-const ChatStorage = lazy(() =>
-  import('./pages/ChatStorage').then((module) => ({ default: module.ChatStorage })),
-);
-const RecapPage = lazy(() =>
-  import('./pages/RecapPage').then((module) => ({ default: module.RecapPage })),
-);
-const UpdateChecker = lazy(() =>
-  import('./components/UpdateChecker').then((module) => ({ default: module.UpdateChecker })),
-);
 const NewsToast = lazy(() =>
   import('./components/NewsToast').then((module) => ({ default: module.NewsToast })),
 );
 
-const UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000;
 const PROFILE_RETRY_MS = [5_000, 15_000, 60_000];
 
 const STARTUP_PAGE_ROUTES: Record<StartupPage, string> = {
@@ -98,10 +83,7 @@ export default function App() {
     })),
   );
   const userUrn = useAuthStore((s) => s.user?.urn ?? null);
-  const updateRelease = useAppUpdateStore((s) => (s.modalOpen ? s.release : null));
-  const dismissUpdate = useAppUpdateStore((s) => s.dismiss);
   const appMode = useAppMode();
-  const navigatorOnline = useAppStatusStore((s) => s.navigatorOnline);
   const offlineBypass = useAppStatusStore((s) => s.offlineBypass);
   const canUseMainShell = isAuthenticated || hasSession;
   // Offline-only shell is the explicit "browse offline" choice from Login — NOT
@@ -181,27 +163,6 @@ export default function App() {
     };
   }, [appMode, fetchUser, hasSession]);
 
-  useEffect(() => {
-    if (!CHECK_UPDATES || !navigatorOnline) return;
-
-    const checkUpdates = () => void useAppUpdateStore.getState().check(false);
-    const interval = window.setInterval(checkUpdates, UPDATE_RECHECK_MS);
-
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(checkUpdates, { timeout: 1200 });
-      return () => {
-        window.clearInterval(interval);
-        window.cancelIdleCallback(id);
-      };
-    }
-
-    const id = setTimeout(checkUpdates, 1);
-    return () => {
-      window.clearInterval(interval);
-      clearTimeout(id);
-    };
-  }, [navigatorOnline]);
-
   return (
     <ThemeProvider>
       <Toaster
@@ -219,11 +180,6 @@ export default function App() {
         }}
       />
       <SessionRecoveryModal />
-      {updateRelease && (
-        <Suspense fallback={null}>
-          <UpdateChecker release={updateRelease} onDismiss={dismissUpdate} />
-        </Suspense>
-      )}
       <BrowserRouter>
         {/* Внутри Router ради navigate('/offline'); видны и над Login (он тоже в Router). */}
         <HostStatusModal />
@@ -361,50 +317,10 @@ export default function App() {
                   }
                 />
                 <Route
-                  path="star"
-                  element={
-                    <RouteLoader>
-                      <StarPage />
-                    </RouteLoader>
-                  }
-                />
-                <Route
-                  path="recap"
-                  element={
-                    <RouteLoader>
-                      <RecapPage />
-                    </RouteLoader>
-                  }
-                />
-                <Route
                   path="settings"
                   element={
                     <RouteLoader>
                       <Settings />
-                    </RouteLoader>
-                  }
-                />
-                <Route
-                  path="chats"
-                  element={
-                    <RouteLoader>
-                      <Chats />
-                    </RouteLoader>
-                  }
-                />
-                <Route
-                  path="chats/storage"
-                  element={
-                    <RouteLoader>
-                      <ChatStorage />
-                    </RouteLoader>
-                  }
-                />
-                <Route
-                  path="chats/:id"
-                  element={
-                    <RouteLoader>
-                      <Chats />
                     </RouteLoader>
                   }
                 />

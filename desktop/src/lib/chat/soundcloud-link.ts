@@ -1,4 +1,4 @@
-import { findSoundCloudLink, type SoundCloudLink } from '../soundcloudLink';
+﻿import { findSoundCloudLink, type SoundCloudLink } from '../soundcloudLink';
 
 export const CHAT_EMBEDS_MAX = 3;
 

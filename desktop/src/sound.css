@@ -1,15 +1,15 @@
 .sound-btn {
   display: flex;
-  height: 34px;
+  height: 32px;
   flex-shrink: 0;
   cursor: pointer;
   align-items: center;
-  gap: 7px;
-  border: 1px solid rgb(var(--ink) / 0.1);
-  border-radius: 999px;
-  background: rgb(var(--ink) / 0.04);
-  padding-inline: 11px 13px;
-  color: rgb(var(--ink) / 0.75);
+  gap: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: transparent;
+  padding-inline: 10px;
+  color: var(--color-text-secondary);
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -22,21 +22,21 @@
 
 .sound-btn:hover,
 .sound-btn[data-state="open"] {
-  border-color: rgb(var(--ink) / 0.2);
-  background: rgb(var(--ink) / 0.09);
+  border-color: var(--border-strong);
+  background: var(--state-hover);
   color: rgb(var(--ink));
 }
 
 .sound-btn[data-live] {
   gap: 8px;
   border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
-  background: color-mix(in srgb, var(--color-accent) 13%, transparent);
-  padding-inline: 11px;
+  background: var(--accent-soft);
+  padding-inline: 10px;
   color: var(--color-accent);
 }
 
 .sound-btn:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+  outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
 
@@ -118,9 +118,60 @@
   font-size: 10px;
 }
 
+/* В доке звук — такая же утилита, как лайк/очередь: без собственной рамки и
+   пилюли, один hover-фон и один акцент (DESIGN §9.1, §9.4). */
+.npb .sound-btn {
+  min-width: 28px;
+  height: 28px;
+  justify-content: center;
+  gap: 4px;
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(var(--ink) / 0.55);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.npb .sound-btn[data-state="open"] {
+  border: 0;
+  background: var(--state-hover);
+  color: rgb(var(--ink));
+}
+
+.npb .sound-btn:active {
+  background: var(--state-active);
+}
+
+@media (hover: hover) {
+  .npb .sound-btn:hover {
+    border: 0;
+    background: var(--state-hover);
+    color: rgb(var(--ink));
+  }
+
+  .npb .sound-btn[data-live]:hover {
+    background: var(--state-hover);
+  }
+}
+
+.npb .sound-btn[data-live] {
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.npb .sound-btn .sound-name {
+  display: none;
+}
+
 @container npb (width < 1000px) {
   .npb .sound-btn:not([data-live]) {
-    width: 34px;
+    width: 28px;
     justify-content: center;
     padding: 0;
   }
@@ -143,11 +194,12 @@
     color-mix(in srgb, var(--color-accent) 9%, transparent),
     transparent 70%
   );
-  width: min(728px, calc(100vw - 24px));
+  width: min(640px, calc(100vw - 24px));
   max-height: var(--radix-popover-content-available-height);
   overflow-y: auto;
   border: 1px solid var(--shell-line-hi);
-  border-radius: 22px;
+  /* DESIGN §9.6: --radius-2xl = 24px (22px было вне шкалы) */
+  border-radius: 24px;
   background: var(--sound-tint), rgb(var(--surface-hi));
   box-shadow: 0 24px 64px -20px rgb(var(--shade) / calc(0.7 * var(--shade-alpha)));
   container: sound / inline-size;
@@ -161,7 +213,7 @@
 
 .sound-main {
   height: clamp(220px, calc(var(--radix-popover-content-available-height) - 168px), 284px);
-  grid-template-columns: 246px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -220,18 +272,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
 }
 
-@container sound (width < 660px) {
+@container sound (width < 600px) {
   .sound-main {
-    height: 372px;
-  }
-
-  .sound-main[data-view="main"] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-
-  .sound-main[data-view="main"] [data-ui="sound-effects"] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    height: clamp(200px, calc(var(--radix-popover-content-available-height) - 210px), 260px);
   }
 
   .sound-manual,

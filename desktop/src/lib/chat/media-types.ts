@@ -1,4 +1,4 @@
-import type { ChatError, ConvId, Millis } from './types';
+﻿import type { ChatError, ConvId, Millis } from './types';
 
 export type MediaId = string;
 export type MediaVariant =
