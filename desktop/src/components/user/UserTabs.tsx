@@ -1,5 +1,5 @@
 import { CloudOff, RefreshCw } from 'lucide-react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { fc } from '../../lib/formatters';
@@ -97,11 +97,14 @@ export function UserTracksTab({ urn }: { urn: string }) {
   const q = useUserTracks(urn);
   const shape = useThemedShape(urn);
   const ref = useInfiniteScroll(!!q.hasNextPage, !!q.isFetchingNextPage, q.fetchNextPage);
+  const tracksRef = useRef(q.tracks);
+  tracksRef.current = q.tracks;
+  const getQueue = useCallback(() => tracksRef.current, []);
   const renderItem = useCallback(
     (track: (typeof q.tracks)[number], i: number) => (
-      <ThemedTrackRow track={track} index={i} queue={q.tracks} />
+      <ThemedTrackRow track={track} index={i} queue={getQueue} />
     ),
-    [q.tracks],
+    [getQueue],
   );
   return (
     <TabWrapper isLoading={q.isLoading} isEmpty={q.tracks.length === 0} query={q} ownerUrn={urn}>
@@ -126,11 +129,14 @@ export function UserPopularTab({ urn }: { urn: string }) {
   const popular = useUserPopularTracks(urn);
   const shape = useThemedShape(urn);
   const { tracks, isLoading } = popular;
+  const tracksRef = useRef(tracks);
+  tracksRef.current = tracks;
+  const getQueue = useCallback(() => tracksRef.current, []);
   const renderItem = useCallback(
     (track: (typeof tracks)[number], i: number) => (
-      <ThemedTrackRow track={track} index={i} queue={tracks} />
+      <ThemedTrackRow track={track} index={i} queue={getQueue} />
     ),
-    [tracks],
+    [getQueue],
   );
   return (
     <TabWrapper isLoading={isLoading} isEmpty={tracks.length === 0} query={popular} ownerUrn={urn}>
@@ -183,11 +189,14 @@ export function UserLikesTab({ urn }: { urn: string }) {
   const q = useUserLikedTracks(urn);
   const shape = useThemedShape();
   const ref = useInfiniteScroll(!!q.hasNextPage, !!q.isFetchingNextPage, q.fetchNextPage);
+  const tracksRef = useRef(q.tracks);
+  tracksRef.current = q.tracks;
+  const getQueue = useCallback(() => tracksRef.current, []);
   const renderItem = useCallback(
     (track: (typeof q.tracks)[number], i: number) => (
-      <ThemedTrackRow track={track} index={i} queue={q.tracks} />
+      <ThemedTrackRow track={track} index={i} queue={getQueue} />
     ),
-    [q.tracks],
+    [getQueue],
   );
   return (
     <TabWrapper
@@ -223,11 +232,14 @@ export function UserSearchTracksTab({ urn, query }: { urn: string; query: string
     !!q.isFetchingNextPage,
     q.fetchNextPage,
   );
+  const itemsRef = useRef(q.items);
+  itemsRef.current = q.items;
+  const getQueue = useCallback(() => itemsRef.current, []);
   const renderItem = useCallback(
     (track: (typeof q.items)[number], i: number) => (
-      <ThemedTrackRow track={track} index={i} queue={q.items} />
+      <ThemedTrackRow track={track} index={i} queue={getQueue} />
     ),
-    [q.items],
+    [getQueue],
   );
   return (
     <TabWrapper

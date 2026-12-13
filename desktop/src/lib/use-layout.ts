@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { selectChatInNav, useChatStore } from '../stores/chat';
 import { useSettingsStore } from '../stores/settings';
 import {
   DEFAULT_HIDDEN,
@@ -10,24 +9,25 @@ import {
   type ResolvedEntry,
   resolveLayout,
   resolvePlacement,
+  retiredIds,
 } from './layout';
 import { isSurface, type Placed, type PlayerButtonId, type Surface } from './player-zones';
 
 export function useLayout<S extends LayoutScope>(scope: S): ResolvedEntry<LayoutId<S>>[] {
   const saved = useSettingsStore((s) => s.layouts[scope]);
-  const chatShown = useChatStore(selectChatInNav);
-  return useMemo(
-    () =>
-      isSurface(scope)
-        ? (resolvePlacement(saved, scope) as ResolvedEntry<LayoutId<S>>[])
-        : resolveLayout<LayoutId<S>>(
-            saved,
-            LAYOUT_IDS[scope] as readonly LayoutId<S>[],
-            gatedIds(chatShown),
-            DEFAULT_HIDDEN[scope],
-          ),
-    [saved, scope, chatShown],
-  );
+  return useMemo(() => {
+    const retired = retiredIds(scope);
+    if (isSurface(scope)) {
+      const placed = resolvePlacement(saved, scope) as ResolvedEntry<LayoutId<S>>[];
+      return placed.filter((entry) => !retired.has(entry.id));
+    }
+    return resolveLayout<LayoutId<S>>(
+      saved,
+      LAYOUT_IDS[scope] as readonly LayoutId<S>[],
+      gatedIds(false),
+      DEFAULT_HIDDEN[scope],
+    ).filter((entry) => !retired.has(entry.id));
+  }, [saved, scope]);
 }
 
 export function usePlacement(surface: Surface): Placed<PlayerButtonId>[] {

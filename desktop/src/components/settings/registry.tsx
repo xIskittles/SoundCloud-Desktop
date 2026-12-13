@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { MessagesSquare } from '../../lib/chat/icons';
 import {
   Braces,
   Database,
@@ -13,12 +12,7 @@ import {
   User,
   Wifi,
 } from '../../lib/icons';
-import { ChatSettings } from '../chat/settings/ChatSettings';
-import { Mic } from '../voice/icons';
-import { VoiceSettings } from '../voice/VoiceSettings';
-import { CallProxySection } from './CallProxySection';
 import { AccountCard } from './cards/AccountCard';
-import { AndroidCard } from './cards/AndroidCard';
 import { AppIconCard } from './cards/AppIconCard';
 import { AudioDeviceCard } from './cards/AudioDeviceCard';
 import { BlockedArtistsCard } from './cards/BlockedArtistsCard';
@@ -41,18 +35,14 @@ import { MiniPlayerCard } from './cards/MiniPlayerCard';
 import { NetCheckCard } from './cards/NetCheckCard';
 import { NotificationsCard } from './cards/NotificationsCard';
 import { ObsCard } from './cards/obs/ObsCard';
-import { PerformanceCard } from './cards/PerformanceCard';
 import { PlaybackCard } from './cards/PlaybackCard';
 import { SoundCard } from './cards/SoundCard';
 import { SoundForgeCard } from './cards/SoundForgeCard';
 import { StartupCard } from './cards/StartupCard';
 import { StorageLocationCard } from './cards/StorageLocationCard';
-import { SupportCard } from './cards/SupportCard';
 import { ScrobbleCard } from './cards/scrobble/ScrobbleCard';
 import { ThemeCard } from './cards/ThemeCard';
-import { ThemesCard } from './cards/ThemesCard';
 import { UiScaleCard } from './cards/UiScaleCard';
-import { UpdatesCard } from './cards/UpdatesCard';
 import { VideoCard } from './cards/VideoCard';
 import { WallpaperCard } from './cards/WallpaperCard';
 
@@ -60,8 +50,6 @@ export type SettingsCategoryId =
   | 'general'
   | 'appearance'
   | 'audio'
-  | 'voice'
-  | 'chats'
   | 'account'
   | 'advanced'
   | 'about';
@@ -112,7 +100,6 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
     Body: () => (
       <>
         <ThemeCard />
-        <ThemesCard />
         <WallpaperCard />
         <AppIconCard />
         <FontCard />
@@ -120,7 +107,6 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         <CoverColorsCard />
         <LayoutCard />
         <MiniPlayerCard />
-        <PerformanceCard />
       </>
     ),
   },
@@ -137,20 +123,6 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         <AudioDeviceCard />
       </>
     ),
-  },
-  {
-    id: 'voice',
-    labelKey: 'voice.category',
-    summaryKey: 'settings.sumVoice',
-    icon: <Mic size={ICON} />,
-    Body: () => <VoiceSettings />,
-  },
-  {
-    id: 'chats',
-    labelKey: 'chat.settings.title',
-    summaryKey: 'settings.sumChats',
-    icon: <MessagesSquare size={ICON} />,
-    Body: () => <ChatSettings />,
   },
   {
     id: 'account',
@@ -170,12 +142,7 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
         id: 'network',
         labelKey: 'settings.catNetwork',
         icon: <Wifi size={15} />,
-        Body: () => (
-          <>
-            <NetCheckCard />
-            <CallProxySection />
-          </>
-        ),
+        Body: () => <NetCheckCard />,
       },
       {
         id: 'integrations',
@@ -225,10 +192,7 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
     rare: true,
     Body: () => (
       <>
-        <UpdatesCard />
         <HelpCard />
-        <SupportCard />
-        <AndroidCard />
         <DiagnosticsCard />
       </>
     ),

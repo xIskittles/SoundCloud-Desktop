@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { durLong } from '../../lib/formatters';
 import type { Playlist } from '../../lib/hooks';
-import { Calendar, Clock, Hash, ListMusic, Users } from '../../lib/icons';
+import { Calendar, Clock, ListMusic, Users } from '../../lib/icons';
 import type { Track } from '../../stores/player';
 
 function Fact({ icon, text }: { icon: React.ReactNode; text: string }) {
@@ -61,9 +61,6 @@ export const CrateLedger = React.memo(function CrateLedger({
           icon={<Users size={13} />}
           text={t('playlist.distinctArtists', { count: stats.artists })}
         />
-      )}
-      {stats.genres > 1 && (
-        <Fact icon={<Hash size={13} />} text={t('playlist.spansGenres', { count: stats.genres })} />
       )}
       {stats.yearFrom != null && stats.yearTo != null && (
         <Fact

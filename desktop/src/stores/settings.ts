@@ -28,7 +28,7 @@ import type { TrackSort } from '../lib/track-sort';
 import { VIDEO_KINDS } from '../lib/video-pick';
 import type { VideoKind } from './player';
 
-export type ThemePreset = 'soundcloud' | 'dark' | 'neon' | 'forest' | 'crimson' | 'custom';
+export type ThemePreset = 'dark' | 'soundcloud' | 'ocean' | 'forest' | 'crimson' | 'custom';
 export type StartupPage = 'home' | 'search' | 'library' | 'settings';
 export type HomeShelfTab =
   | 'liked'
@@ -84,30 +84,30 @@ export interface ThemePresetDef {
 }
 
 export const THEME_PRESETS: Record<Exclude<ThemePreset, 'custom'>, ThemePresetDef> = {
+  dark: {
+    accent: '#f5f5f7',
+    bg: '#0a0a0c',
+    preview: ['#f5f5f7', '#0a0a0c', '#18181c'],
+  },
   soundcloud: {
     accent: '#ff5500',
-    bg: '#08080a',
-    preview: ['#ff5500', '#08080a', '#1a1a1e'],
+    bg: '#0a0a0c',
+    preview: ['#ff5500', '#0a0a0c', '#1a1513'],
   },
-  dark: {
-    accent: '#ffffff',
-    bg: '#000000',
-    preview: ['#ffffff', '#000000', '#111111'],
-  },
-  neon: {
-    accent: '#bf5af2',
-    bg: '#08060f',
-    preview: ['#bf5af2', '#08060f', '#18102a'],
+  ocean: {
+    accent: '#38bdf8',
+    bg: '#080c12',
+    preview: ['#38bdf8', '#080c12', '#131b26'],
   },
   forest: {
-    accent: '#22c55e',
-    bg: '#050e08',
-    preview: ['#22c55e', '#050e08', '#0a1f10'],
+    accent: '#34d399',
+    bg: '#070d0a',
+    preview: ['#34d399', '#070d0a', '#121f19'],
   },
   crimson: {
-    accent: '#ff2d55',
-    bg: '#0c0507',
-    preview: ['#ff2d55', '#0c0507', '#1e0a10'],
+    accent: '#f43f5e',
+    bg: '#0d080a',
+    preview: ['#f43f5e', '#0d080a', '#211318'],
   },
 };
 
@@ -123,6 +123,8 @@ export interface SettingsState {
   backgroundOpacity: number;
   backgroundDim: number;
   backgroundBlur: number;
+  /** Форк: размытая обложка текущего трека как фон деки на Главной. */
+  homeCoverBackdrop: boolean;
   wallpaperRotation: boolean;
   wallpaperRotationNames: string[];
   wallpaperRotationMinutes: number;
@@ -225,6 +227,7 @@ export interface SettingsState {
   setBackgroundOpacity: (opacity: number) => void;
   setBackgroundDim: (dim: number) => void;
   setBackgroundBlur: (blur: number) => void;
+  setHomeCoverBackdrop: (v: boolean) => void;
   setWallpaperRotation: (v: boolean) => void;
   setWallpaperRotationNames: (names: string[]) => void;
   setWallpaperRotationMinutes: (minutes: number) => void;
@@ -333,9 +336,9 @@ const DEFAULT_EQ_GAINS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
 const DEFAULTS = {
   scheme: 'dark' as SchemeChoice,
-  accentColor: '#ff5500',
-  bgPrimary: '#08080a',
-  themePreset: 'soundcloud' as ThemePreset,
+  accentColor: '#f5f5f7',
+  bgPrimary: '#0a0a0c',
+  themePreset: 'dark' as ThemePreset,
   perfMode: 'beauty' as PerfMode,
   perfModeUserSet: false,
   perfProbed: false,
@@ -343,6 +346,7 @@ const DEFAULTS = {
   backgroundOpacity: 0.15,
   backgroundDim: 0,
   backgroundBlur: 0,
+  homeCoverBackdrop: true,
   wallpaperRotation: false,
   wallpaperRotationNames: [] as string[],
   wallpaperRotationMinutes: 15,
@@ -387,7 +391,7 @@ const DEFAULTS = {
   discordRpcLyrics: false,
   scrobbleEnabled: true,
   scrobbleNowPlaying: true,
-  sendErrorReports: true,
+  sendErrorReports: false,
   obsEnabled: false,
   obsServer: true,
   obsPort: 48555,
@@ -421,7 +425,7 @@ const DEFAULTS = {
   playlistSorts: {} as Record<string, TrackSort>,
   playlistPlace: 'end' as PlaylistPlace,
   showErrorToasts: true,
-  releaseNotifications: true,
+  releaseNotifications: false,
   interfaceFont: 'inter' as InterfaceFont,
   customFontName: '',
   customFontFile: '',
@@ -430,7 +434,7 @@ const DEFAULTS = {
   customCss: '',
   customCssEnabled: true,
   layouts: EMPTY_LAYOUT,
-  liveBackground: true,
+  liveBackground: false,
   deckCoverOpacity: 1,
   homeShelfTab: 'liked' as HomeShelfTab,
   homeShelfOpen: true,
@@ -458,6 +462,7 @@ export const useSettingsStore = create<SettingsState>()(
       setBackgroundOpacity: (backgroundOpacity) => set({ backgroundOpacity }),
       setBackgroundDim: (backgroundDim) => set({ backgroundDim }),
       setBackgroundBlur: (backgroundBlur) => set({ backgroundBlur }),
+      setHomeCoverBackdrop: (homeCoverBackdrop) => set({ homeCoverBackdrop }),
       setWallpaperRotation: (wallpaperRotation) => set({ wallpaperRotation }),
       setWallpaperRotationNames: (wallpaperRotationNames) => set({ wallpaperRotationNames }),
       setWallpaperRotationMinutes: (wallpaperRotationMinutes) => set({ wallpaperRotationMinutes }),
@@ -665,7 +670,7 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'sc-settings',
       storage: createJSONStorage(() => tauriStorage),
-      version: 27,
+      version: 28,
       migrate: (persistedState, version) => {
         const prev = (persistedState ?? {}) as Partial<SettingsState> & {
           soundwaveDiversity?: number;
@@ -692,7 +697,7 @@ export const useSettingsStore = create<SettingsState>()(
           next.streamQuality = prev.streamQuality ?? (highQualityStreaming ? 'hq' : 'auto');
         }
         if (version < 23) {
-          next.sendErrorReports = prev.sendErrorReports ?? true;
+          next.sendErrorReports = false;
         }
         if (version < 24) {
           next.hoverPreviewDuringPlayback = prev.hoverPreviewDuringPlayback ?? false;
@@ -705,6 +710,25 @@ export const useSettingsStore = create<SettingsState>()(
         }
         if (version < 27) {
           next.layouts = soundFromButtons(next.layouts);
+        }
+        if (version < 28) {
+          if ((next.themePreset as string) === 'neon') {
+            next.themePreset = 'ocean';
+            next.accentColor = THEME_PRESETS.ocean.accent;
+            next.bgPrimary = THEME_PRESETS.ocean.bg;
+          } else if (next.themePreset === 'dark') {
+            next.accentColor = THEME_PRESETS.dark.accent;
+            next.bgPrimary = THEME_PRESETS.dark.bg;
+          }
+          if (next.streamQuality === 'uq') {
+            next.streamQuality = 'hq';
+          }
+          if (next.appIcon !== 'ember' && next.appIcon !== 'mono' && next.appIcon !== 'auto') {
+            next.appIcon = DEFAULT_APP_ICON;
+          }
+          next.sendErrorReports = false;
+          next.releaseNotifications = false;
+          next.liveBackground = false;
         }
         return next;
       },
@@ -720,6 +744,7 @@ export const useSettingsStore = create<SettingsState>()(
         backgroundOpacity: s.backgroundOpacity,
         backgroundDim: s.backgroundDim,
         backgroundBlur: s.backgroundBlur,
+        homeCoverBackdrop: s.homeCoverBackdrop,
         wallpaperRotation: s.wallpaperRotation,
         wallpaperRotationNames: s.wallpaperRotationNames,
         wallpaperRotationMinutes: s.wallpaperRotationMinutes,

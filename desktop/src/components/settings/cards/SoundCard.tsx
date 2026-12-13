@@ -1,7 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { AudioLines } from '../../../lib/icons';
-import { useSubscription } from '../../../lib/subscription';
-import { useAuthStore } from '../../../stores/auth';
 import { useSettingsStore } from '../../../stores/settings';
 import { Card, Row, Toggle } from '../primitives';
 import { CrossfadeCurvePicker } from './CrossfadeCurvePicker';
@@ -14,12 +12,10 @@ export function SoundCard() {
   const setNormalizeVolume = useSettingsStore((s) => s.setNormalizeVolume);
   const skipSilence = useSettingsStore((s) => s.skipSilence);
   const setSkipSilence = useSettingsStore((s) => s.setSkipSilence);
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const { data: isPremium } = useSubscription(isAuthenticated);
 
   return (
     <Card title={t('settings.sound')} icon={<AudioLines size={17} />}>
-      <StreamQualityPicker isPremium={!!isPremium} />
+      <StreamQualityPicker />
       <Row title={t('settings.normalizeVolume')} desc={t('settings.normalizeVolumeDesc')}>
         <Toggle checked={normalizeVolume} onChange={() => setNormalizeVolume(!normalizeVolume)} />
       </Row>

@@ -1,4 +1,4 @@
-import { ApiError } from '../api';
+﻿import { ApiError } from '../api';
 
 export function sessionErrorKey(error: unknown): string {
   if (error instanceof ApiError) {

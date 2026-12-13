@@ -43,6 +43,7 @@ function AvatarArtifactImpl({ username, avatarUrl, hasStar, tier = 0, aura }: Av
           <img
             src={url}
             alt={username}
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.06]"
           />
         ) : (

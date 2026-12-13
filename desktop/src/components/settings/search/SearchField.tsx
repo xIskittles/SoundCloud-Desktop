@@ -1,7 +1,6 @@
 import { type KeyboardEvent, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, X } from '../../../lib/icons';
-import { isMac } from '../../../lib/platform';
 
 export function SearchField({
   value,
@@ -61,7 +60,7 @@ export function SearchField({
         onKeyDown={onKeyDown}
         className="h-full min-w-0 flex-1 bg-transparent pl-9 pr-9 text-[13px] text-ink-90 outline-none placeholder:text-ink-35 select-text"
       />
-      {value !== '' ? (
+      {value !== '' && (
         <button
           type="button"
           data-ui="settings-search-clear"
@@ -75,10 +74,6 @@ export function SearchField({
         >
           <X size={13} />
         </button>
-      ) : (
-        <kbd className="pointer-events-none absolute right-1.5 flex h-6 items-center rounded-md border border-ink/10 bg-ink/[0.05] px-1.5 text-[10px] font-semibold tracking-wide text-ink-30 transition-opacity duration-150 group-focus-within/search:opacity-0">
-          {isMac() ? '⌘' : 'Ctrl'} F
-        </kbd>
       )}
     </div>
   );

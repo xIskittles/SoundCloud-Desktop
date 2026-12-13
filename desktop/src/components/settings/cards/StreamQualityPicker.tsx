@@ -1,16 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/shallow';
-import { Star } from '../../../lib/icons';
 import { QUALITY_LABEL_KEYS } from '../../../lib/playback-quality';
 import { usePlayerStore } from '../../../stores/player';
 import { type StreamQuality, useSettingsStore } from '../../../stores/settings';
 import { Row, Segmented } from '../primitives';
 
-const DESC_KEYS: Record<StreamQuality, string> = {
+type PickerQuality = Exclude<StreamQuality, 'uq'>;
+
+const DESC_KEYS: Record<PickerQuality, string> = {
   auto: 'settings.streamQualityAutoDesc',
   sq: 'settings.streamQualitySqDesc',
   hq: 'settings.streamQualityHqDesc',
-  uq: 'settings.streamQualityUqDesc',
 };
 
 function NowPlayingQuality() {
@@ -31,11 +31,11 @@ function NowPlayingQuality() {
   );
 }
 
-export function StreamQualityPicker({ isPremium }: { isPremium: boolean }) {
+export function StreamQualityPicker() {
   const { t } = useTranslation();
   const chosen = useSettingsStore((s) => s.streamQuality);
   const setStreamQuality = useSettingsStore((s) => s.setStreamQuality);
-  const streamQuality = chosen === 'uq' && !isPremium ? 'hq' : chosen;
+  const streamQuality: PickerQuality = chosen === 'uq' ? 'hq' : chosen;
 
   return (
     <Row
@@ -45,30 +45,15 @@ export function StreamQualityPicker({ isPremium }: { isPremium: boolean }) {
           <NowPlayingQuality />
         </>
       }
-      info={
-        <>
-          {t(DESC_KEYS[streamQuality])}
-          {!isPremium && (
-            <span className="mt-1.5 block text-ink-50">{t('settings.streamQualityLocked')}</span>
-          )}
-        </>
-      }
+      info={t(DESC_KEYS[streamQuality])}
     >
-      <Segmented
+      <Segmented<PickerQuality>
         value={streamQuality}
         onChange={setStreamQuality}
         options={[
           { id: 'auto', label: t('settings.streamQualityAuto') },
           { id: 'sq', label: t('settings.streamQualitySq') },
           { id: 'hq', label: t('settings.streamQualityHq') },
-          {
-            id: 'uq',
-            label: t('settings.streamQualityUq'),
-            disabled: !isPremium,
-            adornment: isPremium ? undefined : (
-              <Star size={10} fill="currentColor" className="shrink-0 text-amber-400" />
-            ),
-          },
         ]}
       />
     </Row>

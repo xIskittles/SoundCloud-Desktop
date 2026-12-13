@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { Fullscreen, RotateCcw } from '../../../lib/icons';
-import { isMac } from '../../../lib/platform';
 import {
   clampUiScale,
   UI_SCALE_DEFAULT,
@@ -9,7 +8,6 @@ import {
   UI_SCALE_STEP,
 } from '../../../lib/ui-scale';
 import { useSettingsStore } from '../../../stores/settings';
-import { KeyCaps } from '../../ui/KeyCap';
 import { Card } from '../primitives';
 
 const PRESETS = Array.from(
@@ -55,7 +53,6 @@ export function UiScaleCard() {
   const { t } = useTranslation();
   const uiScale = clampUiScale(useSettingsStore((s) => s.uiScale));
   const setUiScale = useSettingsStore((s) => s.setUiScale);
-  const mod = isMac() ? '⌘' : 'Ctrl';
 
   return (
     <Card
@@ -82,21 +79,6 @@ export function UiScaleCard() {
         {PRESETS.map((value) => (
           <ScalePreset key={value} value={value} active={value === uiScale} onSelect={setUiScale} />
         ))}
-      </div>
-      <div className="set-row flex flex-wrap items-center gap-x-5 gap-y-2 py-3 text-[12px] text-ink-45">
-        <span className="inline-flex items-center gap-2">
-          <KeyCaps labels={[mod, '+']} size="sm" />
-          <KeyCaps labels={[mod, '−']} size="sm" />
-          {t('settings.uiScaleKeysStep')}
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <KeyCaps labels={[mod, '0']} size="sm" />
-          {t('settings.uiScaleKeysReset')}
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <KeyCaps labels={[mod, t('settings.uiScaleWheel')]} size="sm" />
-          {t('settings.uiScaleKeysWheel')}
-        </span>
       </div>
     </Card>
   );

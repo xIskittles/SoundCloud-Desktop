@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query';
+﻿import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -8,17 +8,14 @@ import { clearDislike } from '../../lib/dislike-actions';
 import { trackTasteWrite } from '../../lib/events';
 import { fc } from '../../lib/formatters';
 import { invalidateAllLikesCache } from '../../lib/hooks';
-import { Check, Download, LinkIcon, Loader2, pauseCurrent16, playCurrent16 } from '../../lib/icons';
+import { Check, Download, Heart, LinkIcon, Loader2, pauseCurrent16, playCurrent16 } from '../../lib/icons';
 import { optimisticToggleLike, setLikedUrn, useLiked } from '../../lib/likes';
 import { rememberLikedUrn } from '../../lib/offline-index';
 import { cleanPermalink } from '../../lib/permalink';
-import { useSuperliked } from '../../lib/superlikes';
+
 import { saveTrackFile } from '../../lib/track-actions';
 import type { Track } from '../../stores/player';
-import { HoldHeart } from '../music/superlike/HoldHeart';
-import { heartTitle } from '../music/superlike/heart-title';
-import type { HeartGesture } from '../music/superlike/useHeartGesture';
-import { useSuperlikeGesture } from '../music/superlike/useSuperlikeGesture';
+
 
 const EngagementChip = React.memo(function EngagementChip({
   active,
@@ -33,7 +30,7 @@ const EngagementChip = React.memo(function EngagementChip({
   count: number;
   label: string;
   title: string;
-  handlers: HeartGesture['handlers'];
+  handlers?: { onClick?: () => void };
 }) {
   return (
     <button
@@ -56,7 +53,6 @@ const EngagementChip = React.memo(function EngagementChip({
 export const LikeBtn = React.memo(({ trackUrn, count }: { trackUrn: string; count?: number }) => {
   const { t } = useTranslation();
   const liked = useLiked(trackUrn);
-  const superliked = useSuperliked(trackUrn) && liked;
   const [localCount, setLocalCount] = useState(count ?? 0);
   const qc = useQueryClient();
 
@@ -85,19 +81,16 @@ export const LikeBtn = React.memo(({ trackUrn, count }: { trackUrn: string; coun
     }
   };
 
-  const gesture = useSuperlikeGesture(
-    qc.getQueryData<Track>(['track', trackUrn]) ?? { urn: trackUrn },
-    () => void toggle(),
-  );
+  const onChipClick = () => void toggle();
 
   return (
     <EngagementChip
       active={liked}
-      icon={<HoldHeart liked={liked} superliked={superliked} size={15} gesture={gesture} />}
+      icon={<Heart size={15} fill={liked ? 'currentColor' : 'none'} />}
       count={localCount}
       label={t('track.likes')}
-      title={heartTitle(t, liked, superliked)}
-      handlers={gesture.handlers}
+      title={t('track.likes')}
+      handlers={{ onClick: onChipClick }}
     />
   );
 });

@@ -16,14 +16,10 @@ export function LyricsCard() {
   const setLyricsVisualizer = useSettingsStore((s) => s.setLyricsVisualizer);
   const lyricsHighlight = useSettingsStore((s) => s.lyricsHighlight);
   const setLyricsHighlight = useSettingsStore((s) => s.setLyricsHighlight);
-  const lightMode = useSettingsStore((s) => s.perfMode === 'light');
 
   return (
     <Card title={t('settings.lyricsAndComments')} icon={<MicVocal size={17} />}>
-      <Row
-        title={t('settings.lyricsHighlight')}
-        desc={t(lightMode ? 'settings.lyricsHighlightLightDesc' : 'settings.lyricsHighlightDesc')}
-      >
+      <Row title={t('settings.lyricsHighlight')} desc={t('settings.lyricsHighlightDesc')}>
         <Segmented
           value={lyricsHighlight}
           onChange={setLyricsHighlight}

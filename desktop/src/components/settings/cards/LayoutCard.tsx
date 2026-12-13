@@ -3,26 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, LayoutDashboard, Lock, RotateCcw } from '../../../lib/icons';
 import { isDefaultLayout, isLocked, type LayoutScope, moveEntry } from '../../../lib/layout';
 import { staysLast } from '../../../lib/layout-rest';
-import type { Surface } from '../../../lib/player-zones';
 import { useLayout, useToggleLayoutEntry } from '../../../lib/use-layout';
 import { useSettingsStore } from '../../../stores/settings';
 import { Block, Card, Segmented } from '../primitives';
 import { PinnedEditor, SubHeading } from './LayoutExtras';
 import { LayoutList, RowIconButton } from './LayoutList';
 import { itemMeta } from './layout-items';
-import { PlacementEditor } from './PlacementEditor';
 
 const SCOPES: Array<{ id: LayoutScope; labelKey: string }> = [
   { id: 'sidebar', labelKey: 'settings.layoutSidebar' },
   { id: 'library', labelKey: 'settings.layoutLibrary' },
   { id: 'home', labelKey: 'settings.layoutHome' },
-  { id: 'player', labelKey: 'settings.layoutPlayer' },
 ];
 
 const TAB_ROWS: Partial<Record<LayoutScope, readonly string[]>> = {
   sidebar: ['sidebar.quickAccess', 'settings.layoutPinned'],
   home: ['settings.layoutStations'],
-  player: ['settings.layoutPlacement'],
 };
 
 const HINTS: Record<LayoutScope, string> = {
@@ -82,8 +78,7 @@ function BlocksEditor({ scope }: { scope: LayoutScope }) {
 export function LayoutCard() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<LayoutScope>('sidebar');
-  const [surface, setSurface] = useState<Surface>('player');
-  const scope = tab === 'player' ? surface : tab;
+  const scope = tab;
   const layout = useLayout(scope);
   const quick = useLayout('quick');
   const stations = useLayout('stations');
@@ -128,9 +123,8 @@ export function LayoutCard() {
           }))}
         />
         <p className="px-0.5 text-[12px] leading-snug text-ink-45">{t(HINTS[scope])}</p>
-        {tab !== 'player' && <BlocksEditor key={scope} scope={scope} />}
+        <BlocksEditor key={scope} scope={scope} />
       </Block>
-      {tab === 'player' && <PlacementEditor surface={surface} onSurface={setSurface} />}
       {scope === 'sidebar' && (
         <div data-ui="settings-row" className="set-row space-y-2.5 py-3">
           <SubHeading title={t('sidebar.quickAccess')} />

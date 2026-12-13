@@ -45,10 +45,10 @@ export function WallpaperCard() {
   const rotationNames = useSettingsStore((s) => s.wallpaperRotationNames);
   const setRotationNames = useSettingsStore((s) => s.setWallpaperRotationNames);
   const rotationOrder = useSettingsStore((s) => s.wallpaperRotationOrder);
-  const liveBackground = useSettingsStore((s) => s.liveBackground);
-  const setLiveBackground = useSettingsStore((s) => s.setLiveBackground);
   const deckCoverOpacity = useSettingsStore((s) => s.deckCoverOpacity);
   const setDeckCoverOpacity = useSettingsStore((s) => s.setDeckCoverOpacity);
+  const homeCoverBackdrop = useSettingsStore((s) => s.homeCoverBackdrop);
+  const setHomeCoverBackdrop = useSettingsStore((s) => s.setHomeCoverBackdrop);
 
   const [wallpapers, setWallpapers] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -364,11 +364,11 @@ export function WallpaperCard() {
           </Row>
         </>
       )}
-      <Row title={t('settings.liveBackground')} desc={t('settings.liveBackgroundDesc')}>
+      <Row title={t('settings.homeCoverBackdrop')} desc={t('settings.homeCoverBackdropDesc')}>
         <Toggle
-          checked={liveBackground}
-          onChange={() => setLiveBackground(!liveBackground)}
-          label={t('settings.liveBackground')}
+          checked={homeCoverBackdrop}
+          onChange={() => setHomeCoverBackdrop(!homeCoverBackdrop)}
+          label={t('settings.homeCoverBackdrop')}
         />
       </Row>
       <Row

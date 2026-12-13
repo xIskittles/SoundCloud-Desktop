@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type Aura, auraRgb } from '../../lib/aura';
 import { userEmbed } from '../../lib/chat/embed-snapshot';
+import { fc } from '../../lib/formatters';
 import { Calendar, Globe, Sparkles } from '../../lib/icons';
 import { likedTracksCount } from '../../lib/likes';
 import type { StarTier } from '../../lib/star-tenure';
@@ -18,7 +19,6 @@ import { AuraPicker } from './AuraPicker';
 import { AvatarArtifact } from './AvatarArtifact';
 import { FollowBtn } from './FollowBtn';
 import { ProfileBanner } from './ProfileBanner';
-import { StatOrb } from './StatOrb';
 import { getWebIcon, InfoChip, ProChip, VerifiedBadge } from './UserChips';
 
 function dateFormattedLong(dateStr: string | null | undefined) {
@@ -125,6 +125,33 @@ export function IdentityHub({
             {user.full_name && user.full_name !== user.username && (
               <p className="text-[13px] text-ink-40 font-medium">{user.full_name}</p>
             )}
+
+            <div className="flex flex-wrap items-center justify-center @min-[720px]:justify-start gap-x-3 gap-y-1 text-[12.5px] text-ink-45 tabular-nums">
+              {user.followers_count != null && (
+                <span>
+                  <strong className="font-semibold text-ink-80">{fc(user.followers_count)}</strong>{' '}
+                  {t('user.followers').toLowerCase()}
+                </span>
+              )}
+              {user.followings_count != null && (
+                <span>
+                  <strong className="font-semibold text-ink-80">{fc(user.followings_count)}</strong>{' '}
+                  {t('user.following').toLowerCase()}
+                </span>
+              )}
+              {user.track_count != null && user.track_count > 0 && (
+                <span>
+                  <strong className="font-semibold text-ink-80">{fc(user.track_count)}</strong>{' '}
+                  {t('user.tracks').toLowerCase()}
+                </span>
+              )}
+              {likedTracksCount(user) != null && (
+                <span>
+                  <strong className="font-semibold text-ink-80">{fc(likedTracksCount(user))}</strong>{' '}
+                  {t('user.likes').toLowerCase()}
+                </span>
+              )}
+            </div>
           </div>
 
           {user.description && (
@@ -181,20 +208,6 @@ export function IdentityHub({
             )}
           </div>
         </div>
-
-        <div className="hidden @min-[960px]:flex flex-col gap-3 self-stretch min-w-[160px]">
-          <StatOrb value={user.followers_count} label={t('user.followers')} />
-          <StatOrb value={user.followings_count} label={t('user.following')} />
-          <StatOrb value={user.track_count} label={t('user.tracks')} />
-          <StatOrb value={likedTracksCount(user)} label={t('user.likes')} />
-        </div>
-      </div>
-
-      <div className="@min-[960px]:hidden flex flex-wrap gap-2 px-6 @lg:px-10 pb-6 @lg:pb-8 justify-center @min-[720px]:justify-start">
-        <StatOrb value={user.followers_count} label={t('user.followers')} />
-        <StatOrb value={user.followings_count} label={t('user.following')} />
-        <StatOrb value={user.track_count} label={t('user.tracks')} />
-        <StatOrb value={likedTracksCount(user)} label={t('user.likes')} />
       </div>
     </GlassHeroPanel>
   );

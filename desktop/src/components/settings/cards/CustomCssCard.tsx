@@ -2,7 +2,7 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DOCS_URL } from '../../../lib/constants';
-import { customCssHotkeyLabel, sanitizeCustomCss } from '../../../lib/custom-css';
+import { sanitizeCustomCss } from '../../../lib/custom-css';
 import { BookOpen, Braces } from '../../../lib/icons';
 import { useSettingsStore } from '../../../stores/settings';
 import { Card, Toggle } from '../primitives';
@@ -83,21 +83,6 @@ function ChipRow({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Hotkey() {
-  return (
-    <span className="inline-flex items-center gap-1">
-      {customCssHotkeyLabel().map((key) => (
-        <kbd
-          key={key}
-          className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-md bg-ink/[0.07] border border-ink/[0.1] font-mono text-[10.5px] font-semibold text-ink-65"
-        >
-          {key}
-        </kbd>
-      ))}
-    </span>
-  );
-}
-
 export function CustomCssCard() {
   const { t, i18n } = useTranslation();
   const customCss = useSettingsStore((s) => s.customCss);
@@ -175,7 +160,6 @@ export function CustomCssCard() {
       <div className="set-row flex items-center justify-between gap-4 py-3">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-ink-45">
           <span>{t('settings.customCssRescue')}</span>
-          <Hotkey />
         </p>
         <button type="button" onClick={() => openUrl(guideUrl(i18n.language))} className="set-btn">
           <BookOpen size={13} />

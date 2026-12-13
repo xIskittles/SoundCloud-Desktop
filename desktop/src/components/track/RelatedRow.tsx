@@ -3,6 +3,7 @@ import { cancelPreload, preloadTrack } from '../../lib/audio';
 import { art, dur, fc } from '../../lib/formatters';
 import { Headphones, musicIcon14, Pause, Play } from '../../lib/icons';
 import { useRowPick } from '../../lib/useRowPick';
+import { isMainScrolling, useScrollSafeHover } from '../../lib/scroll-activity';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
 import type { Track } from '../../stores/player';
@@ -17,15 +18,24 @@ export const RelatedRow = React.memo(
     const { isThis, isThisPlaying, togglePlay, mark } = useTrackPlay(track, queue);
     const onContextMenu = useTrackContextMenu(track);
     const pick = useRowPick(track);
+    const { hovered, onEnter: onHoverEnter, onLeave: onHoverLeave } = useScrollSafeHover();
     const cover = art(track.artwork_url, 't200x200');
 
     return (
-      <div {...mark}
-        className={`group flex items-center gap-3 p-2.5 rounded-2xl transition-all duration-300 ease-[var(--ease-apple)] ${
+      <div
+        {...mark}
+        style={{ contain: 'layout style paint' }}
+        className={`group flex items-center gap-3 p-2.5 rounded-2xl transition-colors duration-200 ease-[var(--ease-apple)] ${
           isThis ? 'bg-accent/[0.05] ring-1 ring-accent/20' : 'hover:bg-ink/[0.04]'
         }`}
-        onMouseEnter={() => preloadTrack(track)}
-        onMouseLeave={cancelPreload}
+        onMouseEnter={() => {
+          onHoverEnter();
+          if (!isMainScrolling()) preloadTrack(track);
+        }}
+        onMouseLeave={() => {
+          onHoverLeave();
+          cancelPreload();
+        }}
         onContextMenu={onContextMenu}
         {...pick}
       >
@@ -39,6 +49,7 @@ export const RelatedRow = React.memo(
               data-ui="artwork"
               src={cover}
               alt=""
+              decoding="async"
               loading="lazy"
               className="w-full h-full object-cover"
             />
@@ -69,13 +80,16 @@ export const RelatedRow = React.memo(
 
         <TrackRating meta={track._scd_meta} videos={track.videos} />
 
-        <LikeButton track={track} />
-
-        <PlayNextButton
-          track={track}
-          size={13}
-          className="cursor-pointer w-7 h-7 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
-        />
+        {hovered && (
+          <>
+            <LikeButton track={track} />
+            <PlayNextButton
+              track={track}
+              size={13}
+              className="cursor-pointer w-7 h-7 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
+            />
+          </>
+        )}
 
         <div className="text-right shrink-0">
           <p className="text-[10px] text-ink-30 tabular-nums">{dur(track.duration)}</p>

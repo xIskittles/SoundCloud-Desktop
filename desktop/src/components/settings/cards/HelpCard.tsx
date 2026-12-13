@@ -1,14 +1,15 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { useTranslation } from 'react-i18next';
-import { DISCORD_URL, TELEGRAM_URL } from '../../../lib/constants';
+import { GITHUB_OWNER, GITHUB_REPO } from '../../../lib/constants';
 import { trackedInvoke } from '../../../lib/diagnostics';
 import { helpUrl } from '../../../lib/help-url';
-import { Activity, BookOpen, FolderOpen, LifeBuoy, MessageCircle, Send } from '../../../lib/icons';
+import { Activity, BookOpen, ExternalLink, FolderOpen, LifeBuoy } from '../../../lib/icons';
 import { useNetCheckStore } from '../../../lib/net/check';
 import { notifyError } from '../../../lib/notify';
-import { ReportButton } from '../../ui/ReportButton';
 import { ActionButton } from '../ActionButton';
 import { Card, Row } from '../primitives';
+
+const UPSTREAM_GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
 
 export function HelpCard() {
   const { t, i18n } = useTranslation();
@@ -33,9 +34,6 @@ export function HelpCard() {
           onClick={() => useNetCheckStore.getState().openCheck()}
         />
       </Row>
-      <Row title={t('diag.report')} desc={t('diag.reportDesc')}>
-        <ReportButton trigger="manual" className="set-btn" />
-      </Row>
       <Row title={t('settings.helpLog')} desc={t('settings.helpLogDesc')}>
         <ActionButton
           icon={<FolderOpen size={13} />}
@@ -43,18 +41,11 @@ export function HelpCard() {
           onClick={revealLog}
         />
       </Row>
-      <Row title={t('settings.helpDiscord')} desc={t('settings.helpDiscordDesc')}>
+      <Row title={t('settings.helpUpstream')} desc={t('settings.helpUpstreamDesc')}>
         <ActionButton
-          icon={<MessageCircle size={13} />}
-          label={t('settings.helpDiscordOpen')}
-          onClick={() => openUrl(DISCORD_URL)}
-        />
-      </Row>
-      <Row title={t('settings.helpTelegram')} desc={t('settings.helpTelegramDesc')}>
-        <ActionButton
-          icon={<Send size={13} />}
-          label={t('settings.helpTelegramOpen')}
-          onClick={() => openUrl(TELEGRAM_URL)}
+          icon={<ExternalLink size={13} />}
+          label={t('settings.helpUpstreamOpen')}
+          onClick={() => openUrl(UPSTREAM_GITHUB_URL)}
         />
       </Row>
     </Card>

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { art } from '../../lib/formatters';
@@ -132,7 +132,7 @@ export const RoomHero = React.memo(function RoomHero({
                       confidence: (ad.confidence ?? 0).toFixed(2),
                     })}
                   >
-                    ✓
+                    вњ“
                   </span>
                 )}
                 {ad.isEnriched && !ad.verified && (
@@ -166,17 +166,17 @@ export const RoomHero = React.memo(function RoomHero({
                   )}
                   {participants?.remixers && participants.remixers.length > 0 && (
                     <span>
-                      {featLinks.length > 0 && '· '}
+                      {featLinks.length > 0 && 'В· '}
                       <ArtistLinks artists={participants.remixers} /> {t('track.remix')}
                     </span>
                   )}
                   {participants?.producers && participants.producers.length > 0 && (
                     <span>
-                      {(featLinks.length > 0 || participants.remixers.length > 0) && '· '}
+                      {(featLinks.length > 0 || participants.remixers.length > 0) && 'В· '}
                       {t('track.prod')} <ArtistLinks artists={participants.producers} />
                     </span>
                   )}
-                  {(featLinks.length > 0 || participants) && ad.uploader && <span>·</span>}
+                  {(featLinks.length > 0 || participants) && ad.uploader && <span>В·</span>}
                   {ad.uploader && (
                     <Trans
                       i18nKey="track.uploadedBy"
@@ -198,7 +198,6 @@ export const RoomHero = React.memo(function RoomHero({
               <TrackActionRail
                 track={track}
                 isPlaying={isThisPlaying}
-                isCurrent={isThis}
                 isOwner={isOwner}
                 onPlay={onPlay}
               />

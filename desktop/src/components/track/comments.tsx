@@ -32,6 +32,7 @@ export const VoiceCard = React.memo(function VoiceCard({
   return (
     <div
       inert={removed}
+      style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 96px' }}
       className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-apple)] ${
         removed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
       }`}
@@ -47,6 +48,7 @@ export const VoiceCard = React.memo(function VoiceCard({
                 <img
                   src={avatar ?? ''}
                   alt=""
+                  decoding="async"
                   loading="lazy"
                   className="w-9 h-9 rounded-full object-cover ring-1 ring-ink/[0.08] hover:ring-ink/[0.22] transition-all duration-200"
                 />

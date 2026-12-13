@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { Track } from '../../stores/player';
 import { InfiniteSentinel } from '../discover/InfiniteSentinel';
 import { LibraryTrackRow } from '../library/LibraryTrackRow';
+import { LIBRARY_GRIP_SHAPE, TrackColumns } from '../music/columns/TrackColumns';
 import { VirtualList } from '../ui/VirtualList';
 
 interface TrackListProps {
@@ -28,16 +29,18 @@ export const TrackList = memo(function TrackList({
   const skeleton = isLoading && tracks.length === 0;
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 pb-8">
+      {/* Колонки прослушиваний/лайков в результатах поиска */}
+      <TrackColumns shape={LIBRARY_GRIP_SHAPE} header={false}>
       {skeleton ? (
         <div className="space-y-1.5">
           {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-            <div key={`row-${i}`} className="skeleton-shimmer h-[68px] rounded-2xl bg-ink/[0.05]" />
+            <div key={`row-${i}`} className="skeleton-shimmer h-12 rounded-lg bg-ink/[0.05]" />
           ))}
         </div>
       ) : (
         <VirtualList
           items={tracks}
-          rowHeight={76}
+          rowHeight={54}
           overscan={8}
           getItemKey={(track) => track.urn}
           renderItem={(track, index) => (
@@ -57,6 +60,7 @@ export const TrackList = memo(function TrackList({
       {!skeleton && hasMore && onLoadMore && (
         <InfiniteSentinel hasMore={hasMore} isFetching={!!isFetchingMore} onLoadMore={onLoadMore} />
       )}
+      </TrackColumns>
     </div>
   );
 });

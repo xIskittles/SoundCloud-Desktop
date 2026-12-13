@@ -7,16 +7,9 @@ import { SettingsNav } from '../components/settings/SettingsNav';
 import { SearchField } from '../components/settings/search/SearchField';
 import { RESULTS_ID, SearchResults } from '../components/settings/search/SearchResults';
 import { useSettingsSearchView } from '../components/settings/search/useSettingsSearchView';
-import { chatSettingsShown } from '../lib/chat/gate';
-import { selectChatEnabled, useChatStore } from '../stores/chat';
 
 export function Settings() {
-  const chatShown = useChatStore((state) =>
-    chatSettingsShown(selectChatEnabled(state), state.status?.phase ?? null),
-  );
-  const categories = chatShown
-    ? SETTINGS_CATEGORIES
-    : SETTINGS_CATEGORIES.filter((c) => c.id !== 'chats');
+  const categories = SETTINGS_CATEGORIES;
   const asked = (useLocation().state as { category?: string } | null)?.category;
   const [target, setTarget] = useState(() => asked ?? 'general');
   const lastPage = useRef(new Map<string, string>());

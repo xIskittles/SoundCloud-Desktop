@@ -1,13 +1,11 @@
-import React, { useCallback, useRef } from 'react';
+﻿import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { dateFormatted, durLong } from '../../lib/formatters';
 import type { Playlist } from '../../lib/hooks';
-import { Calendar, Clock, Library, Loader2, RefreshCw } from '../../lib/icons';
+import { Calendar, Clock, Loader2, RefreshCw } from '../../lib/icons';
 import type { PlaylistDelivery } from '../../lib/playlist-delivery';
-import { releaseKindOf } from '../../lib/playlist-kind';
 import type { ArrangeMode } from '../../lib/track-order';
 import type { Track } from '../../stores/player';
-import type { GenreShare } from '../search/utils';
 import { GlassHeroPanel } from '../ui/GlassHeroPanel';
 import { CuratorCard } from './CuratorCard';
 import { PlaylistCover } from './cover/PlaylistCover';
@@ -25,23 +23,10 @@ function Meta({ icon, children }: { icon?: React.ReactNode; children: React.Reac
   );
 }
 
-function kindLabelKey(kind: string | undefined): { ns: string; defaultValue: string } {
-  switch (kind) {
-    case 'compilation':
-      return { ns: 'playlist.kind.collection', defaultValue: 'Collection' };
-    case 'album':
-    case 'ep':
-    case 'single':
-      return { ns: `artist.kind.${kind}`, defaultValue: kind };
-    default:
-      return { ns: 'playlist.kind.set', defaultValue: 'Set' };
-  }
-}
 
 export const PlaylistHero = React.memo(function PlaylistHero({
   playlist,
   tracks,
-  genres,
   glow,
   isOwner,
   isPlaying,
@@ -59,7 +44,6 @@ export const PlaylistHero = React.memo(function PlaylistHero({
 }: {
   playlist: Playlist;
   tracks: Track[];
-  genres: GenreShare[];
   glow: readonly string[];
   isOwner: boolean;
   isPlaying: boolean;
@@ -78,7 +62,6 @@ export const PlaylistHero = React.memo(function PlaylistHero({
   const { t } = useTranslation();
   const coverInput = useRef<HTMLInputElement>(null);
   const changeCover = useCallback(() => coverInput.current?.click(), []);
-  const kl = kindLabelKey(releaseKindOf(playlist) ?? playlist.kind);
   return (
     <GlassHeroPanel className="@container" glow={glow}>
       <div
@@ -96,32 +79,10 @@ export const PlaylistHero = React.memo(function PlaylistHero({
         />
 
         <div className="flex-1 min-w-0 w-full flex flex-col gap-5 text-center @min-[740px]:text-left">
-          <div className="flex flex-wrap items-center gap-2 justify-center @min-[740px]:justify-start">
-            <span className={`${CHIP} text-ink-70`}>
-              <Library size={11} /> {t(kl.ns, { defaultValue: kl.defaultValue })}
-            </span>
-            {genres.length > 1 && (
-              <span className={CHIP}>{t('playlist.spansGenres', { count: genres.length })}</span>
-            )}
-          </div>
-
           <h1 className="text-4xl @min-[512px]:text-6xl @min-[960px]:text-7xl font-black leading-[0.9] tracking-tighter break-words text-ink">
             {playlist.title}
           </h1>
 
-          {genres.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 justify-center @min-[740px]:justify-start">
-              {genres.map((g) => (
-                <span
-                  key={g.genre}
-                  className="inline-flex items-center gap-1.5 text-[11px] text-ink-45"
-                >
-                  <span className="w-2 h-2 rounded-full" style={{ background: g.color }} />
-                  {g.genre}
-                </span>
-              ))}
-            </div>
-          )}
 
           <div className="flex flex-wrap items-center gap-2 justify-center @min-[740px]:justify-start">
             {playlist.duration > 0 && (

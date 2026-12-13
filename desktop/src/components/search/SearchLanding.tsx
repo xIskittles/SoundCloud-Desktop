@@ -1,10 +1,8 @@
-import { Clock, Sparkles, X } from 'lucide-react';
+﻿import { Clock, Sparkles, X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchHistoryStore } from '../../stores/searchHistory';
-import { useSearchPrefsStore } from '../../stores/searchPrefs';
 import { useSearchQueryStore } from '../../stores/searchQuery';
-import { GenreTicker } from './GenreTicker';
 import { SearchState } from './SearchState';
 
 const HISTORY_SHOWN = 12;
@@ -12,20 +10,14 @@ const HISTORY_SHOWN = 12;
 export const SearchLanding = memo(function SearchLanding() {
   const { t } = useTranslation();
   const setQ = useSearchQueryStore((s) => s.setQ);
-  const setMode = useSearchPrefsStore((s) => s.setMode);
   const history = useSearchHistoryStore((s) => s.queries);
   const removeQuery = useSearchHistoryStore((s) => s.removeQuery);
   const clearHistory = useSearchHistoryStore((s) => s.clearHistory);
 
-  const pickGenre = (genre: string) => {
-    setMode('vibe');
-    setQ(genre);
-  };
 
   return (
     <>
       <div className="mb-4">
-        <GenreTicker onSelect={pickGenre} />
       </div>
       {history.length > 0 ? (
         <section className="max-w-[760px] mx-auto px-4">

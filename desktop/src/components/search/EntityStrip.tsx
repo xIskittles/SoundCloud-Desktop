@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 export interface EntityItem {
   key: string;
@@ -18,6 +18,25 @@ const FADE =
   'linear-gradient(90deg, transparent 0, rgb(var(--ink)) 2%, rgb(var(--ink)) 96%, transparent 100%)';
 
 export const EntityStrip = memo(function EntityStrip({ items, label }: EntityStripProps) {
+  // t43: лента авторов/сущностей листается обычным колесом (ось Y → scrollLeft),
+  // как в ui/HorizontalScroll: пока лента реально скроллится, событие гасим,
+  // чтобы страница под курсором не уезжала. Ctrl+wheel (zoom) не трогаем.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.deltaY === 0 || Math.abs(event.deltaY) < Math.abs(event.deltaX)) {
+        return;
+      }
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 1) return;
+      event.preventDefault();
+      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + event.deltaY));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
   if (items.length === 0) return null;
   return (
     <section className="py-2">
@@ -27,6 +46,7 @@ export const EntityStrip = memo(function EntityStrip({ items, label }: EntityStr
         </h2>
       )}
       <div
+        ref={scrollRef}
         className="flex items-center gap-3 overflow-x-auto px-4"
         style={{ scrollbarWidth: 'none', maskImage: FADE, WebkitMaskImage: FADE }}
       >

@@ -1,4 +1,3 @@
-import { selectChatInNav, useChatStore } from '../stores/chat';
 import { restLast } from './layout-rest';
 import {
   isDefaultPlacement,
@@ -23,7 +22,7 @@ export interface LayoutEntry {
 export type LayoutState = Record<LayoutScope, LayoutEntry[]>;
 
 export const LAYOUT_IDS = {
-  sidebar: ['home', 'moments', 'search', 'discover', 'library', 'chats', 'offline'],
+  sidebar: ['home', 'moments', 'search', 'discover', 'library', 'offline'],
   quick: ['history', 'likes', 'superlikes', 'playlists', 'following', 'stats', 'dislikes', 'rest'],
   library: [
     'fresh',
@@ -64,6 +63,20 @@ export function isLocked(scope: LayoutScope, id: string) {
 
 const NO_IDS: ReadonlySet<string> = new Set();
 
+/**
+ * Пункты, снятые в форке: их секции не рендерятся, а в настройках расположения
+ * нет переключателей. Сохранённая раскладка от старых версий просто игнорирует их.
+ */
+const RETIRED_BY_SCOPE: Partial<Record<LayoutScope, ReadonlySet<string>>> = {
+  sidebar: new Set(['search']),
+  quick: new Set(['superlikes', 'stats']),
+  stations: new Set(['deep_cuts', 'adjacent']),
+};
+
+export function retiredIds(scope: LayoutScope): ReadonlySet<string> {
+  return RETIRED_BY_SCOPE[scope] ?? NO_IDS;
+}
+
 export const DEFAULT_HIDDEN: Record<LayoutScope, ReadonlySet<string>> = {
   sidebar: new Set(['search', 'discover', 'offline']),
   quick: new Set(['playlists', 'following', 'stats', 'dislikes']),
@@ -91,14 +104,13 @@ export function deckFromPlayer(layouts: Partial<LayoutState> | undefined): Layou
 }
 
 const NONE_GATED: ReadonlySet<string> = new Set();
-const CHATS_GATED: ReadonlySet<string> = new Set(['chats']);
 
-export function gatedIds(chatEnabled: boolean): ReadonlySet<string> {
-  return chatEnabled ? NONE_GATED : CHATS_GATED;
+export function gatedIds(_chatEnabled = false): ReadonlySet<string> {
+  return NONE_GATED;
 }
 
 function currentGated(): ReadonlySet<string> {
-  return gatedIds(selectChatInNav(useChatStore.getState()));
+  return NONE_GATED;
 }
 
 export interface ResolvedEntry<T extends string> {
@@ -155,13 +167,28 @@ export function resolvePlacement(
   saved: readonly LayoutEntry[] | undefined,
   surface: Surface,
 ): Placed<PlayerButtonId>[] {
-  return placeZones(surface, resolveLayout(saved, PLAYER_IDS, NONE_GATED, PLAYER_HIDDEN));
+  const entries = resolveLayout(saved, PLAYER_IDS, NONE_GATED, PLAYER_HIDDEN);
+  if (surface !== 'player') return placeZones(surface, entries);
+  // Форк: эквалайзер в доке всегда виден и стоит сразу перед кнопкой очереди.
+  // t195: эквалайзер (sound) должен стоять СТРОГО перед очередью.
+  // moveEntry вставлял по индексу queue, посчитанному до удаления sound,
+  // поэтому sound попадал ПОСЛЕ queue. Собираем список вручную.
+  const visible = entries.map((entry) => (entry.id === 'sound' ? { ...entry, hidden: false } : entry));
+  const soundEntry = visible.find((entry) => entry.id === 'sound');
+  const withoutSound = visible.filter((entry) => entry.id !== 'sound');
+  const queueIndex = withoutSound.findIndex((entry) => entry.id === 'queue');
+  const ordered =
+    soundEntry && queueIndex >= 0
+      ? [...withoutSound.slice(0, queueIndex), soundEntry, ...withoutSound.slice(queueIndex)]
+      : withoutSound;
+  return placeZones(surface, ordered);
 }
 
 export function isDefaultLayout(entries: readonly LayoutEntry[], scope: LayoutScope) {
   if (isSurface(scope)) return isDefaultPlacement(placeZones(scope, entries), scope);
   const gated = currentGated();
-  const visible = LAYOUT_IDS[scope].filter((id) => !gated.has(id));
+  const retired = retiredIds(scope);
+  const visible = LAYOUT_IDS[scope].filter((id) => !gated.has(id) && !retired.has(id));
   return entries.every(
     (e, i) => e.id === visible[i] && e.hidden === DEFAULT_HIDDEN[scope].has(e.id),
   );
