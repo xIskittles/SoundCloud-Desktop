@@ -39,11 +39,12 @@ export const ProgressSlider = React.memo(() => {
   });
 
   useEffect(() => {
+    paintProgress(rangeRef.current, thumbRef.current, getCurrentTime());
     return subscribe(() => {
       if (draggingRef.current || wheelTargetRef.current !== null) return;
       paintProgress(rangeRef.current, thumbRef.current, getCurrentTime());
     });
-  }, [wheelTargetRef]);
+  }, [wheelTargetRef, duration]);
 
   const displayValue = dragging ? dragValue : syncedValue;
 
@@ -93,19 +94,37 @@ export const ProgressSlider = React.memo(() => {
       onValueChange={onValueChange}
       onValueCommit={onValueCommit}
     >
-      <Slider.Track className="relative h-[3px] grow rounded-full bg-ink/[0.08] group-hover:h-[5px] transition-all duration-150">
+      <Slider.Track className="relative h-[4px] grow rounded-full bg-white/[0.15]">
         <Slider.Range
           ref={rangeRef}
-          className="absolute h-full rounded-full bg-accent will-change-transform"
+          className="absolute h-full rounded-full bg-[#f5f5f7] will-change-transform"
         />
       </Slider.Track>
       <Slider.Thumb
         ref={thumbRef}
-        className="block w-3 h-3 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent-glow)] scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-150 outline-none will-change-transform"
+        className="block w-2.5 h-2.5 rounded-full bg-[#f5f5f7] scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 focus-visible:scale-100 focus-visible:opacity-100 transition-[transform,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 will-change-transform"
       />
       <AbLoopOverlay duration={duration} />
       <span ref={tipRef} className={tipClass} />
     </Slider.Root>
+  );
+});
+
+export const ProgressElapsed = React.memo(() => {
+  const currentSecond = useSyncExternalStore(subscribe, () => Math.floor(getCurrentTime()));
+  return (
+    <span className="min-w-[34px] text-left text-[11px] font-medium tabular-nums text-white/55">
+      {formatTime(currentSecond)}
+    </span>
+  );
+});
+
+export const ProgressDuration = React.memo(() => {
+  const duration = useSyncExternalStore(subscribe, getDuration);
+  return (
+    <span className="min-w-[34px] text-right text-[11px] font-medium tabular-nums text-white/40">
+      {formatTime(duration)}
+    </span>
   );
 });
 

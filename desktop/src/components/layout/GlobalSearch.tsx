@@ -2,7 +2,6 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Clock, Search as SearchIcon, X } from '../../lib/icons';
-import { isMac } from '../../lib/platform';
 import { findSoundCloudLink } from '../../lib/soundcloudLink';
 import { useSearchHistoryStore } from '../../stores/searchHistory';
 import { useSearchQueryStore } from '../../stores/searchQuery';
@@ -95,13 +94,7 @@ export const GlobalSearch = memo(function GlobalSearch() {
           >
             <X size={15} />
           </button>
-        ) : (
-          !focused && (
-            <kbd className="shrink-0 hidden sm:flex items-center gap-0.5 h-6 px-2 mr-1 rounded-md text-[10px] font-semibold tracking-wide text-ink-30 bg-ink/[0.05] border border-ink/10">
-              {isMac() ? '⌘' : 'Ctrl'} K
-            </kbd>
-          )
-        )}
+        ) : null}
       </div>
 
       {showHistory && (

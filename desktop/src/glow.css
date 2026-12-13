@@ -21,8 +21,11 @@
   --orb-a: 0.12;
   --orb-b: 0.07;
   --orb-c: 0.09;
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   contain: strict;

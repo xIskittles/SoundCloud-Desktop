@@ -140,6 +140,98 @@
   }
 }
 
+/* ── Общие токены (DESIGN.md §9.3, §9.5–9.8) ────────────────────────────────
+   Это слой токенов без смены палитры: цвета-плоскости (§9.1) остаются
+   прежними до отдельной фазы, а здесь живут пространство, типографика,
+   состояния, тени и слои. Имена радиусов из §9.6 намеренно не заводим
+   глобально: в Tailwind 4 `--radius-sm/md/lg/xl/2xl` — служебные переменные
+   утилит `rounded-*`, и переопределение на :root сместило бы радиусы всего
+   приложения на шаг. Поэтому радиусы в правилах — значения из шкалы §9.6
+   (6/8/12/16/20/24) с пометкой токена, плюс безопасный `--radius-full`. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-full: 9999px;
+
+  --text-micro: 10px;
+  --text-caption: 11px;
+  --text-label: 12px;
+  --text-body-s: 13px;
+  --text-body: 14px;
+  --text-body-l: 16px;
+  --text-title-s: 18px;
+  --text-title: 22px;
+  --text-headline: 28px;
+  --text-display: 36px;
+  --text-display-l: 48px;
+  --text-hero: 64px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-title: -0.02em;
+  --tracking-body: -0.01em;
+  --tracking-caps: 0.12em;
+
+  --duration-press: 90ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-enter: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --shadow-1: 0 1px 2px rgb(var(--shade) / calc(0.25 * var(--shade-alpha)));
+  --shadow-2: 0 8px 24px -8px rgb(var(--shade) / calc(0.45 * var(--shade-alpha)));
+  --shadow-3: 0 24px 64px -24px rgb(var(--shade) / calc(0.6 * var(--shade-alpha)));
+  --shadow-4: 0 40px 120px -40px rgb(var(--shade) / calc(0.7 * var(--shade-alpha)));
+
+  --z-base: 0;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-scrim: 40;
+  --z-chrome: 50;
+  --z-player: 60;
+  --z-popover: 70;
+  --z-toast: 80;
+  --z-modal: 90;
+  --z-alert: 100;
+  --z-tooltip: 200;
+  --z-critical: 300;
+
+  --border-subtle: rgb(var(--ink) / 0.1);
+  --border-strong: rgb(var(--ink) / 0.18);
+  --border-focus: var(--color-accent);
+  --state-hover: rgb(var(--ink) / 0.05);
+  --state-active: rgb(var(--ink) / 0.09);
+  --state-selected: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --surface-tint: rgb(var(--ink) / 0.04);
+  --surface-tint-hi: rgb(var(--ink) / 0.08);
+  --accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+
+  --on-media: #ffffff;
+  --on-danger: #ffffff;
+  --media-fill: #ffffff;
+}
+
+[data-scheme="white"] {
+  --state-selected: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --accent-soft: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
 @theme inline {
   --color-ink: rgb(var(--ink));
   --color-paper: rgb(var(--paper));

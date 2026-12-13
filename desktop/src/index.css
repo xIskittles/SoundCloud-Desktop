@@ -35,14 +35,14 @@
   --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Geometric techno-display for hero numerals (STAR price) — bold, energy-core vibe. */
+  /* Geometric techno-display for hero numerals (STAR price) РІР‚вЂќ bold, energy-core vibe. */
   --font-display: "Unbounded", "Inter", system-ui, sans-serif;
-  /* Console mono with cyrillic + ₽ coverage (STAR labels/serials/tags). */
+  /* Console mono with cyrillic + РІвЂљР… coverage (STAR labels/serials/tags). */
   --font-mono-console: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── Performance modes ──────────────────────────────────────────
+/* РІвЂќР‚РІвЂќР‚ Performance modes РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
    One central gate for the liquid-glass cost. `:root` carries the full "beauty"
    values, so the absence of the attribute === beauty and the rich design is the
    default. ThemeProvider writes html[data-perf]; components read usePerfMode()
@@ -53,7 +53,9 @@
     --glass-blur: 40px; /* .glass and frosted panels */
     --glass-blur-strong: 60px; /* .glass-featured (SoundWave blocks) */
     --glass-blur-soft: 28px; /* .npb-glass (now-playing pill) */
-    --dock-height: 131px;
+    /* fallback 96px: С„Р°РєС‚РёС‡РµСЃРєСѓСЋ РІС‹СЃРѕС‚Сѓ РёР·РјРµСЂСЏРµС‚ useDockHeight() РёР· .npb
+       (РєРѕРјРїР°РєС‚РЅС‹Р№ РґРѕРє С„Р°Р·С‹ 1 вЂ” 98px = 8 + 82 + 8), СЃРј. .npb/.npb-dock РЅРёР¶Рµ. */
+    --dock-height: 96px;
     --right-dock: 0px;
 }
 
@@ -96,7 +98,7 @@
     -webkit-backdrop-filter: none !important;
 }
 
-/* Global idle-animation gate — the WebView never throttles a hidden window, so
+/* Global idle-animation gate РІР‚вЂќ the WebView never throttles a hidden window, so
    pause every animation while minimized (all modes, zero visual change while shown). */
 [data-app-hidden="1"] *,
 [data-app-hidden="1"] *::before,
@@ -162,19 +164,37 @@
   box-sizing: border-box;
 }
 
-/* Drop sticky :hover while content scrolls under a stationary cursor — WebKitGTK
+/* Drop sticky :hover while content scrolls under a stationary cursor РІР‚вЂќ WebKitGTK
    doesn't re-hit-test on wheel scroll, so cards otherwise "stick" or light up the
    wrong tile. The guard is set on scroll and cleared on pointer move/down (see
-   AppShell), so real hover/click intent re-enables instantly. */
-main[data-scrolling] *,
-main[data-scrolling] *::before,
-main[data-scrolling] *::after {
+   AppShell), so real hover/click intent re-enables instantly.
+
+   Scoped to interactive surfaces on purpose: `main[data-scrolling] *` invalidates
+   every node in the page on each scroll start/stop, which is a measurable restyle
+   spike on big lists (queue/library). Only elements with hover styling need it. */
+main[data-scrolling] :is(
+    a,
+    button,
+    [role="button"],
+    [data-ui="track-card"],
+    [data-ui="playlist-card"],
+    [data-ui="track-row"],
+    [data-ui="wave-row"],
+    [data-ui="shelf-card"],
+    [data-ui="shelf-tab"],
+    [data-ui="nav-item"],
+    [data-ui="queue-row"]
+) {
     pointer-events: none !important;
 }
 
-:is([data-perf="light"], [data-perf="medium"]) main[data-scrolling] * {
+:is([data-perf="light"], [data-perf="medium"]) main[data-scrolling] :is(
+    .marquee-track,
+    .skeleton-shimmer,
+    .soundwave-bar,
+    [class*="animate-"]
+) {
     animation-play-state: paused !important;
-    transition-duration: 0ms !important;
 }
 
 :is([data-perf="light"], [data-perf="medium"]) main[data-scrolling] :is([class*="blur"], [style*="blur("], [style*="backdrop-filter"]) {
@@ -211,7 +231,7 @@ body,
   overflow: hidden;
 }
 
-/* ── Text selection ─────────────────────────────────────────────
+/* РІвЂќР‚РІвЂќР‚ Text selection РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
    Desktop chrome should feel native: nothing is selectable by default (no more
    highlighting a random div). `body` covers Radix/sonner portals too. Real text
    content opts back in with `.selectable`; inputs/editables are always selectable. */
@@ -229,7 +249,7 @@ select,
     -webkit-user-select: text;
 }
 
-/* ── Scrollbar ─────────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Scrollbar РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -247,7 +267,7 @@ select,
   background: rgb(var(--ink) / 0.15);
 }
 
-/* ── Glass ──────────────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Glass РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .glass {
   background: var(--shell-fill);
   border: 1px solid var(--shell-line);
@@ -267,7 +287,7 @@ select,
   border: 1px solid var(--shell-line);
 }
 
-/* ── Shimmer ───────────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Shimmer РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes skeleton-pulse {
     0%,
     100% {
@@ -289,23 +309,25 @@ select,
     }
 }
 
-/* ── Scrollbar hide ────────────────────────────────────────── */
-.scrollbar-hide::-webkit-scrollbar {
+/* РІвЂќР‚РІвЂќР‚ Scrollbar hide РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
+.scrollbar-hide::-webkit-scrollbar,
+[data-ui="main"][data-queue-under="1"]::-webkit-scrollbar {
   display: none;
 }
 
-.scrollbar-hide {
+.scrollbar-hide,
+[data-ui="main"][data-queue-under="1"] {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* ── Selection ─────────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Selection РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 ::selection {
   background: var(--color-accent-selection);
   color: white;
 }
 
-/* ── Focus reset ───────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Focus reset РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @layer base {
   :focus {
     outline: none;
@@ -318,7 +340,7 @@ select,
   }
 }
 
-/* ── Feed animations ──────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Feed animations РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -369,7 +391,7 @@ select,
   }
 }
 
-/* ── Dialog animations (Radix data-state) ────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Dialog animations (Radix data-state) РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes dialogOverlayIn {
   from {
     opacity: 0;
@@ -420,9 +442,9 @@ select,
   animation: dialogContentOut 0.15s var(--ease-apple) forwards;
 }
 
-/* ── Custom modal shell (components/ui/Modal.tsx) — JS-toggled transitions ──
- * data-state is flipped in JS (open ⇄ closed); plain CSS transitions do the
- * animation. No Radix, no @keyframes — works reliably under WebKitGTK. */
+/* РІвЂќР‚РІвЂќР‚ Custom modal shell (components/ui/Modal.tsx) РІР‚вЂќ JS-toggled transitions РІвЂќР‚РІвЂќР‚
+ * data-state is flipped in JS (open РІвЂЎвЂћ closed); plain CSS transitions do the
+ * animation. No Radix, no @keyframes РІР‚вЂќ works reliably under WebKitGTK. */
 .modal-overlay {
   opacity: 0;
   transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -445,7 +467,7 @@ select,
   transform: translate(-50%, -50%) scale(1);
 }
 
-/* ── Featured card glass ──────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Featured card glass РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .glass-featured {
   background: rgb(var(--ink) / 0.02);
     backdrop-filter: blur(var(--glass-blur-strong)) saturate(2);
@@ -460,7 +482,7 @@ select,
   border-color: rgb(var(--ink) / 0.1);
 }
 
-/* ── Synced lyrics lines ─────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Synced lyrics lines РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .lyric-line {
   cursor: pointer;
   padding: 10px 0;
@@ -515,7 +537,7 @@ select,
   transform: scale(0.968) translate3d(12px, 0, 0);
 }
 
-/* ── Lyrics pause marker (♪♪♪) ─────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Lyrics pause marker (РІв„ўР„РІв„ўР„РІв„ўР„) РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .lyric-pause {
   cursor: default;
   display: flex;
@@ -601,7 +623,7 @@ select,
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.08));
 }
 
-/* ── Active-line karaoke fill — driven by --lyric-progress (rAF) ── */
+/* РІвЂќР‚РІвЂќР‚ Active-line karaoke fill РІР‚вЂќ driven by --lyric-progress (rAF) РІвЂќР‚РІвЂќР‚ */
 .lyric-fill {
   position: relative;
   display: inline-block;
@@ -642,7 +664,7 @@ select,
   will-change: color, text-shadow, transform;
 }
 
-/* Past line — all chars fully lit */
+/* Past line РІР‚вЂќ all chars fully lit */
 .lyric-line[data-state="past"] .lyric-char,
 .lyric-line[data-state="past-near"] .lyric-char {
   color: rgb(var(--ink) / 1);
@@ -650,7 +672,7 @@ select,
   transform: none;
 }
 
-/* Next line — fully dim */
+/* Next line РІР‚вЂќ fully dim */
 .lyric-line[data-state="next"] .lyric-char,
 .lyric-line[data-state="next-near"] .lyric-char {
   color: rgb(var(--ink) / 0.3);
@@ -663,7 +685,7 @@ select,
   transition-duration: 0ms;
 }
 
-/* ── Artwork zoom-in modal ─────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Artwork zoom-in modal РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes zoomIn {
   from {
     opacity: 0;
@@ -679,7 +701,7 @@ select,
   animation: zoomIn 0.4s var(--ease-apple) both;
 }
 
-/* ── Star modal scroll ──────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Star modal scroll РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .edge-fade,
 .star-scroll {
   mask-image: linear-gradient(
@@ -711,7 +733,7 @@ select,
   background: rgba(168, 85, 247, 0.4);
 }
 
-/* ── Star subscription particles ────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Star subscription particles РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes star-float {
   from {
     transform: translateY(0) scale(1);
@@ -723,7 +745,7 @@ select,
   }
 }
 
-/* ── SoundWave hero block ──────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ SoundWave hero block РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes sw-bar {
   0%,
   100% {
@@ -734,7 +756,7 @@ select,
   }
 }
 
-/* Particle drift — translate+opacity only (no scale). Scale on ~20 elements
+/* Particle drift РІР‚вЂќ translate+opacity only (no scale). Scale on ~20 elements
    forces relayout of their composite rect every frame; pure translate stays
    on the GPU compositor. */
 @keyframes sw-drift {
@@ -771,14 +793,14 @@ select,
   }
 }
 
-/* ── Liquid Glass Portal (vp-) — vibe-search CTA in the SoundWave hero ──
+/* РІвЂќР‚РІвЂќР‚ Liquid Glass Portal (vp-) РІР‚вЂќ vibe-search CTA in the SoundWave hero РІвЂќР‚РІвЂќР‚
    Composite-only motion: transform / opacity / box-shadow. Pointer lensing
    (--mx/--my/--px) is written from JS to CSS vars. Blur layers (vp-aurora,
    vp-lens) carry contain:strict + translateZ(0) to live on their own GPU
    layer; the content wrapper is isolation:isolate so its repaints never
    recompute those blurs. */
 
-/* Idle chevron breathing; accelerates on hover so the » "opens" toward search. */
+/* Idle chevron breathing; accelerates on hover so the Р’В» "opens" toward search. */
 @keyframes vp-chev {
     0%,
     100% {
@@ -809,7 +831,7 @@ select,
     opacity: 1;
 }
 
-/* Marching » chevrons. will-change is intent-scoped to :hover only. */
+/* Marching Р’В» chevrons. will-change is intent-scoped to :hover only. */
 .vp-chev {
     animation: vp-chev 1.9s ease-in-out infinite;
 }
@@ -845,9 +867,9 @@ select,
     transform: scale(1.22);
 }
 
-/* Motes drift at rest, then are drawn toward the » well on hover. The drift
+/* Motes drift at rest, then are drawn toward the Р’В» well on hover. The drift
    animation is dropped (not paused) on hover so the base value + pull
-   transition take over — a paused animation would keep overriding transform. */
+   transition take over РІР‚вЂќ a paused animation would keep overriding transform. */
 .vp-mote {
     animation-name: sw-drift;
     animation-timing-function: ease-in-out;
@@ -880,7 +902,7 @@ select,
 }
 
 /* Progress-based waveform: two stacked bar layers, the accent one clipped
-   by --sw-progress (0%–100%). Only the clip-path changes at runtime — GPU
+   by --sw-progress (0%РІР‚вЂњ100%). Only the clip-path changes at runtime РІР‚вЂќ GPU
    composite-only, zero layout, zero React re-renders during playback. */
 .sw-bars {
   --sw-progress: 0%;
@@ -904,12 +926,13 @@ select,
   will-change: clip-path;
 }
 
+/* РџСЂРѕРёРіСЂР°РЅРЅР°СЏ С‡Р°СЃС‚СЊ вЂ” Р°РєС†РµРЅС‚РѕРј, Р±РµР· glow/shadow (DESIGN.md В§9.4/В§9.7). */
 .sw-layer-accent .sw-bar {
   background: var(--color-accent);
-  box-shadow: 0 0 6px var(--color-accent-glow);
+  box-shadow: none;
 }
 
-/* ── Now Playing Bar — Liquid Pill Dock ──────────────────────────
+/* РІвЂќР‚РІвЂќР‚ Now Playing Bar РІР‚вЂќ Liquid Pill Dock РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
    A single floating frosted capsule. The glass (backdrop-filter) lives in
    its OWN isolated layer (.npb-glass); all live/interactive content sits in
    a sibling .npb-content layer ABOVE it, so 60fps progress repaints never
@@ -921,15 +944,19 @@ select,
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 50;
     display: flex;
     align-items: flex-end;
-    justify-content: center;
-    padding: 11px 16px 15px;
+    justify-content: flex-start;
+    /* 8 + 16: РґРѕРє 98px (DESIGN-С„Р°Р·Р° 1) в†’ РїРѕР»РѕСЃР° 98px РІРјРµСЃС‚Рѕ РїСЂРµР¶РЅРёС… 131px */
+    padding: var(--space-2) var(--space-4);
     /* overlay: empty areas around the pill let clicks fall through to the page */
     pointer-events: none;
-    transition: left 300ms var(--ease-apple), right 300ms var(--ease-apple);
-    animation: npb-rise 0.7s var(--ease-apple) both;
+    transition: left var(--duration-slow) var(--ease-apple),
+        right var(--duration-slow) var(--ease-apple);
+    /* backwards, РЅРµ both: Р·Р°РєРѕРЅС‡РёРІС€Р°СЏСЃСЏ Р°РЅРёРјР°С†РёСЏ РїСЂРѕР·СЂР°С‡РЅРѕСЃС‚Рё РґРµСЂР¶РёС‚ РґРµРєСѓ
+       В«backdrop rootВ»'РѕРј Рё РіР»СѓС€РёС‚ backdrop-filter СЃРѕСЃРµРґРЅРёС… СЃР»РѕС‘РІ. Р’РЅРµС€РЅРёР№ РІРёРґ
+       РІС…РѕРґР° РІ РєР°РґСЂ С‚РѕС‚ Р¶Рµ. */
+    animation: none;
 }
 
 @keyframes npb-rise {
@@ -945,15 +972,23 @@ select,
 
 .npb-dock {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-player);
     pointer-events: auto;
     width: 1128px;
-    max-width: calc(100% - 32px);
-    border-radius: 18px;
+    /* Р¤РѕСЂРє: С†РµРЅС‚СЂ РїРѕ РІСЃРµРјСѓ РѕРєРЅСѓ, РЅРѕ РЅРµ Р·Р°Р»РµР·Р°РµРј РЅР° Р±РѕРєРѕРІСѓСЋ РїР°РЅРµР»СЊ */
+    max-width: calc(100% - 2 * var(--npb-side, 0px) - 16px);
+    /* DESIGN В§9.6: --radius-xl = 20px. Р“Р»РѕР±Р°Р»СЊРЅРѕ РЅРµ Р·Р°РІРѕРґРёРј вЂ” РєРѕРЅС„Р»РёРєС‚ СЃ
+       Tailwind-РїРµСЂРµРјРµРЅРЅС‹РјРё `--radius-*` (СЃРј. scheme.css). */
+    border-radius: 20px;
     container: npb / inline-size;
-    box-shadow: 0 10px 30px -14px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)));
+    /* РµРґРёРЅСЃС‚РІРµРЅРЅР°СЏ С‚РµРЅСЊ РґРѕРєР° вЂ” С‚РµРЅСЊ РїР»Р°РІР°СЋС‰РµР№ РїР°РЅРµР»Рё (DESIGN В§9.7) */
+    box-shadow: var(--shadow-2);
+    animation: npb-rise var(--duration-enter) var(--ease-apple) backwards;
 }
 
+/* РћРґРёРЅ СЃС‚РµРєР»СЏРЅРЅС‹Р№ СЃР»РѕР№ РЅР° РґРѕРє: С„РѕРЅ, 1px-РіСЂР°РЅРёС†Р° Рё blur. РћС‚РґРµР»СЊРЅС‹Рµ blur-СЃР»РѕРё
+   РїРѕРґ РїРѕР»РѕСЃРѕР№ (.npb::before/::after) СѓР±СЂР°РЅС‹ вЂ” СЌС‚Рѕ Р±С‹Р» РІС‚РѕСЂРѕР№ Рё С‚СЂРµС‚РёР№ blur
+   РЅР° РІРµСЃСЊ СЌРєСЂР°РЅ. */
 .npb-glass {
     position: absolute;
     inset: 0;
@@ -962,29 +997,65 @@ select,
     pointer-events: none;
     z-index: 0;
     background: color-mix(in srgb, var(--shell-side-solid) 95%, transparent);
-    border: 1px solid var(--shell-line-hi);
+    border: 1px solid var(--border-subtle);
     backdrop-filter: blur(var(--glass-blur-soft));
     -webkit-backdrop-filter: blur(var(--glass-blur-soft));
     contain: strict;
     transform: translateZ(0);
 }
 
-/* content layer — repaints here never re-blur the glass below */
+/* t24: РћР”РРќ РјСЏРіРєРёР№ СЃР»РѕР№-РіР°Р»Рѕ РїРѕРґ РЅРёР¶РЅРµР№ РєР°РїСЃСѓР»РѕР№. РќРµ РІС‚РѕСЂРѕР№ ::after; РєСЂР°Р№ РЅРµ
+   Р·Р°С…РѕРґРёС‚ РЅР° СЃР°Р№РґР±Р°СЂ (left: var(--npb-side)) Рё РЅРµ РїРѕРґРЅРёРјР°РµС‚СЃСЏ РЅР° РґРµСЃСЏС‚РєРё
+   РїРёРєСЃРµР»РµР№ вЂ” 20px РЅР°Рґ РєР°РїСЃСѓР»РѕР№, РґР°Р»СЊС€Рµ РјР°СЃРєР° РіР°СЃРёС‚. */
+.npb::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: var(--queue-right, 0px);
+    bottom: 0;
+    top: calc(-1 * var(--space-8)); /* 32px РЅР°Рґ РєР°РїСЃСѓР»РѕР№: РґР»РёРЅРЅРµРµ Р·Р°С‚СѓС…Р°РЅРёРµ, РєСЂР°Р№ РЅРµ Р»РµР·РµС‚ Рє РєРѕРЅС‚РµРЅС‚Сѓ */
+    z-index: 47;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgb(var(--paper) / 0.94) 0%,
+        rgb(var(--paper) / 0.86) 55%,
+        rgb(var(--paper) / 0) 100%
+    );
+    backdrop-filter: blur(40px) saturate(1.15);
+    -webkit-backdrop-filter: blur(40px) saturate(1.15);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 45%, rgb(0 0 0 / 0.45) 72%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 45%, rgb(0 0 0 / 0.45) 72%, transparent 100%);
+    contain: strict;
+    transform: translateZ(0);
+}
+
+[data-perf="medium"] .npb::before {
+    backdrop-filter: blur(20px) saturate(1.15);
+    -webkit-backdrop-filter: blur(20px) saturate(1.15);
+}
+
+/* light: РіР»РѕР±Р°Р»СЊРЅС‹Р№ РіРµР№С‚ СѓР¶Рµ РіР°СЃРёС‚ backdrop-filter; РїРѕРґР»РѕР¶РєР° РѕСЃС‚Р°С‘С‚СЃСЏ РїР»РѕС‚РЅРѕР№. */
+[data-perf="light"] .npb::before {
+    background: rgb(var(--paper) / 0.96);
+}
+
+/* content layer РІР‚вЂќ repaints here never re-blur the glass below */
 .npb-content {
     position: relative;
     z-index: 1;
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    padding: 12px 18px 10px;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-4);
 }
 
 .npb-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: 12px;
+    gap: var(--space-3);
 }
 
 .npb-left,
@@ -992,7 +1063,7 @@ select,
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 10px;
+    gap: var(--space-1) var(--space-2);
     min-width: 0;
 }
 
@@ -1000,27 +1071,34 @@ select,
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 2px;
+    gap: var(--space-2);
+}
+
+/* Skip-РёРєРѕРЅРєРё СЌРєСЃРїРѕСЂС‚РёСЂСѓСЋС‚СЃСЏ 20px; РІ РєРѕРјРїР°РєС‚РЅРѕРј 28px-С‚СЂР°РЅСЃРїРѕСЂС‚Рµ РїСЂРёРІРѕРґРёРј РёС…
+   Рє РѕР±С‰РµРјСѓ РєРµРіР»СЋ 16px, РєР°Рє play/shuffle/repeat. */
+.npb-transport .pbtn svg {
+    width: 16px;
+    height: 16px;
 }
 
 .npb-near {
     flex: 0 0 auto;
     max-width: 100%;
-    gap: 2px;
+    gap: var(--space-1);
 }
 
 .npb-left .npb-near {
-    margin-right: -10px;
+    margin-right: calc(-1 * var(--space-1));
 }
 
 .npb-right .npb-near {
-    margin-left: -10px;
+    margin-left: calc(-1 * var(--space-1));
 }
 
 .npb-row[data-stacked="true"] {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px 12px;
+    gap: var(--space-1) var(--space-3);
 }
 
 .npb-row[data-stacked="true"] :is(.npb-left, .npb-right) {
@@ -1046,7 +1124,7 @@ select,
     flex: 0 0 auto;
     max-width: 100%;
     min-width: 0;
-    gap: 2px;
+    gap: var(--space-1);
 }
 
 .npb-tool-btns {
@@ -1098,25 +1176,25 @@ select,
 }
 
 .zone-slot {
-    width: var(--zone-slot, 34px);
-    height: var(--zone-slot, 34px);
+    width: var(--zone-slot, 28px);
+    height: var(--zone-slot, 28px);
     flex: 0 0 auto;
-    border: 1px dashed rgb(var(--ink) / 0.28);
-    border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-full);
 }
 
 .zone-chip {
     display: grid;
     width: 100%;
-    min-width: 34px;
+    min-width: 28px;
     height: 100%;
-    min-height: 34px;
+    min-height: 28px;
     place-items: center;
     border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: rgb(var(--surface));
     color: var(--color-accent);
-    box-shadow: 0 12px 28px rgb(var(--shade) / calc(0.45 * var(--shade-alpha)));
+    box-shadow: var(--shadow-2);
     cursor: grabbing;
 }
 
@@ -1138,9 +1216,9 @@ html[data-zone-drag] * {
 .npb-ghosts {
     position: absolute;
     top: 0;
-    right: 18px;
-    width: 34px;
-    height: 34px;
+    right: var(--space-4);
+    width: 28px;
+    height: 28px;
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
@@ -1151,29 +1229,21 @@ html[data-zone-drag] * {
     display: flex;
     flex: 1 1 110px;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-3);
     min-width: 0;
 }
 
 .npb-art {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     flex: 0 0 auto;
-    border-radius: 13px;
+    /* DESIGN В§9.6: --radius-md = 12px (РіР»РѕР±Р°Р»СЊРЅРѕ РЅРµ Р·Р°РІРѕРґРёРј, СЃРј. scheme.css) */
+    border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
-    box-shadow: 0 8px 20px -8px rgb(var(--shade) / calc(0.75 * var(--shade-alpha))),
-    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-    transition: transform 0.3s var(--ease-apple),
-    box-shadow 0.3s var(--ease-apple);
-}
-
-.npb-art:hover {
-    transform: scale(1.05) rotate(-1.5deg);
-    box-shadow: 0 10px 26px -8px rgb(var(--shade) / calc(0.8 * var(--shade-alpha))),
-    0 0 0 1px rgba(255, 255, 255, 0.2) inset,
-    0 0 30px -8px var(--color-accent-glow);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
+    transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .npb-art img {
@@ -1183,10 +1253,20 @@ html[data-zone-drag] * {
     display: block;
 }
 
+@media (hover: hover) {
+    .npb-art:hover {
+        transform: scale(1.03);
+    }
+}
+
 .npb-artfb {
     width: 100%;
     height: 100%;
-    background: linear-gradient(140deg, var(--color-accent), #3a2bd0);
+    background: linear-gradient(
+        140deg,
+        var(--color-accent),
+        color-mix(in srgb, var(--color-accent) 55%, rgb(var(--paper)))
+    );
 }
 
 .npb-ring {
@@ -1223,8 +1303,7 @@ html[data-zone-drag] * {
     width: 2px;
     height: 11px;
     border-radius: 1px;
-    background: #fff;
-    box-shadow: 0 0 6px var(--color-accent-glow);
+    background: var(--on-media);
     transform-origin: bottom;
     transform: scaleY(0.32);
 }
@@ -1296,38 +1375,42 @@ html[data-zone-drag] * {
 }
 
 .npb-ttl {
-    font-size: 13px;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-size: var(--text-body-s);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-body);
     color: rgb(var(--ink) / 0.95);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     cursor: pointer;
-    transition: color 0.2s var(--ease-apple);
+    transition: color var(--duration-fast) var(--ease-apple);
 }
 
-.npb-ttl:hover {
-    color: rgb(var(--ink));
+@media (hover: hover) {
+    .npb-ttl:hover {
+        color: rgb(var(--ink));
+    }
 }
 
 .npb-sub {
     display: flex;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    color: rgb(var(--ink) / 0.5);
+    gap: var(--space-1);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
     min-width: 0;
-    transition: color 0.2s var(--ease-apple);
+    transition: color var(--duration-fast) var(--ease-apple);
 }
 
 .npb-sub.is-link {
     cursor: pointer;
 }
 
-.npb-sub.is-link:hover {
-    color: rgb(var(--ink) / 0.72);
+@media (hover: hover) {
+    .npb-sub.is-link:hover {
+        color: rgb(var(--ink) / 0.72);
+    }
 }
 
 .npb-sub span {
@@ -1435,7 +1518,8 @@ html[data-zone-drag] * {
     gap: 6px;
     height: 28px;
     padding: 0 10px;
-    border-radius: 9px;
+    /* DESIGN В§9.6: --radius-sm = 8px; 9px Р±С‹Р»Рѕ РІРЅРµ С€РєР°Р»С‹ */
+    border-radius: 8px;
     border: 1px solid rgb(var(--ink) / 0.07);
     background: rgb(var(--ink) / 0.06);
     font-size: 11.5px;
@@ -1477,52 +1561,136 @@ html[data-zone-drag] * {
 .npb-play {
     display: grid;
     flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    margin: 0 3px;
+    /* DESIGN В§9.3: 36 px вЂ” СЃС‚СѓРїРµРЅСЊ 4px-С€РєР°Р»С‹, РјР°РєСЃРёРјСѓРј В«РІС‚РѕСЂРѕРіРѕ РІРµСЃР°В» РІ РґРѕРєРµ */
+    width: 36px;
+    height: 36px;
+    margin: 0;
     place-items: center;
-    border: 1px solid rgb(var(--ink) / 0.28);
-    border-radius: 50%;
-    background: rgb(var(--ink) / 0.1);
-    color: rgb(var(--ink));
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--disc);
+    color: var(--disc-ink);
     cursor: pointer;
-    transition: background-color 0.15s, border-color 0.15s;
-}
-
-.npb-play:hover {
-    border-color: rgb(var(--ink) / 0.4);
-    background: rgb(var(--ink) / 0.17);
+    transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .npb-play:active {
-    background: rgb(var(--ink) / 0.07);
+    transform: scale(0.97);
+    transition-duration: var(--duration-press);
+}
+
+@media (hover: hover) {
+    .npb-play:hover {
+        transform: scale(1.03);
+    }
 }
 
 .npb-lane {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
+}
+
+/* РўРѕРЅРєР°СЏ РїРѕР»РѕСЃР° РїРµСЂРµРјРѕС‚РєРё (4 px) вЂ” С‚Р° Р¶Рµ РѕСЃСЊ, С‡С‚Рѕ Сѓ РІСЂРµРјРµРЅРё: РѕРґРёРЅ РІРёР·СѓР°Р»СЊРЅС‹Р№
+   РІРµСЃ СЃ РїСЂРѕРіСЂРµСЃСЃРѕРј, Р±РµР· РІРѕР»РЅС‹ РІ РґРѕРєРµ (DESIGN В§9.3). Р“РµРѕРјРµС‚СЂРёСЋ РґРІРёРіР°СЋС‚ refs. */
+.npb-seek {
+    position: relative;
+    height: 16px;
+    /* DESIGN В§9.6: --radius-xs = 6px (СЂР°РґРёСѓСЃС‹ С€РєР°Р»С‹ РіР»РѕР±Р°Р»СЊРЅРѕ РЅРµ Р·Р°РІРѕРґРёРј) */
+    border-radius: 6px;
+}
+
+.npb-seek-track,
+.npb-seek-fill {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 4px;
+    border-radius: var(--radius-full);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.npb-seek-track {
+    background: rgb(var(--ink) / 0.14);
+}
+
+.npb-seek-fill {
+    background: var(--color-accent);
+}
+
+.npb-seek-head {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+    pointer-events: none;
+}
+
+.npb-seek:focus-visible .npb-seek-head {
+    opacity: 1;
+}
+
+.npb-seek-hover {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgb(var(--ink) / 0.3);
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 100ms var(--ease-standard);
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .npb-seek:hover .npb-seek-head {
+        opacity: 1;
+    }
+}
+
+.npb-seek-tip {
+    bottom: calc(100% + var(--space-1));
 }
 
 .npb-time {
-    flex: 0 0 34px;
-    font-size: 10px;
-    font-weight: 600;
+    flex: 0 0 var(--space-10);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
     font-variant-numeric: tabular-nums;
-    color: rgb(var(--ink) / 0.42);
+    color: var(--color-text-secondary);
 }
 
 .npb-time.is-now {
-    color: rgb(var(--ink) / 0.85);
+    color: rgb(var(--ink) / 0.92);
     text-align: right;
 }
 
-/* track loading (SC → SCD): the capsule traces its own glowing accent outline,
-   the artwork shows a % veil, and the halo brightens. No idle motion — the ring
-   just fills to the real download progress via a transition. */
+/* Р•РґРёРЅС‹Р№ С„РѕРєСѓСЃ РґРѕРєР°: 2 px Р°РєС†РµРЅС‚Р°, offset 2 px, СЂР°РґРёСѓСЃ вЂ” СЃРѕР±СЃС‚РІРµРЅРЅС‹Р№ Сѓ СЌР»РµРјРµРЅС‚Р°
+   (DESIGN В§9.2). РЎРєРѕСѓРї РїР»РµРµСЂР°, С‡С‚РѕР±С‹ РЅРµ РјРµРЅСЏС‚СЊ С„РѕРєСѓСЃ РѕСЃС‚Р°Р»СЊРЅС‹С… СЌРєСЂР°РЅРѕРІ. */
+.npb :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .npb-play:active,
+    .pbtn:active {
+        transform: none;
+    }
+}
+
+/* track loading (SC РІвЂ вЂ™ SCD): the capsule traces its own accent outline and the
+   artwork shows a % veil. No idle motion and no extra glow РІР‚вЂќ the ring just
+   fills to the real download progress via a transition. */
 .npb-dock.is-loading {
-    box-shadow: 0 10px 30px -14px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))),
-    0 0 40px -12px var(--color-accent-glow);
+    box-shadow: var(--shadow-2);
 }
 
 .npb-loadring {
@@ -1540,13 +1708,14 @@ html[data-zone-drag] * {
     y: 1px;
     width: calc(100% - 2px);
     height: calc(100% - 2px);
-    rx: 17px;
-    ry: 17px;
+    /* СЂР°РґРёСѓСЃ РґРѕРєР° 20px РјРёРЅСѓСЃ 1px inset */
+    rx: 19px;
+    ry: 19px;
     fill: none;
 }
 
 .npb-loadring-track {
-    stroke: rgb(var(--ink) / 0.07);
+    stroke: var(--border-subtle);
     stroke-width: 2;
 }
 
@@ -1555,8 +1724,7 @@ html[data-zone-drag] * {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-dasharray: 100 100;
-    filter: drop-shadow(0 0 5px var(--color-accent-glow));
-    transition: stroke-dashoffset 0.3s var(--ease-apple);
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-apple);
 }
 
 .npb-art-load {
@@ -1568,10 +1736,9 @@ html[data-zone-drag] * {
     cursor: pointer;
     border-radius: inherit;
     background: linear-gradient(180deg, rgb(var(--paper) / 0.34), rgb(var(--paper) / 0.62));
-    font-size: 11px;
-    font-weight: 750;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
     color: rgb(var(--ink));
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
@@ -1604,7 +1771,7 @@ html[data-zone-drag] * {
 
 @container npb (width < 480px) {
     .npb-content {
-        padding-inline: 14px;
+        padding-inline: var(--space-3);
     }
 
     .npb-row[data-stacked="true"] {
@@ -1674,7 +1841,7 @@ html[data-zone-drag] * {
     }
 }
 
-/* ── STAR tenure badge ─────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ STAR tenure badge РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes star-badge-sheen {
   0%, 55% {
     transform: translateX(-130%);
@@ -1784,7 +1951,7 @@ html[data-zone-drag] * {
   }
 }
 
-/* ── STAR page ─────────────────────────────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ STAR page РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 @keyframes star-in {
   from {
     opacity: 0;
@@ -1859,7 +2026,7 @@ html[data-zone-drag] * {
   }
 }
 
-/* ── Settings search: jump highlight ───────────────────────── */
+/* РІвЂќР‚РІвЂќР‚ Settings search: jump highlight РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 [data-search-flash] {
     position: relative;
 }
@@ -1920,4 +2087,1480 @@ html[data-zone-drag] * {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
   border-radius: 0.75rem;
+}
+
+/* РІвЂќР‚РІвЂќР‚ Р вЂњР В»Р В°Р Р†Р Р…Р В°РЎРЏ: Р С”Р С•Р В»Р С•Р Р…Р С”Р В° Р’В«Р вЂќР В°Р В»Р ВµР ВµР’В» Р С—РЎР‚Р С‘ Р С•РЎвЂљР С”РЎР‚РЎвЂ№РЎвЂљР С•Р в„– Р С•РЎвЂЎР ВµРЎР‚Р ВµР Т‘Р С‘ РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚
+   Р С›РЎвЂЎР ВµРЎР‚Р ВµР Т‘РЎРЉ РЎС“Р В¶Р Вµ Р С—Р С•Р С”Р В°Р В·РЎвЂ№Р Р†Р В°Р ВµРЎвЂљ РЎвЂљР С• Р В¶Р Вµ РЎРѓР В°Р СР С•Р Вµ, Р С—Р С•РЎРЊРЎвЂљР С•Р СРЎС“ Р С—РЎР‚Р В°Р Р†Р В°РЎРЏ Р С”Р С•Р В»Р С•Р Р…Р С”Р В° РЎС“РЎвЂ¦Р С•Р Т‘Р С‘РЎвЂљ Р СРЎРЏР С–Р С”Р С•
+   (opacity + transform, РЎвЂљР С•Р В»РЎРЉР С”Р С• Р С”Р С•Р СР С—Р С•Р В·Р С‘РЎвЂљР С•РЎР‚) Р С‘ Р Р…Р Вµ Р Т‘Р ВµРЎР‚Р В¶Р С‘РЎвЂљ Р СР ВµРЎРѓРЎвЂљР С• Р Р† РЎР‚Р В°РЎРѓР С”Р В»Р В°Р Т‘Р С”Р Вµ. */
+.deck-aside {
+    overflow: hidden;
+    transition: opacity 170ms ease, transform 170ms ease;
+}
+
+[data-ui="soundwave"][data-queue-open="1"] .deck-aside {
+    opacity: 0;
+    transform: translateX(14px);
+    pointer-events: none;
+}
+
+/* РџР°РЅРµР»СЊ РѕС‡РµСЂРµРґРё РѕС‚РєСЂС‹С‚Р°: РєРѕР»РѕРЅРєР° В«Р”Р°Р»РµРµВ» СЃС…Р»РѕРїС‹РІР°РµС‚СЃСЏ РІ 0, РІРѕР»РЅР° Рё РґРµРєР°
+   РїР»Р°РІРЅРѕ СѓРµР·Р¶Р°СЋС‚ РІРїСЂР°РІРѕ. РђРЅРёРјРёСЂСѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ С€РёСЂРёРЅР° РєРѕР»РѕРЅРєРё. */
+@media (min-width: 1180px) {
+    .deck-grid {
+        grid-template-columns: minmax(256px, 326px) minmax(0, 1fr) minmax(256px, 326px);
+    }
+
+    [data-ui="soundwave"][data-queue-open="1"] .deck-grid {
+        grid-template-columns: minmax(256px, 326px) minmax(0, 1fr) 0px;
+    }
+}
+
+/* РќР° С€РёСЂРѕРєРѕР№ РґРµРєРµ РєРЅРѕРїРєР° РѕС‡РµСЂРµРґРё РЅРµ РЅСѓР¶РЅР° (РѕС‚РєСЂС‹РІР°РµС‚СЃСЏ Р·Р°РіРѕР»РѕРІРєРѕРј В«Р”Р°Р»РµРµВ»),
+   РЅРѕ РІ СѓР·РєРѕРј РѕРєРЅРµ РѕРЅР° РѕСЃС‚Р°С‘С‚СЃСЏ вЂ” РёРЅР°С‡Рµ РѕС‡РµСЂРµРґСЊ РЅРµ РѕС‚РєСЂС‹С‚СЊ. */
+@media (min-width: 1180px) {
+    [data-ui="soundwave"] [data-ui="player-queue"] {
+        display: none !important;
+    }
+}
+
+/* Р Р°Р·РјС‹С‚Р°СЏ РѕР±Р»РѕР¶РєР° С„РѕРЅРѕРј РґРµРєРё (РЅР°СЃС‚СЂРѕР№РєР° В«Р¤РѕРЅ РёР· РѕР±Р»РѕР¶РєРёВ»). */
+.deck-backdrop {
+    position: fixed;
+    inset: -4%;
+    z-index: 0;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0;
+    filter: blur(64px) saturate(150%);
+    opacity: 0.18;
+    contain: strict;
+    transform: translateZ(0);
+}
+
+/* в”Ђв”Ђ Р”РµРєР°: РєР°РїСЃСѓР»Р° вЂ” РєРѕРјРїР°РєС‚РЅР°СЏ РїРѕРґР»РѕР¶РєР°: Р»Р°Р№Рє, РІСЂРµРјСЏ Рё Р·РІСѓРє СЃРІРµСЂС…Сѓ, РїРѕР»РѕСЃР°
+   РїРµСЂРµРјРѕС‚РєРё СЃРЅРёР·Сѓ вЂ” СЃС‚СЂРѕРіРѕ РјРµР¶РґСѓ РІРЅРµС€РЅРёРјРё РєСЂР°СЏРјРё РєСЂР°Р№РЅРёС… РєРЅРѕРїРѕРє в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
+.deck-pill {
+    display: flex;
+    width: 100%;
+    max-width: min(100%, 480px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    margin: 0 auto;
+    /* 10px СЃРІРµСЂС…Сѓ вЂ” РѕРїС‚РёС‡РµСЃРєРёР№ Р·Р°РїР°СЃ РїРѕРґ РєРЅРѕРїРєСѓ 34px; 60px РїРѕ Р±РѕРєР°Рј вЂ” РјРµСЃС‚Рѕ РїРѕРґ
+       РІРЅРµС€РЅРёРµ РєРЅРѕРїРєРё СЃС‚СЂРѕРєРё (РІ 4px-С€РєР°Р»Рµ С‚РѕРєРµРЅР° РЅРµС‚, СЌС‚Рѕ РіРµРѕРјРµС‚СЂРёСЏ РєР°РїСЃСѓР»С‹). */
+    padding: 10px 60px var(--space-1);
+    border: 0;
+    /* DESIGN В§9.6: --radius-xl = 20px (РіР»РѕР±Р°Р»СЊРЅРѕ РЅРµ Р·Р°РІРѕРґРёРј, СЃРј. scheme.css) */
+    border-radius: 20px;
+    /* Studio deck (t32): РєР°РїСЃСѓР»Р°-РїР»РёС‚Р° СѓР±СЂР°РЅР° вЂ” СЃС‚СЂРѕРєР° Р¶РёРІС‘С‚ РЅР° С„РѕРЅРµ СЃС‚СЂР°РЅРёС†С‹,
+       С„РѕРЅ РїСЂРѕР·СЂР°С‡РЅС‹Р№, СЂР°РґРёСѓСЃ 0; РіРµРѕРјРµС‚СЂРёСЏ (padding) СЃРѕС…СЂР°РЅРµРЅР°, С‡С‚РѕР±С‹ РєРЅРѕРїРєРё
+       Р»Р°Р№РєР°/Р·РІСѓРєР° РѕСЃС‚Р°РІР°Р»РёСЃСЊ РїРѕ РєСЂР°СЏРј. */
+    background: transparent;
+    box-shadow: none;
+}
+
+.deck-pill-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    width: 100%;
+}
+
+.deck-pill-side {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.deck-pill-side:first-child {
+    justify-content: flex-start;
+}
+
+.deck-pill-side:last-child {
+    justify-content: flex-end;
+}
+
+/* РљРЅРѕРїРєРё РєР°РїСЃСѓР»С‹ РєРѕРјРїР°РєС‚РЅС‹Рµ вЂ” 34px (РІ РѕСЃС‚Р°Р»СЊРЅС‹С… РјРµСЃС‚Р°С… РґРµРєРё РѕСЃС‚Р°СЋС‚СЃСЏ РїСЂРµР¶РЅРёРµ,
+   РІРєР»СЋС‡Р°СЏ С‚СЂРµР№ СѓР·РєРѕР№ СЂР°СЃРєР»Р°РґРєРё). */
+.deck-pill .pbtn {
+    width: 28px !important;
+    height: 28px !important;
+    /* Studio deck: ghost-РёРєРѕРЅРєРё вЂ” Р±РµР· РєСЂСѓРіР»С‹С… РїРѕРґР»РѕР¶РµРє Рё СЂР°РјРѕРє */
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Р’СЂРµРјСЏ РІ РєР°РїСЃСѓР»Рµ вЂ” Р±РµР· РїР»Р°С€РєРё: РѕРЅР° С‚СѓС‚ Р»РёС€РЅСЏСЏ Рё РґР°С‘С‚ В«С‡С‘СЂРЅС‹Р№ РєРІР°РґСЂР°С‚В» */
+[data-ui="soundwave"] .deck-pill .deck-time {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--text-caption) !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/* РџРѕР»РѕСЃР°: СЃР°Рј СЃР»Р°Р№РґРµСЂ вЂ” РїСЂРѕР·СЂР°С‡РЅР°СЏ СЃС‚СЂРѕРєР° РІС‹СЃРѕС‚РѕР№ РїРѕРґ С‚РѕС‡РєСѓ Рё РїРѕРґСЃРєР°Р·РєСѓ.
+   !important вЂ” РєР°РїСЃСѓР»Р° С„РѕСЂРєР° РґРѕР»Р¶РЅР° РѕСЃС‚Р°РІР°С‚СЊСЃСЏ С‚Р°РєРѕР№ Рё РїРѕРІРµСЂС… РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРѕРіРѕ
+   РєР°СЃС‚РѕРјРЅРѕРіРѕ CSS, РєРѕС‚РѕСЂС‹Р№ РїРµСЂРµРєСЂР°С€РёРІР°Р» СЃС‚Р°СЂСѓСЋ РІС‹СЃРѕРєСѓСЋ РєР°РїСЃСѓР»Сѓ. */
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+/* Р”РѕСЂРѕР¶РєР° Рё Р·Р°Р»РёРІРєР° СЃРѕРІРїР°РґР°СЋС‚ РіРµРѕРјРµС‚СЂРёРµР№: 5px, СЃРєСЂСѓРіР»РµРЅРёРµ, РїРѕ С†РµРЅС‚СЂСѓ СЃС‚СЂРѕРєРё */
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule .deck-seek-track,
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule .deck-seek-fill {
+    display: block !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: auto !important;
+    height: 3px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: var(--radius-full) !important;
+    background: rgb(var(--ink) / 0.28) !important;
+    transform: translateY(-50%) !important;
+    pointer-events: none !important;
+}
+
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule .deck-seek-fill {
+    background: var(--seek-fill, var(--color-accent)) !important;
+}
+
+/* РўРѕС‡РєР° РЅР° РїРѕР»Р·СѓРЅРєРµ: РІРёРґРЅР° РїРѕ РЅР°РІРµРґРµРЅРёСЋ, РµР·РґРёС‚ РІРјРµСЃС‚Рµ СЃ РїСЂРѕРіСЂРµСЃСЃРѕРј */
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule .deck-seek-head {
+    position: absolute !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 11px !important;
+    height: 11px !important;
+    border-radius: var(--radius-full) !important;
+    background: var(--seek-fill, var(--color-accent)) !important;
+    box-shadow: 0 1px 5px rgb(var(--shade) / 0.45) !important;
+    transform: translate(-50%, -50%) !important;
+    opacity: 0;
+    transition: opacity 120ms ease;
+    pointer-events: none !important;
+}
+
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-head,
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule:focus-visible .deck-seek-head {
+    opacity: 1;
+}
+
+/* РџР»Р°С€РєР° РІСЂРµРјРµРЅРё: РїРѕРґ РїРѕР»РѕСЃРѕР№, РєРѕРјРїР°РєС‚РЅР°СЏ, РєРЅРѕРїРѕРє РЅРµ РєР°СЃР°РµС‚СЃСЏ */
+[data-ui="deck-seek"] [data-ui="player-seek"].deck-capsule .deck-seek-tip { /* tip: 10px/2px padding, Р±РµР· РїР»Р°С€РєРё Рё СЃРІРµС‡РµРЅРёСЏ */
+    top: auto !important;
+    bottom: calc(100% + 2px) !important; /* t74: РїР»Р°С€РєР° Р±Р»РёР¶Рµ Рє РїРѕР»РѕСЃРµ (Р±С‹Р»Рѕ +6px) */
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+}
+
+/* РЈР·РєР°СЏ СЂР°СЃРєР»Р°РґРєР° (РєРЅРѕРїРєРё СѓС…РѕРґСЏС‚ РІ С‚СЂРµР№, РєР°РїСЃСѓР»С‹-РїРѕРґР»РѕР¶РєРё РЅРµС‚): РІСЂРµРјСЏ
+   РІСЃС‚Р°С‘С‚ РЅР°Рґ РїРѕР»РѕСЃРѕР№, Р° РЅРµ РїРѕРІРµСЂС… РЅРµС‘. РњРµСЃС‚Рѕ РїРѕРґ РїР»Р°С€РєСѓ Р·Р°СЂРµР·РµСЂРІРёСЂРѕРІР°РЅРѕ. */
+[data-ui="deck-seek"]:has(> [data-ui="player-seek"].deck-capsule > span[class*="z-[2]"]) {
+    padding-top: 42px;
+}
+
+[data-ui="deck-seek"] > [data-ui="player-seek"].deck-capsule > span[class*="z-[2]"] {
+    inset: auto 0 auto 0 !important;
+    bottom: calc(100% + 6px) !important;
+    padding: 0 !important;
+}
+
+/* в”Ђв”Ђ РџСЂРѕРєСЂСѓС‚РєР°: РїР»Р°РІРЅРѕСЃС‚СЊ Рё СЃРєСЂРѕР»Р»Р±Р°СЂ РІСЃС‚СЂРѕРµРЅС‹ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
+[data-ui="main"] {
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(var(--ink) / 0.16);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink) / 0.28);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* в”Ђв”Ђ РЎРІС‘СЂРЅСѓС‚С‹Р№ СЂРµР№Р» СЃР°Р№РґР±Р°СЂР°: С‚РѕС‚ Р¶Рµ 32Г—32-С‚Р°СЂРіРµС‚, С‡С‚Рѕ Рё СЃС‚СЂРѕРєР° РІ СЂР°Р·РІС‘СЂРЅСѓС‚РѕРј
+   РІРёРґРµ; РїРѕРґР»РѕР¶РєР° РЅРµРІРёРґРёРјР° РІ РїРѕРєРѕРµ Рё РїСЂРѕСЏРІР»СЏРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅР° hover/active.
+   Р РµР№Р» 56px = 1px РїСЂР°РІР°СЏ РіСЂР°РЅРёС†Р° + 12px + 32px + 11px, РїРѕСЌС‚РѕРјСѓ С†РµРЅС‚СЂ РїРѕРґР»РѕР¶РєРё
+   (12 + 16 = 28px) СЃРѕРІРїР°РґР°РµС‚ СЃ РіРµРѕРјРµС‚СЂРёС‡РµСЃРєРёРј С†РµРЅС‚СЂРѕРј СЂРµР№Р»Р° (28px) С‚РѕС‡РЅРѕ. */
+
+
+/* РРєРѕРЅРєР°/Р°РІР°С‚Р°СЂ Р·Р°РЅРёРјР°СЋС‚ РІСЃСЋ С€РёСЂРёРЅСѓ РїРѕРґР»РѕР¶РєРё вЂ” РёС… С†РµРЅС‚СЂ СЃРѕРІРїР°РґР°РµС‚ СЃ РµС‘ С†РµРЅС‚СЂРѕРј */
+
+
+/* РџРѕРґРїРёСЃСЊ РІ СЂРµР№Р»Рµ РјРµСЃС‚Р° РЅРµ Р·Р°РЅРёРјР°РµС‚ (РІ СЂР°Р·РІС‘СЂРЅСѓС‚РѕРј РІРёРґРµ РѕСЃС‚Р°С‘С‚СЃСЏ) */
+
+
+
+
+
+/* в”Ђв”Ђ РџРѕР»РєР°-Р»РµРЅС‚Р° РЅР° РіР»Р°РІРЅРѕР№: С‡СѓС‚СЊ Р±РѕР»СЊС€Рµ РІРѕР·РґСѓС…Р° РґРѕ РґРµРєРё, РЅРѕ СЃС‚СЂР°РЅРёС†Р°
+   РїРѕ-РїСЂРµР¶РЅРµРјСѓ РІР»РµР·Р°РµС‚ РІ РѕРєРЅРѕ Р±РµР· РїСЂРѕРєСЂСѓС‚РєРё (РЅР° 1920Г—1050 РµСЃС‚СЊ Р·Р°РїР°СЃ РїРѕ РІС‹СЃРѕС‚Рµ).
+   clamp(12px, 2vh, 28px) РґРѕР±Р°РІР»СЏРµС‚СЃСЏ Рє 20px gap'Р° СЂРѕРґРёС‚РµР»СЏ. в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
+[data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
+    margin-top: clamp(12px, 2vh, 28px);
+}
+
+/* РљРЅРѕРїРєРё РІ СЃС‚СЂРѕРєРµ РїРѕРґ РЅР°Р·РІР°РЅРёРµРј вЂ” СЃС‚СЂРѕРіРѕ РІ РѕРґРёРЅ СЂСЏРґ, Р±РµР· РїРµСЂРµРЅРѕСЃРѕРІ */
+.deck-title > div {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+}
+
+.deck-title [data-ui="player-zone"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.deck-title [data-ui="player-zone"] > * {
+    flex: 0 0 auto !important;
+}
+
+.deck-title [data-ui="deck-eq"] {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+/* РџРѕР»РѕСЃР° РїСЂРѕРіСЂРµСЃСЃР° РІ С€Р°РїРєРµ РѕС‡РµСЂРµРґРё Р±РѕР»СЊС€Рµ РЅРµ РЅСѓР¶РЅР° */
+[data-ui="queue"] .queue-hero-progress,
+[data-ui="queue"] .queue-hero [class*="progress"],
+[data-ui="queue"] [data-ui="queue-hero"] > [class*="progress"] {
+    display: none !important;
+}
+
+/* РђРєС‚РёРІРЅС‹Р№ РїСѓРЅРєС‚ СЃР°Р№РґР±Р°СЂР°: Р±РµР· Р»РµРІРѕР№ РїРѕР»РѕСЃРєРё-РёРЅРґРёРєР°С‚РѕСЂР° */
+.nav-row[aria-current="page"]::before {
+    display: none !important;
+}
+
+/* Р’РѕР»РЅР° РЅР° СЃС‚СЂР°РЅРёС†Рµ С‚СЂРµРєР°: СЃРєСЂСѓРіР»РµРЅРёРµ СЃС‚РѕР»Р±РёРєРѕРІ РєР°Рє РІ СЃС‚РёР»Рµ РїСЂРёР»РѕР¶РµРЅРёСЏ */
+.sw-bar {
+    border-radius: 3px !important;
+}
+
+/* Р‘РµРіСѓС‰Р°СЏ СЃС‚СЂРѕРєР°: РїР»Р°РІРЅР°СЏ РѕР±СЂРµР·РєР° РїРѕ РєСЂР°СЏРј, С‚РѕР»СЊРєРѕ РєРѕРіРґР° РѕРЅР° РµРґРµС‚ */
+[data-moving="true"] {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+
+/* РњР°СЃРєСѓ-Р·Р°С‚СѓС…Р°РЅРёРµ РІРµС€Р°РµРј Рё РЅР° РљР›РРџРђР®Р©РР™ РєРѕРЅС‚РµР№РЅРµСЂ: РјР°СЃРєР° СЃР°РјРѕРіРѕ marquee РІ
+   light-СЂРµР¶РёРјРµ РѕС‚РєР»СЋС‡РµРЅР° (perf), Рё РѕР±СЂРµР·Р°РЅРЅС‹Р№ РєСЂР°Р№ РІРёРґРµРЅ СЂРѕРІРЅРѕР№ Р»РёРЅРёРµР№.
+   РњР°СЃРєР° РїРѕСЏРІР»СЏРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕРєР° СЃС‚СЂРѕРєР° СЂРµР°Р»СЊРЅРѕ РµРґРµС‚ (data-moving="true"). */
+:is(
+    [data-ui="deck-title"],
+    [data-ui="deck-artist"],
+    [data-ui="player-title"],
+    .npb-sub,
+    .queue-hero-title,
+    [data-ui="track-title"],
+    [data-ui="artist-name"]
+):has([data-moving="true"]) {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 16px,
+        #000 calc(100% - 16px),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 16px,
+        #000 calc(100% - 16px),
+        transparent 100%
+    );
+}
+
+/* Studio deck (t35): РІСЂРµРјСЏ Рё РїРѕР»РѕСЃР° РІ РћР”РќРћР™ СЃС‚СЂРѕРєРµ вЂ” [00:12] в”Ђв”Ђв—Џв”Ђв”Ђ [02:10].
+   РџР»РёС‚Р°-РєР°РїСЃСѓР»Р° РЅРµ РІРѕР·РІСЂР°С‰Р°РµС‚СЃСЏ: СЃС‚СЂРѕРєР° РїСЂРѕР·СЂР°С‡РЅР°СЏ, РїРѕР»РѕСЃР° С‚СЏРЅРµС‚СЃСЏ РјРµР¶РґСѓ
+   С„РёРєСЃРёСЂРѕРІР°РЅРЅС‹РјРё РїРѕ С€РёСЂРёРЅРµ С‡РёСЃР»Р°РјРё. */
+[data-ui="soundwave"] .deck-pill.deck-pill-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+[data-ui="soundwave"] .deck-pill.deck-pill-line .deck-pill-seek {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* t42: РјР°СЃРєР° РЅР°Р·РІР°РЅРёР№ вЂ” РўРћР›Р¬РљРћ РїРѕ data-moving="true" (СЃРј. РїСЂР°РІРёР»Рѕ РІС‹С€Рµ).
+   РџСЂРµР¶РЅРµРµ СѓСЃР»РѕРІРёРµ РїРѕ data-overflow РїСЂРёРіР»СѓС€Р°Р»Рѕ Р»РµРІС‹Р№ РєСЂР°Р№ Сѓ СЃС‚РѕСЏС‰РµР№ СЃС‚СЂРѕРєРё вЂ”
+   СѓР±СЂР°РЅРѕ. РЎС‚РѕСЏС‰Р°СЏ РѕР±СЂРµР·Р°РЅРЅР°СЏ СЃС‚СЂРѕРєР° вЂ” РѕР±С‹С‡РЅС‹Р№ truncate/ellipsis Р±РµР· РіСЂР°РґРёРµРЅС‚Р°. */
+
+/* t41: СЃС‚СЂРѕРєР° РїСЂРѕРіСЂРµСЃСЃР° РєРѕСЂРѕС‡Рµ Рё РїРѕ С†РµРЅС‚СЂСѓ вЂ” РЅР° 1440 РЅРµ С€РёСЂРµ 460px,
+   РІ СѓР·РєРѕРј РѕРєРЅРµ 360px; РїРѕР»РѕСЃР° С‚СЏРЅРµС‚СЃСЏ РјРµР¶РґСѓ С„РёРєСЃРёСЂРѕРІР°РЅРЅС‹РјРё РІСЂРµРјРµРЅР°РјРё. */
+[data-ui="soundwave"] .deck-pill.deck-pill-line {
+    width: 100%;
+    max-width: min(100%, 460px);
+    margin-inline: auto;
+}
+
+@media (max-width: 1179px) {
+    [data-ui="soundwave"] .deck-pill.deck-pill-line {
+        max-width: min(100%, 360px);
+    }
+}
+/* t75: РїРѕР»РѕСЃР° РїСЂРѕРіСЂРµСЃСЃР° РґРµРєРё С‚РѕР»С‰Рµ РЅР° hover вЂ” С‚РѕР»СЊРєРѕ scaleY (Р±РµР· layout shift),
+   С‚РѕС‡РєР° С‡СѓС‚СЊ РєСЂСѓРїРЅРµРµ; С‚РѕР»С‰РёРЅР° СЂР°СЃС‚С‘С‚ РѕС‚ С†РµРЅС‚СЂР°, РІСЂРµРјСЏ/РєРЅРѕРїРєРё РЅРµ РґРІРёРіР°СЋС‚СЃСЏ. */
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule .deck-seek-track,
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule .deck-seek-fill {
+    transform: translateY(-50%) scaleY(1);
+    transform-origin: center;
+    transition: transform 140ms var(--ease-standard);
+}
+
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-track,
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-fill {
+    transform: translateY(-50%) scaleY(1.67); /* 3px в†’ 5px */
+}
+
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule .deck-seek-head {
+    transition: transform 140ms var(--ease-standard), opacity 140ms var(--ease-standard);
+    transform-origin: center;
+}
+
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-head {
+    transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ui="soundwave"] [data-ui="player-seek"].deck-capsule .deck-seek-track,
+    [data-ui="soundwave"] [data-ui="player-seek"].deck-capsule .deck-seek-fill,
+    [data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-track,
+    [data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-fill {
+        transition: none;
+        transform: translateY(-50%) scaleY(1);
+    }
+    [data-ui="soundwave"] [data-ui="player-seek"].deck-capsule:hover .deck-seek-head {
+        transform: none;
+    }
+}
+/* t88: (1) hover-СѓС‚РѕР»С‰РµРЅРёРµ РїРѕР»РѕСЃС‹ РґРµРєРё вЂ” С‚СЂРёРіРіРµСЂ РЅР° СЃР°РјРѕР№ СЃС‚СЂРѕРєРµ .deck-pill-line
+   Рё РЅР° .deck-seek (РїРѕСЃР»Рµ t35 РєР°РїСЃСѓР»С‹ .deck-capsule СѓР¶Рµ РЅРµС‚);
+   (2) inset РїРѕРґ С‚РѕС‡РєСѓ, С‡С‚РѕР±С‹ РЅР° 0:00 thumb РЅРµ РЅР°РµР·Р¶Р°Р» РЅР° В«0:00В». */
+[data-ui="soundwave"] [data-ui="player-seek"].deck-capsule,
+[data-ui="soundwave"] .deck-seek {
+    padding-inline: 6px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-track,
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-fill,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:hover .deck-seek-track,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:hover .deck-seek-fill,
+[data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-track,
+[data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-fill {
+    transform: translateY(-50%) scaleY(1.67) !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-head,
+[data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-head,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:hover .deck-seek-head {
+    transform: scale(1.18) !important;
+    transform-origin: center !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-ui="soundwave"] .deck-pill-line:hover .deck-seek-track,
+    [data-ui="soundwave"] .deck-pill-line:hover .deck-seek-fill,
+    [data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-track,
+    [data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-fill {
+        transform: translateY(-50%) scaleY(1) !important;
+    }
+}
+/* t94: РЅРёР¶РЅСЏСЏ РєР°РїСЃСѓР»Р° РєСЂСѓРїРЅРµРµ + РІС‹С€Рµ Рё РїР»Р°РІРЅРµРµ Р·РѕРЅР° Р±Р»СЋСЂР° РїРѕРґ РЅРµР№. */
+:root {
+    --dock-height: 104px;
+}
+
+.npb {
+    padding: var(--space-3) var(--space-4) !important;
+}
+
+.npb-dock {
+    border-radius: 18px !important;
+}
+
+.npb-content {
+    min-height: 76px;
+}
+
+.npb-art {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 12px !important;
+}
+
+.npb-dock .pbtn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+}
+
+.npb-play,
+[data-ui="play-button"].npb-play {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+.npb-seek-track,
+.npb-seek-fill {
+    height: 4px !important;
+}
+
+/* Р‘Р»СЋСЂ-Р·РѕРЅР° РІС‹С€Рµ: 32 в†’ 44px РЅР°Рґ РєР°РїСЃСѓР»РѕР№, РјР°СЃРєР° Р±РµР· СЂРµР·РєРѕР№ РєСЂРѕРјРєРё. */
+.npb::before {
+    top: calc(-1 * (var(--space-8) + 12px)) !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.82) 38%, rgb(0 0 0 / 0.4) 68%, transparent 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.82) 38%, rgb(0 0 0 / 0.4) 68%, transparent 100%) !important;
+}
+/* t98: С‚РµРєСЃС‚РѕРІС‹Рµ РјРµС‚СЂРёРєРё РЅРёР¶РЅРµР№ РєР°РїСЃСѓР»С‹ (РїРѕСЃР»Рµ t94). РљР»Р°СЃСЃС‹ РїСЂРѕРІРµСЂРµРЅС‹ РїРѕ
+   index.css: .npb-ttl, .npb-sub, .npb-time, .npb-vol. */
+.npb-ttl {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.npb-sub {
+    font-size: 12px !important;
+}
+
+.npb-time {
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums;
+    min-width: 3ch;
+    width: 3ch;
+    text-align: center;
+}
+
+/* like Рё Р·РІСѓРє вЂ” 30px СЃ РєСЂСѓРіР»РѕР№ hover-РїРѕРґР»РѕР¶РєРѕР№ (t79), РєР°РїСЃСѓР»Р° РЅРµ СЂР°СЃС‚С‘С‚. */
+.npb-vol,
+.npb-meta button,
+.npb-dock [data-ui="like-button"] {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    border-radius: var(--radius-full) !important;
+    background-clip: padding-box !important;
+}
+/* t108: РїСЂР°РІРёР»Р° СЂР°Р·РјРµСЂР° play РёР· t94 РѕС‚РЅРѕСЃРёР»РёСЃСЊ Рє Р”РћРљРЈ, РЅРѕ РїРѕРїР°Р»Рё Рё РЅР° РґРµРєСѓ
+   (Сѓ РєРЅРѕРїРєРё РґРµРєРё С‚РѕР¶Рµ РєР»Р°СЃСЃ npb-play). РћРіСЂР°РЅРёС‡РёРІР°РµРј РґРѕРє Рё РІРѕР·РІСЂР°С‰Р°РµРј РґРµРєРµ 48. */
+.npb-dock .npb-play,
+.npb .npb-play,
+[data-ui="npb"] .npb-play {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+[data-ui="deck-controls"] [data-ui="play-button"],
+[data-ui="deck-controls"] [data-ui="play-button"].npb-play {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+}
+
+/* РЎРѕСЃРµРґРЅРёРµ РєРЅРѕРїРєРё РґРµРєРё: prev/next 32, shuffle/repeat 28, СѓС‚РёР»РёС‚С‹ 28. */
+[data-ui="deck-controls"] [data-ui="play-prev"],
+[data-ui="deck-controls"] [data-ui="play-next"] {
+    width: 34px !important;
+    height: 34px !important;
+}
+/* t109: С‚РѕС‡РєР° РїРѕР»РѕСЃС‹ РґРµРєРё РЅРµ РґРѕР»Р¶РЅР° СЃСЉРµР·Р¶Р°С‚СЊ РЅР° hover вЂ” hover-РїСЂР°РІРёР»Рѕ t88/t75
+   РїРµСЂРµР·Р°РїРёСЃС‹РІР°Р»Рѕ transform Рё С‚РµСЂСЏР»Рѕ translate(-50%,-50%). Р’РѕР·РІСЂР°С‰Р°РµРј translate
+   Рё РґРѕР±Р°РІР»СЏРµРј РјР°СЃС€С‚Р°Р± РїРѕРІРµСЂС… РЅРµРіРѕ. */
+[data-ui="soundwave"] [data-ui="deck-seek"] .deck-seek-head,
+[data-ui="soundwave"] .deck-pill-line .deck-seek .deck-seek-head,
+[data-ui="soundwave"] [data-ui="player-seek"] .deck-seek-head {
+    transform: translate(-50%, -50%) !important;
+    transform-origin: center !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-seek"]:hover .deck-seek-head,
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek .deck-seek-head,
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-head {
+    transform: translate(-50%, -50%) scale(1.18) !important;
+}
+
+/* Р РѕСЃС‚ РїРѕР»РѕСЃС‹ вЂ” С‚РѕР»СЊРєРѕ Сѓ track/fill, РєРѕРЅС‚РµР№РЅРµСЂ СЃ С‚РѕС‡РєРѕР№ РЅРµ С‚СЂРѕРіР°РµРј. */
+[data-ui="soundwave"] .deck-seek-track,
+[data-ui="soundwave"] .deck-seek-fill {
+    transform-origin: center !important;
+}
+/* t118: СЃС‚СЂРѕРєР° РїРѕР»РѕСЃС‹ РґРµРєРё вЂ” РєСЂСѓРїРЅРµРµ like/Р·РІСѓРє, РјРѕРЅРѕС€РёСЂРёРЅРЅС‹Рµ С†РёС„СЂС‹, СЂР°РІРЅС‹Рµ
+   Р·Р°Р·РѕСЂС‹ (8 РІРЅСѓС‚СЂРё, 10 Рє РєСЂР°Р№РЅРёРј РєРЅРѕРїРєР°Рј), РїРѕР»РѕСЃР° РїРѕ С†РµРЅС‚СЂСѓ. */
+[data-ui="soundwave"] .deck-pill-line button svg,
+[data-ui="soundwave"] .deck-pill-line .pbtn svg {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line {
+    column-gap: var(--space-2) !important;
+    align-items: center !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:first-child {
+    margin-right: 2px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:last-child {
+    margin-left: 2px !important;
+}
+
+/* Р¦РёС„СЂС‹ РІСЂРµРјРµРЅРё: С‚Р°Р±Р»РёС‡РЅС‹Р№ РјРѕРЅРѕС€СЂРёС„С‚, С„РёРєСЃ 3ch, РєСЂР°СЏ РІС‹СЂРѕРІРЅРµРЅС‹. */
+[data-ui="soundwave"] .deck-pill-line :is(.deck-time, .deck-seek-time, time) {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 12px !important;
+    width: 3ch !important;
+    min-width: 3ch !important;
+    display: inline-block;
+}
+/* t123: like/Р·РІСѓРє РІ СЃС‚СЂРѕРєРµ РїРѕР»РѕСЃС‹ РґРµРєРё вЂ” РѕР±СЂР°С‚РЅРѕ 24px (t118 РґРµР»Р°Р» 28).
+   РњРѕРЅРѕС€СЂРёС„С‚/12px/3ch Рё Р·Р°Р·РѕСЂС‹ t118 СЃРѕС…СЂР°РЅСЏРµРј, РѕРЅРё СЃРёРјРјРµС‚СЂРёС‡РЅС‹ (8 РІРЅСѓС‚СЂРё,
+   10 Рє РєСЂР°Р№РЅРёРј РєРЅРѕРїРєР°Рј), РїРѕСЌС‚РѕРјСѓ СЂР°РІРµРЅСЃС‚РІРѕ likeв†”0:00 Рё 2:01в†”Р·РІСѓРє СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ. */
+[data-ui="soundwave"] .deck-pill-line button svg,
+[data-ui="soundwave"] .deck-pill-line .pbtn svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:first-child {
+    margin-right: 2px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:last-child {
+    margin-left: 2px !important;
+}
+/* t124: play РІ РґРµРєРµ 48 в†’ 56 СЃ РїСЂРѕРїРѕСЂС†РёРѕРЅР°Р»СЊРЅРѕР№ РёРєРѕРЅРєРѕР№ 26. Р”РѕРє (40) РЅРµ С‚СЂРѕРіР°РµРј. */
+[data-ui="deck-controls"] [data-ui="play-button"],
+[data-ui="deck-controls"] [data-ui="play-button"].npb-play {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    border-radius: 9999px !important;
+}
+
+[data-ui="deck-controls"] [data-ui="play-button"] svg,
+[data-ui="deck-controls"] [data-ui="play-button"].npb-play svg {
+    width: 26px !important;
+    height: 26px !important;
+}
+
+/* РЎРѕСЃРµРґРЅРёРµ РєРЅРѕРїРєРё РѕСЃС‚Р°СЋС‚СЃСЏ 34/28 вЂ” С„РёРєСЃРёСЂСѓРµРј, С‡С‚РѕР±С‹ РЅРµ СЂР°Р·СЉРµС…Р°Р»РёСЃСЊ. */
+[data-ui="deck-controls"] [data-ui="play-prev"],
+[data-ui="deck-controls"] [data-ui="play-next"] {
+    width: 34px !important;
+    height: 34px !important;
+}
+/* t125: РЅРёР¶РЅСЏСЏ РєР°РїСЃСѓР»Р° РµС‰С‘ РєСЂСѓРїРЅРµРµ вЂ” --dock-height 122 Рё РїСЂРѕРїРѕСЂС†РёРѕРЅР°Р»СЊРЅРѕРµ
+   СЃРѕРґРµСЂР¶РёРјРѕРµ; РєСЂРѕРјРєР° Р±Р»СЋСЂР° РІС‹С€Рµ Рё РїР»Р°РІРЅРµРµ. */
+:root {
+    --dock-height: 122px;
+}
+
+.npb {
+    padding: 14px 20px !important;
+}
+
+.npb-content {
+    min-height: 86px;
+}
+
+.npb-art {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 12px !important;
+}
+
+.npb-dock .pbtn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+}
+
+.npb-dock .npb-play {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+}
+
+.npb-vol,
+.npb-meta button,
+.npb-dock [data-ui="like-button"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+}
+
+.npb-ttl {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.npb-sub {
+    font-size: 13px !important;
+}
+
+.npb-seek-head {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+.npb::before {
+    top: calc(-1 * (var(--space-8) + 20px)) !important;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.8) 34%, rgb(0 0 0 / 0.38) 64%, transparent 100%) !important;
+    mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.8) 34%, rgb(0 0 0 / 0.38) 64%, transparent 100%) !important;
+}
+/* t134: РёРєРѕРЅРєРё like/Р·РІСѓРєР° РІ СЃС‚СЂРѕРєРµ РїРѕР»РѕСЃС‹ РґРµРєРё вЂ” Р¶С‘СЃС‚РєРѕ 20px.
+   РђС‚СЂРёР±СѓС‚С‹ width/height Сѓ lucide-svg РїРµСЂРµР±РёРІР°СЋС‚СЃСЏ CSS-РѕРј, РїСЂРѕР±Р»РµРјР° Р±С‹Р»Р° РІ
+   СЃРµР»РµРєС‚РѕСЂРµ: РєРЅРѕРїРєРё РЅРµ <button> Рё РЅРµ РІСЃРµРіРґР° РІРЅСѓС‚СЂРё .deck-pill-line. */
+[data-ui="soundwave"] [data-ui="deck-controls"] svg[class*="lucide"],
+[data-ui="soundwave"] .deck-pill svg,
+[data-ui="soundwave"] .deck-pill-line svg,
+[data-ui="soundwave"] [data-ui="like-button"] svg,
+[data-ui="soundwave"] [data-ui="volume"] svg,
+[data-ui="soundwave"] [data-ui="sound"] svg,
+[data-ui="soundwave"] [data-ui="mute"] svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* РљРЅРѕРїРєРё РѕСЃС‚Р°СЋС‚СЃСЏ 28Г—28 вЂ” РєР»РёРє-Р·РѕРЅР° РЅРµ СѓРјРµРЅСЊС€Р°РµС‚СЃСЏ. */
+[data-ui="soundwave"] .deck-pill .pbtn,
+[data-ui="soundwave"] .deck-pill-line .pbtn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+}
+
+/* Р—Р°Р·РѕСЂС‹ СЃС‚СЂРѕРєРё: 10 Рє РєСЂР°Р№РЅРёРј РєРЅРѕРїРєР°Рј, 8 РІРЅСѓС‚СЂРё. */
+[data-ui="soundwave"] .deck-pill-line {
+    column-gap: 8px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:first-child {
+    margin-right: 2px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:last-child {
+    margin-left: 2px !important;
+}
+/* t150: РїРѕРґР»РѕР¶РєР° like/Р·РІСѓРєР° РІ СЃС‚СЂРѕРєРµ РїРѕР»РѕСЃС‹ РґРµРєРё вЂ” 32Г—32 РїСЂРё РёРєРѕРЅРєРµ 20Г—20
+   (Р·Р°Р·РѕСЂ 6px РґРѕ РєСЂР°СЏ РєСЂСѓРіР°). РРєРѕРЅРєРё Рё С†РёС„СЂС‹ РЅРµ РјРµРЅСЏСЋС‚СЃСЏ. */
+[data-ui="soundwave"] .deck-pill .pbtn,
+[data-ui="soundwave"] .deck-pill-line .pbtn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: var(--radius-full) !important;
+    background-clip: padding-box !important;
+}
+
+[data-ui="soundwave"] .deck-pill .pbtn svg,
+[data-ui="soundwave"] .deck-pill-line .pbtn svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* Р—Р°Р·РѕСЂС‹ СЂСЏРґР° РѕСЃС‚Р°СЋС‚СЃСЏ СЂР°РІРЅС‹РјРё (8 РІРЅСѓС‚СЂРё, 10 Рє РєСЂР°Р№РЅРёРј), РїРѕР»РѕСЃР° РїРѕ С†РµРЅС‚СЂСѓ. */
+[data-ui="soundwave"] .deck-pill-line {
+    column-gap: 8px !important;
+    align-items: center !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:first-child {
+    margin-right: 2px !important;
+}
+
+[data-ui="soundwave"] .deck-pill-line > *:last-child {
+    margin-left: 2px !important;
+}
+/* t154: С†РёС„СЂС‹ РІСЂРµРјРµРЅРё РІ СЂСЏРґСѓ РїСЂРѕРіСЂРµСЃСЃР° РґРµРєРё вЂ” 13px (РјРѕРЅРѕ, tabular, 3ch). */
+[data-ui="soundwave"] .deck-pill-line :is(.deck-time, .deck-seek-time, time),
+[data-ui="soundwave"] [data-ui="deck-seek"] :is(.deck-time, .deck-seek-time) {
+    font-size: 13px !important;
+    font-variant-numeric: tabular-nums !important;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+    width: 3ch !important;
+    min-width: 3ch !important;
+    line-height: 1 !important;
+}
+/* t156: СѓС‚РёР»РёС‚С‹ РґРµРєРё (link / В«вЂ¦В» / СЌРєРІР°Р»Р°Р№Р·РµСЂ) вЂ” 32Г—32, РёРєРѕРЅРєР° 22,
+   РєСЂСѓРіР»Р°СЏ hover-РїРѕРґР»РѕР¶РєР°, gap 8. РЎРѕСЃРµРґРЅРёРµ like/Р·РІСѓРє Рё С‚СЂР°РЅСЃРїРѕСЂС‚ РЅРµ С‚СЂРѕРіР°РµРј. */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .pbtn,
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button,
+[data-ui="soundwave"] .deck-title .pbtn,
+[data-ui="soundwave"] .deck-title button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: var(--radius-full) !important;
+    background-clip: padding-box !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .pbtn svg,
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button svg,
+[data-ui="soundwave"] .deck-title .pbtn svg,
+[data-ui="soundwave"] .deck-title button svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"],
+[data-ui="soundwave"] .deck-title {
+    column-gap: 8px !important;
+    align-items: center !important;
+}
+
+
+/* t158: СЃС‚СЂРµР»РєРё РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅС‹С… Р»РµРЅС‚ вЂ” РїРѕРґР»РѕР¶РєР° РќР•РџР РћР—Р РђР§РќРђРЇ Рё РІ РїРѕРєРѕРµ, Рё РЅР°
+   hover; РѕС‚Р»РёС‡РёРµ вЂ” РЅР° С€Р°Рі СЃРІРµС‚Р»РµРµ (color-mix СЃ ink), Р±РµР· rgba/backdrop-filter.
+   РљР»Р°СЃСЃ РІРµС€Р°РµС‚СЃСЏ РІ ui/HorizontalScroll (ScrollArrow). */
+.hscroll-arrow {
+    background: var(--surface-panel);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-2);
+    color: rgb(var(--ink) / 0.7);
+}
+
+.hscroll-arrow:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--surface-panel) 92%, rgb(var(--ink)) 8%);
+    border-color: var(--border-strong, var(--border-subtle));
+    color: rgb(var(--ink) / 0.95);
+    box-shadow: var(--shadow-3, var(--shadow-2));
+}
+
+.hscroll-arrow:active:not(:disabled) {
+    background: color-mix(in srgb, var(--surface-panel) 86%, rgb(var(--ink)) 14%);
+}
+
+.hscroll-arrow:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* t168: РёРєРѕРЅРєР° Р·РІСѓРєР° РІ РґРѕРєРµ РїРѕ С†РµРЅС‚СЂСѓ СЃ РѕСЃС‚Р°Р»СЊРЅС‹РјРё РєРЅРѕРїРєР°РјРё. РџСЂРёС‡РёРЅР° СЃРґРІРёРіР° вЂ”
+   baseline Сѓ inline-svg Рё СЂР°Р·РЅС‹Рµ padding-block Сѓ РєРЅРѕРїРѕРє. */
+.npb-dock .pbtn,
+.npb-dock .npb-vol,
+.npb-dock [data-ui="like-button"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.npb-dock svg {
+    display: block !important;
+}
+
+.npb-vol {
+    height: 100% !important;
+    padding-block: 0 !important;
+}
+
+/* t181 (РєР°РїРёС‚Р°РЅ): СѓС‚РёР»РёС‚С‹ РґРµРєРё (link/вЂ¦/eq) вЂ” РїРѕРґР»РѕР¶РєР° Р±РѕР»СЊС€Рµ: 36Г—36, radius full. */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 9999px !important;
+    background-clip: padding-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button svg {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+}
+
+/* t186: утилиты деки (link / «…» / эквалайзер) — подложка 40×40, иконка 22,
+   зазор 10 между кнопками, чтобы подложки не соприкасались. */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] {
+    column-gap: 10px !important;
+    align-items: center !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    background-clip: padding-box !important;
+    flex: 0 0 auto !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button:hover {
+    background: var(--state-hover) !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button:active {
+    background: var(--state-active) !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button:focus-visible {
+    outline: 2px solid var(--color-accent) !important;
+    outline-offset: 2px !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] button svg {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    margin: 0 !important;
+}
+/* t189: поповер громкости деки. Причина поломки — правила «утилит»/«кнопок»
+   (t172/t186: 32–40px, padding 0, background transparent) попадали и на
+   элементы внутри поповера. Внутри возвращаем нормальные размеры. */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop {
+    overflow: visible !important;
+    padding-bottom: 12px !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop > div {
+    width: 44px !important;
+    padding: 10px 6px !important;
+    border-radius: 16px !important;
+    background: var(--surface-panel) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--shadow-2) !important;
+}
+
+/* кнопки внутри поповера не должны быть «квадратными утилитами» */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop button {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    flex: none !important;
+    font-size: 11px !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.2 !important;
+}
+
+/* сам вертикальный слайдер */
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop [data-orientation="vertical"] {
+    height: 110px !important;
+    min-height: 110px !important;
+    width: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop [data-orientation="vertical"] [data-orientation="vertical"],
+[data-ui="soundwave"] [data-ui="deck-controls"] [data-zone="title"] .npb-vol-pop [role="slider"] {
+    height: 14px !important;
+    width: 14px !important;
+    min-width: 14px !important;
+    border-radius: 9999px !important;
+}
+/* t194: поповер громкости деки — Track обязан занимать всю высоту 110px.
+   Реальная разметка: Root [data-ui="volume-legacy"][data-orientation="vertical"]
+   (flex-col h-full) → Track <span class="grow … w-[3px]"> → Range (absolute) → Thumb. */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] {
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: none !important;
+    width: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:first-child {
+    flex: 1 1 auto !important;
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    width: 3px !important;
+    margin-inline: auto !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* заливка — строго от низа трека вверх */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:first-child > span:first-child {
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    border-radius: 9999px !important;
+}
+
+/* ползунок 14×14 и не влияет на высоту трека */
+.npb-vol-pop [data-ui="volume-legacy"] [role="slider"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:nth-child(2) {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    border-radius: 9999px !important;
+    flex: 0 0 auto !important;
+}
+
+/* контейнеры поповера не должны ограничивать высоту трека */
+.npb-vol-pop,
+.npb-vol-pop > div,
+.npb-vol-pop > div > div {
+    max-height: none !important;
+}
+
+.npb-vol-pop .relative {
+    height: 110px !important;
+    min-height: 110px !important;
+}
+/* t196: правые утилиты дока — одинаковая КРУГЛАЯ подложка 32×32, иконка 20,
+   равные зазоры; скругление не зависит от активного состояния (эквалайзер). */
+.npb-tool-btns,
+.npb-right {
+    gap: 8px !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+}
+
+.npb-tool-btns button,
+.npb-tool-btns a,
+.npb-right button,
+.npb-right a,
+.npb-tool-btns [role="button"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    background-clip: padding-box !important;
+    flex: 0 0 auto !important;
+}
+
+.npb-tool-btns button:hover,
+.npb-right button:hover {
+    background: var(--state-hover) !important;
+}
+
+.npb-tool-btns button:active,
+.npb-tool-btns button[data-active="true"],
+.npb-right button:active {
+    background: var(--state-active) !important;
+    border-radius: 9999px !important;
+}
+
+.npb-tool-btns button:focus-visible,
+.npb-right button:focus-visible {
+    outline: 2px solid var(--color-accent) !important;
+    outline-offset: 2px !important;
+}
+
+.npb-tool-btns svg,
+.npb-right svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* зазор между группами: после транспорта и перед громкостью */
+.npb-row .npb-tool-btns {
+    margin-left: 12px !important;
+}
+/* t198: утилиты деки живут в .deck-title (DeckTitle.tsx → Zone zone="title"),
+   а не в [data-ui="deck-controls"] — поэтому прошлые селекторы не срабатывали.
+   Подложка 44×44, иконка 22, круг в любом состоянии. */
+#root .deck-title > div:last-child {
+    column-gap: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#root .deck-title > div:last-child .zone-item,
+#root .deck-title > div:last-child > button,
+#root .deck-title > div:last-child .zone-item > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    background-clip: padding-box !important;
+    flex: 0 0 auto !important;
+}
+
+#root .deck-title > div:last-child button:hover {
+    background: var(--state-hover) !important;
+    border-radius: 9999px !important;
+}
+
+#root .deck-title > div:last-child button:active,
+#root .deck-title > div:last-child button[data-active="true"],
+#root .deck-title > div:last-child button[data-state="on"],
+#root .deck-title > div:last-child button[aria-pressed="true"] {
+    background: var(--state-active) !important;
+    border-radius: 9999px !important;
+}
+
+#root .deck-title > div:last-child button:focus-visible {
+    outline: 2px solid var(--color-accent) !important;
+    outline-offset: 2px !important;
+}
+
+#root .deck-title > div:last-child svg {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    margin: 0 !important;
+}
+/* t199: у эквалайзера в доке своя подложка меньше соседей (её задают
+   собственные правила кнопки + активное состояние). Нормализуем ВСЕ кнопки
+   правых утилит дока в любом состоянии: 32×32, круг, прозрачный фон. */
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a, [role="button"]),
+.npb-tool-btns :is(button, a, [role="button"]),
+.npb-right :is(button, a, [role="button"]) {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+}
+
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a):hover,
+.npb-tool-btns :is(button, a):hover {
+    background-color: var(--state-hover) !important;
+    border-radius: 9999px !important;
+}
+
+/* активное/включённое состояние (эквалайзер) — ровно как hover, но state-active */
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a)[data-active="true"],
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a)[data-state="on"],
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a)[aria-pressed="true"],
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a):active,
+.npb-tool-btns :is(button, a)[data-active="true"],
+.npb-tool-btns :is(button, a)[data-state="on"],
+.npb-tool-btns :is(button, a)[aria-pressed="true"],
+.npb-tool-btns :is(button, a):active {
+    background-color: var(--state-active) !important;
+    border-radius: 9999px !important;
+}
+
+.npb :is(.npb-tool-btns, .npb-right) :is(button, a):focus-visible,
+.npb-tool-btns :is(button, a):focus-visible {
+    outline: 2px solid var(--color-accent) !important;
+    outline-offset: 2px !important;
+}
+
+.npb :is(.npb-tool-btns, .npb-right) svg,
+.npb-tool-btns svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    margin: 0 !important;
+}
+/* t205: Range и Thumb громкости восстановлены.
+   Причина: правила t194 задали Range top/bottom/width, но не застраховали его
+   inline-height от Radix; а Thumb остался без position/transform/z-index и с
+   прозрачным фоном (его перекрыли «кнопочные» нормализации t196/t199). */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:first-child {
+    overflow: visible !important;
+}
+
+/* Range — второй span внутри Track? нет: первый span внутри Track. Не трогаем
+   inline height Radix (он в процентах), задаём только позиционирование и цвет. */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:first-child > span:first-child {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    /* height не задаём: Radix держит inline-проценты */
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: rgb(var(--ink) / 0.75) !important;
+    border-radius: 9999px !important;
+    z-index: 1 !important;
+}
+
+/* Thumb */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] [role="slider"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:nth-child(2) {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: var(--color-accent) !important;
+    border-radius: 9999px !important;
+    z-index: 3 !important;
+    pointer-events: auto !important;
+    box-shadow: 0 1px 3px rgb(var(--shade) / calc(0.45 * var(--shade-alpha))) !important;
+}
+
+/* t206: полоса утолщается ТОЛЬКО при наведении на неё саму.
+   Виновник: [data-ui="soundwave"] .deck-pill-line:hover .deck-seek-track/fill —
+   наведение на любую кнопку ряда утолщало полосу. Убираем hover с ряда. */
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-track,
+[data-ui="soundwave"] .deck-pill-line:hover .deck-seek-fill {
+    transform: translateY(-50%) scaleY(1) !important;
+}
+
+/* Своя, узкая зона наведения у полосы: утолщение только по ней. */
+[data-ui="soundwave"] .deck-pill-line .deck-seek:hover .deck-seek-track,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:hover .deck-seek-fill,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:focus-visible .deck-seek-track,
+[data-ui="soundwave"] .deck-pill-line .deck-seek:focus-visible .deck-seek-fill {
+    transform: translateY(-50%) scaleY(1.67) !important;
+    transform-origin: center !important;
+}
+
+/* Сама зона полосы не должна расширяться на соседей: клип по её высоте. */
+[data-ui="soundwave"] .deck-pill-line .deck-seek {
+    align-self: center !important;
+}
+/* t208: правые утилиты дока прижаты к правому краю капсулы.
+   Раскладка .npb-row — grid 1fr auto 1fr; сломали её наши margin-left:auto
+   у .npb-tool-btns и margin-left:12 у .npb-row .npb-tool-btns. */
+.npb-row:not([data-stacked="true"]) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    column-gap: var(--space-3) !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-left {
+    display: flex !important;
+    align-items: center !important;
+    justify-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-transport {
+    justify-self: center !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+}
+
+/* ВНУТРИ правого блока ничего не должно толкать его в центр */
+.npb-row:not([data-stacked="true"]) .npb-right .npb-tool-btns,
+.npb-row:not([data-stacked="true"]) .npb-tool-btns {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+}
+
+/* прежняя привязка к транспорту больше не нужна */
+.npb-row:not([data-stacked="true"]) .npb-transport + .npb-right,
+.npb-row:not([data-stacked="true"]) .npb-tool-btns {
+    margin-inline-start: 0 !important;
+}
+/* t210: заливка уровня всегда видна и контрастная; thumb — только при
+   взаимодействии. Разметка: Root[data-ui=volume][data-orientation=vertical]
+   > span(Track) > span(Range, inline height %) + span(Thumb[role=slider]). */
+
+/* Range: светлая заливка поверх трека, высоту НЕ задаём (Radix inline %) */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:first-child > span:first-child {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    background: rgb(var(--ink) / 0.9) !important;
+    border-radius: 9999px !important;
+    z-index: 2 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Thumb: скрыт по умолчанию */
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] [role="slider"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"] > span:nth-child(2) {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    border-radius: 9999px !important;
+    background: var(--color-accent) !important;
+    z-index: 3 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 120ms ease !important;
+}
+
+/* Thumb появляется при наведении/фокусе на полосу и при перетаскивании */
+.npb-vol-pop:hover [data-ui="volume-legacy"][data-orientation="vertical"] [role="slider"],
+.npb-vol-pop:focus-within [data-ui="volume-legacy"][data-orientation="vertical"] [role="slider"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"][data-dragging="true"] [role="slider"],
+.npb-vol-pop [data-ui="volume-legacy"][data-orientation="vertical"]:active [role="slider"] {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+/* t213: в таймлайне дока при hover появлялась вертикальная линия-маркер
+   (.npb-seek-hover — span width:1px, top:0/bottom:0, background ink/0.3,
+   рендерится в WaveSeek.tsx:242). Убираем её; плашку времени и заливку
+   прогресса не трогаем. */
+.npb-seek-hover,
+.npb-seek .npb-seek-hover,
+[data-ui="player-seek"] .npb-seek-hover {
+    display: none !important;
+    width: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* и на всякий случай: псевдоэлементы полосы не должны рисовать линию */
+.npb-seek::before,
+.npb-seek::after {
+    content: none !important;
+    display: none !important;
+}
+/* t223: транспортный кластер дока — like+shuffle вплотную к prev, repeat
+   вплотную к next. Раскладка та же grid 1fr auto 1fr, но боковые зоны
+   растягиваем и прижимаем группы к центру через margin-left:auto. */
+.npb-row:not([data-stacked="true"]) .npb-left {
+    justify-self: stretch !important;
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    flex-wrap: nowrap !important;
+}
+
+/* обложка+название уходят влево, а like/shuffle — к самому prev */
+.npb-row:not([data-stacked="true"]) .npb-left > *:not(.npb-near):not(.npb-track-btns) {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-left .npb-track-btns,
+.npb-row:not([data-stacked="true"]) .npb-left .npb-near {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* repeat — первым в правой зоне, утилиты — к правому краю */
+.npb-row:not([data-stacked="true"]) .npb-right {
+    justify-self: stretch !important;
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    flex-wrap: nowrap !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-right .npb-near {
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.npb-row:not([data-stacked="true"]) .npb-right .npb-tool-btns {
+    order: 1 !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    justify-content: flex-end !important;
+}
+
+/* транспорт по центру, без растяжения */
+.npb-row:not([data-stacked="true"]) .npb-transport {
+    justify-self: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    gap: 8px !important;
+}
+
+/* Компактный двустрочный режим дока на узком окне (data-stacked="true"):
+   1-я строка: обложка + название/артист слева, утилиты справа;
+   2-я строка: like/shuffle + prev/play/next + repeat аккуратно по центру внутри капсулы. */
+.npb-row[data-stacked="true"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    row-gap: 6px !important;
+    column-gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.npb-row[data-stacked="true"] :is(.npb-left, .npb-right) {
+    display: contents !important;
+}
+
+.npb-row[data-stacked="true"] .npb-meta {
+    order: 0 !important;
+    flex: 1 1 150px !important;
+    min-width: 120px !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+}
+
+.npb-row[data-stacked="true"] .npb-tool-btns {
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.npb-row[data-stacked="true"]::after {
+    content: "" !important;
+    order: 1 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    height: 0 !important;
+}
+
+.npb-row[data-stacked="true"] :is(.npb-track-btns, .npb-near, .npb-transport) {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+@container npb (width < 420px) {
+    .npb-row[data-stacked="true"] .npb-tool-btns {
+        order: 3 !important;
+        margin-inline: auto !important;
+        justify-content: center !important;
+    }
 }

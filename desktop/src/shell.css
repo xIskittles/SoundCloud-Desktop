@@ -39,10 +39,6 @@
   --ink-lift-mix: var(--lift-mix-white, 51%);
 }
 
-[data-ui="app"][data-wall] [data-ui="main"] {
-  background: var(--shell-veil);
-}
-
 [data-ui="app"][data-wall] [data-ui="sidebar"],
 [data-ui="app"][data-wall] [data-ui="chat-dock"],
 [data-ui="app"][data-wall] [data-ui="titlebar"] {
@@ -92,40 +88,17 @@
   color: rgb(var(--ink));
 }
 
-.nav-row {
-  border: 1px solid transparent;
-  border-radius: 14px;
-}
-
-[data-ui="sidebar"] nav .nav-row {
-  height: 42px;
-  background: rgb(var(--ink) / 0.025);
-}
-
-[data-ui="sidebar"] nav .nav-row:hover:not([aria-current="page"]) {
-  border-color: rgb(var(--ink) / 0.08);
-  background: rgb(var(--ink) / 0.05);
-}
-
-.nav-row[aria-current="page"] {
-  border-color: rgb(var(--ink) / 0.2);
-  background: linear-gradient(90deg, rgb(var(--ink) / 0.1), rgb(var(--ink) / 0.04));
-  box-shadow:
-    inset 0 1px rgb(var(--ink) / 0.08),
-    0 8px 20px rgb(var(--shade) / calc(0.25 * var(--shade-alpha)));
+/* Строка навигации — один слой на всю панель: фон и подложку даёт сайдбар,
+   у строки нет ни рамки, ни карточки, ни тени. Высота и радиус приходят из
+   `ROW` (h-8 / rounded-lg = 32 px / 8 px, DESIGN §9.3/§9.6), состояния —
+   только заливка: hover — ink 5 %, выбранная — accent 12 % (DESIGN §9.1). */
+.nav-row:hover:not([aria-current="page"]) {
   color: rgb(var(--ink));
 }
 
-.nav-row[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 50%;
-  width: 3px;
-  height: 18px;
-  border-radius: 999px;
-  background: rgb(var(--ink));
-  transform: translateY(-50%);
+.nav-row[aria-current="page"] {
+  background: var(--state-selected);
+  color: rgb(var(--ink));
 }
 
 .chip-toggle {
@@ -275,4 +248,527 @@ button.chip-pill:hover:not(:disabled) {
 
 [data-ui="app"][data-wall] :is(a, button).panel:hover {
   background: var(--shell-pane-hi);
+}
+
+/* t72: контейнер страницы не должен распираться min-content'ом полки
+   (flex-nowrap ряд карточек давал min-content ~1800 → main шире окна и
+   overflow-x-hidden резал деку). Снимаем ограничение по всей цепочке. */
+html, body, #root, [data-ui="app"], [data-ui="main"] {
+    min-width: 0 !important;
+}
+
+[data-ui="main"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+[data-ui="main"] > *,
+[data-ui="page"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+[data-ui="page"][data-page="home"] > div {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 1800px !important;
+}
+
+[data-ui="page"][data-page="home"] [data-ui="soundwave"],
+[data-ui="page"][data-page="home"] [data-ui="home-shelf"],
+[data-ui="page"][data-page="home"] [data-ui="home-shelf"] > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+[data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
+    overflow: hidden !important;
+}
+/* t96: сайдбар — плавающая капсула (и в 196, и в 56): отступы, скругление 16,
+   подложка --surface-panel, бордер, мягкая тень, внутренний скролл. */
+[data-ui="sidebar"] {
+    margin: var(--panel-gap-top) 0 0 10px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--shadow-2) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none;
+    min-height: 0 !important;
+    padding-block: 6px !important;
+}
+
+[data-ui="sidebar"]::-webkit-scrollbar {
+    display: none;
+}
+
+/* Блюр под доком идёт от левого края окна под капсулой сайдбара (z-48 > z-47), без вертикального шва. */
+.npb::before {
+    left: 0 !important;
+}
+
+.npb-dock {
+    margin-left: max(calc(var(--npb-side, 0px) + 6px), calc(50% - 564px)) !important;
+    margin-right: auto !important;
+    max-width: calc(100% - var(--npb-side, 0px) - 6px) !important;
+}
+/* t152/t152b: высота капсулы сайдбара равна высоте контентной области. */
+[data-ui="sidebar"] {
+    height: calc(100dvh - var(--panel-top) - var(--panel-bottom)) !important;
+    max-height: calc(100dvh - var(--panel-top) - var(--panel-bottom)) !important;
+    margin: var(--panel-gap-top) 0 0 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 10px !important;
+    gap: 0 !important;
+}
+
+[data-ui="sidebar"] > * {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+}
+
+[data-ui="sidebar"] nav {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+}
+
+[data-ui="sidebar"] [data-ui="quick-access"] {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none;
+}
+
+[data-ui="sidebar"] [data-ui="quick-access"]::-webkit-scrollbar {
+    display: none;
+}
+
+[data-ui="sidebar"] [data-ui="sidebar-footer"] {
+    margin-top: auto !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+/* Служебные узлы после футера (порталы меню) не должны перехватывать auto-отступ. */
+[data-ui="sidebar"] > *:not([data-ui="sidebar-footer"]):not(nav):not([data-ui="quick-access"]) {
+    margin-top: 0 !important;
+}
+
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > div:has(> [data-ui="star-card"]) {
+    margin: 0 !important;
+}
+/* t161: сайдбар — плавающая капсула поверх общего фона. Убираем плоские
+   подложки под его областью: фон (обои/атмосфера) должен быть виден в
+   отступах вокруг капсулы. */
+[data-ui="app"] > .under-lyrics > div.flex {
+    background: transparent !important;
+}
+
+[data-ui="app"] [data-ui="sidebar"] {
+    position: relative;
+    z-index: 48;
+    background: color-mix(in srgb, var(--surface-panel, rgb(var(--surface))) 72%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+    backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+}
+
+[data-ui="app"][data-wall] [data-ui="sidebar"] {
+    background: color-mix(in srgb, var(--shell) 56%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+    backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+}
+
+[data-perf="light"] [data-ui="app"] [data-ui="sidebar"],
+[data-perf="light"] [data-ui="app"][data-wall] [data-ui="sidebar"] {
+    background: var(--surface-panel, var(--shell-side-solid)) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+/* t167: разделитель между группами навигации и быстрого доступа. */
+[data-ui="sidebar"] .nav-divider {
+    flex: 0 0 auto;
+    align-self: center;
+    width: calc(100% - 12px);
+    height: 1px;
+    margin-block: 8px;
+    border-radius: 1px;
+    background: rgb(var(--ink) / 0.12);
+}
+
+[data-ui="sidebar"][data-collapsed] .nav-divider {
+    width: 24px;
+}
+
+/* Старый разделитель внутри quick-access в свёрнутом виде больше не нужен. */
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > div:first-child[data-ui="old-divider-off"] {
+    display: none !important;
+}
+/* t183: разделитель и заголовок «Быстрый доступ». */
+.nav-divider {
+    background: rgb(var(--ink) / 0.22) !important;
+    width: 28px !important;
+    min-height: 1px !important;
+    margin: 4px 0 !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) .nav-divider {
+    display: none !important;
+}
+
+[data-ui="sidebar"] nav,
+[data-ui="sidebar"] [data-ui="quick-access"],
+[data-ui="sidebar"] [data-ui="sidebar-footer"] {
+    background: transparent !important;
+}
+
+/* t191c: кликабельность пунктов сайдбара поверх псевдослоёв капсулы. */
+[data-ui="sidebar"] nav > *,
+[data-ui="sidebar"] [data-ui="quick-access"] > *,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > *,
+[data-ui="sidebar"] .nav-row,
+[data-ui="sidebar"] button,
+[data-ui="sidebar"] a[data-ui="profile"] {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+[data-ui="sidebar"]::before,
+[data-ui="sidebar"]::after,
+[data-ui="sidebar"] nav::before,
+[data-ui="sidebar"] nav::after {
+    pointer-events: none !important;
+}
+
+/* Единая геометрия сайдбара: симметричные поля 10px, зазоры 2px,
+   подложки 40px со скруглением 12px и выровненной осью иконок (31px). */
+[data-ui="sidebar"] nav,
+[data-ui="sidebar"] [data-ui="quick-access"],
+[data-ui="sidebar"] [data-ui="sidebar-footer"] {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-inline: 0 !important;
+    gap: 2px !important;
+}
+
+[data-ui="sidebar"] nav {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+[data-ui="sidebar"] [data-ui="quick-access"] {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+[data-ui="sidebar"] [data-ui="sidebar-footer"] {
+    padding-top: 8px !important;
+    padding-bottom: 0 !important;
+}
+
+[data-ui="sidebar"] .nav-row > span:first-child svg,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > button > span:first-child svg,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > a:not([data-ui="profile"]) > span:first-child svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+}
+
+[data-ui="sidebar"] .nav-row,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > button,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > a,
+[data-ui="sidebar"] [data-ui="profile"] {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    box-sizing: border-box !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+[data-ui="sidebar"] .nav-row > *,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > button > *,
+[data-ui="sidebar"] [data-ui="sidebar-footer"] > a > * {
+    line-height: 1 !important;
+}
+
+/* Свёрнутый рейл (62px): подложки 40×40 строго по центру капсулы (cx=31). */
+[data-ui="sidebar"][data-collapsed] nav,
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"],
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > * {
+    display: block !important;
+    width: 100% !important;
+}
+
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > [data-ui="sidebar-pins"] {
+    display: contents !important;
+}
+
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > [data-ui="sidebar-more"] {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+[data-ui="sidebar"][data-collapsed] nav > *:not([aria-live]):not([id^="Dnd"]),
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-pins"] > *:not(.h-px):not([aria-live]):not([id^="Dnd"]),
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > * {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+[data-ui="sidebar"][data-collapsed] .nav-row,
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > button,
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > a,
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+}
+
+[data-ui="sidebar"][data-collapsed] .nav-row > span:first-child,
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > button > span:first-child,
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > a > span:first-child,
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] > span:first-child {
+    position: static !important;
+    inset: auto !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+    transform: none !important;
+}
+
+[data-ui="sidebar"][data-collapsed] .nav-row > span:nth-child(2),
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > button > span:nth-child(2),
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > a > span:nth-child(2),
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] > span:nth-child(2),
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] p {
+    display: none !important;
+}
+
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] img,
+[data-ui="sidebar"][data-collapsed] [data-ui="profile"] [data-ui="avatar"] {
+    width: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+}
+
+/* Развёрнутый сайдбар (218px): единая колонка иконок с отступом 10px и зазором 10px. */
+[data-ui="sidebar"]:not([data-collapsed]) .nav-row,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > button,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="profile"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding-inline: 10px !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) .nav-row > *,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a > * {
+    min-width: 0 !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) .nav-row > span:first-child,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > button > span:first-child,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a > span:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a[data-ui="profile"] {
+    gap: 14px !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a[data-ui="profile"] > span:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    overflow: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a[data-ui="profile"] img,
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="sidebar-footer"] > a[data-ui="profile"] [data-ui="avatar"] {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+
+/* шапка quick-access: фиксированные 16px + плавный crossfade */
+[data-ui="sidebar"] [data-ui="quick-access-head"] {
+    width: 100% !important;
+    height: 16px !important;
+    min-height: 16px !important;
+    max-height: 16px !important;
+    margin-block: 0 !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+}
+
+[data-ui="sidebar"]:not([data-collapsed]) [data-ui="quick-access-head"] > span:last-child {
+    padding-inline: 10px !important;
+    box-sizing: border-box !important;
+}
+
+[data-ui="sidebar"] [data-ui="quick-access-head"] > span {
+    transition: opacity 180ms ease !important;
+}
+/* t284: единые вертикальные отступы для сайдбара и панели очереди. */
+:root {
+    --titlebar-height: 56px;
+    --panel-gap-top: 10px;
+    --panel-top: calc(var(--titlebar-height, 56px) + var(--panel-gap-top));
+    --panel-bottom: 10px;
+}
+/* t286: обои/атмосфера должны доходить до низа окна — под панелями и доком
+   не должно оставаться непрозрачной «плоской» полосы. Слой фона тянем на
+   весь вьюпорт, а рабочие поверхности делаем прозрачными (фон даёт только
+   капсула панели со своими токенами --surface-panel/--shell-pane). */
+[data-ui="app"] {
+    background-color: transparent !important;
+    min-height: 100dvh !important;
+}
+
+[data-ui="app"] > * {
+    min-height: 100% !important;
+}
+
+/* слой обоев/атмосферы — на весь вьюпорт, включая зоны под панелями */
+[data-ui="app"] [data-ui="app-bg"],
+[data-ui="app"] > .app-bg,
+[data-ui="app"] [class*="bg-layer"],
+[data-ui="app"] .cover-tint {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    z-index: 0 !important;
+}
+
+/* рабочие контейнеры не рисуют свой непрозрачный фон (нет шва у краёв сайдбара/очереди) */
+[data-ui="app"] [data-ui="main"],
+[data-ui="app"] [data-ui="page"],
+[data-ui="app"][data-wall] [data-ui="page"] > *,
+[data-ui="app"] [data-ui="shell-body"],
+[data-ui="app"] [data-ui="content"] {
+    background-color: transparent !important;
+}
+/* t302: сайдбар — live-region dnd-kit снова visually-hidden (его показывало
+   наше правило t264 «nav > * → display:flex; width:100%»), подписи свёрнутого
+   рейла снова скрыты (высокая специфичность + !important). */
+[data-ui="sidebar"] [aria-live],
+[data-ui="sidebar"] [id^="DndLiveRegion"],
+[data-ui="sidebar"] [id^="DndDescribedBy"],
+[data-ui="sidebar"] [data-dnd-instructions] {
+    position: absolute !important;
+    width: 1px !important;
+    min-width: 0 !important;
+    max-width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    pointer-events: none !important;
+}
+
+[data-ui="sidebar"][data-collapsed] .nav-row > span:nth-child(2),
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-footer"] > * > span:nth-child(2) {
+    display: none !important;
+}
+
+/* обёртки dnd не должны «показывать» скрытый текст */
+[data-ui="sidebar"][data-collapsed] nav > [aria-live],
+[data-ui="sidebar"][data-collapsed] nav > [id^="Dnd"],
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > [aria-live],
+[data-ui="sidebar"][data-collapsed] [data-ui="quick-access"] > [id^="Dnd"],
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-pins"] > [aria-live],
+[data-ui="sidebar"][data-collapsed] [data-ui="sidebar-pins"] > [id^="Dnd"] {
+    display: block !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+}
+
+/* Полоса поиска в шапке строго по центру всего окна: не двигается при
+   сворачивании/разворачивании боковой панели (появлении надписи SoundCloud). */
+[data-ui="titlebar"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, min(600px, calc(100vw - 580px))) minmax(0, 1fr) !important;
+    align-items: center !important;
+}
+
+[data-ui="titlebar"] > div:first-child {
+    justify-self: start !important;
+}
+
+[data-ui="titlebar"] > div:nth-child(2) {
+    justify-self: center !important;
+    width: 100% !important;
+}
+
+[data-ui="titlebar"] > div:last-child {
+    justify-self: end !important;
 }

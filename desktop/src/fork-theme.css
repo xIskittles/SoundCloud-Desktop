@@ -1,0 +1,601 @@
+/* ============================================================================
+   SCD Fork Theme — Smoked Atmospheric (Apple Music / Arc)
+   Единая 4-уровневая система слоёв без «коробок в коробках» и оранжевого шума:
+   - Layer 0 (Canvas): #0A0A0C
+   - Layer 1 (Smoked Home Capsules — Sidebar, Wave, Aside, Shelf, Search):
+     rgb(12 12 15 / 0.58) поверх размытой обложки (0% нагрузки на ГП)
+   - Layer 1B (Non-Home Chrome): #111114
+   - Layer 2 (Floating Dock Pill): rgb(16 16 20 / 0.90)
+   - Layer 3 (Menus / Popovers / Dialogs): #18181C
+   ============================================================================ */
+
+/* ── 1. Без тяжёлого live backdrop-filter blur ─────────────────────────────── */
+:root,
+[data-scheme] {
+  --glass-blur: 0px !important;
+  --glass-blur-strong: 0px !important;
+  --glass-blur-soft: 0px !important;
+}
+
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ── 2. Базовые токены (Обсидиан + динамический акцент темы) ─────────────── */
+:root,
+[data-scheme="dark"] {
+  --bg-primary: #0a0a0c;
+  --paper: 10 10 12;
+  --surface: 17 17 20 !important;
+  --surface-hi: 24 24 28 !important;
+  --surface-panel: #111114 !important;
+  --ink: 245 245 247 !important;
+
+  /* Дефолт — чистый монохром; ThemeProvider свободно подменяет на выбранный пресет / кастом / обложку */
+  --accent-rgb: 245 245 247;
+  --color-accent: #f5f5f7;
+  --color-accent-hover: #ffffff;
+  --color-accent-contrast: #0a0a0c;
+  --color-accent-glow: rgb(var(--accent-rgb) / 0.18);
+  --color-accent-selection: rgb(var(--accent-rgb) / 0.26);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-glass: rgb(255 255 255 / 0.035) !important;
+  --color-bg-glass-hover: rgb(255 255 255 / 0.075) !important;
+  --color-bg-glass-active: rgb(255 255 255 / 0.12) !important;
+  --color-border-glass: transparent !important;
+  --color-border-glass-hi: rgb(255 255 255 / 0.10) !important;
+  --border-subtle: rgb(255 255 255 / 0.05) !important;
+  --border-strong: rgb(255 255 255 / 0.11) !important;
+  --state-hover: rgb(255 255 255 / 0.06) !important;
+  --state-active: rgb(255 255 255 / 0.11) !important;
+  --state-selected: rgb(255 255 255 / 0.12) !important;
+  --accent-soft: rgb(var(--accent-rgb) / 0.14);
+}
+
+/* ── 3. Оболочка и единые поверхности ────────────────────────────────────── */
+[data-ui="app"] {
+  --shell: var(--bg-primary, #0a0a0c) !important;
+  --shell-top: transparent !important;
+  --surface-panel: #111114 !important;
+  --shell-side-solid: #111114 !important;
+  --shell-side: #111114 !important;
+  --shell-pane: rgb(12 12 15 / 0.58) !important;
+  --shell-pane-hi: #18181c !important;
+  --queue-solid: #111114 !important;
+  --queue-surface: #111114 !important;
+  --shell-line: transparent !important;
+  --shell-line-hi: rgb(255 255 255 / 0.10) !important;
+  --shell-fill: rgb(255 255 255 / 0.05) !important;
+  --shell-fill-hi: rgb(255 255 255 / 0.095) !important;
+}
+
+/* ── 4. Шапка приложения: невесомые кнопки < > ↻ и дымчатый поиск ────────── */
+[data-ui="titlebar"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-ui="titlebar"] .shell-btn,
+[data-ui="titlebar-navigation"] > button {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  color: rgb(245 245 247 / 0.50) !important;
+}
+
+[data-ui="titlebar"] .shell-btn:hover:not(:disabled),
+[data-ui="titlebar-navigation"] > button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* Поле поиска — та же дымчатая капсула, что и остальные блоки */
+[data-ui="search"] > div {
+  background: rgb(12 12 15 / 0.54) !important;
+  border: 1px solid rgb(255 255 255 / 0.06) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045) !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+[data-ui="search"] > div:hover {
+  background: rgb(18 18 22 / 0.72) !important;
+  border-color: rgb(255 255 255 / 0.11) !important;
+}
+
+[data-ui="search"] > div[data-focused] {
+  background: rgb(20 20 24 / 0.90) !important;
+  border-color: rgb(255 255 255 / 0.22) !important;
+}
+
+/* ── 5. Сайдбар (перебиваем высокую специфичность shell.css) ─────────────── */
+[data-ui="app"] [data-ui="sidebar"],
+[data-ui="app"][data-wall] [data-ui="sidebar"],
+[data-perf] [data-ui="app"] [data-ui="sidebar"],
+[data-perf] [data-ui="app"][data-wall] [data-ui="sidebar"] {
+  background: #111114 !important;
+  border: 1px solid rgb(255 255 255 / 0.055) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.055),
+    0 14px 36px rgb(0 0 0 / 0.42) !important;
+}
+
+/* На Главной (или при градиенте по обложке) — дымчатый полупрозрачный обсидиан */
+[data-ui="app"][data-home] [data-ui="sidebar"],
+[data-perf] [data-ui="app"][data-home] [data-ui="sidebar"],
+[data-perf] [data-ui="app"][data-wall][data-home] [data-ui="sidebar"],
+[data-ui="app"][data-cover-tint] [data-ui="sidebar"],
+[data-perf] [data-ui="app"][data-cover-tint] [data-ui="sidebar"] {
+  background: rgb(12 12 15 / 0.58) !important;
+  border: 1px solid rgb(255 255 255 / 0.055) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.055),
+    0 12px 32px rgb(0 0 0 / 0.28) !important;
+}
+
+[data-ui="sidebar"] .nav-row[aria-current="page"] {
+  background: rgb(255 255 255 / 0.11) !important;
+  color: #ffffff !important;
+}
+
+[data-ui="sidebar"] .nav-row:hover:not([aria-current="page"]) {
+  background: rgb(255 255 255 / 0.06) !important;
+  color: #ffffff !important;
+}
+
+[data-ui="sidebar"] .nav-divider {
+  background: rgb(255 255 255 / 0.07) !important;
+}
+
+[data-ui="sidebar"] [class*="uppercase"] {
+  letter-spacing: 0.08em !important;
+  opacity: 0.48;
+}
+
+/* ── 6. Очередь и нижняя капсула дока ────────────────────────────────────── */
+[data-ui="app"] [data-ui="queue"],
+[data-ui="app"] .queue-panel,
+[data-perf] [data-ui="app"] [data-ui="queue"],
+[data-perf] [data-ui="app"] .queue-panel {
+  --queue-surface: #111114 !important;
+  background: #111114 !important;
+  border: 1px solid rgb(255 255 255 / 0.055) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.055),
+    0 18px 48px rgb(0 0 0 / 0.50) !important;
+}
+
+/* На Главной (и при градиенте по обложке): очередь того же дымчатого полупрозрачного обсидиана */
+[data-ui="app"][data-home],
+[data-ui="app"][data-cover-tint] {
+  --queue-surface: rgb(12 12 15 / 0.58) !important;
+}
+
+[data-ui="app"][data-home] [data-ui="queue"],
+[data-ui="app"][data-home] .queue-panel,
+[data-perf] [data-ui="app"][data-home] [data-ui="queue"],
+[data-perf] [data-ui="app"][data-home] .queue-panel,
+[data-ui="app"][data-cover-tint] [data-ui="queue"],
+[data-ui="app"][data-cover-tint] .queue-panel,
+[data-perf] [data-ui="app"][data-cover-tint] [data-ui="queue"],
+[data-perf] [data-ui="app"][data-cover-tint] .queue-panel {
+  --queue-surface: rgb(12 12 15 / 0.58) !important;
+  background: rgb(12 12 15 / 0.58) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.055) !important;
+}
+
+/* Нижняя капсула плеера (док) — Layer 2 */
+[data-ui="app"] .npb-glass {
+  background: rgb(16 16 20 / 0.90) !important;
+  border: 1px solid rgb(255 255 255 / 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 16px 44px rgb(0 0 0 / 0.65) !important;
+}
+
+.npb-namecard {
+  background: #18181c !important;
+  border: 1px solid rgb(255 255 255 / 0.085) !important;
+}
+
+[data-ui="app"][data-home] .npb-vol-card {
+  background: rgb(12 12 15 / 0.78) !important;
+  border: 1px solid rgb(255 255 255 / 0.075) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.065),
+    0 14px 36px rgb(0 0 0 / 0.48) !important;
+}
+
+.npb-dock {
+  box-shadow: none !important;
+}
+
+/* Плавное затухание под док-плеером (и поверх панели очереди) без жёсткой границы и без тяжёлой mask-image */
+.npb::before,
+[data-perf="light"] .npb::before,
+[data-perf="medium"] .npb::before {
+  background: linear-gradient(
+    to top,
+    rgb(var(--paper) / 0.96) 0%,
+    rgb(var(--paper) / 0.86) 38%,
+    rgb(var(--paper) / 0.44) 68%,
+    rgb(var(--paper) / 0) 100%
+  ) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+[data-ui="app"][data-cover-tint] .npb::before,
+[data-ui="app"][data-wall] .npb::before {
+  background: linear-gradient(
+    to top,
+    rgb(var(--paper) / 0.72) 0%,
+    rgb(var(--paper) / 0.46) 42%,
+    rgb(var(--paper) / 0.16) 72%,
+    rgb(var(--paper) / 0) 100%
+  ) !important;
+}
+
+/* Бесшовное растворение контента у верхней шапки при скролле:
+   маска по альфе самого контейнера (работает одинаково чисто на тёмном фоне, градиенте обложки и обоях — без тёмной полосы!) */
+[data-ui="app"]:not([data-home]) [data-ui="main"] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgb(0 0 0 / 0.5) 8px, #000 20px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0px, rgb(0 0 0 / 0.5) 8px, #000 20px, #000 100%);
+}
+
+/* ── 7. Главная: единый дымчатый обсидиан для всех капсул ────────────────── */
+[data-ui="page-glow"],
+[data-ui="deck-scene"],
+[data-ui="player"] > [class*="blur-3xl"] {
+  display: none !important;
+}
+
+[data-ui="page"][data-page="home"] [data-ui="wave-pane"],
+[data-ui="page"][data-page="home"] [data-ui="wave-settings"],
+[data-ui="page"][data-page="home"] .deck-aside,
+[data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
+  background: rgb(12 12 15 / 0.58) !important;
+  border: 1px solid rgb(255 255 255 / 0.055) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.055) !important;
+}
+
+[data-ui="deck-cover"] {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55) !important;
+}
+
+/* Чипы без внутренних проволочных рамок */
+.chip-toggle,
+.chip-pill,
+.chip-group {
+  border: 0 !important;
+  background: rgb(255 255 255 / 0.055) !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.chip-toggle:hover,
+.chip-pill:hover {
+  background: rgb(255 255 255 / 0.10) !important;
+}
+
+.chip-toggle[data-on] {
+  background: rgb(255 255 255 / 0.13) !important;
+  color: #ffffff !important;
+}
+
+/* Кнопки треков в «Волне» без обводок */
+[data-ui="wave-row"] button:not([aria-current]) {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+[data-ui="wave-row"] button:not([aria-current]):hover {
+  border: 0 !important;
+  background: rgb(255 255 255 / 0.06) !important;
+}
+
+/* ── 8. Остальные страницы: непрозрачный обсидиан (быстрый GPU-композитинг) ── */
+.panel,
+.glass,
+.glass-featured,
+[data-ui="glass-card"],
+[data-ui="hero"] {
+  background: #111114 !important;
+  border: 1px solid rgb(255 255 255 / 0.045) !important;
+  box-shadow: none !important;
+}
+
+[data-ui="app"][data-wall] :is(.panel, .glass, .glass-featured, [data-ui="glass-card"], [data-ui="hero"]),
+[data-ui="app"][data-cover-tint] :is(.panel, .glass, .glass-featured, [data-ui="glass-card"], [data-ui="hero"]) {
+  background: rgb(12 12 15 / 0.68) !important;
+}
+
+[data-ui="page"][data-page="playlist"] .panel {
+  background: transparent !important;
+  border: 0 !important;
+  padding-inline: 0 !important;
+}
+
+/* Layer 3: всплывающие меню, списки, диалоги */
+[role="menu"],
+[role="listbox"],
+[data-radix-popper-content-wrapper] > div {
+  background-color: #18181c !important;
+  border: 1px solid rgb(255 255 255 / 0.09) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 22px 56px rgb(0 0 0 / 0.75) !important;
+}
+
+[data-ui="track-row"]:hover {
+  background-color: rgb(255 255 255 / 0.055) !important;
+}
+
+/* ── 9. Динамические акценты и Play ──────────────────────────────────────── */
+[data-ui="play-button"].npb-play,
+[data-ui="deck-controls"] [data-ui="play-button"].npb-play {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-contrast) !important;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35) !important;
+}
+
+[data-ui="play-button"].npb-play:hover:not(:disabled),
+[data-ui="deck-controls"] [data-ui="play-button"].npb-play:hover:not(:disabled) {
+  background: var(--color-accent-hover) !important;
+  color: var(--color-accent-contrast) !important;
+}
+
+.bg-accent {
+  box-shadow: none !important;
+}
+
+/* ── 10. Скрытые элементы форка ──────────────────────────────────────────── */
+[data-ui^="star-"],
+[data-ui="shelf-locked"],
+[data-ui="voice-locked"],
+[data-ui="profile"] [data-tier] {
+  display: none !important;
+}
+
+.modal-content:has(.px-7.pb-7.pt-8),
+.modal-overlay:has(+ .modal-content .px-7.pb-7.pt-8) {
+  display: none !important;
+}
+
+[data-ui="track-rating"],
+[data-ui="player-rating"] {
+  display: none !important;
+}
+
+[data-ui="shelf-tab"]:nth-of-type(2) {
+  display: none !important;
+}
+
+[data-ui="nav-item"][href*="library"] > span[class*="size-2"] {
+  display: none !important;
+}
+
+[data-ui="deck-cover-fade"] {
+  display: none !important;
+}
+
+[data-ui="scheme-toggle"],
+[data-ui="window-controls"] > button:first-child {
+  display: none !important;
+}
+
+[data-ui="titlebar-navigation"] > button:nth-of-type(3) {
+  display: none !important;
+}
+
+.nav-row[aria-current="page"]::before {
+  display: none !important;
+}
+
+[data-ui="deck-lyrics"],
+[data-ui="deck-lyric-current"],
+[data-ui="deck-lyric-next"] {
+  display: none !important;
+}
+
+/* ── 11. Полка на Главной — аккуратные внутренние рамки ──────────────────── */
+[data-ui="shelf-card"] button {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+[data-ui="shelf-card"] button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: none;
+  transition: box-shadow 120ms;
+}
+
+[data-ui="shelf-card"] button:hover::after {
+  box-shadow: inset 0 0 0 2px rgb(var(--ink) / 0.8);
+}
+
+[data-ui="shelf-card"] button[class~="ring-2"]::after,
+[data-ui="shelf-card"] button:focus-visible::after {
+  box-shadow: inset 0 0 0 2px #ffffff !important;
+}
+
+[data-ui="shelf-card"] button > span[class*="bg-black/"] {
+  background: rgb(var(--shade) / 0.5) !important;
+}
+
+/* ── 12. Полоса прогресса (док + Главная) ────────────────────────────────── */
+[data-ui="player-seek"] {
+  --seek-fill: var(--color-accent) !important;
+  --seek-track: rgb(255 255 255 / 0.15) !important;
+}
+
+[data-ui="player-seek"] > div.flex {
+  background: currentColor;
+  gap: 0 !important;
+  filter: none !important;
+}
+
+[data-ui="player-seek"] > div.flex > i {
+  display: none !important;
+}
+
+[data-ui="player-seek"] > div.flex:last-of-type {
+  color: var(--seek-fill) !important;
+}
+
+[data-ui="player-seek"] > div.flex:not(:last-of-type) {
+  color: var(--seek-track) !important;
+}
+
+[data-ui="player-seek"] > span[class*="w-px"] {
+  display: none !important;
+}
+
+[data-ui="player-seek"]:not(.deck-capsule) > div.flex {
+  top: 50%;
+  bottom: auto;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+}
+
+[data-ui="player-seek"]:not(.deck-capsule) > span[class*="bg-ink/60"] {
+  top: 50%;
+  bottom: auto;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--seek-fill) !important;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+[data-ui="player-seek"]:not(.deck-capsule):hover > span[class*="bg-ink/60"] {
+  opacity: 1;
+}
+
+[data-ui="player-seek"].deck-capsule {
+  height: 66px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+[data-ui="player-seek"].deck-capsule > div:first-of-type {
+  display: none !important;
+}
+
+[data-ui="player-seek"].deck-capsule > span[class*="z-[2]"] {
+  place-items: start center !important;
+  padding: 4px 0 0 !important;
+}
+
+[data-ui="deck-seek"] .deck-time {
+  padding: 0 !important;
+  border-color: transparent !important;
+  background-color: transparent !important;
+}
+
+[data-ui="player-seek"].deck-capsule > div.flex {
+  top: auto;
+  bottom: 8px;
+  height: 5px;
+  padding: 0;
+  border-radius: 999px;
+  transition: height 120ms, bottom 120ms;
+}
+
+[data-ui="player-seek"].deck-capsule:hover > div.flex {
+  bottom: 6px;
+  height: 10px;
+}
+
+[data-ui="player-seek"].deck-capsule > span[class*="z-[4]"] {
+  bottom: 19px !important;
+}
+
+[data-ui="player-seek"].deck-capsule > span[class*="bg-ink/60"] {
+  top: auto;
+  bottom: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--seek-fill) !important;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+[data-ui="player-seek"].deck-capsule:hover > span[class*="bg-ink/60"] {
+  opacity: 1;
+}
+
+/* ── 13. Очередь ─────────────────────────────────────────────────────────── */
+[data-ui="app"][data-home] [data-ui="queue-hero"] {
+  display: none !important;
+}
+
+[data-ui="queue"] .queue-wash,
+[data-ui="queue-hero"] .queue-hero-glow,
+[data-ui="queue-hero"] .queue-hero-shine {
+  display: none !important;
+}
+
+.queue-progress-fill {
+  background: var(--color-accent) !important;
+}
+
+[data-ui="queue"] [data-scroll-root] {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+
+/* ── 14. Прокрутка и аккуратный скроллбар ────────────────────────────────── */
+[data-ui="main"] {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+  will-change: scroll-position;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink) / 0.15);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink) / 0.28);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Свёрнутый сайдбар: равномерный зазор 2px */
+[data-ui="sidebar"][data-collapsed] > div.flex.flex-col:not([data-ui="sidebar-footer"]) {
+  gap: 2px !important;
+}

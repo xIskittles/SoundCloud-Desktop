@@ -10,7 +10,8 @@ import { customCssHotkeyLabel } from '../../lib/custom-css';
 import { useDesktopWallpaper } from '../../lib/desktop-wallpaper';
 import { art } from '../../lib/formatters';
 import { usePerfMode } from '../../lib/perf';
-import { isMac } from '../../lib/platform';
+import { isLinux, isMac } from '../../lib/platform';
+import { markMainScrolling } from '../../lib/scroll-activity';
 import { useVisibleBlocks } from '../../lib/use-layout';
 import { useWallTone } from '../../lib/wall-tone';
 import { useWallpaperRotation } from '../../lib/wallpaper-rotation';
@@ -20,22 +21,19 @@ import { useLyricsStore } from '../../stores/lyrics';
 import { usePlayerStore } from '../../stores/player';
 import { useSettingsStore } from '../../stores/settings';
 import { useShortcutsStore } from '../../stores/shortcuts';
-import { ChatDock } from '../chat/shell/ChatDock';
 import { ImportHost } from '../import/ImportHost';
 import { MobileLinkHost } from '../mobile-link/MobileLinkHost';
 import { AddToPlaylistHost } from '../music/add-to-playlist/AddToPlaylistHost';
+import { QueuePanel } from '../music/QueuePanel';
 import { useQueueDock } from '../music/queue/use-queue-dock';
 import { SelectionBar } from '../music/selection/SelectionBar';
 import { SuperlikeLimitHost } from '../music/superlike/SuperlikeLimitHost';
 import { TrackContextMenu } from '../music/track-menu/TrackContextMenu';
 import { DropImportOverlay } from '../offline/local/DropImportOverlay';
-import { ReleaseWatch } from '../releases/ReleaseWatch';
-import { StarMomentsHost } from '../star-moments/StarMomentsHost';
 import { ContextMenuHost } from '../ui/ContextMenu';
 import { CrossfadeImage } from '../ui/CrossfadeImage';
 import { KeyCaps } from '../ui/KeyCap';
 import { UploadTrackDialog } from '../upload/UploadTrackDialog';
-import { VoiceHost } from '../voice/VoiceHost';
 import { useAppContextMenu } from './AppContextMenu';
 import { BackToTop } from './BackToTop';
 import { CoverTint } from './CoverTint';
@@ -45,14 +43,12 @@ import { PageGlow } from './PageGlow';
 import type { PlayerContext } from './player/PlayerButtons';
 import { ScrollReset } from './ScrollReset';
 import { Sidebar } from './Sidebar';
+import { sidebarWidth, useSidebarCollapsed } from './SidebarChrome';
 import { ThemeTryBar } from './ThemeTryBar';
 import { Titlebar } from './Titlebar';
 
 const LyricsPanel = lazy(() =>
   import('../music/LyricsPanel').then((module) => ({ default: module.LyricsPanel })),
-);
-const QueuePanel = lazy(() =>
-  import('../music/QueuePanel').then((module) => ({ default: module.QueuePanel })),
 );
 
 /* ── Keybinding definitions ────────────────────────────────── */
@@ -217,7 +213,7 @@ const CustomBackground = React.memo(() => {
 
   return (
     <div
-      className="absolute inset-0 pointer-events-none overflow-hidden"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
       style={{ contain: 'strict', transform: 'translateZ(0)' }}
     >
       <CrossfadeImage
@@ -250,12 +246,6 @@ const CustomBackground = React.memo(() => {
           background: `linear-gradient(to top, rgb(var(--paper) / ${(0.52 + dim * 0.4).toFixed(3)}), transparent)`,
         }}
       />
-      <div
-        className="absolute inset-y-0 left-0 w-40"
-        style={{
-          background: `linear-gradient(to right, rgb(var(--paper) / ${(0.28 + dim * 0.35).toFixed(3)}), transparent)`,
-        }}
-      />
       {/* uniform full-frame dim — tames very bright wallpapers everywhere,
           not just the edges (separate from the vignette above) */}
       {bgDim > 0 && (
@@ -286,7 +276,7 @@ const AmbientGlow = React.memo(() => {
   if (!perf.bloom || !artwork) return null;
   return (
     <div
-      className="absolute bottom-0 left-0 right-0 h-[400px] opacity-[0.06] blur-[100px] pointer-events-none transition-all duration-[2s] ease-out"
+      className="fixed bottom-0 left-0 right-0 z-0 h-[400px] opacity-[0.06] blur-[100px] pointer-events-none transition-all duration-[2s] ease-out"
       style={{
         backgroundImage: `url(${artwork})`,
         backgroundSize: 'cover',
@@ -315,12 +305,30 @@ export const AppShell = React.memo(() => {
   const { pathname } = useLocation();
   const authenticated = useAuthStore((s) => s.isAuthenticated);
   const deckVisible = useVisibleBlocks('home').includes('river');
-  const onHome = /^\/home\/?$/.test(pathname) && deckVisible && authenticated;
+  const onHomeRoute = /^\/home\/?$/.test(pathname) && authenticated;
+  const onHome = onHomeRoute && deckVisible;
   const hideNowPlaying = onHome || /^\/moments\/?$/.test(pathname);
+  const sidebarW = sidebarWidth(useSidebarCollapsed()) + 10;
   const [queueOpen, setQueueOpen] = useState(false);
   const queueUsed = useRef(false);
   if (queueOpen) queueUsed.current = true;
   const hasWall = useSettingsStore((s) => !!s.backgroundImage);
+  const coverTint = useSettingsStore((s) => s.coverTint);
+  const homeCoverBackdrop = useSettingsStore((s) => s.homeCoverBackdrop);
+  const trackArtwork = usePlayerStore((s) =>
+    s.currentTrack ? s.currentTrack.artwork_url || s.currentTrack.user?.avatar_url || null : null,
+  );
+  const homeCover = useMemo(() => (trackArtwork ? art(trackArtwork, 't500x500') : null), [trackArtwork]);
+  const [wideHome, setWideHome] = useState(() =>
+    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1500px)').matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1500px)');
+    const onChange = () => setWideHome(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const kbOpen = useShortcutsStore((s) => s.open);
   const setKbOpen = useShortcutsStore((s) => s.setOpen);
   const lyricsOpen = useLyricsStore((s) => s.open);
@@ -330,9 +338,16 @@ export const AppShell = React.memo(() => {
     lastAt: 0,
   });
   const onQueueToggle = useCallback(() => setQueueOpen((v) => !v), []);
-  const outletContext = useMemo(() => ({ onQueueToggle, queueOpen }), [onQueueToggle, queueOpen]);
   const onQueueClose = useCallback(() => setQueueOpen(false), []);
   const queueDock = useQueueDock(queueOpen);
+  const queueBeside = queueDock.beside;
+  const outletContext = useMemo(
+    () => ({ onQueueToggle, queueOpen, queueBeside }),
+    [onQueueToggle, queueOpen, queueBeside],
+  );
+  const queueOverlay = queueOpen && !queueBeside;
+  const queueUnder = queueOpen && (!queueBeside || (onHomeRoute && wideHome));
+  const spacerWidth = queueOpen && queueBeside && !queueUnder ? queueDock.width : 0;
   const onShowShortcuts = useCallback(() => useShortcutsStore.getState().setOpen(true), []);
   useAppContextMenu({ queueOpen, toggleQueue: onQueueToggle, showShortcuts: onShowShortcuts });
   const mainRef = useRef<HTMLElement>(null);
@@ -347,7 +362,19 @@ export const AppShell = React.memo(() => {
   // scrolls under a stationary cursor, so cards "freeze" hovered or light up the
   // wrong tile. Flag the scroll container while scrolling (CSS drops pointer
   // events app-wide); clear the instant the pointer actually moves or presses.
+  //
+  // Fork: Linux-only. WebView2 re-hit-tests hover on every scroll frame anyway,
+  // while the flag forces a restyle of the whole page subtree on each scroll
+  // start/stop — that is a visible hitch on big lists (queue, library).
   useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    main.addEventListener('scroll', markMainScrolling, { passive: true });
+    return () => main.removeEventListener('scroll', markMainScrolling);
+  }, []);
+
+  useEffect(() => {
+    if (!isLinux()) return;
     const main = mainRef.current;
     if (!main) return;
     let t: ReturnType<typeof setTimeout> | null = null;
@@ -504,51 +531,74 @@ export const AppShell = React.memo(() => {
   return (
     <div
       data-ui="app"
+      data-home={onHomeRoute ? '' : undefined}
       data-wall={hasWall ? '' : undefined}
+      data-cover-tint={coverTint ? '' : undefined}
+      style={
+        {
+          '--sidebar-w': `${sidebarW}px`,
+          '--queue-right': `${queueDock.right}px`,
+          '--queue-dock-w': `${queueOpen && queueBeside ? queueDock.width : 0}px`,
+          '--chat-dock-w': `${queueDock.right}px`,
+        } as React.CSSProperties
+      }
       className="flex flex-col h-screen relative overflow-hidden"
     >
-      <ReleaseWatch />
       <div className="under-lyrics contents">
         <WallpaperRotator />
         <CustomBackground />
         <CoverTint />
         <PageGlow />
         <AmbientGlow />
+        {onHome && homeCoverBackdrop && homeCover && (
+          <div
+            className="deck-backdrop"
+            style={{ backgroundImage: `url(${homeCover})` }}
+            aria-hidden="true"
+          />
+        )}
         <Titlebar />
-        <div className="flex flex-1 min-h-0 relative z-10" style={{ isolation: 'isolate' }}>
+        <div className="flex flex-1 min-h-0 relative">
           <Sidebar />
           {/* pb clears the floating now-playing dock, which overlays (doesn't push) content */}
           <main
             ref={mainRef}
             data-ui="main"
-            className={`flex-1 overflow-y-auto overflow-x-hidden ${hideNowPlaying ? 'pb-0' : 'pb-[calc(var(--dock-height)+5px)]'}`}
+            data-queue-open={queueOpen ? '1' : undefined}
+            data-queue-beside={queueOpen && queueBeside ? '1' : undefined}
+            data-queue-overlay={queueOverlay ? '1' : undefined}
+            data-queue-under={queueUnder ? '1' : undefined}
+            style={{ isolation: 'isolate' }}
+            className={`relative z-10 flex-1 overflow-y-auto overflow-x-hidden ${hideNowPlaying ? 'pb-0' : 'pb-[calc(var(--dock-height)+var(--space-1))]'}`}
           >
             <ScrollReset target={mainRef} />
             <StableOutlet context={outletContext} />
           </main>
-          <div aria-hidden className="shrink-0" style={{ width: queueDock.width }} />
-          <ChatDock />
+          <div aria-hidden className="shrink-0" style={{ width: spacerWidth }} />
           <BackToTop target={mainRef} />
         </div>
-        {!hideNowPlaying && <NowPlayingBar onQueueToggle={onQueueToggle} queueOpen={queueOpen} />}
+        {!hideNowPlaying && (
+          <NowPlayingBar
+            onQueueToggle={onQueueToggle}
+            queueOpen={queueOpen}
+            queueBeside={queueBeside}
+            queueRight={queueDock.right}
+          />
+        )}
       </div>
       <AddToPlaylistHost />
       <SuperlikeLimitHost />
-      <StarMomentsHost />
       <UploadTrackDialog />
       <ImportHost />
-      <VoiceHost />
       <MobileLinkHost />
       {queueUsed.current && (
-        <Suspense fallback={null}>
-          <QueuePanel
-            open={queueOpen}
-            beside={queueDock.beside}
-            right={queueDock.right}
-            abovePlayer={!hideNowPlaying}
-            onClose={onQueueClose}
-          />
-        </Suspense>
+        <QueuePanel
+          open={queueOpen}
+          beside={queueDock.beside}
+          right={queueDock.right}
+          abovePlayer={!hideNowPlaying}
+          onClose={onQueueClose}
+        />
       )}
       {lyricsOpen && (
         <Suspense fallback={null}>

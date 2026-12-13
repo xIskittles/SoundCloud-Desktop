@@ -1,4 +1,4 @@
-import * as Slider from '@radix-ui/react-slider';
+﻿import * as Slider from '@radix-ui/react-slider';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/shallow';
@@ -101,8 +101,8 @@ export const VolumeSlider = React.memo(
           }}
         >
           <Slider.Track
-            className={`relative grow rounded-full bg-ink/[0.08] transition-all duration-150 ${
-              vertical ? 'w-[3px] group-hover:w-[4px]' : 'h-[3px] group-hover:h-[4px]'
+            className={`relative grow rounded-full bg-ink/[0.08] ${
+              vertical ? 'w-[3px]' : 'h-[3px]'
             }`}
           >
             <Slider.Range
@@ -112,7 +112,7 @@ export const VolumeSlider = React.memo(
             />
           </Slider.Track>
           <Slider.Thumb
-            className={`relative block w-2.5 h-2.5 rounded-full transition-[transform,opacity] duration-150 outline-none ${
+            className={`relative block w-2.5 h-2.5 rounded-full transition-[transform,opacity] duration-150 focus-visible:scale-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               dragging
                 ? 'scale-100 opacity-100'
                 : 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100'
@@ -160,7 +160,7 @@ export const ControlVolumeBtn = React.memo(
         className={
           size === 'player'
             ? playerBtn(volume === 0)
-            : `${s} rounded-full flex items-center justify-center transition-all duration-150 ease-[var(--ease-apple)] cursor-pointer hover:bg-ink/[0.04] ${
+            : `${s} rounded-full flex items-center justify-center transition-[color,background-color,transform] duration-150 ease-[var(--ease-apple)] cursor-pointer hover:bg-ink/[0.04] ${
                 volume === 0 ? 'text-accent' : 'text-ink-40 hover:text-ink-70'
               }`
         }
@@ -178,7 +178,7 @@ export const VolumeLabel = React.memo(({ className = 'text-right' }: { className
   );
   const [editing, setEditing] = React.useState(false);
   const [draft, setDraft] = React.useState(String(volume));
-  const tone = volume > 100 ? 'text-bad/70 hover:text-bad' : 'text-ink-30 hover:text-ink-70';
+  const tone = volume > 100 ? 'text-bad/70 hover:text-bad' : 'text-ink-40 hover:text-ink-70';
 
   React.useEffect(() => {
     setDraft(String(volume));
@@ -211,7 +211,7 @@ export const VolumeLabel = React.memo(({ className = 'text-right' }: { className
             setEditing(false);
           }
         }}
-        className={`h-4 w-[34px] shrink-0 bg-transparent text-center text-[10px] tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${tone}`}
+        className={`h-4 w-[34px] shrink-0 bg-transparent text-center text-[length:var(--text-caption)] tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${tone}`}
       />
     );
   }
@@ -225,10 +225,116 @@ export const VolumeLabel = React.memo(({ className = 'text-right' }: { className
         setDraft(String(volume));
         setEditing(true);
       }}
-      className={`text-[10px] tabular-nums w-[34px] shrink-0 cursor-text transition-colors ${className} ${tone}`}
+      className={`text-[length:var(--text-caption)] tabular-nums w-[34px] shrink-0 cursor-text transition-colors ${className} ${tone}`}
     >
       {volume}%
     </button>
+  );
+});
+
+/**
+ * t220: СЂСѓС‡РЅРѕР№ РІРµСЂС‚РёРєР°Р»СЊРЅС‹Р№ СЃР»Р°Р№РґРµСЂ РґР»СЏ РїРѕРїРѕРІРµСЂР° РіСЂРѕРјРєРѕСЃС‚Рё.
+ * Radix-СЂР°Р·РјРµС‚РєР° РЅРµ РїРѕРґРґР°РІР°Р»Р°СЃСЊ РЅР°С€РёРј CSS-СЃРµР»РµРєС‚РѕСЂР°Рј, РїРѕСЌС‚РѕРјСѓ СЂРёСЃСѓРµРј СЃР°РјРё:
+ * С‚СЂРµРє + Р·Р°Р»РёРІРєР° (РІСЃРµРіРґР°) + thumb (С‚РѕР»СЊРєРѕ hover/focus/РґСЂР°Рі).
+ */
+const VerticalVolumeSlider = React.memo(() => {
+  const { t } = useTranslation();
+  const { volume, setVolume, resetVolume } = usePlayerStore(
+    useShallow((s) => ({ volume: s.volume, setVolume: s.setVolume, resetVolume: s.resetVolume })),
+  );
+  const [dragging, setDragging] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  // t226: С€РєР°Р»Р° СЂР°СЃСЃС‡РёС‚Р°РЅР° РЅР° VOLUME_MAX (200%), РєР°Рє Сѓ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРіРѕ СЃР»Р°Р№РґРµСЂР°.
+  const pct = Math.max(0, Math.min(100, (volume / VOLUME_MAX) * 100));
+  const isOver100 = volume > 100;
+
+  const applyFromEvent = (clientY: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.height <= 0) return;
+    const share = 1 - (clientY - rect.top) / rect.height;
+    setVolume(clampVolume(Math.round(share * VOLUME_MAX)));
+  };
+
+  return (
+    <div
+      ref={ref}
+      role="slider"
+      tabIndex={0}
+      aria-label={t('player.volume')}
+      aria-orientation="vertical"
+      aria-valuemin={0}
+      aria-valuemax={VOLUME_MAX}
+      aria-valuenow={Math.round(pct)}
+      data-ui="vol-slider"
+      data-dragging={dragging ? 'true' : undefined}
+      title={`${t('player.volumeHint')}\n${t('player.volumeResetHint')}`}
+      className="group relative h-[110px] w-5 cursor-pointer touch-none select-none outline-none"
+      onDoubleClick={resetVolume}
+      onPointerDown={(event) => {
+        event.currentTarget.setPointerCapture(event.pointerId);
+        setDragging(true);
+        applyFromEvent(event.clientY);
+      }}
+      onPointerMove={(event) => {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) applyFromEvent(event.clientY);
+      }}
+      onPointerUp={(event) => {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+        setDragging(false);
+      }}
+      onPointerCancel={() => setDragging(false)}
+      onKeyDown={(event) => {
+        const step = event.shiftKey ? 5 : 1;
+        if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          setVolume(clampVolume(volume + step));
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          setVolume(clampVolume(volume - step));
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          setVolume(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          setVolume(VOLUME_MAX);
+        }
+      }}
+    >
+      {/* трек */}
+      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full bg-white/[0.14]" />
+      {/* насечки — 50/100/150% */}
+      {[
+        { at: 25, point: 50 },
+        { at: 50, point: 100 },
+        { at: 75, point: 150 },
+      ].map(({ at, point }) => (
+        <span
+          key={point}
+          aria-hidden
+          className={`pointer-events-none absolute left-1/2 w-[4px] -translate-x-1/2 rounded-full ${
+            point === 100 ? 'h-[2px] bg-white/30' : 'h-px bg-white/15'
+          }`}
+          style={{ bottom: `${at}%`, zIndex: 1 }}
+        />
+      ))}
+      {/* заливка уровня */}
+      <span
+        className={`pointer-events-none absolute bottom-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full ${isOver100 ? 'bg-amber-400/90' : 'bg-[#f5f5f7]'}`}
+        style={{ height: `${pct}%`, zIndex: 2 }}
+      />
+      {/* ползунок */}
+      <span
+        className={`pointer-events-none absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full transition-[opacity,transform] duration-150 ${
+          isOver100 ? 'bg-amber-400' : 'bg-white'
+        } ${dragging ? 'scale-100 opacity-100' : 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100'}`}
+        style={{ bottom: `${pct}%`, zIndex: 3 }}
+      />
+    </div>
   );
 });
 
@@ -236,9 +342,9 @@ export const VolumeFlyout = React.memo(() => (
   <VolumeArea className="npb-vol">
     <ControlVolumeBtn size="player" />
     <div className="npb-vol-pop">
-      <div className="flex flex-col items-center gap-2 rounded-2xl border border-ink/[0.10] bg-surface/96 px-2 py-3 shadow-[0_18px_60px_rgb(var(--shade)/calc(0.55*var(--shade-alpha)))]">
-        <VolumeLabel className="text-center" />
-        <VolumeSlider orientation="vertical" className="h-[110px]" />
+      <div className="npb-vol-card flex flex-col items-center gap-2.5 rounded-[18px] border border-white/[0.08] bg-[rgb(16_16_20/0.92)] px-2.5 py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_16px_40px_rgb(0_0_0/0.55)]">
+        <VolumeLabel className="text-center font-semibold !text-white/75" />
+        <VerticalVolumeSlider />
       </div>
     </div>
   </VolumeArea>

@@ -35,16 +35,22 @@ function Bars({ bars }: { bars: number[] }) {
 
 const CAPSULE_BARS = 64;
 const layerClass = 'pointer-events-none absolute inset-0 flex items-center gap-[2px]';
-const capsuleLayer = 'justify-between px-5 py-2 [&>i]:max-w-[2px]';
-const capsuleClass = 'deck-capsule h-[68px]! rounded-full! border overflow-hidden';
+// Форк: в капсуле деки вместо волны — тонкая полоса перемотки. Геометрию
+// (высоту, отступы, цвета дорожки/заливки) задаёт index.css, здесь только класс.
+const capsuleClass = 'deck-capsule';
+// Плеер-бар: та же полоса 4 px, что и в деке — третий визуальный вес волны
+// конкурировал с названием трека (DESIGN §9.3/§9.4).
+const lineClass = 'npb-seek';
 
 interface Props {
   className?: string;
   capsule?: boolean;
+  /** Тонкая полоса вместо волны — для нижнего плеера. */
+  line?: boolean;
   children?: ReactNode;
 }
 
-export const WaveSeek = React.memo(({ className = '', capsule = false, children }: Props) => {
+export const WaveSeek = React.memo(({ className = '', capsule = false, line = false, children }: Props) => {
   const { t } = useTranslation();
   const perf = usePerfMode();
   const track = usePlayerStore((s) => s.currentTrack);
@@ -60,7 +66,6 @@ export const WaveSeek = React.memo(({ className = '', capsule = false, children 
 
   const rootRef = useRef<HTMLDivElement>(null);
   const playedRef = useRef<HTMLDivElement>(null);
-  const tintRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLSpanElement>(null);
   const hoverRef = useRef<HTMLSpanElement>(null);
   const tipRef = useRef<HTMLSpanElement>(null);
@@ -71,7 +76,6 @@ export const WaveSeek = React.memo(({ className = '', capsule = false, children 
     const total = getDuration();
     const pct = total > 0 ? Math.max(0, Math.min(100, (seconds / total) * 100)) : 0;
     if (playedRef.current) playedRef.current.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    if (tintRef.current) tintRef.current.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
     if (headRef.current) headRef.current.style.left = `${pct}%`;
   }, []);
 
@@ -177,55 +181,80 @@ export const WaveSeek = React.memo(({ className = '', capsule = false, children 
         hideTip();
       }}
       onKeyDown={onKeyDown}
-      className={`group relative h-7 w-full touch-none select-none rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
+      className={`group relative w-full touch-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         canSeek ? 'cursor-pointer' : 'cursor-default opacity-60'
-      } ${capsule ? capsuleClass : ''} ${className}`}
+      } ${capsule ? capsuleClass : line ? lineClass : 'h-5 rounded-md'} ${className}`}
     >
-      {capsule && (
-        <div
-          ref={tintRef}
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `color-mix(in srgb, ${playedColor ?? 'rgb(var(--ink))'} 28%, transparent)`,
-            clipPath: 'inset(0 100% 0 0)',
-          }}
-        />
-      )}
-      <div
-        className={`${layerClass} ${capsule ? `${capsuleLayer} text-ink/[0.3]` : 'text-ink/[0.2]'}`}
-      >
-        <Bars bars={bars} />
-      </div>
-      <div
-        ref={playedRef}
-        className={`${layerClass} ${capsule ? capsuleLayer : ''} text-accent`}
-        style={{
-          color: playedColor,
-          clipPath: 'inset(0 100% 0 0)',
-          filter:
-            capsule && perf.glow
-              ? 'drop-shadow(0 0 4px color-mix(in srgb, currentColor 62%, transparent))'
-              : undefined,
-        }}
-      >
-        <Bars bars={bars} />
-      </div>
-      {!capsule && (
-        <span
-          ref={headRef}
-          className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 rounded-full bg-ink/60"
-          style={{ left: '0%' }}
-        />
+      {line ? (
+        <>
+          {/* Полоса перемотки нижнего плеера: 4 px, одна линия с временами */}
+          <div className="npb-seek-track" />
+          <div
+            ref={playedRef}
+            className="npb-seek-fill"
+            style={{ clipPath: 'inset(0 100% 0 0)' }}
+          />
+          <span
+            ref={headRef}
+            data-ui="seek-head"
+            className="npb-seek-head"
+            style={{ left: '0%' }}
+          />
+        </>
+      ) : capsule ? (
+        <>
+          {/* Дорожка, заливка и точка ползунка — тонкая полоса в index.css */}
+          <div className="deck-seek-track" />
+          <div
+            ref={playedRef}
+            className="deck-seek-fill"
+            style={{ clipPath: 'inset(0 100% 0 0)' }}
+          />
+          <span
+            ref={headRef}
+            data-ui="seek-head"
+            className="deck-seek-head"
+            style={{ left: '0%' }}
+          />
+        </>
+      ) : (
+        <>
+          <div className={`${layerClass} text-ink/[0.2]`}>
+            <Bars bars={bars} />
+          </div>
+          <div
+            ref={playedRef}
+            className={`${layerClass} text-accent`}
+            style={{ color: playedColor, clipPath: 'inset(0 100% 0 0)' }}
+          >
+            <Bars bars={bars} />
+          </div>
+          <span
+            ref={headRef}
+            data-ui="seek-head"
+            className="pointer-events-none absolute inset-y-0 w-[2px] -translate-x-1/2 rounded-full bg-ink/60"
+            style={{ left: '0%' }}
+          />
+        </>
       )}
       {children}
-      <span
-        ref={hoverRef}
-        className={`pointer-events-none absolute inset-y-1 w-px -translate-x-1/2 bg-ink/30 opacity-0 ${
-          perf.idleAnim ? 'transition-opacity duration-100 motion-reduce:transition-none' : ''
-        }`}
-      />
+      {line ? (
+        <span ref={hoverRef} className="npb-seek-hover" />
+      ) : (
+        !capsule && (
+          <span
+            ref={hoverRef}
+            className={`pointer-events-none absolute inset-y-1 w-px -translate-x-1/2 bg-ink/30 opacity-0 ${
+              perf.idleAnim ? 'transition-opacity duration-100 motion-reduce:transition-none' : ''
+            }`}
+          />
+        )
+      )}
       <AbLoopOverlay duration={duration} />
-      <span ref={tipRef} className={tipClass} />
+      <span
+        ref={tipRef}
+        className={capsule ? `${tipClass} deck-seek-tip` : line ? `${tipClass} npb-seek-tip` : tipClass}
+      />
     </div>
   );
 });

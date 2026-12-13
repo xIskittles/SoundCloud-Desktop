@@ -6,7 +6,7 @@ import { ListMusic } from '../../lib/icons';
 import { moveEntry } from '../../lib/layout';
 import { staysLast } from '../../lib/layout-rest';
 import { useSuperlikeCount } from '../../lib/superlikes';
-import { useLayout, useToggleLayoutEntry } from '../../lib/use-layout';
+import { useLayout } from '../../lib/use-layout';
 import { useSettingsStore } from '../../stores/settings';
 import { itemMeta } from '../settings/cards/layout-items';
 import { Avatar } from '../ui/Avatar';
@@ -17,10 +17,11 @@ function QuickRows({ collapsed }: { collapsed: boolean }) {
   const { t } = useTranslation();
   const layout = useLayout('quick');
   const setLayout = useSettingsStore((s) => s.setLayout);
-  const toggle = useToggleLayoutEntry('quick');
   const hasSuperlikes = useSuperlikeCount() > 0;
   const ids = layout
     .filter((entry) => !entry.hidden && !staysLast(entry.id))
+    // t193: пункт «Подписки» убран из быстрого доступа полностью.
+    .filter((entry) => entry.id !== 'following')
     .filter((entry) => entry.id !== 'superlikes' || hasSuperlikes)
     .map((entry) => entry.id);
 
@@ -34,8 +35,6 @@ function QuickRows({ collapsed }: { collapsed: boolean }) {
               to={`/library/${id}`}
               title={t(meta.label)}
               collapsed={collapsed}
-              actionLabel={t('sidebar.unpin')}
-              onAction={() => toggle(id)}
               icon={meta.icon}
             />
           </SortableSlot>
@@ -46,17 +45,13 @@ function QuickRows({ collapsed }: { collapsed: boolean }) {
 }
 
 export function SidebarPins({ collapsed }: { collapsed: boolean }) {
-  const { t } = useTranslation();
-  const { pinnedPlaylists, pinnedArtists, unpinPlaylist, unpinArtist, reorderPinned } =
-    useSettingsStore(
-      useShallow((s) => ({
-        pinnedPlaylists: s.pinnedPlaylists,
-        pinnedArtists: s.pinnedArtists,
-        unpinPlaylist: s.unpinPlaylist,
-        unpinArtist: s.unpinArtist,
-        reorderPinned: s.reorderPinnedPlaylists,
-      })),
-    );
+  const { pinnedPlaylists, pinnedArtists, reorderPinned } = useSettingsStore(
+    useShallow((s) => ({
+      pinnedPlaylists: s.pinnedPlaylists,
+      pinnedArtists: s.pinnedArtists,
+      reorderPinned: s.reorderPinnedPlaylists,
+    })),
+  );
   const pinnedUrns = pinnedPlaylists.map((p) => p.urn);
   const movePinned = (from: string, to: string) =>
     reorderPinned(arrayMove(pinnedUrns, pinnedUrns.indexOf(from), pinnedUrns.indexOf(to)));
@@ -74,14 +69,12 @@ export function SidebarPins({ collapsed }: { collapsed: boolean }) {
                 to={`/playlist/${encodeURIComponent(playlist.urn)}`}
                 title={playlist.title}
                 collapsed={collapsed}
-                actionLabel={t('sidebar.unpinPlaylist')}
-                onAction={() => unpinPlaylist(playlist.urn)}
                 icon={
                   artwork ? (
                     <img
                       src={artwork}
                       alt=""
-                      className="w-[18px] h-[18px] rounded-[5px] object-cover ring-1 ring-ink/[0.1]"
+                      className="w-[18px] h-[18px] rounded-md object-cover"
                       decoding="async"
                       loading="lazy"
                     />
@@ -96,7 +89,7 @@ export function SidebarPins({ collapsed }: { collapsed: boolean }) {
       </SortableStack>
 
       {pinnedPlaylists.length > 0 && pinnedArtists.length > 0 && (
-        <div className="mx-3 my-1.5 h-px bg-ink/[0.06]" />
+        <div className="mx-2 my-1 h-px bg-[var(--border-subtle)]" />
       )}
 
       {pinnedArtists.map((artist) => (
@@ -105,11 +98,7 @@ export function SidebarPins({ collapsed }: { collapsed: boolean }) {
           to={artist.path}
           title={artist.name}
           collapsed={collapsed}
-          actionLabel={t('sidebar.unpinArtist')}
-          onAction={() => unpinArtist(artist.id)}
-          icon={
-            <Avatar src={artist.avatarUrl} alt="" size={20} className="ring-1 ring-ink/[0.12]" />
-          }
+          icon={<Avatar src={artist.avatarUrl} alt="" size={20} />}
         />
       ))}
     </div>

@@ -21,7 +21,6 @@ import {
   Volume2,
   VolumeX,
 } from '../../lib/icons';
-import { isMac } from '../../lib/platform';
 import { getArtistDisplay, getDisplayTitle } from '../../lib/track-display';
 import { toggleWindowFullscreen } from '../../lib/window';
 import { type ContextMenuEntry, openContextMenu } from '../../stores/context-menu';
@@ -92,14 +91,12 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
   const sidebarCollapsed = useSettingsStore.getState().sidebarCollapsed;
   const hasTrack = player.currentTrack !== null;
   const muted = player.volume === 0;
-  const mod = isMac() ? '⌘' : 'Ctrl';
 
   return [
     {
       id: 'play',
       label: player.isPlaying ? t('track.pause') : t('track.play'),
       icon: player.isPlaying ? <Pause size={ICON} /> : <Play size={ICON} />,
-      hint: 'Space',
       disabled: !hasTrack,
       onSelect: player.togglePlay,
     },
@@ -107,7 +104,6 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'prev',
       label: t('player.previous'),
       icon: <SkipBack size={ICON} />,
-      hint: 'P',
       disabled: !hasTrack,
       onSelect: handlePrev,
     },
@@ -115,7 +111,6 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'next',
       label: t('player.next'),
       icon: <SkipForward size={ICON} />,
-      hint: 'N',
       disabled: !hasTrack,
       onSelect: player.next,
     },
@@ -124,7 +119,6 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'shuffle',
       label: t('player.shuffle'),
       icon: <Shuffle size={ICON} />,
-      hint: 'S',
       checked: player.shuffle,
       onSelect: player.toggleShuffle,
     },
@@ -132,7 +126,6 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'repeat',
       label: repeatLabel(t, player.repeat),
       icon: player.repeat === 'one' ? <Repeat1 size={ICON} /> : <Repeat size={ICON} />,
-      hint: 'R',
       checked: player.repeat !== 'off',
       onSelect: player.toggleRepeat,
     },
@@ -141,7 +134,6 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'mute',
       label: muted ? t('contextMenu.unmute') : t('contextMenu.mute'),
       icon: muted ? <Volume2 size={ICON} /> : <VolumeX size={ICON} />,
-      hint: 'M',
       onSelect: () => player.setVolume(muted ? player.volumeBeforeMute : 0),
     },
     {
@@ -157,35 +149,30 @@ function buildEntries(t: TFunction, actions: AppMenuActions): ContextMenuEntry[]
       id: 'queue',
       label: actions.queueOpen ? t('contextMenu.hideQueue') : t('contextMenu.showQueue'),
       icon: <ListMusic size={ICON} />,
-      hint: 'Q',
       onSelect: actions.toggleQueue,
     },
     {
       id: 'lyrics',
       label: lyricsOpen ? t('contextMenu.hideLyrics') : t('contextMenu.showLyrics'),
       icon: <MicVocal size={ICON} />,
-      hint: 'L',
       onSelect: useLyricsStore.getState().toggle,
     },
     {
       id: 'sidebar',
       label: sidebarCollapsed ? t('contextMenu.expandSidebar') : t('contextMenu.collapseSidebar'),
       icon: sidebarCollapsed ? <PanelLeftOpen size={ICON} /> : <PanelLeftClose size={ICON} />,
-      hint: '[',
       onSelect: useSettingsStore.getState().toggleSidebar,
     },
     {
       id: 'fullscreen',
       label: t('contextMenu.fullscreen'),
       icon: <Fullscreen size={ICON} />,
-      hint: 'F11',
       onSelect: () => void toggleWindowFullscreen(),
     },
     'separator',
     {
       id: 'shortcuts',
       label: t('kb.title'),
-      hint: `${mod} /`,
       onSelect: actions.showShortcuts,
     },
   ];

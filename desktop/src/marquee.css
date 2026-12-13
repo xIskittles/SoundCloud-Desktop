@@ -1,16 +1,22 @@
+[data-ui="marquee"],
+[data-ui="marquee"] * {
+  white-space: nowrap !important;
+}
+
 [data-ui="marquee"][data-moving="true"] {
+  text-align: left !important;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ink)) 12px,
-    rgb(var(--ink)) calc(100% - 12px),
+    rgb(var(--ink)) 10px,
+    rgb(var(--ink)) calc(100% - 10px),
     transparent
   );
   mask-image: linear-gradient(
     90deg,
     transparent,
-    rgb(var(--ink)) 12px,
-    rgb(var(--ink)) calc(100% - 12px),
+    rgb(var(--ink)) 10px,
+    rgb(var(--ink)) calc(100% - 10px),
     transparent
   );
 }
@@ -22,9 +28,15 @@
 
 .marquee-track {
   display: inline-flex;
-  width: max-content;
+  width: max-content !important;
+  max-width: none !important;
   gap: var(--marquee-gap);
   align-items: baseline;
+  will-change: transform;
+}
+
+.marquee-track > span {
+  max-width: none !important;
 }
 
 .marquee-track[data-running="true"] {
@@ -40,18 +52,21 @@
 }
 
 @keyframes marquee-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(calc(-50% - var(--marquee-gap) / 2));
+    transform: translate3d(calc(-50% - var(--marquee-gap) / 2), 0, 0);
   }
 }
 
 @keyframes marquee-hold {
   0%,
-  9% {
-    transform: translateX(0);
+  12% {
+    transform: translate3d(0, 0, 0);
   }
-  48%,
+  88%,
   100% {
-    transform: translateX(calc(-50% - var(--marquee-gap) / 2));
+    transform: translate3d(calc(-50% - var(--marquee-gap) / 2), 0, 0);
   }
 }

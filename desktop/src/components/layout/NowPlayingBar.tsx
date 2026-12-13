@@ -45,7 +45,7 @@ const BackgroundGlow = React.memo(() => {
   if (!perf.bloom || !artwork) return null;
   return (
     <div
-      className="absolute inset-0 opacity-[0.05] blur-3xl pointer-events-none"
+      className="absolute inset-0 z-20 opacity-[0.05] blur-3xl pointer-events-none"
       style={{
         backgroundImage: `url(${artwork})`,
         backgroundSize: 'cover',
@@ -58,7 +58,17 @@ const BackgroundGlow = React.memo(() => {
 });
 
 export const NowPlayingBar = React.memo(
-  ({ onQueueToggle, queueOpen }: { onQueueToggle: () => void; queueOpen: boolean }) => {
+  ({
+    onQueueToggle,
+    queueOpen,
+    queueBeside = true,
+    queueRight = 0,
+  }: {
+    onQueueToggle: () => void;
+    queueOpen: boolean;
+    queueBeside?: boolean;
+    queueRight?: number;
+  }) => {
     const isPlaying = usePlayerStore((s) => s.isPlaying);
     const hidden = useDocHidden();
     const playingNow = isPlaying && !hidden;
@@ -70,17 +80,25 @@ export const NowPlayingBar = React.memo(
     const dock = useRef<HTMLDivElement>(null);
     const stacked = useStackedRow(dock);
     useDockHeight(dock);
-    const ctx: PlayerContext = { onQueueToggle, queueOpen };
+    const ctx: PlayerContext = { onQueueToggle, queueOpen, queueBeside };
 
     return (
       <div
         className="npb"
         data-ui="player"
+        data-queue-open={queueOpen ? '1' : undefined}
+        data-queue-beside={queueOpen && queueBeside ? '1' : undefined}
         style={{
-          left,
-          right: 'var(--right-dock)',
+          // Форк: полоса плеера центрируется по всему окну (а не по области
+          // контента) и может заходить под панель очереди. От боковой панели её
+          // держит --npb-side: ширина ограничена так, чтобы край не дошёл до
+          // кнопок профиля/настроек/языка при любой свёрнутости панели.
+          left: 0,
+          right: 0,
+          '--npb-side': `${left}px`,
+          '--queue-right': `${queueRight}px`,
           transitionDuration: perf.mode === 'light' ? '0ms' : undefined,
-        }}
+        } as React.CSSProperties}
       >
         <BackgroundGlow />
 
@@ -118,7 +136,7 @@ export const NowPlayingBar = React.memo(
 
             <div className="npb-lane">
               <TimeNow />
-              <WaveSeek />
+              <WaveSeek line />
               <TimeTotal />
             </div>
           </div>

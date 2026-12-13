@@ -36,14 +36,17 @@ export function Zone({
   ctx,
   className,
   onContextMenu,
+  hide,
 }: {
   zone: ZoneId;
   ctx: PlayerContext;
   className: string;
   onContextMenu?: MouseEventHandler;
+  /** id, которые не рендерим в этой зоне (условный рендер, а не CSS) */
+  hide?: readonly string[];
 }) {
   const board = useBoard();
-  const ids = board.ids[zone];
+  const ids = hide?.length ? board.ids[zone].filter((id) => !hide.includes(id)) : board.ids[zone];
   const { setNodeRef } = useDroppable({ id: zoneKey(zone) });
   if (ids.length === 0 && !board.dragging) return null;
   const drop = board.dragging ? (board.over === zone ? 'over' : 'open') : undefined;

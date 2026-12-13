@@ -36,6 +36,10 @@ function toneOf(status: StarStatus | null): Tone {
 }
 
 export const StarCard = memo(function StarCard({ collapsed }: { collapsed: boolean }) {
+  // t277: в свёрнутом рейле карточку не рендерим вовсе — футер оставляет только
+  // «Свернуть», «Настройки» и профиль (40×40 по центру).
+  if (collapsed) return null;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const openStar = useOpenStar();

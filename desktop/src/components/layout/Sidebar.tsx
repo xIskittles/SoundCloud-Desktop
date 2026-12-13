@@ -1,18 +1,15 @@
-import React, { type ReactNode } from 'react';
+﻿import React, { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
 import { useShallow } from 'zustand/shallow';
-import { changeAppLanguage } from '../../i18n';
-import { Globe, PanelLeftClose, PanelLeftOpen, Settings } from '../../lib/icons';
+import { PanelLeftClose, PanelLeftOpen, Settings } from '../../lib/icons';
 import { moveEntry } from '../../lib/layout';
-import { useReleaseFeed } from '../../lib/new-releases-api';
 import { usePerfMode } from '../../lib/perf';
 import { useOwnTenure } from '../../lib/star-tenure';
 import { useLayout } from '../../lib/use-layout';
 import { useAppMode } from '../../stores/app-status';
 import { useAuthStore } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
-import { ChatNavBadge } from '../chat/shell/ChatNavBadge';
 import { Avatar } from '../ui/Avatar';
 import { useLayoutMenu } from './LayoutMenu';
 import { type IconCmp, NAV_ITEMS } from './nav-items';
@@ -29,28 +26,6 @@ import { SidebarPins } from './SidebarPins';
 import { SortableSlot, SortableStack } from './SortableStack';
 import { StarCard } from './StarCard';
 import { StarBadge, useStarSubscription } from './StarSubscription';
-
-const languages = [
-  { code: 'en', label: 'English' },
-  { code: 'ru', label: 'Русский' },
-  { code: 'tr', label: 'Türkçe' },
-  { code: 'ko', label: '한국어' },
-  { code: 'pt', label: 'Português' },
-  { code: 'es', label: 'Español' },
-  { code: 'fr', label: 'Français' },
-] as const;
-
-function CountBadge({ count, collapsed }: { count: number; collapsed: boolean }) {
-  if (count <= 0) return null;
-  if (collapsed) {
-    return <span className="absolute right-2 top-1.5 size-2 rounded-full bg-accent" />;
-  }
-  return (
-    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-accent px-1.5 text-[10.5px] font-black leading-[16px] tabular-nums text-accent-contrast">
-      {count > 99 ? '99+' : count}
-    </span>
-  );
-}
 
 function NavItem({
   to,
@@ -75,12 +50,12 @@ function NavItem({
       title={title}
       data-ui="nav-item"
       className={({ isActive }) =>
-        `${ROW} ${
+        `${ROW} ${collapsed ? 'justify-center' : ''} ${
           isActive
             ? ''
             : alert
               ? 'text-ink bg-accent/[0.1] hover:bg-accent/[0.16]'
-              : 'text-ink-50 hover:text-ink hover:bg-ink/[0.05]'
+              : 'text-ink-55 hover:bg-ink/[0.05]'
         }`
       }
     >
@@ -96,7 +71,7 @@ function NavItem({
 }
 
 export const Sidebar = React.memo(() => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const appMode = useAppMode();
   const collapsed = useSidebarCollapsed();
@@ -117,28 +92,24 @@ export const Sidebar = React.memo(() => {
   const { isPremium } = useStarSubscription();
   const ownTenure = useOwnTenure();
   const perf = usePerfMode();
-  const { unheard } = useReleaseFeed();
 
-  const toggleLanguage = () => {
-    void changeAppLanguage(i18n.language === 'ru' ? 'en' : 'ru');
-  };
-  const currentLang = languages.find((l) => l.code === i18n.language) ?? languages[0];
-
-  const btnCls = `${ROW} text-ink-50 hover:text-ink hover:bg-ink/[0.05] cursor-pointer`;
+  const btnCls = `${ROW} text-ink-55 hover:bg-ink/[0.05] cursor-pointer`;
 
   return (
     <aside
       data-ui="sidebar"
+      data-collapsed={collapsed ? '' : undefined}
       onContextMenu={(e) => {
         if (!e.defaultPrevented) layoutMenu.onContextMenu(e);
       }}
-      className="shrink-0 flex flex-col h-full overflow-hidden [@media(max-height:560px)]:overflow-y-auto scrollbar-hide border-r border-[color:var(--shell-line)] bg-[var(--shell-side)] pb-3 transition-[width] duration-300 ease-[var(--ease-apple)]"
+      className="relative z-[48] shrink-0 flex flex-col h-full overflow-hidden [@media(max-height:560px)]:overflow-y-auto scrollbar-hide border-r border-[color:var(--border-subtle)] bg-[var(--shell-side)] pb-2 transition-[width] duration-300 ease-[var(--ease-apple)]"
       style={{
-        width: sidebarWidth(collapsed),
+        position: 'relative',
+      width: sidebarWidth(collapsed),
         transitionDuration: perf.mode === 'light' ? '0ms' : undefined,
       }}
     >
-      <nav className="flex flex-col gap-2 px-2 pt-3">
+      <nav className="flex flex-col gap-0.5 px-2 pt-2">
         <SortableStack ids={navIds} onMove={moveNav}>
           {navIds.map((id) => {
             const item = NAV_ITEMS[id];
@@ -151,13 +122,6 @@ export const Sidebar = React.memo(() => {
                   collapsed={collapsed}
                   title={collapsed ? t(item.label) : undefined}
                   alert={id === 'offline' && appMode !== 'online'}
-                  badge={
-                    id === 'chats' ? (
-                      <ChatNavBadge collapsed={collapsed} />
-                    ) : id === 'library' ? (
-                      <CountBadge count={unheard} collapsed={collapsed} />
-                    ) : undefined
-                  }
                 />
               </SortableSlot>
             );
@@ -165,23 +129,27 @@ export const Sidebar = React.memo(() => {
         </SortableStack>
       </nav>
 
+
       <div
         data-ui="quick-access"
         onContextMenu={quickMenu.onContextMenu}
-        className="edge-fade flex-1 min-h-0 overflow-y-auto scrollbar-hide [@media(max-height:560px)]:flex-none [@media(max-height:560px)]:overflow-visible px-2 pt-4 pb-4 space-y-0.5"
+        className="flex flex-col gap-0.5 flex-[0_1_auto] min-h-0 overflow-y-auto overflow-x-hidden scrollbar-hide [@media(max-height:560px)]:flex-none [@media(max-height:560px)]:overflow-visible px-2 pt-2 pb-2"
       >
-        <div className="relative h-5 mx-1 mb-0.5">
+        {/* t231: РµРґРёРЅСЃС‚РІРµРЅРЅС‹Р№ СЂР°Р·РґРµР»РёС‚РµР»СЊ/Р·Р°РіРѕР»РѕРІРѕРє С„РёРєСЃРёСЂРѕРІР°РЅРЅРѕР№ РІС‹СЃРѕС‚С‹ 16px вЂ”
+            РїСЂРё СЃРІРѕСЂР°С‡РёРІР°РЅРёРё РєРЅРѕРїРєРё РЅРµ РїСЂС‹РіР°СЋС‚ РїРѕ РІРµСЂС‚РёРєР°Р»Рё. */}
+        <div className="relative h-4 shrink-0" data-ui="quick-access-head">
           <span
-            className="absolute inset-x-0 top-1/2 h-px"
+            aria-hidden
+            className="absolute left-1/2 top-1/2 h-[2px] w-9 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
-              background: 'var(--shell-line)',
+              background: 'rgb(var(--ink) / 0.35)',
               opacity: collapsed ? 1 : 0,
-              transition: 'opacity 240ms ease',
+              transition: 'opacity 200ms ease',
             }}
           />
           <span
-            className="absolute inset-0 flex items-center gap-2 overflow-hidden px-2 text-[10px] uppercase tracking-[0.18em] text-ink-25 font-semibold whitespace-nowrap"
-            style={{ opacity: collapsed ? 0 : 1, transition: 'opacity 240ms ease' }}
+            className="absolute inset-0 flex items-center gap-2 overflow-hidden px-2.5 text-[10px] uppercase tracking-[0.12em] text-ink-55 font-semibold whitespace-nowrap"
+            style={{ opacity: collapsed ? 0 : 1, transition: 'opacity 200ms ease' }}
           >
             {t('sidebar.quickAccess')}
           </span>
@@ -191,11 +159,12 @@ export const Sidebar = React.memo(() => {
         <SidebarMore collapsed={collapsed} shown={navIds} />
       </div>
 
-      <div className="px-2 pb-1 flex flex-col gap-0.5">
-        <div className="mb-1">
-          <StarCard collapsed={collapsed} />
-        </div>
-
+      <div data-ui="sidebar-footer" className="mt-auto flex w-full shrink-0 flex-col gap-0.5 pt-2">
+        {!collapsed && (
+          <div>
+            <StarCard collapsed={collapsed} />
+          </div>
+        )}
         {!narrow && (
           <button
             type="button"
@@ -210,25 +179,11 @@ export const Sidebar = React.memo(() => {
                 <PanelLeftClose size={17} strokeWidth={1.9} />
               )}
             </IconBox>
-            <Label collapsed={collapsed} className="text-[12.5px] font-medium pr-3">
+            <Label collapsed={collapsed} className="text-[13px] font-medium pr-3">
               {t('nav.collapse')}
             </Label>
           </button>
         )}
-
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          title={collapsed ? currentLang.label : undefined}
-          className={btnCls}
-        >
-          <IconBox>
-            <Globe size={17} strokeWidth={1.9} />
-          </IconBox>
-          <Label collapsed={collapsed} className="text-[12.5px] font-medium pr-3">
-            {currentLang.label}
-          </Label>
-        </button>
 
         <NavItem
           to="/settings"
@@ -237,28 +192,26 @@ export const Sidebar = React.memo(() => {
           collapsed={collapsed}
           title={collapsed ? t('nav.settings') : undefined}
         />
-      </div>
 
-      {user && (
-        <div className="px-2 pb-3">
+        {user && (
           <NavLink
             to={`/user/${encodeURIComponent(user.urn)}`}
             title={collapsed ? user.username : undefined}
             data-ui="profile"
-            className={({ isActive }) => `${ROW} ${isActive ? '' : 'hover:bg-ink/[0.05]'}`}
+            className={({ isActive }) =>
+              `${ROW} ${collapsed ? 'justify-center' : ''} ${isActive ? '' : 'text-ink-55 hover:bg-ink/[0.05]'}`
+            }
           >
-            <span className="w-10 shrink-0 flex items-center justify-center">
+            <span className="w-8 shrink-0 flex items-center justify-center">
               <Avatar src={user.avatar_url} alt={user.username} size={26} />
             </span>
             <Label collapsed={collapsed} className="flex items-center gap-1.5 pr-3">
-              <span className="text-[12.5px] text-ink-70 truncate font-medium">
-                {user.username}
-              </span>
+              <span className="text-[13px] text-ink-70 truncate font-medium">{user.username}</span>
               {isPremium && <StarBadge tier={ownTenure?.tier ?? 0} />}
             </Label>
           </NavLink>
-        </div>
-      )}
+        )}
+      </div>
       {layoutMenu.menu}
       {quickMenu.menu}
     </aside>

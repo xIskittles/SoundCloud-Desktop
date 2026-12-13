@@ -1,5 +1,4 @@
 import type React from 'react';
-import { MessagesSquare } from '../../lib/chat/icons';
 import { Compass, Download, GalleryVerticalEnd, Home, Library, Search } from '../../lib/icons';
 import type { LayoutId } from '../../lib/layout';
 
@@ -18,6 +17,5 @@ export const NAV_ITEMS: Record<
   search: { to: '/search', icon: Search, label: 'nav.search' },
   discover: { to: '/discover', icon: Compass, label: 'nav.discover' },
   library: { to: '/library', icon: Library, label: 'nav.library' },
-  chats: { to: '/chats', icon: MessagesSquare, label: 'chat.nav.title' },
   offline: { to: '/offline', icon: Download, label: 'nav.offline' },
 };

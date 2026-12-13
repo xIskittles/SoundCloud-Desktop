@@ -28,9 +28,9 @@ export const PlayPauseBtn = React.memo(() => {
       className="npb-play"
     >
       {isPlaying ? (
-        <Pause size={20} fill="currentColor" strokeWidth={0} />
+        <Pause size={16} fill="currentColor" strokeWidth={0} />
       ) : (
-        <Play size={20} fill="currentColor" strokeWidth={0} className="ml-0.5" />
+        <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
       )}
     </button>
   );

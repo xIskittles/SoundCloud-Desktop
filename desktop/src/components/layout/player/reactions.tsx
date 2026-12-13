@@ -132,7 +132,7 @@ export function QualityChips() {
 export const QualityBadge = React.memo(() => (
   <div
     data-ui="player-quality"
-    className="flex h-[34px] w-[72px] shrink-0 items-center justify-center gap-1.5"
+    className="flex h-8 w-16 shrink-0 items-center justify-center gap-1.5"
   >
     <QualityChips />
   </div>

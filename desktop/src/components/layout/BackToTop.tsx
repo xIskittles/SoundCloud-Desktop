@@ -15,9 +15,12 @@ export function BackToTop({ target }: { target: RefObject<HTMLElement | null> })
   useEffect(() => {
     const main = target.current;
     if (!main) return;
-    const onScroll = () => setShown(main.scrollTop > main.clientHeight * SCREENS_BEFORE_SHOWN);
-    const onResize = () =>
+    let threshold = main.clientHeight * SCREENS_BEFORE_SHOWN;
+    const onScroll = () => setShown(main.scrollTop > threshold);
+    const onResize = () => {
+      threshold = main.clientHeight * SCREENS_BEFORE_SHOWN;
       setRight(window.innerWidth - main.getBoundingClientRect().right + EDGE_GAP);
+    };
     onScroll();
     onResize();
     const observer = new ResizeObserver(onResize);
@@ -43,7 +46,7 @@ export function BackToTop({ target }: { target: RefObject<HTMLElement | null> })
       tabIndex={shown ? 0 : -1}
       onClick={scrollUp}
       style={{ right }}
-      className={`fixed bottom-[calc(var(--dock-height)+17px)] z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ink/[0.10] bg-surface/96 text-ink-70 shadow-[0_8px_24px_rgb(var(--shade)/calc(0.5*var(--shade-alpha)))] transition-[transform,opacity,color] duration-200 ease-[var(--ease-apple)] hover:text-accent active:scale-95 motion-reduce:transition-none ${
+      className={`fixed bottom-[calc(var(--dock-height)+17px)] z-[49] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/[0.10] bg-[#18181c]/95 text-white/75 shadow-[0_10px_28px_rgb(0_0_0/0.55)] transition-[transform,opacity,color,background-color] duration-200 ease-[var(--ease-apple)] hover:bg-[#222228] hover:text-white active:scale-95 motion-reduce:transition-none ${
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

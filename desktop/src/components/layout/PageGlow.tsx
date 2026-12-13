@@ -9,7 +9,8 @@ export const PageGlow = React.memo(() => {
   const perf = usePerfMode();
   const light = usePageGlowStore((s) => s.light);
   const accent = useSettingsStore((s) => s.accentColor);
-  const quiet = useSettingsStore((s) => s.coverTint || !!s.backgroundImage);
+  const hasWall = useSettingsStore((s) => !!s.backgroundImage);
+  const quiet = hasWall;
   const fallback = useMemo(() => glowColors(auraFromHex(accent)?.orbs ?? []), [accent]);
 
   const level = light?.level ?? 'calm';

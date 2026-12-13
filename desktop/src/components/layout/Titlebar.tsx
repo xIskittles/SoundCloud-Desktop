@@ -2,21 +2,18 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { appIconUrl } from '../../lib/app-icon';
+import { useAppIconUrl } from '../../lib/app-icon';
 import {
   ChevronLeft,
   ChevronRight,
   Fullscreen,
   Home,
   Minus,
-  Moon,
   RefreshCw,
   Square,
-  Sun,
   X,
 } from '../../lib/icons';
 import { reloadApp } from '../../lib/reload';
-import { useScheme } from '../../lib/scheme';
 import { toggleWindowFullscreen } from '../../lib/window';
 import { useSettingsStore } from '../../stores/settings';
 import { GlobalSearch } from './GlobalSearch';
@@ -70,25 +67,6 @@ const NavButtons = React.memo(() => {
   );
 });
 
-const SchemeToggle = React.memo(() => {
-  const { t } = useTranslation();
-  const scheme = useScheme();
-  const setScheme = useSettingsStore((s) => s.setScheme);
-  const label = t(scheme === 'dark' ? 'nav.lightMode' : 'nav.darkMode');
-  return (
-    <button
-      type="button"
-      data-ui="scheme-toggle"
-      className="shell-btn"
-      aria-label={label}
-      title={label}
-      onClick={() => setScheme(scheme === 'dark' ? 'white' : 'dark')}
-    >
-      {scheme === 'dark' ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
-    </button>
-  );
-});
-
 const WinButton = ({
   onClick,
   danger,
@@ -137,6 +115,7 @@ export const WindowControls = React.memo(() => {
 export const Titlebar = React.memo(() => {
   const collapsed = useSidebarCollapsed();
   const appIcon = useSettingsStore((s) => s.appIcon);
+  const iconSrc = useAppIconUrl(appIcon);
 
   return (
     <div
@@ -147,12 +126,12 @@ export const Titlebar = React.memo(() => {
       <div className="flex items-center gap-3 shrink-0" data-tauri-drag-region>
         <div className="flex items-center" data-tauri-drag-region>
           <img
-            src={appIconUrl(appIcon)}
+            src={iconSrc}
             alt="SoundCloud"
             draggable={false}
             data-tauri-drag-region
             data-ui="brand"
-            className="w-8 h-8 rounded-[10px] shrink-0"
+            className="w-8 h-8 shrink-0"
           />
           <span
             data-tauri-drag-region
@@ -176,7 +155,6 @@ export const Titlebar = React.memo(() => {
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <SchemeToggle />
         <WindowControls />
       </div>
     </div>

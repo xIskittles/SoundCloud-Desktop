@@ -2,12 +2,14 @@ import type React from 'react';
 import { useSyncExternalStore } from 'react';
 import { useSettingsStore } from '../../stores/settings';
 
+/* Строка 32 px, радиус 8 px (DESIGN §9.3 / §9.6): плотная нативная строка без
+   собственной карточки — фон даёт только состояние hover/active из shell.css. */
 export const ROW =
-  'nav-row group relative w-full flex items-center h-9 rounded-lg transition-colors duration-150';
+  'nav-row group relative w-full flex items-center h-8 rounded-lg transition-colors duration-150';
 const LABEL_T = 'max-width 320ms cubic-bezier(0.2,0.8,0.2,1), opacity 240ms ease';
 
 export function sidebarWidth(collapsed: boolean): number {
-  return collapsed ? 56 : 196;
+  return collapsed ? 62 : 218;
 }
 
 const NARROW = '(max-width: 899px)';
@@ -52,5 +54,5 @@ export function Label({
 }
 
 export function IconBox({ children }: { children: React.ReactNode }) {
-  return <span className="w-10 shrink-0 flex items-center justify-center">{children}</span>;
+  return <span className="w-8 shrink-0 flex items-center justify-center">{children}</span>;
 }

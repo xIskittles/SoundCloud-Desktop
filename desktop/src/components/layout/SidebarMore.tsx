@@ -67,12 +67,12 @@ export function SidebarMore({
         aria-expanded={open}
         title={collapsed ? t('sidebar.more') : undefined}
         onClick={() => setOpen(!open)}
-        className={`${ROW} cursor-pointer text-ink-40 hover:bg-ink/[0.05] hover:text-ink`}
+        className={`${ROW} cursor-pointer text-ink-55 hover:bg-ink/[0.05]`}
       >
         <IconBox>
           <Ellipsis size={17} strokeWidth={1.9} />
         </IconBox>
-        <Label collapsed={collapsed} className="text-[12.5px] font-medium">
+        <Label collapsed={collapsed} className="text-[13px] font-medium">
           {t('sidebar.more')}
         </Label>
         {!collapsed && (

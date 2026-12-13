@@ -13,7 +13,7 @@
 :root,
 [data-scheme] {
   --queue-solid: color-mix(in srgb, var(--shell) 35%, rgb(var(--surface-hi)));
-  --queue-surface: var(--queue-solid);
+  --queue-surface: color-mix(in srgb, var(--queue-solid) 72%, transparent);
   --queue-line: var(--shell-line-hi);
   --queue-glow: 62%;
   --queue-wash: 24%;
@@ -33,11 +33,18 @@
   --queue-surface: color-mix(in srgb, var(--queue-solid) 62%, transparent);
 }
 
+[data-perf="light"] [data-ui="app"],
 [data-perf="light"] [data-ui="app"][data-wall] {
   --queue-surface: var(--queue-solid);
 }
 
 .queue-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: var(--queue-right, 0px);
+  bottom: 0;
+  z-index: 35;
   background: linear-gradient(
     to left,
     rgb(var(--shade) / calc(0.5 * var(--shade-alpha))),
@@ -95,13 +102,10 @@
 
 .queue-bg {
   background: var(--queue-surface);
-  contain: strict;
-  transform: translateZ(0);
-}
-
-[data-ui="app"][data-wall] .queue-bg {
   backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .queue-hero {
@@ -134,11 +138,6 @@
 
 .queue-hero-artist {
   font-size: 13.5px;
-}
-
-.queue-hero-disc {
-  width: 4rem;
-  height: 4rem;
 }
 
 .queue-wash {
@@ -196,7 +195,8 @@
 }
 
 .queue-cover {
-  border-radius: 18px;
+  /* DESIGN В§9.6: РѕР±Р»РѕР¶РєР° РІ РїР°РЅРµР»Рё 24 вЂ” --radius-xl 20 (18 Р±С‹Р»Рѕ РІРЅРµ С€РєР°Р»С‹) */
+  border-radius: 20px;
   box-shadow:
     0 26px 56px -18px color-mix(in srgb, var(--q-c1) 70%, transparent),
     0 6px 18px rgb(var(--shade) / calc(0.32 * var(--shade-alpha)));
@@ -240,13 +240,9 @@
     font-size: 13px;
   }
 
-  .queue-hero-disc {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
   .queue-cover {
-    border-radius: 14px;
+    /* DESIGN В§9.6: --radius-lg 16 (14 Р±С‹Р»Рѕ РІРЅРµ С€РєР°Р»С‹) */
+    border-radius: 16px;
     box-shadow:
       0 14px 30px -10px color-mix(in srgb, var(--q-c1) 70%, transparent),
       0 4px 12px rgb(var(--shade) / calc(0.32 * var(--shade-alpha)));
@@ -438,4 +434,217 @@
 .queue-scrim:not([data-state="open"]),
 .queue-panel:not([data-state="open"]) {
   pointer-events: none;
+}
+
+/* t55: РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РѕС‡РµСЂРµРґРё РєРѕРЅС‚РµРЅС‚ СЃСѓР¶Р°РµС‚СЃСЏ, Р° РЅРµ СѓРµР·Р¶Р°РµС‚ РїРѕРґ РїР°РЅРµР»СЊ.
+   РћС‡РµСЂРµРґСЊ вЂ” РѕРІРµСЂР»РµР№ СЃРїСЂР°РІР° (360вЂ“420px); РЅР° С€РёСЂРѕРєРѕРј РѕРєРЅРµ РѕСЃРІРѕР±РѕР¶РґР°РµРј РµС‘ С€РёСЂРёРЅСѓ
+   РїР°РґРґРёРЅРіРѕРј main, РЅР° СѓР·РєРѕРј (<1180) вЂ” РѕСЃС‚Р°С‘С‚СЃСЏ РѕРІРµСЂР»РµРµРј. */
+
+/* t93: РѕС‡РµСЂРµРґСЊ вЂ” Р’РЎР•Р“Р”Рђ РїР»Р°РІР°СЋС‰Р°СЏ РєР°РїСЃСѓР»Р°-РєР°СЂС‚РѕС‡РєР° (РІ С‚.С‡. РІ СЂРµР¶РёРјРµ beside),
+   СЃ РѕС‚СЃС‚СѓРїР°РјРё РѕС‚ РІРµСЂС…Р°/РїСЂР°РІРѕРіРѕ РєСЂР°СЏ/РґРѕРєР°, РѕРґРёРЅР°РєРѕРІРѕР№ С€РёСЂРёРЅРѕР№ РЅР° РІСЃРµС… СЂР°Р·РјРµСЂР°С…. */
+.queue-panel,
+.queue-panel[data-beside] {
+    z-index: 45;
+    top: var(--panel-top) !important;
+    bottom: var(--panel-bottom) !important;
+    right: calc(var(--queue-right, 0px) + 12px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-2, 0 18px 48px rgb(var(--shade) / calc(0.35 * var(--shade-alpha)))) !important;
+    overflow: hidden !important;
+}
+
+.queue-panel[data-beside] {
+    width: 380px !important;
+    max-width: calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px) !important;
+}
+
+.queue-panel:not([data-beside]) {
+    width: min(380px, calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px)) !important;
+    max-width: calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px) !important;
+}
+/* t95: РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РѕС‡РµСЂРµРґРё main СЂРµР°Р»СЊРЅРѕ СЂРµР·РµСЂРІРёСЂСѓРµС‚ РјРµСЃС‚Рѕ РїРѕРґ РєР°РїСЃСѓР»Сѓ
+   (РїСЂР°РІРёР»Рѕ t55 РїРµСЂРµР±РёРІР°Р»РѕСЃСЊ) вЂ” РёРЅР°С‡Рµ РґРµРєР° С†РµРЅС‚СЂРёСЂСѓРµС‚СЃСЏ РїРѕ РІСЃРµР№ С€РёСЂРёРЅРµ РѕРєРЅР°
+   Рё РІРёР·СѓР°Р»СЊРЅРѕ СѓРµР·Р¶Р°РµС‚ РїРѕРґ РѕС‡РµСЂРµРґСЊ. */
+
+/* t95b РѕС‚РєР°С‡РµРЅРѕ (t99): Р°С‚СЂРёР±СѓС‚ data-queue-open СѓР¶Рµ РІС‹СЃС‚Р°РІР»СЏРµС‚СЃСЏ РІ AppShell; :has-С„РѕР»Р±СЌРє Р±С‹Р» РЅРµРІРµСЂРЅС‹Рј. */
+
+/* t104: РїР°РЅРµР»СЊ РѕС‡РµСЂРµРґРё РЅР°С‡РёРЅР°РµС‚СЃСЏ РќРР–Р• С‚Р°Р№С‚Р»Р±Р°СЂР° (h-14 = 56px), С‡С‚РѕР±С‹ РЅРµ
+   РїРµСЂРµРєСЂС‹РІР°С‚СЊ РєРЅРѕРїРєРё РѕРєРЅР° Рё СЃС‚СЂРѕРєСѓ РїРѕРёСЃРєР°. */
+/* top/bottom unified via --panel-top / --panel-bottom */
+/* t106: РјРµСЃС‚Рѕ РїРѕРґ РѕС‡РµСЂРµРґСЊ Р±РѕР»СЊС€Рµ РЅРµ СЂРµР·РµСЂРІРёСЂСѓРµС‚СЃСЏ вЂ” РѕРЅР° РїР»Р°РІР°СЋС‰РёР№ РѕРІРµСЂР»РµР№. */
+
+/* t113: РІРѕР·РІСЂР°С‰Р°РµРј СЂРµР·РµСЂРІ РјРµСЃС‚Р° РїРѕРґ РѕС‡РµСЂРµРґСЊ Сѓ main (t106 РµРіРѕ СѓР±СЂР°Р») вЂ”
+   СЂР°Р±РѕС‚Р°РµС‚ РґР»СЏ РІСЃРµС… СЃС‚СЂР°РЅРёС†, РїРѕР»РєР°/РєРѕРЅС‚РµРЅС‚ РїСЂРѕСЃС‚Рѕ Р·Р°РЅРёРјР°СЋС‚ РѕСЃС‚Р°С‚РѕРє. */
+
+/* t170: РЅРёР· РїР°РЅРµР»Рё РѕС‡РµСЂРµРґРё РїСЂРёРІСЏР·Р°РЅ Рє РІС‹СЃРѕС‚Рµ РґРѕРєР°, Р° РЅРµ Рє --queue-bottom
+   (РїРµСЂРµРјРµРЅРЅР°СЏ РЅРµ РѕР±РЅРѕРІР»СЏР»Р°СЃСЊ Рё РґР°РІР°Р»Р° 0 в†’ РїР°РЅРµР»СЊ СѓС…РѕРґРёР»Р° РЅРёР¶Рµ РєРѕРЅС‚РµРЅС‚Р°). */
+/* bottom unified via --panel-bottom */
+
+/* t191: РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РїР°РЅРµР»Рё РѕС‡РµСЂРµРґРё РјРµСЃС‚Рѕ СЃРЅРѕРІР° СЂРµР·РµСЂРІРёСЂСѓРµС‚СЃСЏ вЂ” РєРѕРЅС‚РµРЅС‚
+   (РїРѕР»РєР° Рё РїСЂРѕС‡РёРµ Р±Р»РѕРєРё) РјР°СЃС€С‚Р°Р±РёСЂСѓРµС‚СЃСЏ, Р° РґРµРєР° Рё В«Р’РѕР»РЅР°В» РґРµСЂР¶Р°С‚ СЃРІРѕР№ СЂР°Р·РјРµСЂ
+   РєР°Рє РїСЂРё Р·Р°РєСЂС‹С‚РѕР№ РїР°РЅРµР»Рё: РІРѕР»РЅР° в‰¤300, РґРµРєР° в‰¤560 РїРѕ С†РµРЅС‚СЂСѓ СЃРІРѕРµР№ РєРѕР»РѕРЅРєРё. */
+
+
+/* t191b: РґРµРєР° РЅРµ РґРѕР»Р¶РЅР° СЃР¶РёРјР°С‚СЊСЃСЏ РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РѕС‡РµСЂРµРґРё вЂ” С„РёРєСЃРёСЂСѓРµРј РµС‘ СЃР»РѕС‚,
+   С‡С‚РѕР±С‹ РЅРµ СЃСЂР°Р±Р°С‚С‹РІР°Р» tray-СЂРµР¶РёРј Рё С‚СЂР°РЅСЃРїРѕСЂС‚ РЅРµ СЃС…Р»РѕРїС‹РІР°Р»СЃСЏ. */
+
+/* t280: РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РїР°РЅРµР»Рё РѕС‡РµСЂРµРґРё РќР• РґРІРёРіР°РµРј РІРµСЂС… (РІРѕР»РЅР°/РґРµРєР°/aside) вЂ”
+   РїР°РЅРµР»СЊ РїСЂРѕСЃС‚Рѕ РЅР°РєСЂС‹РІР°РµС‚ РїСЂР°РІСѓСЋ С‡Р°СЃС‚СЊ; СЃСѓР¶Р°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕР»РєР°. */
+#root [data-ui="main"][data-queue-open="1"] {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+#root [data-ui="main"][data-queue-open="1"] [data-ui="page"],
+#root [data-ui="main"][data-queue-open="1"] [data-ui="page"][data-page="home"] {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+}
+/* t280b: РїРѕР»РєР° Р¶РёРІС‘С‚ РІ СЂРѕРґРёС‚РµР»Рµ, РєРѕС‚РѕСЂС‹Р№ СЃР°Рј Р·Р°РґР°С‘С‚ С€РёСЂРёРЅСѓ вЂ” СЃСѓР¶Р°РµРј РѕР±Р° СѓСЂРѕРІРЅСЏ. */
+
+/* t282: СѓР·РєРѕРµ РѕРєРЅРѕ (<1500px) + РѕС‚РєСЂС‹С‚Р°СЏ РѕС‡РµСЂРµРґСЊ вЂ” РїР°РЅРµР»СЊ РЅРµ РґРѕР»Р¶РЅР° РЅР°РєСЂС‹РІР°С‚СЊ РґРµРєСѓ.
+   Р’РѕР»РЅР° Рё aside СЃРєСЂС‹С‚С‹, РіСЂРёРґ РІ РѕРґРЅСѓ РєРѕР»РѕРЅРєСѓ, РґРµРєР° РїРѕ С†РµРЅС‚СЂСѓ РѕСЃС‚Р°РІС€РµР№СЃСЏ С€РёСЂРёРЅС‹. */
+/* t282 moved into consolidated @media (max-width: 1499px) below */
+/* t284: РїР°РЅРµР»СЊ РѕС‡РµСЂРµРґРё РёСЃРїРѕР»СЊР·СѓРµС‚ РўР• Р–Р• С‚РѕРєРµРЅС‹, С‡С‚Рѕ СЃР°Р№РґР±Р°СЂ. */
+/* width & insets unified above */
+
+/* РјРµСЃС‚Рѕ РїРѕРґ РїР°РЅРµР»СЊ Сѓ РїРѕР»РєРё вЂ” С‚РѕР№ Р¶Рµ С„РѕСЂРјСѓР»РѕР№ */
+/* >= 1500px in beside mode keeps Wave & Deck at closed coordinates and scales only non-soundwave shelves */
+@media (min-width: 1500px) {
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] > .deck-grid,
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid {
+        grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(240px, 320px) !important;
+        grid-template-areas: "wave deck aside" !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid > [data-part="wave"] {
+        grid-area: wave !important;
+        width: 100% !important;
+        max-width: min(100%, 560px) !important;
+        min-width: 0 !important;
+        justify-self: stretch !important;
+    }
+
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid > [data-part="deck"] {
+        grid-area: deck !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 560px !important;
+        margin-inline: auto !important;
+        justify-self: center !important;
+        flex-shrink: 1 !important;
+    }
+
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid > [data-part="aside"] {
+        grid-area: aside !important;
+        display: flex !important;
+    }
+
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] > div > :not(:has([data-ui="soundwave"])),
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="home-shelf-wrap"] {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-right: 0 !important;
+        padding-right: max(
+            0px,
+            calc(
+                var(--queue-dock-w, 392px) + 12px
+                - clamp(var(--space-5), 3.5vw, var(--space-16))
+                - max(0px, (100vw - var(--sidebar-w, 72px) - var(--chat-dock-w, 0px) - 1800px) / 2)
+            )
+        ) !important;
+    }
+
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* < 1500px in beside mode: spacer reserves 392px in AppShell, hide aside and stack Wave below Deck */
+@media (max-width: 1499px) {
+    html [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"] [data-part="aside"],
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-part="aside"] {
+        display: none !important;
+    }
+
+    html [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"] .deck-grid,
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"] .deck-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas: "deck" "wave" !important;
+        grid-template-rows: auto auto !important;
+        display: grid !important;
+        height: auto !important;
+        min-height: 0 !important;
+        align-items: start !important;
+    }
+
+    html [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"] [data-part="deck"],
+    #root [data-ui="main"][data-queue-beside="1"] [data-ui="page"][data-page="home"] [data-ui="soundwave"] [data-part="deck"] {
+        grid-area: deck !important;
+        max-width: 560px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        justify-self: center !important;
+        margin-inline: auto !important;
+    }
+}
+/* t292: СѓР·РєРѕРµ РѕРєРЅРѕ + РѕС‚РєСЂС‹С‚Р°СЏ РѕС‡РµСЂРµРґСЊ вЂ” РєРѕР»РѕРЅРєСѓ В«Р’РѕР»РЅР°В» Рё aside РЎРљР Р«Р’РђР•Рњ
+   (РЅРёРєР°РєРёС… РїРµСЂРµРЅРѕСЃРѕРІ РїРѕРґ РґРµРєСѓ), РіСЂРёРґ РІ РѕРґРЅСѓ РєРѕР»РѕРЅРєСѓ deck, СЃС‚СЂР°РЅРёС†Р° РЅРµ СЃРєСЂРѕР»Р»РёС‚СЃСЏ. */
+
+/* t292b: Р’РђР–РќРћ вЂ” Сѓ РїСЂРёР»РѕР¶РµРЅРёСЏ РЅРµС‚ #root (rootId РїСѓСЃС‚), РїРѕСЌС‚РѕРјСѓ РІСЃРµ РїСЂР°РІРёР»Р°
+   РІС‹С€Рµ СЃ РїСЂРµС„РёРєСЃРѕРј #root РЅРµ РїСЂРёРјРµРЅСЏР»РёСЃСЊ. Р”СѓР±Р»РёСЂСѓРµРј РєР»СЋС‡РµРІС‹Рµ РїСЂР°РІРёР»Р° Р±РµР· РЅРµРіРѕ. */
+
+/* t292c: РіР»Р°РІРЅР°СЏ РїСЂРёС‡РёРЅР° вЂ” РІ Р±Р°РЅРґР»Рµ РµСЃС‚СЊ РїСЂР°РІРёР»Рѕ СЃ РїСЂРµС„РёРєСЃРѕРј html
+   (@media width>=1180: html ... [data-ui=soundwave] .deck-grid в†’ 3 РєРѕР»РѕРЅРєРё !important),
+   РєРѕС‚РѕСЂРѕРµ РїРµСЂРµР±РёРІР°Р»Рѕ РЅР°С€Рё РїСЂР°РІРёР»Р°. РћС‚РІРµС‡Р°РµРј С‚РѕР№ Р¶Рµ/Р±РѕР»СЊС€РµР№ СЃРїРµС†РёС„РёС‡РЅРѕСЃС‚СЊСЋ. */
+
+
+/* t299-grad: СЃС‚Р°С‚РёС‡РµСЃРєРёРµ РіСЂР°РґРёРµРЅС‚С‹ Сѓ РєСЂР°С‘РІ РїР°РЅРµР»Рё РѕС‡РµСЂРµРґРё (РІР°СЂРёР°РЅС‚ B). */
+.queue-panel::before,
+.queue-panel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.queue-panel::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--surface-panel, var(--surface)), transparent);
+}
+
+.queue-panel::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--surface-panel, var(--surface)), transparent);
+}
+
+/* t306 (РєР°РїРёС‚Р°РЅ): РїР°РЅРµР»СЊ РѕС‡РµСЂРµРґРё РЅРµ РґРѕР»Р¶РЅР° СѓРµР·Р¶Р°С‚СЊ РЅРёР¶Рµ СЌРєСЂР°РЅР° вЂ”
+   СЃС‚Р°СЂРѕРµ РїСЂР°РІРёР»Рѕ height РїРµСЂРµР±РёРІР°Р»Рѕ top/bottom, РїРѕСЌС‚РѕРјСѓ height: auto + inset-block. */
+/* t306 removed: height/top/bottom unified above via --panel-top / --panel-bottom */
+
+/* t308 (капитан): затухание должно быть у САМОЙ ЛЕНТЫ очереди, а не у панели.
+   Старые ::before/::after панели (t294-B) отключены, маска перенесена на
+   контейнер списка внутри панели. */
+.queue-panel::before,
+.queue-panel::after {
+    content: none !important;
+    display: none !important;
+}
+.queue-panel > div.relative.flex > div.relative.min-h-0.flex-1 {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%) !important;
 }
