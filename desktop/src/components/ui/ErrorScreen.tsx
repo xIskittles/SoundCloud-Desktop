@@ -31,37 +31,20 @@ export function ErrorScreen({
                     className="absolute -top-[20%] left-[12%] w-[55vw] h-[55vw] rounded-full"
                     style={{
                         background: 'radial-gradient(circle, var(--color-accent), transparent 62%)',
-                        opacity: 0.16,
-                        filter: 'blur(120px)',
+                        opacity: 0.14,
                     }}
                 />
                 <div
                     className="absolute -bottom-[24%] right-[8%] w-[48vw] h-[48vw] rounded-full"
                     style={{
                         background: 'radial-gradient(circle, var(--color-accent), transparent 62%)',
-                        opacity: 0.1,
-                        filter: 'blur(130px)',
+                        opacity: 0.08,
                     }}
                 />
             </div>
 
             <div className="relative z-10 w-full max-w-[460px]">
-                <div
-                    className="relative overflow-hidden rounded-[2rem] p-8 text-center"
-                    style={{
-                        border: '0.5px solid rgb(var(--ink) / 0.1)',
-                        background: 'linear-gradient(168deg, rgb(var(--surface-hi) / 0.9), rgb(var(--surface) / 0.95))',
-                        boxShadow:
-                            '0 40px 100px rgb(var(--shade) / calc(0.55 * var(--shade-alpha))), 0 0 80px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.07)',
-                    }}
-                >
-          <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-8 top-0 h-px"
-              style={{
-                  background: 'linear-gradient(90deg, transparent, rgb(var(--ink) / 0.3), transparent)',
-              }}
-          />
+                <div className="relative overflow-hidden rounded-[2rem] bg-[var(--surface-panel)] p-8 text-center">
 
                     {/* emblem */}
                     <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center">
@@ -74,11 +57,7 @@ export function ErrorScreen({
                             className="relative flex h-20 w-20 items-center justify-center rounded-[26px]"
                             style={{
                                 color: 'var(--color-accent)',
-                                background:
-                                    'linear-gradient(150deg, var(--color-accent-glow), rgb(var(--ink) / 0.04))',
-                                border: '0.5px solid var(--color-accent-glow)',
-                                boxShadow:
-                                    '0 0 30px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.18)',
+                                background: 'var(--color-accent-glow)',
                             }}
                         >
               <AlertCircle size={34} strokeWidth={1.8}/>
@@ -112,7 +91,7 @@ export function ErrorScreen({
                                 {t('errors.details', 'Подробности')}
                             </summary>
                             <pre
-                                className="mt-2 max-h-40 overflow-auto rounded-xl border border-ink/[0.06] bg-shade-40 p-3 text-[11px] leading-relaxed text-red-300/80 whitespace-pre-wrap break-words">
+                                className="mt-2 max-h-40 overflow-auto rounded-xl bg-[var(--surface-ctrl)] p-3 text-[11px] leading-relaxed text-red-300/80 whitespace-pre-wrap break-words">
                 {message}
               </pre>
                         </details>
@@ -123,14 +102,7 @@ export function ErrorScreen({
                             <button
                                 type="button"
                                 onClick={onRetry}
-                                className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl text-sm font-bold transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97] cursor-pointer"
-                                style={{
-                                    color: 'var(--color-accent-contrast)',
-                                    background:
-                                        'linear-gradient(180deg, var(--color-accent), var(--color-accent-hover))',
-                                    boxShadow:
-                                        '0 12px 34px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.25)',
-                                }}
+                                className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-accent hover:bg-accent-hover text-sm font-bold text-accent-contrast transition-[background-color,transform] duration-200 active:scale-[0.98] cursor-pointer"
                             >
                                 <RefreshCw size={16} strokeWidth={2.2}/>
                                 {t('errors.retry', 'Попробовать снова')}
@@ -140,7 +112,7 @@ export function ErrorScreen({
                             <button
                                 type="button"
                                 onClick={() => void reloadApp()}
-                                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ink/[0.1] bg-ink/[0.04] text-[13px] font-semibold text-ink-70 transition-all hover:bg-ink/[0.08] hover:text-ink-90 active:scale-[0.97] cursor-pointer"
+                                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--surface-ctrl)] text-[13px] font-semibold text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90 active:scale-[0.97] cursor-pointer"
                             >
                                 <RefreshCw size={14}/>
                                 {t('errors.reload', 'Перезагрузить')}
@@ -148,7 +120,7 @@ export function ErrorScreen({
                             <button
                                 type="button"
                                 onClick={() => void reloadApp('/')}
-                                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl border border-ink/[0.1] bg-ink/[0.04] text-[13px] font-semibold text-ink-70 transition-all hover:bg-ink/[0.08] hover:text-ink-90 active:scale-[0.97] cursor-pointer"
+                                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[var(--surface-ctrl)] text-[13px] font-semibold text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90 active:scale-[0.97] cursor-pointer"
                             >
                                 <Home size={14}/>
                                 {t('errors.home', 'На главную')}

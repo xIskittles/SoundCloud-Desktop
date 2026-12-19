@@ -297,7 +297,7 @@ export function WallpaperCard() {
               onChange={(e) => setUrlInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleDownloadUrl()}
               placeholder={t('settings.bgUrlPlaceholder')}
-              className="h-9 min-w-0 flex-1 rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] px-3 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:border-accent"
+              className="h-9 min-w-0 flex-1 rounded-[10px] bg-[var(--set-well)] px-3 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:bg-[var(--set-well-hi)]"
             />
             <button
               type="button"

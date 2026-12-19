@@ -33,7 +33,7 @@ export const SearchState = memo(function SearchState({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.055] px-4 text-[12px] font-semibold text-ink-75 transition-colors hover:border-ink/[0.18] hover:bg-ink/[0.09] hover:text-ink"
+          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--surface-ctrl)] px-4 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink"
         >
           {ctaIcon}
           {cta}

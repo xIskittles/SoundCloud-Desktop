@@ -30,8 +30,8 @@ export function PortField({ port, onChange }: { port: number; onChange: (port: n
         onKeyDown={(e) => {
           if (e.key === 'Enter') e.currentTarget.blur();
         }}
-        className={`h-8 w-24 rounded-[10px] border bg-[var(--set-well)] px-3 text-center font-mono text-[13px] text-ink-90 outline-none transition-colors ${
-          valid ? 'border-[color:var(--set-line)] focus:border-accent' : 'border-bad/60'
+        className={`h-8 w-24 rounded-[10px] px-3 text-center font-mono text-[13px] outline-none transition-colors ${
+          valid ? 'bg-[var(--set-well)] text-ink-90 focus:bg-[var(--set-well-hi)]' : 'bg-bad/15 text-bad'
         }`}
       />
     </Row>

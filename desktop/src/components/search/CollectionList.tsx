@@ -66,11 +66,11 @@ export const CollectionList = memo(function CollectionList({
 
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 pb-8">
-      <div className="overflow-hidden rounded-xl border border-ink/[0.08]">
+      <div className="overflow-hidden rounded-2xl bg-[var(--surface-panel)]">
         {rows.map((row, index) => (
           <div
             key={row.key}
-            className="group grid grid-cols-[28px_48px_minmax(0,1fr)] items-center gap-3 px-3 py-2 transition-colors hover:bg-ink/[0.05]"
+            className="group grid grid-cols-[28px_48px_minmax(0,1fr)] items-center gap-3 px-3 py-2 transition-colors hover:bg-[var(--surface-ctrl)]"
           >
             <span className="text-right text-[12px] tabular-nums text-ink-25">{index + 1}</span>
             <button

@@ -67,7 +67,7 @@ function Chip({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="cursor-pointer rounded-[7px] border border-[color:var(--set-line)] bg-[var(--set-well)] px-2 py-1 font-mono text-[11.5px] text-ink-60 transition-colors duration-150 hover:border-accent hover:text-ink"
+      className="cursor-pointer rounded-[7px] bg-[var(--set-well)] px-2 py-1 font-mono text-[11.5px] text-ink-65 transition-colors duration-150 hover:bg-[var(--set-well-hi)] hover:text-ink"
     >
       {label}
     </button>

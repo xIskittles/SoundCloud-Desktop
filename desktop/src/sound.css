@@ -5,9 +5,9 @@
   cursor: pointer;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--border-subtle);
+  border: 0;
   border-radius: var(--radius-full);
-  background: transparent;
+  background: var(--surface-ctrl);
   padding-inline: 10px;
   color: var(--color-text-secondary);
   font-size: 12px;
@@ -16,20 +16,17 @@
   white-space: nowrap;
   transition:
     background-color 150ms,
-    border-color 150ms,
     color 150ms;
 }
 
 .sound-btn:hover,
 .sound-btn[data-state="open"] {
-  border-color: var(--border-strong);
-  background: var(--state-hover);
+  background: var(--surface-ctrl-hi);
   color: rgb(var(--ink));
 }
 
 .sound-btn[data-live] {
   gap: 8px;
-  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   background: var(--accent-soft);
   padding-inline: 10px;
   color: var(--color-accent);
@@ -70,9 +67,9 @@
   width: var(--deck-btn, 46px);
   height: var(--deck-btn, 46px);
   justify-content: center;
-  border-color: var(--round-line);
+  border: 0;
   background: var(--round-fill);
-  box-shadow: var(--round-shadow);
+  box-shadow: none;
   padding: 0;
   color: rgb(var(--ink) / 0.9);
 }
@@ -83,12 +80,10 @@
 }
 
 :is(.deck-round, .deck-title) .sound-btn:is(:hover, [data-state="open"]) {
-  border-color: rgb(var(--ink) / 0.3);
-  background: rgb(var(--ink) / 0.1);
+  background: var(--surface-ctrl-hi);
 }
 
 :is(.deck-round, .deck-title) .sound-btn[data-live] {
-  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
   color: var(--color-accent);
 }
 
@@ -197,18 +192,15 @@
   width: min(640px, calc(100vw - 24px));
   max-height: var(--radix-popover-content-available-height);
   overflow-y: auto;
-  border: 1px solid var(--shell-line-hi);
-  /* DESIGN §9.6: --radius-2xl = 24px (22px было вне шкалы) */
-  border-radius: 24px;
-  background: var(--sound-tint), rgb(var(--surface-hi));
-  box-shadow: 0 24px 64px -20px rgb(var(--shade) / calc(0.7 * var(--shade-alpha)));
+  border: 0;
+  border-radius: 16px;
+  background: var(--sound-tint), var(--surface-pop);
+  box-shadow: none;
   container: sound / inline-size;
 }
 
 .sound-pop[data-glass] {
-  background:
-    var(--sound-tint),
-    linear-gradient(168deg, rgb(var(--surface-hi) / 0.92), rgb(var(--surface) / 0.95));
+  background: var(--sound-tint), var(--surface-pop);
 }
 
 .sound-main {

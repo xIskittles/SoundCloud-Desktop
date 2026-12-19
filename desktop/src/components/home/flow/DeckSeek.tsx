@@ -20,7 +20,7 @@ function Time() {
   const total = useSyncExternalStore(subscribe, getDuration);
   return (
     <span className="pointer-events-none absolute inset-0 z-[2] grid place-items-center">
-      <span className="deck-time flex items-baseline gap-1.5 rounded-[10px] border px-[9px] py-1 text-[clamp(17px,1.1vw,20px)] font-medium tabular-nums tracking-[-0.02em] text-ink">
+      <span className="deck-time flex items-baseline gap-1.5 rounded-[10px] px-[9px] py-1 text-[clamp(17px,1.1vw,20px)] font-medium tabular-nums tracking-[-0.02em] text-ink">
         {formatTime(now)}
         <span className="text-ink-50">/</span>
         {formatTime(total)}

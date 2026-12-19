@@ -165,7 +165,7 @@ export const Controls = React.memo(({track}: { track: Track }) => {
                 type="button"
                 aria-label={isPlaying ? 'Pause' : 'Play'}
                 onClick={togglePlay}
-                className="w-13 h-13 mx-1 rounded-full bg-[#f5f5f7] hover:bg-white flex items-center justify-center transition-colors duration-150 cursor-pointer shadow-[0_8px_24px_rgb(0_0_0/0.4)] outline-none"
+                className="w-13 h-13 mx-1 rounded-full bg-[#f5f5f7] hover:bg-white flex items-center justify-center transition-colors duration-150 cursor-pointer outline-none"
             >
                 {isPlaying ? pauseBlack18 : playBlack18}
             </button>

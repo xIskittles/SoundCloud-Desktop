@@ -38,7 +38,7 @@ export const TrackCover = React.memo(function TrackCover({
           held ? 'opacity-100' : 'opacity-0 group-hover/cover:opacity-100'
         }`}
       >
-        <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-accent-contrast)] shadow-[var(--shadow-2)] transition-[transform,background-color] duration-150 group-hover/cover:scale-[1.04] group-hover/cover:bg-[var(--color-accent-hover)] group-active/cover:scale-[0.98] group-focus-visible/cover:outline-2 group-focus-visible/cover:outline-offset-2 group-focus-visible/cover:outline-[var(--color-accent)]" aria-hidden>
+        <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-accent-contrast)] transition-[transform,background-color] duration-150 group-hover/cover:scale-[1.04] group-hover/cover:bg-[var(--color-accent-hover)] group-active/cover:scale-[0.98] group-focus-visible/cover:outline-2 group-focus-visible/cover:outline-offset-2 group-focus-visible/cover:outline-[var(--color-accent)]" aria-hidden>
           {isPlaying ? (
             <Pause size={24} fill="currentColor" strokeWidth={0} />
           ) : (

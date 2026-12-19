@@ -56,10 +56,10 @@ export const CollectionHeader = React.memo(function CollectionHeader({
       <button
         type="button"
         onClick={() => (confirming ? onRemove() : setConfirming(true))}
-        className={`flex h-9 cursor-pointer items-center gap-2 rounded-[11px] border px-3.5 text-[12.5px] font-semibold transition-colors ${
+        className={`flex h-9 cursor-pointer items-center gap-2 rounded-[11px] px-3.5 text-[12.5px] font-semibold transition-colors ${
           confirming
-            ? 'border-red-500/30 bg-red-500/15 text-red-300'
-            : 'border-ink/[0.08] bg-ink/[0.03] text-ink-55 hover:border-red-500/25 hover:text-red-300'
+            ? 'bg-red-500/15 text-red-300 hover:bg-red-500/25'
+            : 'bg-[var(--surface-ctrl)] text-ink-65 hover:bg-red-500/15 hover:text-red-300'
         }`}
       >
         <Trash2 size={13} />

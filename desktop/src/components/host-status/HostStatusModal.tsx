@@ -29,11 +29,7 @@ function LinkButton({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium text-accent/80 hover:text-accent transition-colors cursor-pointer"
-      style={{
-        background: 'linear-gradient(135deg, var(--color-accent-glow), transparent)',
-        border: '0.5px solid var(--color-accent-glow)',
-      }}
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] font-medium text-accent/85 hover:text-accent transition-colors cursor-pointer"
     >
       {label}
       <ExternalLink size={10} />
@@ -129,7 +125,7 @@ export const HostStatusModal = React.memo(() => {
               <button
                 type="button"
                 onClick={goBuyStar}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-all duration-200 cursor-pointer shadow-[0_0_30px_var(--color-accent-glow),0_2px_8px_rgb(var(--shade)/calc(0.3*var(--shade-alpha)))]"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-colors duration-150 cursor-pointer"
               >
                 <Star size={14} fill="currentColor" />
                 {t('hostStatus.actions.buyStar')}
@@ -140,8 +136,8 @@ export const HostStatusModal = React.memo(() => {
               onClick={goOfflineLibrary}
               className={
                 allDown
-                  ? 'w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-all duration-200 cursor-pointer shadow-[0_0_30px_var(--color-accent-glow),0_2px_8px_rgb(var(--shade)/calc(0.3*var(--shade-alpha)))]'
-                  : 'w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12.5px] text-ink-55 hover:text-ink-80 transition-all cursor-pointer'
+                  ? 'w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-colors duration-150 cursor-pointer'
+                  : 'w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12.5px] text-ink-65 hover:text-ink-90 transition-colors cursor-pointer'
               }
             >
               <Download size={14} />
@@ -150,7 +146,7 @@ export const HostStatusModal = React.memo(() => {
             <button
               type="button"
               onClick={openNetCheck}
-              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12.5px] text-ink-55 hover:text-ink-80 transition-all cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12.5px] text-ink-65 hover:text-ink-90 transition-colors cursor-pointer"
             >
               <Activity size={13} />
               {t('netCheck.open')}
@@ -159,7 +155,7 @@ export const HostStatusModal = React.memo(() => {
               type="button"
               onClick={() => requestProbe({ force: true })}
               disabled={probing}
-              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12.5px] text-ink-55 hover:text-ink-80 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-default"
+              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12.5px] text-ink-65 hover:text-ink-90 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-default"
             >
               <RefreshCw size={12} className={probing ? 'animate-spin' : undefined} />
               {t('hostStatus.actions.retry')}

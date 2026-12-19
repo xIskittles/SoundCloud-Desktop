@@ -11,7 +11,7 @@ export function ReleasesLocked() {
   const blur = perf.blur(14);
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-ink/[0.07] bg-ink/[0.025] p-5">
+    <section className="relative overflow-hidden rounded-[24px] bg-[var(--surface-panel)] p-5">
       <div
         aria-hidden
         className="pointer-events-none flex gap-4 select-none"
@@ -31,7 +31,7 @@ export function ReleasesLocked() {
         ))}
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[linear-gradient(180deg,rgb(var(--paper)/0.35),rgb(var(--paper)/0.78))] px-6 text-center">
-        <span className="flex size-11 items-center justify-center rounded-2xl bg-accent/15 text-accent ring-1 ring-accent/30">
+        <span className="flex size-11 items-center justify-center rounded-2xl bg-accent/15 text-accent">
           <Lock size={18} />
         </span>
         <h3 className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-ink-92">

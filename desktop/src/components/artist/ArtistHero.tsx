@@ -201,7 +201,7 @@ function ArtistHeroImpl({ artist, hasStar, aura, glow }: ArtistHeroProps) {
 
 const CompactStat = memo(
   ({icon, value, label}: { icon: React.ReactNode; value: number; label: string }) => (
-    <div className="inline-flex items-baseline gap-2 rounded-xl border border-ink/[0.08] bg-ink/[0.04] px-3.5 py-2">
+    <div className="inline-flex items-baseline gap-2 rounded-xl bg-[var(--surface-ctrl)] px-3.5 py-2">
       <span className="text-ink-40">{icon}</span>
       <span className="text-[15px] font-bold tabular-nums text-ink">{value}</span>
       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-35">{label}</span>

@@ -10,10 +10,10 @@ export const UserCard = React.memo(({ user }: { user: SCUser }) => {
 
   return (
     <div
-      className="panel group flex flex-col items-center gap-4 p-5 rounded-3xl hover:bg-ink/[0.04] border-ink/[0.04] hover:border-ink/[0.08] transition-all duration-300 cursor-pointer"
+      className="group flex flex-col items-center gap-4 p-5 rounded-2xl bg-[var(--surface-panel)] hover:bg-[var(--surface-ctrl)] transition-colors duration-200 cursor-pointer"
       onClick={() => navigate(`/user/${encodeURIComponent(user.urn)}`)}
     >
-      <div className="relative w-24 h-24 rounded-full shadow-xl overflow-hidden ring-2 ring-ink/[0.05] group-hover:ring-ink/[0.15] group-hover:scale-105 transition-all duration-500">
+      <div className="relative w-24 h-24 rounded-full overflow-hidden group-hover:scale-105 transition-transform duration-500">
         {avatar ? (
           <img
             src={avatar}

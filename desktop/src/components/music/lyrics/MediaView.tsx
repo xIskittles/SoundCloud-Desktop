@@ -1,5 +1,6 @@
 import React, { type ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import { X } from '../../../lib/icons';
 
 const SQUARE =
@@ -21,6 +22,8 @@ export const MediaView = React.memo(
     subtitle: string;
     onClose: () => void;
   }) => {
+    const { t } = useTranslation();
+
     useEffect(() => {
       const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') {
@@ -37,13 +40,14 @@ export const MediaView = React.memo(
     return createPortal(
       <div
         data-scheme="dark"
-        className="fixed inset-0 z-[220] flex items-center justify-center bg-black/92 p-8 sm:p-12"
+        className="fixed inset-0 z-[220] flex items-center justify-center bg-[#08080a]/94 p-8 sm:p-12"
       >
         <div className="absolute inset-0 cursor-pointer" onClick={onClose} />
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-ink/10 text-ink transition-all hover:bg-ink/20 cursor-pointer"
+          aria-label={t('common.close')}
+          className="absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#1d1d20] text-ink transition-colors hover:bg-[#252529] cursor-pointer"
         >
           <X size={20} />
         </button>
@@ -51,12 +55,12 @@ export const MediaView = React.memo(
           className={`relative z-10 max-w-full max-h-full ${wide ? WIDE : SQUARE}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-ink/10 bg-black/24 shadow-[0_32px_128px_rgb(var(--shade)/calc(0.8*var(--shade-alpha)))]">
+          <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-[#141416]">
             {children}
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-8 left-1/2 z-10 w-[min(560px,calc(100vw-3rem))] -translate-x-1/2 px-3">
-          <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-0.5 rounded-2xl border border-white/[0.08] bg-[rgb(14_14_18/0.88)] px-4 py-3 text-center shadow-[0_18px_60px_rgb(0_0_0/0.6)]">
+          <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-0.5 rounded-2xl bg-[#252529] px-4 py-3 text-center">
             <p className="max-w-[min(480px,calc(100vw-6rem))] truncate text-lg font-bold text-ink-95">
               {title}
             </p>

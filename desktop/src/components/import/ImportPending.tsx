@@ -7,7 +7,7 @@ import { SYNC_STATUS_CACHE_MS, useSyncRetry, useSyncStatus } from '../../lib/syn
 import { useImportStore } from '../../stores/import';
 
 const ACTION =
-  'mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-ink/[0.08] bg-ink/[0.05] px-3 py-1.5 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-ink/[0.09] hover:text-ink-95 disabled:cursor-default disabled:opacity-40';
+  'mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-ctrl)] px-3 py-1.5 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95 disabled:cursor-default disabled:opacity-40';
 
 const NO_CREATES: ImportPendingCreate[] = [];
 

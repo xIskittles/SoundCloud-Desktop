@@ -1,8 +1,13 @@
 import React, {useEffect, useRef} from 'react';
+import {getAccentCssVars} from '../../lib/apply-theme';
+import {useCoverPalette} from '../../lib/cover-palette';
 import {art} from '../../lib/formatters';
+import {useScheme} from '../../lib/scheme';
+import {activeLook} from '../../lib/themes/records';
 import {useLyricsStore} from '../../stores/lyrics';
 import {usePlayerStore} from '../../stores/player';
 import {useSettingsStore} from '../../stores/settings';
+import {useThemesStore} from '../../stores/themes';
 import {LyricsBackdrop, useArtworkColor} from './lyrics/LyricsBackdrop';
 import {LyricsHeader} from './lyrics/LyricsHeader';
 import {LyricsPane} from './lyrics/LyricsPane';
@@ -32,6 +37,11 @@ export const LyricsPanel = React.memo(() => {
   const splitLayoutRef = useRef<HTMLDivElement>(null);
   const visualizerEnabled = useSettingsStore((s) => s.lyricsVisualizer);
   const videoBehind = useSettingsStore((s) => s.videoPlace) === 'background';
+  const scheme = useScheme();
+  const accentColor = useSettingsStore((s) => s.accentColor);
+  const coverAccent = useSettingsStore((s) => s.coverAccent);
+  const palette = useCoverPalette(coverAccent);
+  const themeAccent = useThemesStore((s) => activeLook(s)?.accent ?? null);
 
   useEffect(() => {
     if (!open) return;
@@ -46,12 +56,14 @@ export const LyricsPanel = React.memo(() => {
 
   const artwork500 = art(track.artwork_url, 't500x500');
   const splitPercent = splitRatio * 100;
+  const darkAccent = themeAccent || (coverAccent && palette?.accent) || accentColor;
 
   return (
     <div
       data-ui="lyrics"
       data-scheme="dark"
-      className="fixed inset-0 z-[65] flex flex-col overflow-hidden animate-fade-in-up bg-[#0a0a0c]"
+      style={scheme === 'white' ? (getAccentCssVars(darkAccent) as React.CSSProperties) : undefined}
+      className="fixed inset-0 z-[65] flex flex-col overflow-hidden animate-fade-in-up bg-[rgb(var(--paper))]"
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.dataset.settled = '';
       }}

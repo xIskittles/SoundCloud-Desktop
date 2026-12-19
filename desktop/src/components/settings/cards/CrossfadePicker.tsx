@@ -24,7 +24,7 @@ function CrossfadeCurves({ seconds, curve }: { seconds: number; curve: Crossfade
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="none"
-      className="h-11 w-full rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)]"
+      className="h-11 w-full rounded-[10px] bg-[var(--set-well)]"
       aria-hidden="true"
     >
       <defs>

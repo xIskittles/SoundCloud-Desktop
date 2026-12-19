@@ -27,7 +27,6 @@ function Sketch({ theme }: { theme: ObsTheme }) {
           className="relative size-7 shrink-0 rounded-full"
           style={{
             background: 'repeating-radial-gradient(circle, #111 0 1px, #222 1px 2px)',
-            boxShadow: '0 0 0 1.5px var(--color-accent)',
           }}
         >
           <span className="absolute inset-[34%] rounded-full bg-accent" />
@@ -39,7 +38,7 @@ function Sketch({ theme }: { theme: ObsTheme }) {
   const card = theme === 'card';
   return (
     <div
-      className={`flex items-center gap-2 ${card ? 'rounded-lg border border-ink/10 bg-ink/[0.07] p-1.5' : ''}`}
+      className={`flex items-center gap-2 ${card ? 'rounded-lg bg-ink/[0.08] p-1.5' : ''}`}
     >
       <span
         className={`shrink-0 rounded-md ${card ? 'size-6' : 'size-5'}`}

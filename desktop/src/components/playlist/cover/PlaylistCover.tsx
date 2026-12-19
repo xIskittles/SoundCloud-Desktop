@@ -104,12 +104,7 @@ export const PlaylistCover = React.memo(function PlaylistCover({
             title={t('playlist.cover.change')}
             aria-label={t('playlist.cover.change')}
             data-scheme="dark"
-            className="absolute top-2.5 right-2.5 z-[60] inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-90 opacity-0 scale-90 transition-all duration-200 ease-[var(--ease-apple)] group-hover/cover:opacity-100 group-hover/cover:scale-100 focus-visible:opacity-100 focus-visible:scale-100 pointer-coarse:opacity-100 pointer-coarse:scale-100 hover:text-ink active:scale-95 disabled:hidden cursor-pointer motion-reduce:transition-none"
-            style={{
-              background: 'rgb(var(--paper) / 0.72)',
-              border: '0.5px solid rgb(var(--ink) / 0.18)',
-              boxShadow: '0 8px 20px rgb(var(--shade) / calc(0.45 * var(--shade-alpha)))',
-            }}
+            className="absolute top-2.5 right-2.5 z-[60] inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface-pop)] text-ink-90 opacity-0 scale-90 transition-all duration-200 ease-[var(--ease-apple)] group-hover/cover:opacity-100 group-hover/cover:scale-100 focus-visible:opacity-100 focus-visible:scale-100 pointer-coarse:opacity-100 pointer-coarse:scale-100 hover:bg-[var(--surface-pop-hover)] hover:text-ink active:scale-95 disabled:hidden cursor-pointer motion-reduce:transition-none"
           >
             <ImagePlus size={16} />
           </button>

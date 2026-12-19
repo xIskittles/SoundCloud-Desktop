@@ -22,7 +22,7 @@ export function CopyField({ value, label }: { value: string; label?: string }) {
   };
 
   return (
-    <div className="flex items-center gap-2 rounded-[10px] border border-[color:var(--set-line)] bg-shade-20 py-1 pr-1 pl-3">
+    <div className="flex items-center gap-2 rounded-[10px] bg-[var(--set-well)] py-1 pr-1 pl-3">
       {label && <span className="shrink-0 text-[11.5px] font-medium text-ink-40">{label}</span>}
       <code className="min-w-0 flex-1 truncate font-mono text-[12px] text-ink-70 select-all">
         {value}

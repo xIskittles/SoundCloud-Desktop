@@ -19,6 +19,7 @@ import { useEditableUserAura, useUserAura } from '../components/user/useUserAura
 import { useUser, useUserSubscription, useUserWebProfiles } from '../lib/hooks';
 import { Loader2 } from '../lib/icons';
 import { likedTracksCount } from '../lib/likes';
+import { usePageCover } from '../lib/page-cover';
 import { usePageGlow } from '../lib/page-glow';
 import { MIN_SEARCH_QUERY } from '../lib/search';
 import { tierOfSince, useOwnTenure } from '../lib/star-tenure';
@@ -89,6 +90,7 @@ export function UserPage() {
   const aura = isOwnProfile ? editable.aura : readonly.aura;
   const customHex = isOwnProfile ? editable.customHex : readonly.customHex;
   const glow = usePageGlow(aura.orbs, hasStar ? 'star' : 'page', hasStar ? aura : null);
+  usePageCover(user?.avatar_url ?? null);
 
   const tabs = useMemo(() => {
     if (!user) return [] as const;

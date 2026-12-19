@@ -18,7 +18,7 @@ export const SuperlikesOrderReset = memo(function SuperlikesOrderReset() {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[10px] border border-ink/[0.07] bg-ink/[0.03] px-3 text-[11.5px] font-semibold text-ink-50 transition-all duration-200 ease-[var(--ease-apple)] hover:border-ink/[0.14] hover:text-ink-85"
+        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[var(--surface-ctrl)] px-3 text-[11.5px] font-semibold text-ink-60 transition-colors duration-200 ease-[var(--ease-apple)] hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90"
       >
         <RotateCcw size={12} />
         <span>{t('trackSort.resetOrder')}</span>

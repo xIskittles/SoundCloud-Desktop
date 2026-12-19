@@ -23,7 +23,7 @@ import { TrackActionRail } from './TrackActionRail';
 import { TrackCover } from './TrackCover';
 
 const CHIP =
-  'rounded-full border border-ink/[0.07] bg-ink/[0.05] px-2.5 py-1 text-[10px] font-semibold';
+  'rounded-full bg-[var(--surface-ctrl)] px-2.5 py-1 text-[10px] font-semibold';
 
 export const RoomHero = React.memo(function RoomHero({
   track,
@@ -95,7 +95,7 @@ export const RoomHero = React.memo(function RoomHero({
                   type="button"
                   onClick={() => navigate(albumTarget)}
                   title={t('track.openAlbum', { title: album.title })}
-                  className={`${CHIP} inline-flex max-w-[16rem] cursor-pointer items-center gap-1.5 text-ink-60 transition-colors duration-200 hover:bg-ink/[0.1] hover:text-ink-90`}
+                  className={`${CHIP} inline-flex max-w-[16rem] cursor-pointer items-center gap-1.5 text-ink-60 transition-colors duration-200 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90`}
                 >
                   <Disc3 size={11} className="shrink-0" />
                   <span className="truncate">{album.title}</span>
@@ -113,8 +113,8 @@ export const RoomHero = React.memo(function RoomHero({
                   <img
                     src={art(heroAvatarSrc, 'small') ?? ''}
                     alt=""
-                    className={`w-7 h-7 rounded-full ring-1 ring-ink/[0.1] transition-all duration-200 ${
-                      heroAvatarTarget ? 'cursor-pointer hover:ring-ink/[0.22]' : ''
+                    className={`w-7 h-7 rounded-full ${
+                      heroAvatarTarget ? 'cursor-pointer' : ''
                     }`}
                     onClick={heroAvatarTarget ? () => navigate(heroAvatarTarget) : undefined}
                   />

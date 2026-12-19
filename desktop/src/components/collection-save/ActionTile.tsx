@@ -26,15 +26,14 @@ export const ActionTile = React.memo(function ActionTile({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group flex w-full cursor-pointer items-start gap-3 rounded-[14px] border border-ink/[0.06] bg-ink/[0.025] px-3 py-3 text-left transition-all duration-200 ease-[var(--ease-apple)] hover:border-ink/[0.12] hover:bg-ink/[0.05] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-ink/[0.06] disabled:hover:bg-ink/[0.025] disabled:active:scale-100"
+      className="group flex w-full cursor-pointer items-start gap-3 rounded-xl bg-[var(--surface-ctrl)] px-3 py-3 text-left transition-colors duration-150 hover:bg-[var(--surface-ctrl-hi)] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-[var(--surface-ctrl)] disabled:active:scale-100"
     >
       <span
-        className={`flex size-9 flex-none items-center justify-center rounded-[11px] transition-colors ${
+        className={`flex size-9 flex-none items-center justify-center rounded-[10px] transition-colors ${
           accent
             ? 'bg-accent/15 text-accent'
-            : 'bg-ink/[0.05] text-ink-70 group-hover:text-ink-95'
+            : 'bg-ink/[0.06] text-ink-70 group-hover:text-ink-95'
         }`}
-        style={accent ? { boxShadow: '0 0 18px var(--color-accent-glow)' } : undefined}
       >
         {icon}
       </span>

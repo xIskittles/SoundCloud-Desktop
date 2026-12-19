@@ -132,7 +132,7 @@ function TabDockImpl<T extends string>({ tabs, active, onChange }: TabDockProps<
 
   return (
     <div className="sticky top-3 z-40 flex justify-center pointer-events-none px-2 sm:px-4 min-w-0">
-      <div className="pointer-events-auto flex min-w-0 max-w-full rounded-2xl border border-ink/[0.08] bg-[var(--shell)]">
+      <div className="pointer-events-auto flex min-w-0 max-w-full rounded-2xl bg-[var(--surface-panel)]">
         <div
           ref={dockRef}
           onPointerDown={onPointerDown}
@@ -150,7 +150,7 @@ function TabDockImpl<T extends string>({ tabs, active, onChange }: TabDockProps<
         >
           {pill && (
             <div
-              className="absolute top-1 bottom-1 rounded-xl bg-ink/[0.09] transition-all duration-300 sm:top-1.5 sm:bottom-1.5"
+              className="absolute top-1 bottom-1 rounded-xl bg-[var(--surface-ctrl-hi)] transition-all duration-300 sm:top-1.5 sm:bottom-1.5"
               style={{ left: pill.x, width: pill.w }}
             />
           )}

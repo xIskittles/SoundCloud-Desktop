@@ -38,10 +38,10 @@ const EngagementChip = React.memo(function EngagementChip({
       {...handlers}
       title={title}
       aria-label={label}
-      className={`inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-2xl border px-3.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-200 ${
+      className={`inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-2xl px-3.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-200 ${
         active
-          ? 'border-accent/30 bg-accent/12 text-accent'
-          : 'border-ink/[0.07] bg-ink/[0.04] text-ink-65 hover:border-ink/[0.12] hover:bg-ink/[0.07] hover:text-ink-90'
+          ? 'bg-accent/15 text-accent'
+          : 'bg-[var(--surface-ctrl)] text-ink-65 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90'
       }`}
     >
       {icon}

@@ -25,7 +25,7 @@ export function Choice<T extends string>({
       aria-label={label}
       data-ui={ui}
       data-value={value}
-      className="flex min-w-0 gap-0.5 rounded-xl bg-ink/[0.06] p-[3px]"
+      className="flex min-w-0 gap-0.5 rounded-xl bg-[var(--surface-ctrl)] p-[3px]"
     >
       {options.map((option) => {
         const active = option.id === value;
@@ -38,8 +38,8 @@ export function Choice<T extends string>({
             onClick={() => onChange(option.id)}
             className={`flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[12px] font-semibold transition-colors duration-150 ${
               active
-                ? 'bg-ink/[0.13] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi [[data-scheme=white]_&]:shadow-sm'
-                : 'text-ink-45 hover:text-ink-80'
+                ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
+                : 'text-ink-50 hover:text-ink-85'
             }`}
           >
             <span className={`shrink-0 ${active ? 'text-accent' : ''}`}>{option.icon}</span>

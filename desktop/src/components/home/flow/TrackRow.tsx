@@ -35,7 +35,7 @@ export function TrackRow({ track, onPlay, artist }: Props) {
       type="button"
       aria-current={current || undefined}
       onClick={pick}
-      className={`group flex h-[52px] w-full cursor-pointer items-center gap-[var(--space-3)] rounded-xl px-[var(--space-2)] text-left outline-none transition-colors duration-[var(--duration-fast)] focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+      className={`group flex h-[52px] w-full cursor-pointer items-center gap-[var(--space-3)] rounded-xl px-[var(--space-2)] text-left outline-none transition-colors duration-[var(--duration-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         current ? 'bg-accent/[0.08]' : 'hover:bg-[var(--state-hover)]'
       }`}
     >

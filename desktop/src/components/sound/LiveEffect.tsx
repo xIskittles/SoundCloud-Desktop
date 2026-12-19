@@ -23,7 +23,7 @@ export const LiveEffect = memo(function LiveEffect({ locked }: { locked: boolean
   return (
     <div
       data-ui="sound-live"
-      className="relative min-h-0 flex-1 overflow-hidden rounded-[14px] border border-ink/[0.08] bg-ink/[0.025]"
+      className="relative min-h-0 flex-1 overflow-hidden rounded-[14px] bg-[var(--surface-ctrl)]"
     >
       <EffectCanvas scene={scene} className="absolute inset-0 size-full" />
       {locked && <LockedBanner />}

@@ -12,13 +12,6 @@ const SIZES = {
 const REACH = 460;
 const SWEEP = 0.62;
 
-const FREE_TRACK = 'rgb(var(--ink) / 0.025)';
-const FREE_RING = 'inset 0 0 0 1px rgb(var(--ink) / 0.05)';
-const STAR_TRACK =
-  'linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 12%, transparent), color-mix(in srgb, var(--color-accent) 5%, transparent))';
-const STAR_RING = 'inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 26%, transparent)';
-const STAR_GLOW = '0 0 26px -10px var(--color-accent-glow)';
-
 export const Lane = memo(function Lane({
   kind,
   shape,
@@ -41,13 +34,11 @@ export const Lane = memo(function Lane({
 
   return (
     <div
-      className={`relative min-w-0 overflow-hidden ${className}`}
+      className={`relative min-w-0 overflow-hidden ${star ? 'bg-accent/10' : 'bg-[var(--surface-ctrl)]'} ${className}`}
       style={
         {
           padding: `${box.pad - box.halo}px`,
           borderRadius: box.radius,
-          background: star ? STAR_TRACK : FREE_TRACK,
-          boxShadow: star ? (perf.glow ? `${STAR_RING}, ${STAR_GLOW}` : STAR_RING) : FREE_RING,
           '--sync-wait-cycle': `${IGNITE_CYCLE_S}s`,
         } as CSSProperties
       }

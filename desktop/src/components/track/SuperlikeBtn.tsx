@@ -20,10 +20,10 @@ export const SuperlikeBtn = React.memo(function SuperlikeBtn({ track }: { track:
       title={title}
       aria-label={title}
       aria-pressed={superliked}
-      className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-2xl border px-3.5 text-[12.5px] font-semibold transition-colors duration-200 ${
+      className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-2xl px-3.5 text-[12.5px] font-semibold transition-colors duration-200 ${
         superliked
-          ? 'border-superlike-via/40 bg-gradient-to-r from-superlike-from/15 via-superlike-via/15 to-superlike-to/15 text-ink'
-          : 'border-ink/[0.07] bg-ink/[0.04] text-ink-65 hover:border-ink/[0.12] hover:bg-ink/[0.07] hover:text-ink-90'
+          ? 'bg-gradient-to-r from-superlike-from/15 via-superlike-via/15 to-superlike-to/15 text-ink'
+          : 'bg-[var(--surface-ctrl)] text-ink-65 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90'
       }`}
     >
       <HoldHeart liked superliked size={15} gesture={gesture} />

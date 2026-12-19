@@ -15,7 +15,7 @@ const SOURCE_LABELS: Record<LyricsSource, string> = {
 };
 
 const barButton =
-  'h-8 px-2.5 flex items-center gap-1.5 rounded-full text-[11px] font-semibold text-ink-30 hover:text-ink-80 hover:bg-ink/10 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-default disabled:opacity-60';
+  'h-8 px-2.5 flex items-center gap-1.5 rounded-full text-[11px] font-semibold text-ink-30 hover:text-ink-80 hover:bg-[#1d1d20] transition-colors cursor-pointer outline-none disabled:cursor-default disabled:opacity-60';
 
 const SourceMark = ({ lyrics }: { lyrics: LyricsResult }) => {
   const { t } = useTranslation();
@@ -36,7 +36,7 @@ const SourceMark = ({ lyrics }: { lyrics: LyricsResult }) => {
             role="img"
             aria-label={t('lyricsOwn.unsynced')}
             title={t('lyricsOwn.unsynced')}
-            className="w-5 h-5 flex items-center justify-center rounded-full bg-ink/[0.06] text-ink-40"
+            className="w-5 h-5 flex items-center justify-center rounded-full bg-[#1d1d20] text-ink-40"
           >
             <WifiOff size={10} />
           </span>
@@ -48,7 +48,7 @@ const SourceMark = ({ lyrics }: { lyrics: LyricsResult }) => {
     lyrics.source === 'self_gen' ? t('track.selfGenerated') : SOURCE_LABELS[lyrics.source];
   if (!label) return <span />;
   return (
-    <span className="text-[10px] font-semibold text-ink-20 bg-ink/[0.04] px-2 py-0.5 rounded-full border border-ink/[0.06]">
+    <span className="text-[10px] font-semibold text-ink-40 bg-[#141416]/90 px-2 py-0.5 rounded-full">
       {label}
     </span>
   );

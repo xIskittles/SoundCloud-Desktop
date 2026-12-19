@@ -49,7 +49,7 @@ export const GlobalSearch = memo(function GlobalSearch() {
     >
       <div
         data-focused={focused || undefined}
-        className="relative flex items-center gap-2.5 h-10 pl-3.5 pr-2 rounded-xl border border-[color:var(--shell-line-hi)] bg-[var(--shell-fill)] transition-colors duration-150 hover:bg-[var(--shell-fill-hi)] data-[focused]:border-accent data-[focused]:bg-[var(--shell-fill)]"
+        className="relative flex items-center gap-2.5 h-10 pl-3.5 pr-2 rounded-full bg-[var(--surface-ctrl)] transition-colors duration-150 hover:bg-[var(--surface-ctrl-hi)] data-[focused]:bg-[var(--surface-ctrl-hi)]"
       >
         <SearchIcon
           size={17}
@@ -81,7 +81,7 @@ export const GlobalSearch = memo(function GlobalSearch() {
           className="flex-1 min-w-0 bg-transparent outline-none text-[14px] text-ink-90 placeholder:text-ink-35 select-text"
         />
         {isUrl && (
-          <span className="shrink-0 text-[10px] uppercase tracking-wide text-accent/90 px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20">
+          <span className="shrink-0 text-[10px] uppercase tracking-wide text-accent/90 px-2 py-0.5 rounded-full bg-accent/15">
             {t('search.urlHint')}
           </span>
         )}

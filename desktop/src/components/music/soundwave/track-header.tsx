@@ -59,7 +59,7 @@ export const WaveTrackHeader = React.memo(
         <button
           type="button"
           onClick={togglePlay}
-          className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 ring-1 ring-ink/[0.12] cursor-pointer group shadow-lg"
+          className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-[var(--surface-panel)] cursor-pointer group"
         >
           {cover ? (
             <img
@@ -77,7 +77,7 @@ export const WaveTrackHeader = React.memo(
             }`}
           >
             <span
-              className={`w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-100 ${
+              className={`w-9 h-9 rounded-full bg-white flex items-center justify-center transition-transform duration-200 group-hover:scale-100 ${
                 showPlayingOverlay ? 'scale-100' : 'scale-0'
               }`}
             >

@@ -49,14 +49,14 @@ export function ImportFinder({ row, current, onPick, onRemove, onClose }: Props)
         e.stopPropagation();
         onClose();
       }}
-      className="absolute inset-0 flex flex-col rounded-2xl border border-ink/[0.1] bg-surface p-3 shadow-[0_18px_60px_rgb(var(--shade)/calc(0.4*var(--shade-alpha)))] animate-fade-in-up motion-reduce:animate-none"
+      className="absolute inset-0 flex flex-col rounded-2xl bg-[var(--surface-pop)] p-3 animate-fade-in-up motion-reduce:animate-none"
     >
       <div className="mb-2 truncate px-1 text-[12px] text-ink-45">
         <span className="font-medium text-ink-80">{row.title}</span>
         {row.artist && ` · ${row.artist}`}
       </div>
       <div className="flex items-center gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-ink/[0.08] bg-ink/[0.04] px-3 py-2 focus-within:border-ink/[0.16]">
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-[var(--surface-ctrl)] px-3 py-2 focus-within:bg-[var(--surface-ctrl-hi)]">
           <Search size={14} className="shrink-0 text-ink-40" />
           <input
             ref={input}
@@ -72,7 +72,7 @@ export function ImportFinder({ row, current, onPick, onRemove, onClose }: Props)
             onClick={onRemove}
             aria-label={t('importer.removeMatch')}
             title={t('importer.removeMatch')}
-            className="flex size-9 items-center justify-center rounded-xl border border-red-500/15 bg-red-500/10 text-red-300 transition-colors hover:bg-red-500/20 cursor-pointer"
+            className="flex size-9 items-center justify-center rounded-xl bg-red-500/15 text-red-300 transition-colors hover:bg-red-500/25 cursor-pointer"
           >
             <Trash2 size={14} />
           </button>

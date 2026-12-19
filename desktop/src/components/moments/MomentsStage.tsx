@@ -79,7 +79,7 @@ const MomentRail = React.memo(function MomentRail({
   const from = Math.max(0, index - RAIL_SPAN);
   const to = Math.min(tracks.length, index + RAIL_SPAN + 1);
   const btn =
-    'flex size-9 cursor-pointer items-center justify-center rounded-full bg-ink/[0.06] text-ink-70 ring-1 ring-ink/[0.08] transition-colors hover:bg-ink/[0.12] hover:text-ink disabled:cursor-default disabled:opacity-30';
+    'flex size-9 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink disabled:cursor-default disabled:opacity-30';
 
   return (
     <nav
@@ -156,7 +156,7 @@ function NextPeek({ track, onClick }: { track: Track; onClick: () => void }) {
       type="button"
       onClick={onClick}
       title={t('moments.next')}
-      className="absolute bottom-3 left-1/2 z-10 flex max-w-[min(360px,70%)] -translate-x-1/2 cursor-pointer items-center gap-2.5 rounded-full bg-ink/[0.06] py-1.5 pl-1.5 pr-3.5 text-left ring-1 ring-ink/[0.08] transition-colors hover:bg-ink/[0.1]"
+      className="absolute bottom-3 left-1/2 z-10 flex max-w-[min(360px,70%)] -translate-x-1/2 cursor-pointer items-center gap-2.5 rounded-full bg-[var(--surface-ctrl)] py-1.5 pl-1.5 pr-3.5 text-left transition-colors hover:bg-[var(--surface-ctrl-hi)]"
     >
       {cover ? (
         <img src={cover} alt="" className="size-7 shrink-0 rounded-full object-cover" />

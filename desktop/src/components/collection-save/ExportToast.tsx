@@ -50,21 +50,12 @@ const ExportToastCard = React.memo(function ExportToastCard({
   const success = job.status === 'done' && job.failed === 0;
 
   return (
-    <div
-      className="w-[356px] overflow-hidden rounded-2xl border border-ink/[0.08] text-ink"
-      style={{
-        background: 'rgb(var(--surface-hi) / 0.94)',
-        backdropFilter: 'blur(20px) saturate(1.6)',
-        WebkitBackdropFilter: 'blur(20px) saturate(1.6)',
-        boxShadow: '0 20px 60px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))), inset 0 1px 0 rgba(255,255,255,0.05)',
-      }}
-    >
+    <div className="surface-pop w-[356px] overflow-hidden rounded-2xl bg-[var(--surface-pop)] text-ink">
       <div className="flex items-start gap-3 px-4 pt-3.5 pb-3">
         <span
           className={`mt-0.5 flex size-9 flex-none items-center justify-center rounded-[11px] ${
-            success ? 'bg-accent/15 text-accent' : 'bg-ink/[0.06] text-ink-75'
+            success ? 'bg-accent/15 text-accent' : 'bg-[var(--surface-ctrl)] text-ink-75'
           }`}
-          style={success ? { boxShadow: '0 0 18px var(--color-accent-glow)' } : undefined}
         >
           <StatusIcon job={job} />
         </span>
@@ -120,7 +111,7 @@ const ExportToastCard = React.memo(function ExportToastCard({
           <button
             type="button"
             onClick={cancelExport}
-            className="cursor-pointer rounded-[9px] px-3 py-1.5 text-[12px] font-semibold text-ink-55 transition-colors hover:bg-ink/[0.06] hover:text-ink-90"
+            className="cursor-pointer rounded-[9px] px-3 py-1.5 text-[12px] font-semibold text-ink-60 transition-colors hover:bg-[var(--surface-pop-hover)] hover:text-ink-90"
           >
             {t('common.cancel')}
           </button>
@@ -129,7 +120,7 @@ const ExportToastCard = React.memo(function ExportToastCard({
           <button
             type="button"
             onClick={() => void revealItemInDir(job.firstPath as string).catch(() => {})}
-            className="flex cursor-pointer items-center gap-1.5 rounded-[9px] px-3 py-1.5 text-[12px] font-semibold text-ink-80 transition-colors hover:bg-ink/[0.07] hover:text-ink"
+            className="flex cursor-pointer items-center gap-1.5 rounded-[9px] px-3 py-1.5 text-[12px] font-semibold text-ink-80 transition-colors hover:bg-[var(--surface-pop-hover)] hover:text-ink"
           >
             <FolderOpen size={13} />
             {t('collectionSave.showInFolder')}

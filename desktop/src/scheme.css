@@ -1,10 +1,16 @@
 :root,
 [data-scheme="dark"] {
   color-scheme: dark;
-  --ink: 255 255 255;
+  --ink: 245 245 247;
   --paper: 8 8 10;
-  --surface: 18 18 22;
-  --surface-hi: 28 28 32;
+  --surface: 20 20 22;
+  --surface-hi: 37 37 41;
+  --surface-panel: #141416;
+  --surface-ctrl: #1d1d20;
+  --surface-ctrl-hi: #252529;
+  --surface-ctrl-active: #2d2d32;
+  --surface-pop: #252529;
+  --surface-pop-hover: #313137;
   --shade: 0 0 0;
   --shade-alpha: 1;
   --ink-lift: 0;
@@ -52,8 +58,8 @@
   --disc: rgb(var(--ink) / 0.13);
   --disc-ink: rgb(var(--ink));
   --disc-line: rgb(var(--ink) / 0.26);
-  --round-fill: rgb(var(--paper) / 0.3);
-  --round-line: rgb(var(--ink) / 0.19);
+  --round-fill: var(--surface-ctrl);
+  --round-line: transparent;
   --round-shadow: none;
 }
 
@@ -64,14 +70,20 @@
   --disc: rgb(var(--ink));
   --disc-ink: rgb(var(--paper));
   --disc-line: rgb(var(--ink));
-  --round-fill: rgb(var(--surface) / 0.9);
-  --round-line: rgb(var(--ink) / 0.08);
-  --round-shadow: 0 6px 18px rgb(var(--shade) / 0.1);
+  --round-fill: var(--surface-ctrl);
+  --round-line: transparent;
+  --round-shadow: none;
   --color-chat-cutout: color-mix(in srgb, rgb(var(--ink)) 7%, rgb(var(--paper)));
   --ink: 22 20 28;
   --paper: 245 245 247;
   --surface: 255 255 255;
   --surface-hi: 255 255 255;
+  --surface-panel: #ffffff;
+  --surface-ctrl: #ececef;
+  --surface-ctrl-hi: #e2e2e7;
+  --surface-ctrl-active: #d8d8df;
+  --surface-pop: #ffffff;
+  --surface-pop-hover: #ececef;
   --shade: 30 26 46;
   --shade-alpha: 0.32;
   --ink-lift: 0.6;
@@ -123,12 +135,12 @@
 :root,
 [data-scheme] {
   --color-accent-glow: rgb(var(--accent-rgb) / var(--glow-alpha));
-  --color-bg-primary: rgb(var(--paper) / 0.95);
-  --color-bg-glass: rgb(var(--ink) / 0.03);
-  --color-bg-glass-hover: rgb(var(--ink) / 0.06);
-  --color-bg-glass-active: rgb(var(--ink) / 0.09);
-  --color-border-glass: rgb(var(--ink) / 0.06);
-  --color-border-glass-hi: rgb(var(--ink) / 0.12);
+  --color-bg-primary: var(--bg-primary, rgb(var(--paper)));
+  --color-bg-glass: var(--surface-ctrl);
+  --color-bg-glass-hover: var(--surface-ctrl-hi);
+  --color-bg-glass-active: var(--surface-ctrl-active);
+  --color-border-glass: transparent;
+  --color-border-glass-hi: transparent;
   --color-text-primary: rgb(var(--ink) / 0.92);
   --color-text-secondary: rgb(var(--ink) / calc(0.55 * (1 + var(--ink-lift) * 0.45)));
   --color-text-tertiary: rgb(var(--ink) / calc(0.25 * (1 + var(--ink-lift) * 0.75)));
@@ -194,10 +206,10 @@
   --duration-enter: 480ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --shadow-1: 0 1px 2px rgb(var(--shade) / calc(0.25 * var(--shade-alpha)));
-  --shadow-2: 0 8px 24px -8px rgb(var(--shade) / calc(0.45 * var(--shade-alpha)));
-  --shadow-3: 0 24px 64px -24px rgb(var(--shade) / calc(0.6 * var(--shade-alpha)));
-  --shadow-4: 0 40px 120px -40px rgb(var(--shade) / calc(0.7 * var(--shade-alpha)));
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: none;
+  --shadow-4: none;
 
   --z-base: 0;
   --z-content: 10;
@@ -212,14 +224,14 @@
   --z-tooltip: 200;
   --z-critical: 300;
 
-  --border-subtle: rgb(var(--ink) / 0.1);
-  --border-strong: rgb(var(--ink) / 0.18);
+  --border-subtle: transparent;
+  --border-strong: transparent;
   --border-focus: var(--color-accent);
-  --state-hover: rgb(var(--ink) / 0.05);
-  --state-active: rgb(var(--ink) / 0.09);
-  --state-selected: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  --surface-tint: rgb(var(--ink) / 0.04);
-  --surface-tint-hi: rgb(var(--ink) / 0.08);
+  --state-hover: rgb(var(--ink) / 0.08);
+  --state-active: rgb(var(--ink) / 0.14);
+  --state-selected: var(--surface-ctrl-hi);
+  --surface-tint: var(--surface-ctrl);
+  --surface-tint-hi: var(--surface-ctrl-hi);
   --accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
 
   --on-media: #ffffff;

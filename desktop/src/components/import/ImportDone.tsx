@@ -27,10 +27,10 @@ export function ImportDone() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-ink/[0.08] bg-ink/[0.03] backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-2xl bg-[var(--surface-panel)]">
       <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent" />
       <div className="relative flex items-center gap-4 p-5">
-        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-ink/[0.06] bg-ink/[0.06]">
+        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--surface-ctrl)]">
           {cover ? (
             <img src={cover} alt="" className="size-full object-cover" />
           ) : (
@@ -53,7 +53,7 @@ export function ImportDone() {
             <button
               type="button"
               onClick={open}
-              className="rounded-xl border border-accent/10 bg-accent/20 px-4 py-2 text-[13px] font-semibold text-accent transition-all hover:bg-accent/30 cursor-pointer"
+              className="rounded-xl bg-accent/20 px-4 py-2 text-[13px] font-semibold text-accent transition-colors hover:bg-accent/30 cursor-pointer"
             >
               {t('importer.openPlaylist')}
             </button>
@@ -61,7 +61,7 @@ export function ImportDone() {
           <button
             type="button"
             onClick={discard}
-            className="rounded-xl border border-ink/[0.08] bg-ink/[0.05] px-4 py-2 text-[13px] font-semibold text-ink-72 transition-all hover:bg-ink/[0.09] cursor-pointer"
+            className="rounded-xl bg-[var(--surface-ctrl)] px-4 py-2 text-[13px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] cursor-pointer"
           >
             {t('importer.again')}
           </button>

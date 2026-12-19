@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { usePerfMode } from '../../../lib/perf';
 import { type TrackMenuTarget, useTrackMenuStore } from '../../../stores/trackMenu';
 import { TrackMenuHeader } from './TrackMenuHeader';
 import { TrackMenuItems } from './TrackMenuItems';
@@ -45,7 +44,6 @@ function focusSibling(root: HTMLElement, step: 1 | -1 | 'first' | 'last') {
 
 function MenuPanel({ target }: { target: TrackMenuTarget }) {
   const { t } = useTranslation();
-  const blur = usePerfMode().blur(24);
   const ref = useRef<HTMLDivElement>(null);
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [shown, setShown] = useState(false);
@@ -124,31 +122,15 @@ function MenuPanel({ target }: { target: TrackMenuTarget }) {
       tabIndex={-1}
       data-state={shown ? 'open' : 'closed'}
       onContextMenu={(e) => e.preventDefault()}
-      className="track-menu fixed z-[100] w-[264px] overflow-y-auto overflow-x-hidden rounded-2xl p-1.5 outline-none select-none"
+      className="track-menu surface-pop fixed z-[100] w-[264px] overflow-y-auto overflow-x-hidden rounded-xl bg-[var(--surface-pop)] p-1.5 outline-none select-none"
       style={{
         left: placement?.left ?? 0,
         top: placement?.top ?? 0,
         visibility: placement ? 'visible' : 'hidden',
         transformOrigin: placement?.origin,
         maxHeight: `calc(100vh - ${EDGE * 2}px)`,
-        border: '0.5px solid rgb(var(--ink) / 0.12)',
-        background:
-          blur > 0
-            ? 'linear-gradient(168deg, rgb(var(--surface-hi) / 0.82), rgb(var(--surface) / 0.9))'
-            : 'linear-gradient(168deg, rgb(var(--surface-hi) / 0.98), rgb(var(--surface) / 0.99))',
-        backdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.6)` : undefined,
-        WebkitBackdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.6)` : undefined,
-        boxShadow:
-          '0 24px 64px rgb(var(--shade) / calc(0.55 * var(--shade-alpha))), 0 0 48px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.08)',
       }}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-6 top-0 h-px"
-        style={{
-          background: 'linear-gradient(90deg, transparent, rgb(var(--ink) / 0.28), transparent)',
-        }}
-      />
       <TrackMenuHeader track={target.track} />
       <div className="mx-2 mb-1 h-px bg-ink/[0.06]" />
       <TrackMenuItems target={target} />

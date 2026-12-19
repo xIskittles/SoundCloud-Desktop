@@ -49,7 +49,6 @@ export function BrandMark({ service, size = 36 }: { service: ScrobbleService; si
         width: size,
         height: size,
         background: brand.mark,
-        boxShadow: `0 6px 18px ${brand.glow}, inset 0 1px 0 rgba(255,255,255,0.25)`,
       }}
     >
       <Glyph service={service} />

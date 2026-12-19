@@ -62,7 +62,7 @@ export const TrackCard = React.memo(
         {/* Artwork */}
         <div
           data-ui="artwork"
-          className="relative aspect-square rounded-2xl overflow-hidden bg-ink/[0.03] cursor-pointer ring-1 ring-ink/[0.06] group-hover:ring-ink/[0.12] transition-transform duration-300 ease-[var(--ease-apple)] active:scale-[0.99] active:duration-100"
+          className="relative aspect-square rounded-2xl overflow-hidden bg-[var(--surface-panel)] cursor-pointer transition-transform duration-300 ease-[var(--ease-apple)] active:scale-[0.99] active:duration-100"
           onClick={togglePlay}
         >
           {artwork ? (
@@ -82,14 +82,14 @@ export const TrackCard = React.memo(
           {/* Hover overlay */}
           <div
             data-scheme="dark"
-            className={`absolute inset-0 flex items-center justify-center transition-[background-color,opacity] duration-300 group-hover:bg-black/30 group-hover:backdrop-blur-[2px] group-hover:opacity-100 ${
+            className={`absolute inset-0 flex items-center justify-center transition-[background-color,opacity] duration-300 group-hover:bg-black/35 group-hover:opacity-100 ${
               showPlayingOverlay
-                ? 'bg-black/30 backdrop-blur-[2px] opacity-100'
+                ? 'bg-black/35 opacity-100'
                 : 'bg-black/0 opacity-0'
             }`}
           >
             <div
-              className={`size-10 rounded-full flex items-center justify-center transition-[background-color,transform] duration-300 ease-[var(--ease-apple)] shadow-xl group-hover:scale-100 ${
+              className={`size-10 rounded-full flex items-center justify-center transition-[background-color,transform] duration-300 ease-[var(--ease-apple)] group-hover:scale-100 ${
                 showPlayingOverlay ? 'bg-white scale-100' : 'bg-ink/90 scale-75'
               }`}
             >
@@ -99,7 +99,7 @@ export const TrackCard = React.memo(
 
           {/* Duration pill */}
           <div data-scheme="dark" className="absolute bottom-1 right-1 flex items-center gap-1 transition-opacity duration-200">
-            <div className="text-[11px] font-medium bg-black/50 transition-[backdrop-filter] duration-200 text-ink-80 px-2 py-0.5 rounded-full">
+            <div className="text-[11px] font-medium bg-black/55 text-ink-80 px-2 py-0.5 rounded-full">
               {dur(track.duration)}
             </div>
           </div>
@@ -116,16 +116,16 @@ export const TrackCard = React.memo(
           <div data-scheme="dark" className="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <AddToPlaylistButton
               track={track}
-              className="cursor-pointer size-6 rounded-full bg-black/50 group-hover:backdrop-blur-md flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/70 active:scale-95 transition-[background-color,color,transform] duration-200"
+              className="cursor-pointer size-6 rounded-full bg-black/55 flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/75 active:scale-95 transition-[background-color,color,transform] duration-200"
             />
             <AlbumLinkButton
               track={track}
               iconSize={14}
-              className="cursor-pointer size-6 rounded-full bg-black/50 group-hover:backdrop-blur-md flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/70 active:scale-95 transition-[background-color,color,transform] duration-200"
+              className="cursor-pointer size-6 rounded-full bg-black/55 flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/75 active:scale-95 transition-[background-color,color,transform] duration-200"
             />
             <PlayNextButton
               track={track}
-              className="cursor-pointer size-6 rounded-full bg-black/50 group-hover:backdrop-blur-md flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/70 active:scale-95 transition-[background-color,color,transform] duration-200"
+              className="cursor-pointer size-6 rounded-full bg-black/55 flex items-center justify-center text-ink-80 hover:text-white hover:bg-black/75 active:scale-95 transition-[background-color,color,transform] duration-200"
             />
           </div>
         </div>

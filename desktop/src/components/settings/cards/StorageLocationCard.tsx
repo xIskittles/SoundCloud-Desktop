@@ -130,7 +130,7 @@ export function StorageLocationCard() {
           onClick={openFolder}
           disabled={!info}
           title={t('settings.storageOpenFolder')}
-          className="group/path flex h-10 w-full cursor-pointer items-center gap-3 rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] px-3 text-left transition-colors duration-150 hover:border-[color:var(--shell-line-hi)]"
+          className="group/path flex h-10 w-full cursor-pointer items-center gap-3 rounded-[10px] bg-[var(--set-well)] px-3 text-left transition-colors duration-150 hover:bg-[var(--set-well-hi)]"
         >
           <FolderOpen
             size={16}

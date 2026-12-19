@@ -62,8 +62,8 @@ const PerfPreview = memo(function PerfPreview({
         />
       ))}
       <span
-        className="absolute inset-x-3 bottom-2.5 h-3 rounded-[5px] border border-ink/[0.08]"
-        style={{ background: orbBlur > 0 ? 'rgb(var(--ink) / 0.06)' : 'rgb(var(--ink) / 0.025)' }}
+        className="absolute inset-x-3 bottom-2.5 h-3 rounded-[5px]"
+        style={{ background: orbBlur > 0 ? 'rgb(var(--ink) / 0.08)' : 'rgb(var(--ink) / 0.04)' }}
       />
     </span>
   );

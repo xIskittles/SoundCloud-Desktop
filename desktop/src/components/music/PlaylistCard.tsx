@@ -69,7 +69,7 @@ export const PlaylistCard = React.memo(
         className={`group relative flex flex-col cursor-pointer select-none ${rail ? 'gap-0' : 'gap-3'}`}
         onClick={() => navigate(`/playlist/${encodeURIComponent(playlist.urn)}`)}
       >
-        <div data-ui="artwork" className="relative aspect-square rounded-2xl overflow-hidden bg-ink/[0.02] ring-1 ring-ink/[0.08] group-hover:ring-ink/[0.2] transition-all duration-500 ease-[var(--ease-apple)]">
+        <div data-ui="artwork" className="relative aspect-square rounded-2xl overflow-hidden bg-[var(--surface-panel)] transition-all duration-500 ease-[var(--ease-apple)]">
             <PlaylistCover
                 artworkUrl={playlist.artwork_url}
                 tracks={playlist.tracks}
@@ -83,15 +83,15 @@ export const PlaylistCard = React.memo(
           {showPlayback ? (
             <div
               data-scheme="dark"
-              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 group-hover:bg-black/40 group-hover:backdrop-blur-sm group-hover:opacity-100 ${
+              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 group-hover:bg-black/40 group-hover:opacity-100 ${
                 showPlayingOverlay
-                  ? 'bg-black/40 backdrop-blur-sm opacity-100'
+                  ? 'bg-black/40 opacity-100'
                   : 'bg-black/0 opacity-0'
               }`}
             >
               <div
                 onClick={handlePlay}
-                className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 ease-[var(--ease-apple)] shadow-2xl hover:scale-110 active:scale-95 group-hover:scale-100 ${
+                className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 ease-[var(--ease-apple)] hover:scale-110 active:scale-95 group-hover:scale-100 ${
                   showPlayingOverlay ? 'bg-white scale-100' : 'bg-ink/90 scale-75'
                 }`}
               >
@@ -110,14 +110,14 @@ export const PlaylistCard = React.memo(
                 <div
                     title={t('sharing.private')}
                     aria-label={t('sharing.private')}
-                    className="absolute top-2.5 left-2.5 flex items-center justify-center w-6 h-6 rounded-full bg-black/60 backdrop-blur-md text-amber-300/90 shadow-lg"
+                    className="absolute top-2.5 left-2.5 flex items-center justify-center w-6 h-6 rounded-full bg-black/65 text-amber-300/90"
                 >
                     <Lock size={11}/>
                 </div>
             )}
 
             {releaseKind && !showPlayback && (
-                <div data-scheme="dark" className="absolute top-2.5 right-2.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider bg-black/60 backdrop-blur-md text-ink-90 px-2 py-1 rounded-full shadow-lg">
+                <div data-scheme="dark" className="absolute top-2.5 right-2.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider bg-black/65 text-ink-90 px-2 py-1 rounded-full">
                     <Disc3 size={11}/>
                     {kindLabel}
                 </div>
@@ -126,7 +126,7 @@ export const PlaylistCard = React.memo(
           {playlist.track_count != null && (
             <div
               data-scheme="dark"
-              className={`absolute bottom-2.5 right-2.5 flex items-center gap-1.5 text-[11px] font-medium bg-black/60 backdrop-blur-md text-ink-90 px-2.5 py-1 rounded-full shadow-lg ${
+              className={`absolute bottom-2.5 right-2.5 flex items-center gap-1.5 text-[11px] font-medium bg-black/65 text-ink-90 px-2.5 py-1 rounded-full ${
                 showPlayback
                   ? 'opacity-0 group-hover:opacity-100 transition-opacity duration-300'
                   : ''

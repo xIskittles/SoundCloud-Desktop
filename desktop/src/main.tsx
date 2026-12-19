@@ -25,7 +25,7 @@ import { bootstrapPremium } from './lib/subscription';
 import { initUiScale } from './lib/ui-scale';
 import './fonts';
 import './index.css';
-import './fork-theme.css';
+import './theme.css';
 import './lib/scproxy';
 import { useSettingsStore } from './stores/settings';
 

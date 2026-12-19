@@ -26,10 +26,7 @@ function Placeholder({ draft, onPick }: { draft: CoverDraft; onPick: () => void 
   }
   if (draft.kind !== 'problem') return null;
   return (
-    <div
-      className={PLACE}
-      style={{ background: 'rgb(var(--ink) / 0.04)', border: '1px dashed rgb(var(--ink) / 0.12)' }}
-    >
+    <div className={`${PLACE} bg-[var(--surface-ctrl)]`}>
       <TriangleAlert size={26} className="text-bad" />
       <span className="text-[13px] font-semibold text-ink-80">{t(draft.error)}</span>
       <button
@@ -120,7 +117,7 @@ export const CoverDialog = React.memo(function CoverDialog({
             <button
               type="button"
               onClick={onPick}
-              className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-[13px] font-medium text-ink-60 transition-all hover:bg-ink/[0.06] hover:text-ink-90 cursor-pointer"
+              className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-[13px] font-medium text-ink-60 transition-colors hover:bg-[var(--surface-pop-hover)] hover:text-ink-90 cursor-pointer"
             >
               <ImagePlus size={15} />
               {t('playlist.cover.replace')}
@@ -128,7 +125,7 @@ export const CoverDialog = React.memo(function CoverDialog({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="ml-auto h-9 rounded-xl px-4 text-[13px] font-medium text-ink-50 transition-all hover:bg-ink/[0.06] hover:text-ink-80 cursor-pointer"
+              className="ml-auto h-9 rounded-xl px-4 text-[13px] font-medium text-ink-55 transition-colors hover:bg-[var(--surface-pop-hover)] hover:text-ink-85 cursor-pointer"
             >
               {t('common.cancel')}
             </button>

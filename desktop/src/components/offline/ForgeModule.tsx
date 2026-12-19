@@ -126,9 +126,9 @@ export const ForgeModule = React.memo(function ForgeModule({
   const ffmpeg = status?.ffmpeg ?? 'preparing';
 
   const chip = {
-    ready: { cls: 'border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-200/90', pulse: false },
-    preparing: { cls: 'border-amber-400/30 bg-amber-400/[0.08] text-amber-200/90', pulse: true },
-    unavailable: { cls: 'border-rose-400/30 bg-rose-400/[0.08] text-rose-200/90', pulse: false },
+    ready: { cls: 'bg-emerald-400/15 text-emerald-200/90', pulse: false },
+    preparing: { cls: 'bg-amber-400/15 text-amber-200/90', pulse: true },
+    unavailable: { cls: 'bg-rose-400/15 text-rose-200/90', pulse: false },
   }[ffmpeg];
 
   const log =
@@ -150,7 +150,7 @@ export const ForgeModule = React.memo(function ForgeModule({
           </b>
         </span>
         <span
-          className={`flex items-center gap-1.5 rounded-full border px-2.5 py-[5px] font-mono text-[10.5px] font-medium tracking-[0.06em] ${chip.cls}`}
+          className={`flex items-center gap-1.5 rounded-full px-2.5 py-[5px] font-mono text-[10.5px] font-medium tracking-[0.06em] ${chip.cls}`}
         >
           <span
             className="off-anim size-[5px] rounded-full bg-current"

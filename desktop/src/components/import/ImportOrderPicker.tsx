@@ -18,7 +18,7 @@ export function ImportOrderPicker({ disabled }: { disabled: boolean }) {
         <div
           role="radiogroup"
           aria-label={t('importer.orderLabel')}
-          className="flex gap-0.5 rounded-[11px] border border-ink/[0.08] bg-ink/[0.02] p-[3px]"
+          className="flex gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]"
         >
           {ORDERS.map(({ value, label }) => (
             <button
@@ -30,7 +30,7 @@ export function ImportOrderPicker({ disabled }: { disabled: boolean }) {
               onClick={() => setOrder(value)}
               className={`rounded-lg px-3 py-[6px] text-[12px] font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                 order === value
-                  ? 'bg-ink/[0.08] text-ink-92 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                  ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
                   : 'text-ink-50 hover:text-ink-80'
               }`}
             >

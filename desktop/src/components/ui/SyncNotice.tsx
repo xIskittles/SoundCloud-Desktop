@@ -29,7 +29,7 @@ const REFUSED_TEXT: Record<string, string> = {
 const WAIT_TICK_MS = 60_000;
 
 const ACTION =
-  'inline-flex cursor-pointer items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.05] px-3.5 py-2 text-[12px] font-semibold text-ink-75 transition-colors hover:border-ink/[0.16] hover:bg-ink/[0.09] hover:text-ink-95';
+  'inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--surface-ctrl)] px-3.5 py-2 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95';
 
 export interface SyncedQuery {
   isError: boolean;
@@ -87,7 +87,7 @@ export const SyncNotice = React.memo(function SyncNotice({
     return (
       <div
         data-ui="sync-notice"
-        className="flex flex-col items-center gap-3 rounded-2xl border border-ink/10 bg-surface/70 px-5 py-4 shadow-[0_14px_42px_rgb(var(--shade)/0.12)]"
+        className="flex flex-col items-center gap-3 rounded-2xl bg-[var(--surface-panel)] px-5 py-4"
       >
         <div className="flex items-center justify-center gap-2 text-[13px] text-ink-30">
           <Loader2 size={14} className="animate-spin" />
@@ -107,7 +107,7 @@ export const SyncNotice = React.memo(function SyncNotice({
     return (
       <div
         data-ui="sync-notice"
-        className="flex flex-col items-center gap-3 text-center text-[13px] text-ink-45 rounded-2xl border border-ink/10 bg-surface/70 px-5 py-4 shadow-[0_14px_42px_rgb(var(--shade)/0.12)]"
+        className="flex flex-col items-center gap-3 text-center text-[13px] text-ink-45 rounded-2xl bg-[var(--surface-panel)] px-5 py-4"
       >
         {note}
         <button
@@ -131,7 +131,7 @@ export const SyncNotice = React.memo(function SyncNotice({
     return (
       <div
         data-ui="sync-notice"
-        className="flex flex-col items-center gap-3 text-center text-[13px] text-ink-45 rounded-2xl border border-ink/10 bg-surface/70 px-5 py-4 shadow-[0_14px_42px_rgb(var(--shade)/0.12)]"
+        className="flex flex-col items-center gap-3 text-center text-[13px] text-ink-45 rounded-2xl bg-[var(--surface-panel)] px-5 py-4"
       >
         {unavailable
           ? `${message} · ${t('sync.retryIn', { time: syncTimeText(t, retryLeft) })}`
@@ -149,7 +149,7 @@ export const SyncNotice = React.memo(function SyncNotice({
   return (
     <div
       data-ui="sync-notice"
-      className="flex flex-col items-center gap-3 text-[13px] text-ink-45 rounded-2xl border border-ink/10 bg-surface/70 px-5 py-4 shadow-[0_14px_42px_rgb(var(--shade)/0.12)]"
+      className="flex flex-col items-center gap-3 text-[13px] text-ink-45 rounded-2xl bg-[var(--surface-panel)] px-5 py-4"
     >
       {text ?? t(DEFAULT_TEXT.failed)}
       <button type="button" onClick={onRetry} className={ACTION}>

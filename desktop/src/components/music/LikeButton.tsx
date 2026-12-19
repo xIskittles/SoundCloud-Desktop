@@ -46,8 +46,8 @@ export const LikeButton = React.memo(function LikeButton({
           aria-label={label}
           aria-pressed={liked}
           title={title}
-          className={`cursor-pointer w-8 h-8 rounded-full flex items-center justify-center group-hover:opacity-100 group-hover:backdrop-blur-md focus-visible:opacity-100 focus-visible:backdrop-blur-md active:scale-95 transition-[background-color,color,opacity,transform] duration-200 ${
-            superliked || gesture.holding ? 'opacity-100 backdrop-blur-md' : 'opacity-0'
+          className={`cursor-pointer w-8 h-8 rounded-full flex items-center justify-center group-hover:opacity-100 focus-visible:opacity-100 active:scale-95 transition-[background-color,color,opacity,transform] duration-200 ${
+            superliked || gesture.holding ? 'opacity-100' : 'opacity-0'
           } ${
             superliked
               ? 'bg-black/60'

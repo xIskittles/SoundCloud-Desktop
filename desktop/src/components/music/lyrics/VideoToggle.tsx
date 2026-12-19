@@ -12,10 +12,9 @@ import { usePickedVideo, useVideoAllowed } from './useTrackVideo';
 import { VideoLoadRing } from './VideoLoadRing';
 
 const SIZE = 36;
-const GLOW = {
+const ACTIVE_STYLE = {
   color: 'var(--color-accent)',
-  borderColor: 'var(--color-accent-glow)',
-  boxShadow: '0 0 14px var(--color-accent-glow)',
+  background: 'rgb(var(--accent-rgb) / 0.14)',
 };
 
 type VideoState = 'off' | 'none' | 'loading' | 'failed' | 'on';
@@ -58,12 +57,12 @@ export const VideoToggle = React.memo(function VideoToggle({
       onClick={toggle}
       title={title}
       className={`relative ${className}`}
-      style={state === 'on' ? GLOW : on ? { color: 'var(--color-accent)' } : undefined}
+      style={state === 'on' ? ACTIVE_STYLE : on ? { color: 'var(--color-accent)' } : undefined}
     >
       {state === 'loading' && <VideoLoadRing size={SIZE} />}
       <Film size={17} className={state === 'none' || state === 'failed' ? 'opacity-50' : ''} />
       {state === 'failed' && (
-        <span className="absolute right-0 top-0 size-2.5 rounded-full bg-rose-400 ring-2 ring-black/60" />
+        <span className="absolute right-0 top-0 size-2.5 rounded-full bg-rose-400" />
       )}
     </button>
   );

@@ -10,12 +10,12 @@ const STEP_KEYS = [
 
 function dotClass(index: number, step: number, broken: boolean): string {
   if (index < step || (index === step && step === 2)) {
-    return 'bg-emerald-500 border-emerald-500 text-accent-contrast';
+    return 'bg-emerald-500 text-accent-contrast';
   }
-  if (index === step && broken) return 'bg-red-500/15 border-red-500/50 text-red-500';
+  if (index === step && broken) return 'bg-red-500/15 text-red-500';
   if (index === step)
-    return 'bg-[var(--color-accent-glow)] border-[var(--color-accent)] text-[var(--color-accent)]';
-  return 'bg-transparent border-ink/15 text-ink-30';
+    return 'bg-accent/15 text-[var(--color-accent)]';
+  return 'bg-[var(--surface-ctrl)] text-ink-35';
 }
 
 export function LinkSteps({ step, phase }: { step: number; phase: Phase }) {
@@ -32,7 +32,7 @@ export function LinkSteps({ step, phase }: { step: number; phase: Phase }) {
             className="flex items-center gap-2 flex-1 last:flex-none"
           >
             <span
-              className={`w-5 h-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-colors duration-300 ${dotClass(index, step, broken)}`}
+              className={`w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold transition-colors duration-300 ${dotClass(index, step, broken)}`}
             >
               {done ? <Check size={11} strokeWidth={3} /> : index + 1}
             </span>

@@ -56,7 +56,7 @@ export const LibrarySubHeader = memo(function LibrarySubHeader({
                   value={filter ?? ''}
                   onChange={(e) => onFilter(e.target.value)}
                   placeholder={t('library.filter')}
-                  className="w-full bg-ink/[0.04] hover:bg-ink/[0.06] focus:bg-ink/[0.08] text-ink-80 placeholder:text-ink-30 text-[13px] py-2.5 pl-9 pr-8 rounded-xl outline-none border border-ink/[0.05] focus:border-ink/[0.12] transition-all duration-200"
+                  className="w-full bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] focus:bg-[var(--surface-ctrl-hi)] text-ink-80 placeholder:text-ink-30 text-[13px] py-2.5 pl-9 pr-8 rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-200"
                 />
                 {filter && (
                   <button

@@ -33,7 +33,7 @@ function AlbumTrackRowImpl({ track, position, queue }: AlbumTrackRowProps) {
       {...mark}
       onContextMenu={onContextMenu}
       {...pick}
-      className={`@container group flex select-none items-center gap-4 rounded-2xl px-4 py-2.5 transition-colors duration-200 ${isThis ? 'bg-accent/[0.07] ring-1 ring-accent/20' : 'hover:bg-ink/[0.04]'}`}
+      className={`@container group flex select-none items-center gap-4 rounded-2xl px-4 py-2.5 transition-colors duration-200 ${isThis ? 'bg-accent/[0.08]' : 'hover:bg-[var(--surface-ctrl)]'}`}
       onMouseEnter={() => preloadTrack(track)}
       onMouseLeave={cancelPreload}
     >
@@ -59,7 +59,7 @@ function AlbumTrackRowImpl({ track, position, queue }: AlbumTrackRowProps) {
         )}
       </div>
 
-      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg ring-1 ring-ink/[0.08]">
+      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
         {cover ? (
           <img
             data-ui="artwork"

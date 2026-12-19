@@ -21,7 +21,7 @@ const LocalTile = React.memo(function LocalTile({ row, queue }: { row: LocalRow;
       <button
         type="button"
         onClick={togglePlay}
-        className="relative block aspect-square w-full cursor-pointer overflow-hidden rounded-2xl ring-1 ring-ink/[0.06] transition-all duration-300 ease-[var(--ease-apple)] group-hover:ring-ink/[0.12]"
+        className="relative block aspect-square w-full cursor-pointer overflow-hidden rounded-2xl"
       >
         {artwork ? (
           <img
@@ -47,11 +47,11 @@ const LocalTile = React.memo(function LocalTile({ row, queue }: { row: LocalRow;
             isThisPlaying ? 'bg-black/30 opacity-100' : 'opacity-0 group-hover:opacity-100'
           }`}
         >
-          <span className="flex size-11 items-center justify-center rounded-full bg-white shadow-xl">
+          <span className="flex size-11 items-center justify-center rounded-full bg-white">
             {isThisPlaying ? pauseBlack20 : playBlack20}
           </span>
         </span>
-        <span data-scheme="dark" className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5 text-ink-75 backdrop-blur-md">
+        <span data-scheme="dark" className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5 text-ink-75">
           <HardDrive size={10} />
         </span>
       </button>

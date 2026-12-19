@@ -67,7 +67,7 @@ export function SuperlikeLimitHost() {
             <button
               type="button"
               onClick={openStar}
-              className="mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-superlike-from via-superlike-via to-superlike-to px-6 text-[14px] font-bold text-white shadow-[0_8px_28px_var(--color-superlike-glow)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+              className="mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-superlike-from via-superlike-via to-superlike-to px-6 text-[14px] font-bold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
             >
               <Star size={16} fill="currentColor" />
               {t('superlike.getStar')}

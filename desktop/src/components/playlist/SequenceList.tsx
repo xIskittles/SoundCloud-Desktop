@@ -91,13 +91,7 @@ export const SequenceList = React.memo(function SequenceList({
   if (tracks.length === 0) {
     return (
       <div className="py-20 flex flex-col items-center gap-4">
-        <div
-          className="w-16 h-16 rounded-2xl flex items-center justify-center"
-          style={{
-            background: 'rgb(var(--ink) / 0.03)',
-            border: '0.5px solid rgb(var(--ink) / 0.06)',
-          }}
-        >
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-[var(--surface-ctrl)]">
           <ListMusic size={24} className="text-ink-15" />
         </div>
         <p className="text-ink-30 text-sm">{t('playlist.emptyCrate')}</p>
@@ -121,13 +115,7 @@ export const SequenceList = React.memo(function SequenceList({
       <Header count={visible.length} total={tracks.length} filter={filter} toolbar={toolbar} />
       {visible.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <div
-            className="flex h-12 w-12 items-center justify-center rounded-2xl"
-            style={{
-              background: 'rgb(var(--ink) / 0.03)',
-              border: '0.5px solid rgb(var(--ink) / 0.06)',
-            }}
-          >
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)]">
             {searching ? (
               <Loader2 size={18} className="animate-spin text-ink-30" />
             ) : (

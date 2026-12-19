@@ -24,7 +24,7 @@ export function ImportHistory() {
         {history.map((entry) => (
           <li
             key={entry.id}
-            className="rounded-xl px-2.5 py-2 transition-colors hover:bg-ink/[0.05]"
+            className="rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--surface-pop-hover)]"
           >
             <div className="group flex items-center gap-3">
               <span className="shrink-0 text-ink-40">
@@ -40,7 +40,7 @@ export function ImportHistory() {
                   aria-label={t('importer.rerun')}
                   title={t('importer.rerun')}
                   onClick={() => entry.request && void startImport(entry.request)}
-                  className="flex size-7 items-center justify-center rounded-lg text-ink-40 transition-colors hover:bg-ink/[0.08] hover:text-ink-80 cursor-pointer"
+                  className="flex size-7 items-center justify-center rounded-lg text-ink-40 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-80 cursor-pointer"
                 >
                   <RotateCcw size={13} />
                 </button>
@@ -50,7 +50,7 @@ export function ImportHistory() {
                 aria-label={t('importer.forget')}
                 title={t('importer.forget')}
                 onClick={() => forget(entry.id)}
-                className="flex size-7 items-center justify-center rounded-lg text-ink-30 opacity-0 transition-all hover:bg-ink/[0.08] hover:text-ink-70 focus-visible:opacity-100 group-hover:opacity-100 cursor-pointer"
+                className="flex size-7 items-center justify-center rounded-lg text-ink-30 opacity-0 transition-all hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-70 focus-visible:opacity-100 group-hover:opacity-100 cursor-pointer"
               >
                 <X size={13} />
               </button>

@@ -9,7 +9,7 @@ export function TrackMenuHeader({ track }: { track: Track }) {
 
   return (
     <div className="flex items-center gap-3 px-2.5 pt-1.5 pb-2.5">
-      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-ink/[0.04] ring-1 ring-ink/[0.08] shadow-md">
+      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-[var(--surface-ctrl)]">
         {cover ? (
           <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />
         ) : (

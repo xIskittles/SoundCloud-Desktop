@@ -24,7 +24,7 @@ const FormatSwitch = React.memo(function FormatSwitch({
       <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-30">
         {t('collectionSave.format')}
       </span>
-      <div className="ml-auto flex gap-0.5 rounded-[10px] border border-ink/[0.07] bg-ink/[0.02] p-[3px]">
+      <div className="ml-auto flex gap-0.5 rounded-[10px] bg-[var(--surface-ctrl)] p-[3px]">
         {FORMATS.map((value) => {
           const disabled = value === 'mp3' && !mp3Supported;
           const active = format === value;
@@ -41,8 +41,8 @@ const FormatSwitch = React.memo(function FormatSwitch({
               }
               className={`cursor-pointer rounded-[7px] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
                 active
-                  ? 'bg-ink/[0.09] text-ink-92 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                  : 'text-ink-45 hover:text-ink-80'
+                  ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
+                  : 'text-ink-50 hover:text-ink-85'
               }`}
             >
               {value}

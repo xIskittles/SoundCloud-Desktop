@@ -100,7 +100,7 @@ const SearchInput = memo(function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={t('discover.searchPlaceholder')}
-        className="w-full rounded-xl border border-ink/[0.06] bg-ink/[0.04] py-2.5 pr-8 pl-9 text-[13px] text-ink-80 outline-none transition-colors duration-200 placeholder:text-ink-30 hover:bg-ink/[0.06] focus:border-ink/[0.14] focus:bg-ink/[0.07]"
+        className="w-full rounded-xl bg-[var(--surface-ctrl)] py-2.5 pr-8 pl-9 text-[13px] text-ink-80 outline-none transition-colors duration-200 placeholder:text-ink-30 hover:bg-[var(--surface-ctrl-hi)] focus:bg-[var(--surface-ctrl-hi)] focus-visible:outline-2 focus-visible:outline-accent"
       />
       {value && (
         <button

@@ -8,7 +8,7 @@ interface StatOrbProps {
 
 function StatOrbImpl({ value, label }: StatOrbProps) {
   return (
-    <div className="flex items-baseline gap-2.5 rounded-2xl border border-ink/[0.08] bg-ink/[0.04] px-5 py-3">
+    <div className="flex items-baseline gap-2.5 rounded-2xl bg-[var(--surface-ctrl)] px-5 py-3">
       <span className="text-[20px] font-bold tabular-nums tracking-tight text-ink">
         {value != null ? fc(value) : '—'}
       </span>

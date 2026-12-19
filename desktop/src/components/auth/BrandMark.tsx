@@ -42,8 +42,6 @@ export const BrandMark = memo(function BrandMark({subtitle}: { subtitle: string 
                     className="relative w-full h-full rounded-[26px] flex items-center justify-center"
                     style={{
                         background: 'linear-gradient(150deg, var(--color-accent), var(--color-accent-hover))',
-                        boxShadow:
-                            '0 14px 44px var(--color-accent-glow), 0 0 30px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.32)',
                     }}
                 >
                     <AudioLines size={36} strokeWidth={2} style={{color: 'var(--color-accent-contrast)'}}/>

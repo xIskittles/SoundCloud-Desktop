@@ -32,7 +32,7 @@ export function PickerHeader({ track }: { track: Track }) {
         </div>
       )}
       <div className="relative flex items-center gap-4 pr-9">
-        <div className="flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-ink/[0.06] shadow-lg ring-1 ring-ink/[0.1]">
+        <div className="flex size-[72px] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[var(--surface-ctrl)]">
           {cover ? (
             <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />
           ) : (

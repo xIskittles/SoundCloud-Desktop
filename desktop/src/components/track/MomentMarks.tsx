@@ -141,12 +141,7 @@ export const MomentMarks = React.memo(function MomentMarks({
             <span>{fc(mark.total)}</span>
           </span>
           <span
-            className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 z-20 flex items-center gap-2 w-max px-2.5 py-1.5 rounded-xl text-[11.5px] tabular-nums text-ink-85 opacity-0 transition-opacity duration-200 group-hover/mark:opacity-100"
-            style={{
-              background: 'rgb(var(--surface-hi) / 0.92)',
-              border: '0.5px solid rgb(var(--ink) / 0.12)',
-              boxShadow: '0 12px 32px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)))',
-            }}
+            className="absolute top-full left-1/2 -translate-x-1/2 mt-1.5 z-20 flex items-center gap-2 w-max px-2.5 py-1.5 rounded-xl bg-[var(--surface-pop)] text-[11.5px] tabular-nums text-ink-85 opacity-0 transition-opacity duration-200 group-hover/mark:opacity-100"
           >
             <span className="text-ink-45">{durLong(mark.second * 1000)}</span>
             {mark.counts.map((entry) => (

@@ -12,16 +12,6 @@ const CHIPS = [
   { id: 'followings', Icon: Users, label: 'library.artists' },
 ] as const;
 
-const LIT = {
-  background: 'color-mix(in srgb, var(--color-accent) 13%, transparent)',
-  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent)',
-};
-
-const DIM = {
-  background: 'rgb(var(--ink) / 0.045)',
-  boxShadow: 'inset 0 0 0 1px rgb(var(--ink) / 0.06)',
-};
-
 export const WaitChips = memo(function WaitChips({ scope }: { scope: WaitScope }) {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
@@ -39,9 +29,8 @@ export const WaitChips = memo(function WaitChips({ scope }: { scope: WaitScope }
           key={id}
           title={t(label)}
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${
-            id === current ? 'text-accent' : 'text-ink-55'
+            id === current ? 'bg-accent/15 text-accent' : 'bg-[var(--surface-ctrl)] text-ink-60'
           }`}
-          style={id === current ? LIT : DIM}
         >
           <Icon size={12} />
           {fc(counts[id])}

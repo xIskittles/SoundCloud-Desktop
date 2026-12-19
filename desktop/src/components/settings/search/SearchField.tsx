@@ -38,7 +38,7 @@ export function SearchField({
   return (
     <div
       data-ui="settings-search"
-      className="group/search relative flex h-9 items-center rounded-[10px] border border-[color:var(--shell-line-hi)] bg-[var(--shell-fill)] transition-colors duration-150 hover:bg-[var(--shell-fill-hi)] focus-within:border-accent focus-within:bg-[var(--shell-fill)]"
+      className="group/search relative flex h-9 items-center rounded-[10px] bg-[var(--surface-ctrl)] transition-colors duration-150 hover:bg-[var(--surface-ctrl-hi)] focus-within:bg-[var(--surface-ctrl-hi)]"
     >
       <span className="pointer-events-none absolute left-3 text-ink-40">
         <Search size={14} />

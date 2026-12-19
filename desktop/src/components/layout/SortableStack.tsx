@@ -73,10 +73,7 @@ export function SortableSlot({ id, children }: { id: string; children: ReactNode
       style={{
         transform: CSS.Translate.toString(transform),
         transition,
-        background: isDragging
-          ? 'color-mix(in srgb, rgb(var(--ink)) 8%, var(--shell-side-solid))'
-          : undefined,
-        boxShadow: isDragging ? 'var(--shadow-2), inset 0 1px 0 rgb(var(--ink) / 0.12)' : undefined,
+        backgroundColor: isDragging ? 'var(--surface-pop)' : undefined,
       }}
     >
       {children}

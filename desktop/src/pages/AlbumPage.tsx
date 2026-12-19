@@ -9,6 +9,7 @@ import { LoadErrorState } from '../components/ui/LoadErrorState';
 import { USER_PAGE_KEYFRAMES } from '../components/user/keyframes';
 import { albumScope } from '../lib/bulk-cache';
 import { Loader2 } from '../lib/icons';
+import { usePageCover } from '../lib/page-cover';
 import { usePageGlow } from '../lib/page-glow';
 
 export function AlbumPage() {
@@ -17,6 +18,7 @@ export function AlbumPage() {
   const data = album.data;
   const { hasStar, aura } = useArtistStar(data?.primary_artist?.id);
   const glow = usePageGlow(aura.orbs, hasStar ? 'star' : 'page');
+  usePageCover(data?.cover_url ?? null);
 
   if (album.isLoading || (!data && !album.error)) {
     return (

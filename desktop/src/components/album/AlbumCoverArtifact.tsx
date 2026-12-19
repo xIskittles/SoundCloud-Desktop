@@ -45,7 +45,7 @@ function AlbumCoverArtifactImpl({
 
       <div
         data-ui="artwork"
-        className="relative h-full w-full overflow-hidden rounded-3xl bg-ink/[0.03] ring-1 ring-ink/10"
+        className="relative h-full w-full overflow-hidden rounded-3xl bg-ink/[0.03]"
       >
         {coverUrl ? (
           <img

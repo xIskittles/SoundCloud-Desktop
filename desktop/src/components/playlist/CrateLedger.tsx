@@ -7,7 +7,7 @@ import type { Track } from '../../stores/player';
 
 function Fact({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-ink/[0.07] bg-ink/[0.035] px-3.5 py-2 text-[12px] font-semibold text-ink-70">
+    <div className="inline-flex items-center gap-2 rounded-full bg-[var(--surface-ctrl)] px-3.5 py-2 text-[12px] font-semibold text-ink-75">
       <span className="text-ink-40">{icon}</span>
       <span className="tabular-nums">{text}</span>
     </div>

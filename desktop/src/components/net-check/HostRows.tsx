@@ -96,7 +96,7 @@ export const HostRows = React.memo(() => {
   const targets = useNetCheckStore((s) => s.report?.targets);
   if (!targets?.length) return null;
   return (
-    <div className="mt-5 rounded-2xl bg-shade-20 border border-ink/[0.06] divide-y divide-ink/[0.04]">
+    <div className="mt-5 rounded-2xl bg-[var(--surface-ctrl)] divide-y divide-ink/[0.05]">
       <div className="flex items-center gap-3 px-3.5 py-2">
         <span className="flex-1" />
         <div className="flex shrink-0">

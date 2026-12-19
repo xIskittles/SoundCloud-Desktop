@@ -44,7 +44,7 @@ export const ReleasesShelf = memo(function ReleasesShelf() {
   return (
     <section>
       <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 pl-1">
-        <span className="flex size-8 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/25">
+        <span className="flex size-8 items-center justify-center rounded-xl bg-accent/15 text-accent">
           <Sparkles size={15} />
         </span>
         <div className="min-w-0">

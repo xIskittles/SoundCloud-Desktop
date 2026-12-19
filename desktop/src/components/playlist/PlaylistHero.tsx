@@ -12,7 +12,7 @@ import { PlaylistCover } from './cover/PlaylistCover';
 import { PlaylistActions } from './PlaylistActions';
 
 const CHIP =
-  'inline-flex items-center gap-1.5 rounded-full border border-ink/[0.07] bg-ink/[0.05] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-55';
+  'inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-ctrl)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-60';
 
 function Meta({ icon, children }: { icon?: React.ReactNode; children: React.ReactNode }) {
   return (

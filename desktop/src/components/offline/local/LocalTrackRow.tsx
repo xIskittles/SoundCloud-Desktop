@@ -22,7 +22,7 @@ import { fileExtension, type LocalRow } from './lib';
 export const LOCAL_ROW_HEIGHT = 56;
 
 const ACTION =
-  'flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors';
+  'flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)]';
 
 export interface LocalRowProps {
   row: LocalRow;
@@ -61,7 +61,7 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
 
   return (
     <div
-      className={`group relative grid h-full select-none grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.045] pl-2 pr-4 transition-colors hover:bg-ink/[0.03] md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)] ${
+      className={`group relative grid h-full select-none grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.05] pl-2 pr-4 transition-colors hover:bg-ink/[0.03] md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)] ${
         missing ? 'opacity-55' : ''
       }`}
     >
@@ -85,7 +85,7 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
         <button
           type="button"
           onClick={play}
-          className="relative size-[38px] flex-none cursor-pointer overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+          className="relative size-[38px] flex-none cursor-pointer overflow-hidden rounded-lg bg-[var(--surface-ctrl)]"
           aria-label={t('offline.actPlay')}
         >
           {artwork ? (
@@ -126,11 +126,11 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
 
       <div className="hidden items-center justify-end gap-1.5 md:flex">
         {missing ? (
-          <span className="whitespace-nowrap rounded-[5px] border border-rose-400/35 bg-rose-400/[0.08] px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] text-rose-200/90">
+          <span className="whitespace-nowrap rounded-[5px] bg-rose-400/15 px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] text-rose-200/90">
             {t('local.stampMissing')}
           </span>
         ) : (
-          <span className="whitespace-nowrap rounded-[5px] border border-ink/[0.12] px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] text-ink-45">
+          <span className="whitespace-nowrap rounded-[5px] bg-ink/[0.07] px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] text-ink-55">
             {fileExtension(info.path)}
           </span>
         )}
@@ -151,7 +151,7 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
               onClick={play}
               title={t('offline.actPlay')}
               aria-label={t('offline.actPlay')}
-              className={`${ACTION} hover:border-[var(--color-accent-glow)] hover:text-[var(--color-accent-hover)]`}
+              className={`${ACTION} hover:text-[var(--color-accent-hover)]`}
             >
               {playWhite14}
             </button>
@@ -160,20 +160,20 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
               onClick={playNext}
               title={t('local.playNext')}
               aria-label={t('local.playNext')}
-              className={`${ACTION} hover:border-ink/[0.25] hover:text-ink-90`}
+              className={`${ACTION} hover:text-ink-95`}
             >
               <ListEnd size={13} />
             </button>
             <AddToLocalPlaylist
               trackId={row.id}
-              className={`${ACTION} hover:border-ink/[0.25] hover:text-ink-90`}
+              className={`${ACTION} hover:text-ink-95`}
             />
             <button
               type="button"
               onClick={() => void revealItemInDir(info.path).catch(() => {})}
               title={t('local.showInFolder')}
               aria-label={t('local.showInFolder')}
-              className={`${ACTION} hover:border-ink/[0.25] hover:text-ink-90`}
+              className={`${ACTION} hover:text-ink-95`}
             >
               <FolderOpen size={13} />
             </button>
@@ -184,7 +184,7 @@ export const LocalTrackRow = React.memo(function LocalTrackRow({
           onClick={() => onRemove(row)}
           title={inPlaylist ? t('local.removeFromPlaylist') : t('local.removeFromLibrary')}
           aria-label={inPlaylist ? t('local.removeFromPlaylist') : t('local.removeFromLibrary')}
-          className={`${ACTION} hover:border-rose-400/40 hover:bg-rose-400/10 hover:text-rose-200`}
+          className={`${ACTION} hover:bg-rose-400/15 hover:text-rose-200`}
         >
           <Trash2 size={13} />
         </button>
@@ -211,7 +211,7 @@ export function SortableLocalRow(props: Omit<LocalRowProps, 'dragHandleProps'>) 
 export const LocalRowClone = React.memo(function LocalRowClone({ row }: { row: LocalRow }) {
   const artwork = art(row.track.artwork_url, 't200x200');
   return (
-    <div className="flex h-[56px] cursor-grabbing items-center gap-3 rounded-xl bg-[rgb(var(--surface-hi)/0.96)] px-3 shadow-[0_20px_50px_rgb(var(--shade)/calc(0.55*var(--shade-alpha)))] ring-1 ring-ink/15 backdrop-blur-xl">
+    <div className="flex h-[56px] cursor-grabbing items-center gap-3 rounded-xl bg-[var(--surface-pop)] px-3">
       <GripVertical size={13} className="flex-none text-ink-45" />
       <div className="size-[38px] flex-none overflow-hidden rounded-lg bg-ink/[0.04]">
         {artwork && (

@@ -32,10 +32,10 @@ const KeywordChip = memo(
     return (
       <li
         ref={ref}
-        className={`group/chip inline-flex h-8 items-center gap-1 rounded-full border pr-1 pl-3 text-[12.5px] font-medium transition-colors duration-150 ${
+        className={`group/chip inline-flex h-8 items-center gap-1 rounded-full pr-1 pl-3 text-[12.5px] font-medium transition-colors duration-150 ${
           armed
-            ? 'border-bad/40 bg-bad/15 text-bad'
-            : 'border-[color:var(--set-line)] bg-[var(--set-well)] text-ink-80 hover:bg-[var(--set-well-hi)] hover:text-ink'
+            ? 'bg-bad/15 text-bad'
+            : 'bg-[var(--set-well)] text-ink-80 hover:bg-[var(--set-well-hi)] hover:text-ink'
         }`}
       >
         <span className="max-w-[220px] truncate">{keyword}</span>
@@ -108,10 +108,10 @@ export function HiddenKeywordsCard() {
     >
       <div className="flex flex-col gap-3.5">
         <div
-          className={`flex h-10 items-center gap-2 rounded-[11px] border bg-[var(--set-well)] pr-1 pl-3 transition-colors duration-150 ${
+          className={`flex h-10 items-center gap-2 rounded-[11px] pr-1 pl-3 transition-colors duration-150 ${
             duplicate
-              ? 'border-amber-400/60'
-              : 'border-[color:var(--set-line)] focus-within:border-accent'
+              ? 'bg-amber-400/15'
+              : 'bg-[var(--set-well)] focus-within:bg-[var(--set-well-hi)]'
           }`}
         >
           <Hash size={14} className="shrink-0 text-ink-35" />
@@ -167,7 +167,7 @@ export function HiddenKeywordsCard() {
                 key={s}
                 type="button"
                 onClick={() => add(s)}
-                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-dashed border-[color:var(--shell-line-hi)] px-2.5 text-[12px] font-medium text-ink-55 transition-colors duration-150 hover:bg-[var(--set-well)] hover:text-ink"
+                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-[var(--set-well)] px-2.5 text-[12px] font-medium text-ink-60 transition-colors duration-150 hover:bg-[var(--set-well-hi)] hover:text-ink"
               >
                 <Plus size={11} />
                 {s}

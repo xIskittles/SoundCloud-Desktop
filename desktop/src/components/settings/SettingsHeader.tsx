@@ -16,7 +16,7 @@ function Head({
 }) {
   return (
     <header data-ui="settings-header" className="mb-6 flex items-center gap-3.5">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] border border-[color:var(--set-line)] bg-[var(--set-panel)] text-[var(--color-accent)] [&>svg]:h-5 [&>svg]:w-5">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-[var(--set-panel)] text-[var(--color-accent)] [&>svg]:h-5 [&>svg]:w-5">
         {icon}
       </span>
       <div className="min-w-0 flex-1">

@@ -63,7 +63,7 @@ const AlbumSpotlightCard = memo(function AlbumSpotlightCard({ album }: { album: 
     <button
       type="button"
       onClick={() => navigate(`/album/${encodeURIComponent(album.id)}`)}
-      className="group relative h-[340px] w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-3xl bg-ink/[0.05] ring-1 ring-ink/[0.08] transition-shadow duration-300 hover:ring-ink/20"
+      className="group relative h-[340px] w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-3xl bg-[var(--surface-panel)]"
     >
       {album.cover_url ? (
         <img
@@ -128,7 +128,7 @@ const ArtistSpotlightCard = memo(function ArtistSpotlightCard({
     <button
       type="button"
       onClick={() => navigate(`/artist/${encodeURIComponent(artist.id)}`)}
-      className="panel group relative flex h-[340px] w-[260px] shrink-0 cursor-pointer flex-col items-center overflow-hidden rounded-3xl px-6 pt-10 transition-colors hover:border-ink/[0.16] hover:bg-ink/[0.04]"
+      className="group relative flex h-[340px] w-[260px] shrink-0 cursor-pointer flex-col items-center overflow-hidden rounded-3xl bg-[var(--surface-panel)] px-6 pt-10 transition-colors hover:bg-[var(--surface-ctrl)]"
     >
       <div className="relative h-[116px] w-[116px]">
         {ring && (
@@ -142,7 +142,7 @@ const ArtistSpotlightCard = memo(function ArtistSpotlightCard({
             }}
           />
         )}
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-ink/[0.05] ring-1 ring-ink/[0.08]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[var(--surface-ctrl)]">
           {artist.avatar_url ? (
             <img
               src={artist.avatar_url}

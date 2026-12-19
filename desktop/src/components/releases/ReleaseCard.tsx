@@ -36,10 +36,9 @@ export const ReleaseCard = memo(function ReleaseCard({
       <button
         type="button"
         onClick={togglePlay}
-        className={`relative block aspect-square w-full cursor-pointer overflow-hidden rounded-[22px] bg-ink/[0.04] ring-1 transition-all duration-500 ease-[var(--ease-apple)] motion-safe:group-hover:-translate-y-0.5 ${
-          isThis ? 'ring-accent/50' : 'ring-ink/[0.08] group-hover:ring-ink/[0.16]'
-        } ${heard && !isThis ? 'opacity-70 group-hover:opacity-100' : ''}`}
-        style={{ boxShadow: heard ? undefined : '0 14px 36px -14px var(--color-accent-glow)' }}
+        className={`relative block aspect-square w-full cursor-pointer overflow-hidden rounded-[22px] bg-[var(--surface-panel)] transition-transform duration-300 ease-[var(--ease-apple)] motion-safe:group-hover:-translate-y-0.5 ${
+          heard && !isThis ? 'opacity-70 group-hover:opacity-100' : ''
+        }`}
       >
         {cover ? (
           <img
@@ -61,24 +60,24 @@ export const ReleaseCard = memo(function ReleaseCard({
             isThisPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
           }`}
         >
-          <span className="flex size-12 items-center justify-center rounded-full bg-ink/20 backdrop-blur-md">
+          <span className="flex size-12 items-center justify-center rounded-full bg-black/55">
             {isThisPlaying ? pauseWhite14 : playWhite14}
           </span>
         </span>
         {heard ? (
           <span
             title={t('releases.heard')}
-            className="absolute left-2.5 top-2.5 flex size-6 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"
+            className="absolute left-2.5 top-2.5 flex size-6 items-center justify-center rounded-full bg-black/60 text-white"
           >
             <Check size={13} strokeWidth={3} />
           </span>
         ) : (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-accent px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.16em] text-accent-contrast shadow-[0_4px_14px_var(--color-accent-glow)]">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-accent px-2 py-0.5 text-[9.5px] font-black uppercase tracking-[0.16em] text-accent-contrast">
             {t('releases.new')}
           </span>
         )}
         {age && (
-          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-white backdrop-blur-sm">
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[10.5px] font-semibold tabular-nums text-white">
             {age}
           </span>
         )}

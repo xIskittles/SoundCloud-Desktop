@@ -53,77 +53,30 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  border-radius: 36px;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--qr-rim-angle),
-    rgba(255, 255, 255, 0.7) 0deg,
-    var(--qr-accent-light) 90deg,
-    rgba(255, 255, 255, 0.06) 180deg,
-    var(--qr-accent) 270deg,
-    rgba(255, 255, 255, 0.7) 360deg
-  );
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.5),
-    0 0 60px var(--qr-accent-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  animation: qr-rim-spin 8s linear infinite;
-  will-change: --qr-rim-angle;
-}
-
-@keyframes qr-rim-spin {
-  to {
-    --qr-rim-angle: 360deg;
-  }
+  border-radius: 24px;
+  padding: 0;
+  background: transparent;
 }
 
 .qr-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 34.5px;
-  padding: 22px;
+  border-radius: 24px;
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    165deg,
-    rgba(20, 16, 38, 0.85),
-    rgba(10, 8, 24, 0.92) 60%,
-    rgba(6, 4, 16, 0.96)
-  );
-  backdrop-filter: blur(40px) saturate(1.6);
-  -webkit-backdrop-filter: blur(40px) saturate(1.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    inset 0 0 60px rgba(0, 0, 0, 0.35);
+  background: var(--surface-ctrl);
   overflow: hidden;
 }
 
 .qr-mesh {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 15%, var(--qr-accent-soft), transparent 40%),
-    radial-gradient(circle at 80% 85%, rgba(120, 90, 255, 0.22), transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(0, 200, 255, 0.08), transparent 55%);
-  opacity: 0.7;
-  filter: blur(20px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .qr-specular {
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 28%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.18), transparent 70%);
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 .qr-canvas {

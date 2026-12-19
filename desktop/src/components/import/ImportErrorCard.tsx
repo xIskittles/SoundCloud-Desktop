@@ -15,7 +15,7 @@ const ACTIONS: Record<string, Action> = {
 };
 
 const BUTTON =
-  'inline-flex items-center gap-1.5 rounded-lg border border-ink/[0.1] bg-ink/[0.06] px-3 py-1.5 text-[12px] font-semibold text-ink-80 transition-colors hover:bg-ink/[0.1] cursor-pointer';
+  'inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-ctrl)] px-3 py-1.5 text-[12px] font-semibold text-ink-80 transition-colors hover:bg-[var(--surface-ctrl-hi)] cursor-pointer';
 
 export function ImportErrorCard({ failure }: { failure: ImportFailure }) {
   const { t } = useTranslation();
@@ -37,7 +37,7 @@ export function ImportErrorCard({ failure }: { failure: ImportFailure }) {
   return (
     <div
       role="alert"
-      className="flex gap-3 rounded-2xl border border-red-500/20 bg-red-500/[0.07] px-4 py-3"
+      className="flex gap-3 rounded-2xl bg-red-500/10 px-4 py-3"
     >
       <AlertCircle size={16} className="mt-0.5 shrink-0 text-red-300" />
       <div className="min-w-0 flex-1 space-y-1">

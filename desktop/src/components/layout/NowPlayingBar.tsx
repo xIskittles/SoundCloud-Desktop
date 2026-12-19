@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getCurrentTime, getDuration, subscribe } from '../../lib/audio';
-import { art, formatTime } from '../../lib/formatters';
+import { formatTime } from '../../lib/formatters';
 import { usePerfMode } from '../../lib/perf';
 import { usePlayerStore } from '../../stores/player';
 import { useLayoutMenu } from './LayoutMenu';
@@ -34,28 +34,6 @@ function useDocHidden(): boolean {
   }, []);
   return hidden;
 }
-
-const BackgroundGlow = React.memo(() => {
-  const perf = usePerfMode();
-  const artworkUrl = usePlayerStore(
-    (s) => s.currentTrack?.artwork_url || s.currentTrack?.user?.avatar_url,
-  );
-  const artwork = art(artworkUrl, 't200x200');
-
-  if (!perf.bloom || !artwork) return null;
-  return (
-    <div
-      className="absolute inset-0 z-20 opacity-[0.05] blur-3xl pointer-events-none"
-      style={{
-        backgroundImage: `url(${artwork})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        contain: 'strict',
-        transform: 'translateZ(0)',
-      }}
-    />
-  );
-});
 
 export const NowPlayingBar = React.memo(
   ({
@@ -100,8 +78,6 @@ export const NowPlayingBar = React.memo(
           transitionDuration: perf.mode === 'light' ? '0ms' : undefined,
         } as React.CSSProperties}
       >
-        <BackgroundGlow />
-
         <div
           ref={dock}
           className={`npb-dock${loadProgress != null ? ' is-loading' : ''}`}

@@ -100,12 +100,11 @@ export function HotkeyRecorder({
       onBlur={stop}
       aria-label={t('hotkeys.assign', { action: label })}
       title={recording ? t('hotkeys.recordHint') : t('hotkeys.assign', { action: label })}
-      className={`relative flex h-8 min-w-[148px] cursor-pointer items-center justify-center gap-2 rounded-[10px] border px-2.5 outline-none transition-colors duration-150 ${
+      className={`relative flex h-8 min-w-[148px] cursor-pointer items-center justify-center gap-2 rounded-[10px] px-2.5 outline-none transition-colors duration-150 ${
         recording
-          ? 'border-accent bg-accent/[0.08]'
-          : 'border-[color:var(--set-line)] bg-[var(--set-well)] hover:border-[color:var(--shell-line-hi)] hover:bg-[var(--set-well-hi)] focus-visible:border-accent'
+          ? 'bg-accent/[0.14] outline-2 outline-accent'
+          : 'bg-[var(--set-well)] hover:bg-[var(--set-well-hi)]'
       }`}
-      style={recording ? { boxShadow: '0 0 0 3px var(--color-accent-glow)' } : undefined}
     >
       {recording ? (
         heldLabels.length > 0 ? (

@@ -37,7 +37,7 @@ export const SearchLanding = memo(function SearchLanding() {
             {history.slice(0, HISTORY_SHOWN).map((item) => (
               <span
                 key={item}
-                className="group inline-flex items-center gap-1.5 h-8 pl-3 pr-1 rounded-full text-[12.5px] text-ink-70 bg-ink/[0.04] border border-ink/10 hover:bg-ink/[0.07] transition-colors"
+                className="group inline-flex items-center gap-1.5 h-8 pl-3 pr-1 rounded-full text-[12.5px] text-ink-70 bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] transition-colors"
               >
                 <Clock size={12} className="text-ink-30" />
                 <button

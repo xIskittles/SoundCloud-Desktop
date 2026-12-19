@@ -81,10 +81,10 @@ export const PlaylistLikeBtn = React.memo(function PlaylistLikeBtn({
       onClick={toggle}
       title={count === undefined ? t('album.saveHint') : t('track.likes')}
       aria-pressed={liked}
-      className={`inline-flex items-center gap-1.5 px-3.5 h-11 rounded-2xl text-[12.5px] font-semibold tabular-nums transition-colors duration-200 cursor-pointer border ${
+      className={`inline-flex items-center gap-1.5 px-3.5 h-11 rounded-2xl text-[12.5px] font-semibold tabular-nums transition-colors duration-150 cursor-pointer ${
         liked
-          ? 'bg-accent/12 text-accent border-accent/30'
-          : 'bg-ink/[0.04] border-ink/[0.07] text-ink-65 hover:bg-ink/[0.07] hover:text-ink-90 hover:border-ink/[0.12]'
+          ? 'bg-accent/15 text-accent hover:bg-accent/20'
+          : 'bg-[var(--surface-ctrl)] text-ink-75 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink'
       }`}
     >
       <Heart size={15} fill={liked ? 'currentColor' : 'none'} />
@@ -197,7 +197,7 @@ export const PlaylistActions = React.memo(function PlaylistActions({
         type="button"
         onClick={onShuffle}
         title={t('playlist.shuffle')}
-        className="inline-flex items-center gap-1.5 px-3.5 h-11 rounded-2xl text-[12.5px] font-semibold border bg-ink/[0.04] border-ink/[0.07] text-ink-65 hover:bg-ink/[0.07] hover:text-ink-90 hover:border-ink/[0.12] transition-colors duration-200 cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3.5 h-11 rounded-2xl text-[12.5px] font-semibold bg-[var(--surface-ctrl)] text-ink-75 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink transition-colors duration-150 cursor-pointer"
       >
         <Shuffle size={14} />
         <span className="hidden @min-[384px]:inline">{t('playlist.shuffle')}</span>
@@ -209,7 +209,7 @@ export const PlaylistActions = React.memo(function PlaylistActions({
         count={playlist.likes_count}
       />
 
-      <div className="flex h-11 items-center gap-0.5 rounded-2xl border border-ink/[0.07] bg-ink/[0.04] px-1.5">
+      <div className="flex h-11 items-center gap-0.5 rounded-2xl bg-[var(--surface-ctrl)] px-1.5">
         <button
           type="button"
           onClick={onTogglePin}

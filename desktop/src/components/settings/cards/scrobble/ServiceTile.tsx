@@ -21,9 +21,9 @@ export function TileShell({
   const brand = BRANDS[service];
   return (
     <div
-      className="relative flex flex-col gap-3.5 overflow-hidden rounded-[12px] border p-3.5 transition-[border-color] duration-300"
+      data-connected={connected ? 'true' : undefined}
+      className="relative flex flex-col gap-3.5 overflow-hidden rounded-[12px] p-3.5"
       style={{
-        borderColor: connected ? brand.glow : 'var(--set-line)',
         background: `radial-gradient(120% 90% at 0% 0%, ${brand.wash}, transparent 55%), var(--set-well)`,
       }}
     >

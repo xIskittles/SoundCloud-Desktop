@@ -35,14 +35,8 @@ const TimeBlock = React.memo(function TimeBlock({
 }) {
   return (
     <div
-      className="relative flex flex-col items-center justify-center min-w-[64px] px-3 py-2.5 rounded-xl"
+      className="relative flex flex-col items-center justify-center min-w-[64px] px-3 py-2.5 rounded-xl bg-[var(--surface-ctrl)]"
       style={{
-        background: 'linear-gradient(160deg, rgb(var(--ink) / 0.08), rgb(var(--ink) / 0.02))',
-        border: '0.5px solid rgb(var(--ink) / 0.12)',
-        backdropFilter: 'blur(20px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-        boxShadow:
-          'inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgb(var(--shade) / calc(0.2 * var(--shade-alpha))), 0 4px 16px rgb(var(--shade) / calc(0.25 * var(--shade-alpha)))',
         contain: 'layout style paint',
       }}
     >
@@ -57,7 +51,6 @@ const TimeBlock = React.memo(function TimeBlock({
           display: 'inline-block',
           width: '2ch',
           textAlign: 'center',
-          textShadow: '0 1px 2px rgba(0,0,0,0.3)',
         }}
       >
         {pad2(initial)}

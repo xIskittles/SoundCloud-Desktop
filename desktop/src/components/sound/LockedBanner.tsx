@@ -8,7 +8,7 @@ export function LockedBanner() {
   return (
     <div
       data-ui="sound-locked"
-      className="absolute inset-x-3 top-1/2 mx-auto flex w-fit -translate-y-1/2 items-center gap-2.5 rounded-full border border-accent/30 bg-surface-hi/90 py-1.5 pl-3.5 pr-1.5"
+      className="absolute inset-x-3 top-1/2 mx-auto flex w-fit -translate-y-1/2 items-center gap-2.5 rounded-full bg-[var(--surface-pop)] py-1.5 pl-3.5 pr-1.5"
     >
       <Lock size={13} className="shrink-0 text-accent" />
       <p className="min-w-0 text-[12px] font-semibold text-ink-85">{t('effects.locked')}</p>

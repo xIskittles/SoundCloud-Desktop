@@ -30,7 +30,7 @@ function DiscoverHeroImpl({
         data-ui="discover-hero"
         className="relative flex flex-col items-center gap-8 p-6 @min-[512px]:p-12 @min-[740px]:flex-row @min-[740px]:items-stretch @min-[740px]:gap-12"
       >
-        <div className="flex size-[180px] shrink-0 items-center justify-center self-center rounded-[2.2rem] border border-ink/[0.09] bg-ink/[0.03] text-ink @min-[512px]:size-[220px] @min-[740px]:self-start">
+        <div className="flex size-[180px] shrink-0 items-center justify-center self-center rounded-[2.2rem] bg-[var(--surface-ctrl)] text-ink @min-[512px]:size-[220px] @min-[740px]:self-start">
           <Compass size={96} strokeWidth={1.2} />
         </div>
 
@@ -148,8 +148,8 @@ const Stat = memo(function Stat({
 }) {
   return (
     <div
-      className={`flex items-baseline gap-2.5 rounded-2xl border px-5 py-3 ${
-        highlight ? 'border-accent/30 bg-accent/[0.06]' : 'border-ink/[0.08] bg-ink/[0.03]'
+      className={`flex items-baseline gap-2.5 rounded-2xl px-5 py-3 ${
+        highlight ? 'bg-accent/[0.10]' : 'bg-[var(--surface-ctrl)]'
       }`}
     >
       <span className="text-ink-55">{icon}</span>

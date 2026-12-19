@@ -29,8 +29,6 @@ export interface LayoutListItem {
   trailing?: ReactNode;
 }
 
-const LIFTED_SHADOW = '0 12px 30px rgb(var(--shade) / calc(0.4 * var(--shade-alpha)))';
-
 function RowFace({ item }: { item: LayoutListItem }) {
   return (
     <>
@@ -80,17 +78,16 @@ export function LayoutRow({ item, ghost = false }: { item: LayoutListItem; ghost
   return (
     <div
       ref={setNodeRef}
-      className={`relative flex h-11 items-center gap-2.5 rounded-[10px] border pr-1.5 pl-1 transition-[background-color,border-color,opacity] duration-150 ${
+      className={`relative flex h-11 items-center gap-2.5 rounded-[10px] pr-1.5 pl-1 transition-[background-color,opacity] duration-150 ${
         lifted
-          ? 'z-10 border-accent bg-[rgb(var(--surface))]'
+          ? 'z-10 bg-[var(--surface-pop)] outline-2 outline-accent'
           : isDragging
-            ? 'border-dashed border-ink/20 bg-transparent opacity-50'
-            : 'border-transparent bg-[var(--set-well)] hover:bg-[var(--set-well-hi)]'
+            ? 'bg-transparent opacity-40'
+            : 'bg-[var(--set-well)] hover:bg-[var(--set-well-hi)]'
       }`}
       style={{
         transform: CSS.Translate.toString(transform),
         transition,
-        boxShadow: lifted ? LIFTED_SHADOW : undefined,
       }}
     >
       {item.fixed ? <span className="w-6 shrink-0" /> : <Grip {...attributes} {...listeners} />}
@@ -101,10 +98,7 @@ export function LayoutRow({ item, ghost = false }: { item: LayoutListItem; ghost
 
 export function LiftedRow({ item }: { item: LayoutListItem }) {
   return (
-    <div
-      className="flex h-11 cursor-grabbing items-center gap-2.5 rounded-[10px] border border-accent bg-[rgb(var(--surface))] pr-1.5 pl-1"
-      style={{ boxShadow: LIFTED_SHADOW }}
-    >
+    <div className="flex h-11 cursor-grabbing items-center gap-2.5 rounded-[10px] bg-[var(--surface-pop)] pr-1.5 pl-1">
       <Grip tabIndex={-1} />
       <RowFace item={item} />
     </div>

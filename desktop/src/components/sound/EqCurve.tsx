@@ -80,7 +80,7 @@ export function EqCurve({ full }: { full: boolean }) {
         onPointerCancel={() => setHeld(null)}
         onPointerLeave={() => setHover(null)}
         onDoubleClick={() => lit !== null && set(lit, 0)}
-        className="relative min-h-0 flex-1 cursor-ns-resize touch-none select-none overflow-hidden rounded-[14px] border border-ink/[0.08] bg-ink/[0.025]"
+        className="relative min-h-0 flex-1 cursor-ns-resize touch-none select-none overflow-hidden rounded-[14px] bg-[var(--surface-ctrl)]"
       >
         <EqSpectrum className="absolute inset-0 size-full" />
         <svg

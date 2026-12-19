@@ -106,7 +106,7 @@ export const HistoryTab = React.memo(function HistoryTab() {
                 >
                   <button
                     type="button"
-                    className="relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl ring-1 ring-ink/[0.08]"
+                    className="relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-xl"
                     onClick={() => {
                       const tracks = entries.map(historyEntryToTrack);
                       const idx = entries.findIndex((e) => e.id === row.entry.id);

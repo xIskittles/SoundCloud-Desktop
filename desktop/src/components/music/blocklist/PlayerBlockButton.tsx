@@ -11,7 +11,7 @@ const TargetRow = memo(({ target }: { target: BlockTarget }) => {
   const { t } = useTranslation();
   const { blocked, busy, toggle } = useBlockToggle(target);
   return (
-    <div className="flex items-center gap-3 rounded-[14px] px-2 py-2 transition-colors hover:bg-ink/[0.04]">
+    <div className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[var(--surface-pop-hover)]">
       <Avatar src={target.avatar_url} alt={target.name} size={34} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-semibold text-ink-85">{target.name}</p>
@@ -24,10 +24,10 @@ const TargetRow = memo(({ target }: { target: BlockTarget }) => {
         onClick={toggle}
         disabled={busy}
         aria-pressed={blocked}
-        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border-[0.5px] px-3 text-[11.5px] font-semibold transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-60 ${
+        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-semibold transition-colors duration-150 cursor-pointer active:scale-95 disabled:opacity-60 ${
           blocked
-            ? 'border-ink/[0.10] bg-ink/[0.05] text-ink-60 hover:text-ink'
-            : 'border-rose-400/30 bg-rose-500/[0.12] text-rose-300 hover:bg-rose-500/20 hover:text-rose-200'
+            ? 'bg-[var(--surface-ctrl)] text-ink-65 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink'
+            : 'bg-rose-500/[0.15] text-rose-300 hover:bg-rose-500/25 hover:text-rose-200'
         }`}
       >
         {busy ? <Loader2 size={12} className="animate-spin" /> : !blocked && <Ban size={12} />}
@@ -86,11 +86,10 @@ export const PlayerBlockButton = memo(
             align="end"
             sideOffset={10}
             collisionPadding={12}
-            className="z-[200] w-[300px] origin-bottom-right rounded-[18px] border border-ink/[0.10] bg-surface/96 p-3 shadow-[0_18px_60px_rgb(var(--shade)/calc(0.55*var(--shade-alpha)))] backdrop-blur-xl outline-none data-[state=open]:animate-fade-in-up"
+            className="surface-pop z-[200] w-[300px] origin-bottom-right rounded-xl bg-[var(--surface-pop)] p-3 outline-none data-[state=open]:animate-fade-in-up"
           >
-            <div className="absolute inset-x-0 top-0 h-12 rounded-t-[18px] bg-gradient-to-b from-rose-500/[0.07] to-transparent pointer-events-none" />
             <div className="relative flex items-start gap-2 px-1 pb-2.5">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-rose-400/20 bg-rose-500/[0.08] text-rose-300">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-rose-500/[0.12] text-rose-300">
                 <Ban size={14} />
               </div>
               <div className="min-w-0">

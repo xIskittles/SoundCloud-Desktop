@@ -47,7 +47,7 @@ function ArtistAlbumsTabImpl({ artistId }: ArtistAlbumsTabProps) {
   if (items.length === 0) {
     return (
       <div className="py-24 flex flex-col items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)]">
           <Disc3 size={24} className="text-ink-15" />
         </div>
         <p className="text-ink-30 text-sm">{t('artist.noAlbums')}</p>
@@ -102,9 +102,9 @@ const AlbumCard = memo(({ album }: { album: ArtistAlbum }) => {
     <button
       type="button"
       onClick={() => navigate(`/album/${encodeURIComponent(album.id)}`)}
-      className="group relative flex cursor-pointer flex-col gap-2 rounded-2xl border border-ink/[0.07] p-3 text-left transition-colors duration-200 hover:bg-ink/[0.05]"
+      className="group relative flex cursor-pointer flex-col gap-2 rounded-2xl bg-[var(--surface-panel)] p-3 text-left transition-colors duration-200 hover:bg-[var(--surface-ctrl)]"
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-ink/[0.04] ring-1 ring-ink/[0.08]">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-[var(--surface-ctrl)]">
         {album.cover_url ? (
           <img
             src={album.cover_url}

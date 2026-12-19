@@ -32,12 +32,12 @@ export function MiniPlayerCard() {
     >
       <Block className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <div
-          className="relative h-16 w-28 shrink-0 overflow-hidden rounded-[10px] border border-[color:var(--set-line)]"
+          className="relative h-16 w-28 shrink-0 overflow-hidden rounded-[10px]"
           style={{ background: CHECKER }}
           aria-hidden="true"
         >
           <div
-            className={`absolute inset-2.5 rounded-[10px] ${solid ? '' : 'border border-ink/15'}`}
+            className="absolute inset-2.5 rounded-[10px]"
             style={{ background: `rgb(var(--surface) / ${solid ? 1 : alpha})` }}
           />
           <div className="absolute inset-2.5 flex items-center gap-2 px-2">

@@ -27,7 +27,7 @@ function AudioPicker({ onPick }: { onPick: (path: string) => void }) {
         const path = await pickFile(t('upload.audioFiles'), AUDIO_EXTENSIONS);
         if (path) onPick(path);
       }}
-      className="group w-full flex flex-col items-center justify-center gap-3 py-10 rounded-2xl border border-dashed border-ink/[0.12] bg-ink/[0.02] hover:bg-accent/[0.06] hover:border-accent/40 transition-all duration-300 cursor-pointer"
+      className="group w-full flex flex-col items-center justify-center gap-3 py-10 rounded-2xl bg-[var(--surface-ctrl)] hover:bg-accent/[0.10] transition-colors duration-200 cursor-pointer"
     >
       <span className="w-14 h-14 rounded-full bg-accent/15 flex items-center justify-center text-accent transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
         <Upload size={22} />
@@ -41,7 +41,7 @@ function AudioPicker({ onPick }: { onPick: (path: string) => void }) {
 function FileCard({ path, onChange }: { path: string; onChange: () => void }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-ink/[0.04] border border-ink/[0.07]">
+    <div className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[var(--surface-ctrl)]">
       <span className="w-9 h-9 rounded-lg bg-accent/15 flex items-center justify-center text-accent shrink-0">
         <AudioLines size={16} />
       </span>
@@ -77,10 +77,10 @@ function ArtworkTile({
         type="button"
         onClick={pick}
         title={path ? fileNameOf(path) : t('upload.addArtwork')}
-        className={`w-[104px] h-[104px] rounded-2xl flex flex-col items-center justify-center gap-1.5 px-2 text-center transition-all duration-300 cursor-pointer ${
+        className={`w-[104px] h-[104px] rounded-2xl flex flex-col items-center justify-center gap-1.5 px-2 text-center transition-colors duration-150 cursor-pointer ${
           path
-            ? 'bg-accent/[0.12] border border-accent/30 text-accent'
-            : 'bg-ink/[0.03] border border-dashed border-ink/[0.12] text-ink-35 hover:text-ink-70 hover:border-ink/25'
+            ? 'bg-accent/[0.15] text-accent'
+            : 'bg-[var(--surface-ctrl)] text-ink-45 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-80'
         }`}
       >
         <ImageIcon size={20} />
@@ -94,7 +94,7 @@ function ArtworkTile({
           onClick={onClear}
           aria-label={t('upload.removeArtwork')}
           data-scheme="dark"
-          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-black/70 border border-ink/10 flex items-center justify-center text-ink-60 hover:text-ink cursor-pointer"
+          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[var(--surface-pop)] hover:bg-[var(--surface-pop-hover)] flex items-center justify-center text-ink-70 hover:text-ink cursor-pointer"
         >
           <X size={11} />
         </button>
@@ -116,16 +116,16 @@ function PrivacySwitch({
     { id: 'private' as const, icon: <Lock size={13} />, label: t('sharing.private') },
   ];
   return (
-    <div className="inline-flex p-1 rounded-xl bg-ink/[0.04] border border-ink/[0.07]">
+    <div className="inline-flex p-1 rounded-xl bg-[var(--surface-ctrl)]">
       {options.map((option) => (
         <button
           key={option.id}
           type="button"
           onClick={() => onChange(option.id)}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12px] font-semibold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12px] font-semibold transition-colors cursor-pointer ${
             value === option.id
-              ? 'bg-ink/[0.1] text-ink-90 shadow-sm'
-              : 'text-ink-40 hover:text-ink-70'
+              ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
+              : 'text-ink-50 hover:text-ink-80'
           }`}
         >
           {option.icon}
@@ -236,7 +236,7 @@ export const UploadForm = React.memo(function UploadForm() {
           className={`${FIELD_CLASS} resize-none leading-relaxed`}
         />
       </label>
-      <div className="flex items-start gap-2.5 px-3.5 py-3 rounded-xl bg-amber-500/[0.06] border border-amber-500/15">
+      <div className="flex items-start gap-2.5 px-3.5 py-3 rounded-xl bg-amber-500/[0.08]">
         <Shield size={14} className="text-amber-300/80 shrink-0 mt-0.5" />
         <p className="text-[11.5px] leading-relaxed text-ink-55">{t('upload.rights')}</p>
       </div>

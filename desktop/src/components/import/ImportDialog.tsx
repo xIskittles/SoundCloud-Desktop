@@ -13,8 +13,8 @@ import { ImportRows } from './ImportRows';
 import { ImportSourceIcon } from './ImportSourceIcon';
 
 const BUTTON =
-  'px-5 py-2 rounded-xl text-[13px] font-semibold border transition-all cursor-pointer disabled:opacity-30 disabled:cursor-default';
-const NEUTRAL = `${BUTTON} bg-ink/[0.05] hover:bg-ink/[0.09] text-ink-72 border-ink/[0.08]`;
+  'px-5 py-2 rounded-xl text-[13px] font-semibold transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default';
+const NEUTRAL = `${BUTTON} bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-ink-80`;
 
 export default function ImportDialog() {
   const { t } = useTranslation();
@@ -96,7 +96,7 @@ export default function ImportDialog() {
                   type="button"
                   onClick={() => void stopImport()}
                   disabled={phase === 'stopping'}
-                  className={`${BUTTON} border-red-500/10 bg-red-500/10 text-red-400 hover:bg-red-500/20`}
+                  className={`${BUTTON} bg-red-500/15 text-red-400 hover:bg-red-500/25`}
                 >
                   {t('importer.stop')}
                 </button>
@@ -112,7 +112,7 @@ export default function ImportDialog() {
                 type="button"
                 onClick={() => void saveImport()}
                 disabled={found === 0}
-                className={`${BUTTON} border-accent/20 bg-accent/20 text-accent hover:bg-accent/30`}
+                className={`${BUTTON} bg-accent/20 text-accent hover:bg-accent/30`}
               >
                 {t('importer.save', { count: found })}
               </button>

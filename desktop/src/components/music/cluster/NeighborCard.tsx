@@ -74,7 +74,7 @@ export const NeighborCard = React.memo(function NeighborCard({ neighbor, track }
         type="button"
         onClick={togglePlay}
         onContextMenu={onContextMenu}
-        className="relative w-full text-left rounded-xl overflow-hidden cursor-pointer bg-ink/[0.03] transition-colors duration-200 hover:bg-ink/[0.06] active:scale-[0.99]"
+        className="relative w-full text-left rounded-xl overflow-hidden cursor-pointer bg-[var(--surface-panel)] transition-colors duration-200 hover:bg-[var(--surface-ctrl)] active:scale-[0.99]"
       >
         <div className="relative aspect-square w-full overflow-hidden">
           {cover ? (
@@ -108,7 +108,7 @@ export const NeighborCard = React.memo(function NeighborCard({ neighbor, track }
             }}
             className="absolute top-2 left-2 inline-flex items-center gap-1 max-w-[calc(100%-44px)] pl-[2px] pr-2 h-6 rounded-full text-[10px] font-semibold text-white cursor-pointer transition-colors hover:bg-black/80"
             style={{
-              background: 'rgba(10, 10, 12, 0.72)',
+              background: 'rgba(8, 8, 10, 0.75)',
             }}
           >
             {avatar ? (
@@ -128,7 +128,7 @@ export const NeighborCard = React.memo(function NeighborCard({ neighbor, track }
               showPlayingOverlay || resolving ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="w-9 h-9 rounded-full flex items-center justify-center bg-white/95 text-black shadow-lg">
+            <span className="w-9 h-9 rounded-full flex items-center justify-center bg-white/95 text-black">
               {resolving ? (
                 <Loader2 size={14} className="text-black animate-spin" />
               ) : isThisPlaying ? (

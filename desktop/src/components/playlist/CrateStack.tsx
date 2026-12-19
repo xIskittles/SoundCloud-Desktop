@@ -13,9 +13,6 @@ const FAN = [
   { rot: -12, x: -31, y: 17, s: 0.91, z: 10 },
 ] as const;
 
-const SLEEVE_SHADOW =
-  '0 24px 50px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))), inset 0 0 0 1px rgb(var(--ink) / 0.08)';
-
 export const CrateStack = React.memo(function CrateStack({
   playlist,
   tracks,
@@ -61,10 +58,7 @@ export const CrateStack = React.memo(function CrateStack({
       style={{ perspective: '1000px' }}
     >
       {covers.length === 0 && (
-        <div
-          className="absolute inset-0 rounded-[1.7rem] flex items-center justify-center"
-          style={{ background: 'rgb(var(--ink) / 0.04)', boxShadow: SLEEVE_SHADOW }}
-        >
+        <div className="absolute inset-0 rounded-[1.7rem] flex items-center justify-center bg-[var(--surface-ctrl)]">
           <ListMusic size={56} className="text-ink-15" />
         </div>
       )}
@@ -84,10 +78,9 @@ export const CrateStack = React.memo(function CrateStack({
             }}
           >
             <div
-              className="w-full h-full rounded-[1.7rem] overflow-hidden transition-transform duration-500 ease-[var(--ease-apple)]"
+              className="w-full h-full rounded-[1.7rem] overflow-hidden bg-[var(--surface-panel)] transition-transform duration-500 ease-[var(--ease-apple)]"
               style={{
                 transform: `rotate(${f.rot}deg) translate(${f.x}px, ${f.y}px) scale(${f.s})`,
-                boxShadow: SLEEVE_SHADOW,
               }}
             >
               <img
@@ -109,7 +102,7 @@ export const CrateStack = React.memo(function CrateStack({
                   }`}
                 >
                   <span
-                    className={`w-14 h-14 rounded-full border border-(--disc-line) bg-(--disc) text-(--disc-ink) flex items-center justify-center transition-transform duration-300 ease-[var(--ease-apple)] ${
+                    className={`w-14 h-14 rounded-full bg-(--disc) text-(--disc-ink) flex items-center justify-center transition-transform duration-300 ease-[var(--ease-apple)] ${
                       isPlaying ? 'scale-100' : 'scale-75 group-hover/crate:scale-100'
                     }`}
                   >
@@ -126,14 +119,7 @@ export const CrateStack = React.memo(function CrateStack({
         );
       })}
 
-      <span
-        className="absolute -bottom-2 -right-1 z-[60] inline-flex items-center gap-1 text-[10px] font-bold tabular-nums px-2.5 py-1 rounded-full text-ink-85"
-        style={{
-          background: 'rgb(var(--paper) / 0.75)',
-          border: '0.5px solid rgb(var(--ink) / 0.14)',
-          boxShadow: '0 8px 20px rgb(var(--shade) / calc(0.4 * var(--shade-alpha)))',
-        }}
-      >
+      <span className="absolute -bottom-2 -right-1 z-[60] inline-flex items-center gap-1 text-[10px] font-bold tabular-nums px-2.5 py-1 rounded-full bg-[var(--surface-pop)] text-ink-85">
         <ListMusic size={10} />
         {trackCount}
       </span>

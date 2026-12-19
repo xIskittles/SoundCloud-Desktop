@@ -32,7 +32,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string) {
           alt={imageAlt || ''}
           loading="lazy"
           decoding="async"
-          className="mt-2 rounded-lg border border-ink/[0.08] max-w-full"
+          className="mt-2 rounded-lg max-w-full"
         />,
       );
     } else if (linkUrl) {
@@ -63,13 +63,13 @@ function calloutTone(kind: string) {
   switch (kind) {
     case 'WARNING':
     case 'CAUTION':
-      return 'border-amber-500/20 bg-amber-500/10 text-amber-100';
+      return 'bg-amber-500/12 text-amber-100';
     case 'IMPORTANT':
-      return 'border-accent/25 bg-accent/10 text-ink-85';
+      return 'bg-accent/12 text-ink-85';
     case 'TIP':
-      return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-100';
+      return 'bg-emerald-500/12 text-emerald-100';
     default:
-      return 'border-sky-500/20 bg-sky-500/10 text-sky-100';
+      return 'bg-sky-500/12 text-sky-100';
   }
 }
 
@@ -123,7 +123,7 @@ function renderReleaseBody(body: string) {
       }
 
       nodes.push(
-        <div key={index} className={`rounded-xl border px-3 py-2.5 mt-2 ${calloutTone(kind)}`}>
+        <div key={index} className={`rounded-xl px-3 py-2.5 mt-2 ${calloutTone(kind)}`}>
           <div className="flex items-start gap-2">
             <AlertCircle size={14} className="mt-0.5 shrink-0" />
             <div className="min-w-0">
@@ -165,8 +165,8 @@ export function UpdateChecker({
   if (!release) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-shade-60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md mx-4 rounded-2xl bg-surface-hi/95 backdrop-blur-2xl border border-ink/[0.12] shadow-[0_8px_64px_rgb(var(--shade)/calc(0.6*var(--shade-alpha)))] overflow-hidden">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-shade-60">
+      <div className="relative w-full max-w-md mx-4 rounded-2xl bg-[var(--surface-pop)] overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3">
           <div className="flex items-center gap-2.5">
@@ -183,7 +183,7 @@ export function UpdateChecker({
           <button
             type="button"
             onClick={onDismiss}
-            className="w-7 h-7 rounded-lg bg-ink/[0.05] hover:bg-ink/[0.1] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X size={14} className="text-ink-40" />
           </button>
@@ -198,8 +198,7 @@ export function UpdateChecker({
 
         {/* Release notes */}
         {release.body && (
-            <div
-                className="selectable mx-5 mb-4 max-h-60 overflow-y-auto rounded-xl bg-shade-30 border border-ink/[0.08] p-4 space-y-1">
+            <div className="selectable mx-5 mb-4 max-h-60 overflow-y-auto rounded-xl bg-[var(--surface-panel)] p-4 space-y-1">
             {renderedNotes}
           </div>
         )}

@@ -1,0 +1,67 @@
+[data-ui="lyrics-backdrop"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.lyrics-backdrop-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: min(76vw, 760px) min(76vw, 760px);
+  background-repeat: no-repeat;
+  background-position: 50% 42%;
+  filter: blur(78px) saturate(210%) brightness(0.86);
+  opacity: 0.68;
+  -webkit-mask-image: radial-gradient(
+    ellipse 44% 50% at 50% 42%,
+    #000 0%,
+    rgb(0 0 0 / 0.72) 38%,
+    rgb(0 0 0 / 0.18) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 44% 50% at 50% 42%,
+    #000 0%,
+    rgb(0 0 0 / 0.72) 38%,
+    rgb(0 0 0 / 0.18) 70%,
+    transparent 100%
+  );
+  contain: strict;
+  transform: translateZ(0);
+  transition:
+    background-image 0.7s ease,
+    opacity 0.6s ease;
+}
+
+.lyrics-backdrop-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+  transition:
+    background 0.6s ease,
+    opacity 0.6s ease;
+}
+
+.lyrics-backdrop-wallpaper-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 50% 42%,
+      transparent 18%,
+      rgb(var(--paper) / 0.48) 70%,
+      rgb(var(--paper) / 0.9) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--paper) / 0.34) 0%,
+      rgb(var(--paper) / 0.44) 48%,
+      rgb(var(--paper) / 0.84) 100%
+    );
+}

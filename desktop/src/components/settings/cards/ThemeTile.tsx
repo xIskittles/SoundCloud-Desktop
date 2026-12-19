@@ -33,7 +33,7 @@ export function ThemeSwatch({
       />
       <div
         className="absolute left-[12%] top-[16%] h-[22%] aspect-square rounded-full"
-        style={{ background: accent, boxShadow: `0 0 18px ${accent}80` }}
+        style={{ background: accent }}
       />
       {children}
     </div>
@@ -53,7 +53,7 @@ function Badge({
     <span
       title={title}
       data-scheme="dark"
-      className={`flex h-6 w-6 items-center justify-center rounded-full backdrop-blur-md ${className}`}
+      className={`flex h-6 w-6 items-center justify-center rounded-full ${className}`}
     >
       {children}
     </span>
@@ -102,7 +102,7 @@ export const ThemeTile = memo(function ThemeTile({
         ) : (
           <ThemeSwatch
             accent={(installed ?? entry)?.accent ?? '#ffffff'}
-            background={(installed ?? entry)?.background ?? '#0b0b0e'}
+            background={(installed ?? entry)?.background ?? '#08080a'}
           />
         )}
         <div className="absolute right-2 top-2 flex gap-1">

@@ -8,7 +8,7 @@ import { LyricsBar } from './LyricsBar';
 import { SyncedLyrics } from './SyncedLyrics';
 
 const stepBtn =
-  'w-7 h-7 flex items-center justify-center rounded-full text-ink-40 hover:text-ink hover:bg-ink/10 transition-colors cursor-pointer';
+  'w-7 h-7 flex items-center justify-center rounded-full text-ink-40 hover:text-ink hover:bg-[#252529] transition-colors cursor-pointer';
 
 function isTyping(target: EventTarget | null) {
   const el = target as HTMLElement | null;
@@ -34,7 +34,7 @@ const OffsetControl = React.memo(({ urn }: { urn: string }) => {
   return (
     <div
       data-ui="lyrics-offset"
-      className="inline-flex items-center gap-0.5 rounded-full border border-ink/[0.06] bg-ink/[0.04] p-0.5"
+      className="inline-flex items-center gap-0.5 rounded-full bg-[#141416]/90 p-0.5"
     >
       <button
         type="button"

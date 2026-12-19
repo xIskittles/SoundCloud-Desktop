@@ -77,7 +77,7 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
     <div className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-[clamp(10px,1.6vh,20px)] overflow-y-auto scrollbar-hide px-10 py-5">
       <div className={`${widthClass} aspect-square relative group/art`}>
         <div
-          className="size-full rounded-[20px] overflow-hidden shadow-[0_24px_64px_rgb(0_0_0/0.6)] relative transition-opacity duration-200"
+          className="size-full rounded-[20px] overflow-hidden relative transition-opacity duration-200"
           style={{ opacity: behind ? coverOpacity : 1 }}
         >
           {artwork500 ? (
@@ -103,18 +103,17 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
               {inCover && <PlayerVideo track={track} host="player-cover" />}
               <OpenButton
                 label={t('track.viewArtwork')}
-                plain={videoOver}
                 onClick={() => setView(videoOver ? 'video' : 'art')}
               />
             </>
           ) : (
             <>
-              <div className="w-full h-full bg-gradient-to-br from-ink/[0.06] to-ink/[0.02] flex items-center justify-center">
+              <div className="w-full h-full bg-[#141416] flex items-center justify-center">
                 <MicVocal size={48} className="text-ink-10" />
               </div>
               {inCover && <PlayerVideo track={track} host="player-cover" />}
               {videoOver && (
-                <OpenButton label={t('track.viewArtwork')} plain onClick={() => setView('video')} />
+                <OpenButton label={t('track.viewArtwork')} onClick={() => setView('video')} />
               )}
             </>
           )}
@@ -184,14 +183,14 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
       <Controls track={track} />
 
       <div
-        className={`${widthClass} flex flex-col gap-2 rounded-[18px] border border-white/[0.055] bg-[rgb(12_12_15/0.58)] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]`}
+        className={`${widthClass} flex flex-col gap-2 rounded-[16px] bg-[#141416]/90 px-3.5 py-2.5`}
       >
         <VolumeArea className="flex items-center gap-2">
           <ControlVolumeBtn size="sm" />
           <VolumeSlider className="flex-1" />
           <VolumeLabel />
         </VolumeArea>
-        <div className="h-px w-full bg-white/[0.055]" aria-hidden />
+        <div className="h-px w-full bg-white/[0.06]" aria-hidden />
         <PlaybackRateSlider />
       </div>
     </div>
@@ -200,11 +199,9 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
 
 function OpenButton({
   label,
-  plain,
   onClick,
 }: {
   label: string;
-  plain: boolean;
   onClick: () => void;
 }) {
   return (
@@ -212,10 +209,10 @@ function OpenButton({
       type="button"
       onClick={onClick}
       data-scheme="dark"
-      className={`absolute inset-0 bg-black/40 opacity-0 group-hover/art:opacity-100 transition-opacity duration-300 flex items-center justify-center text-ink-90 cursor-pointer outline-none ${plain ? '' : 'backdrop-blur-[2px]'}`}
+      className="absolute inset-0 bg-black/45 opacity-0 group-hover/art:opacity-100 transition-opacity duration-300 flex items-center justify-center text-ink-90 cursor-pointer outline-none"
     >
       <div className="flex flex-col items-center gap-2 scale-90 group-hover/art:scale-100 transition-transform duration-300">
-        <div className="w-12 h-12 rounded-full bg-ink/20 flex items-center justify-center border border-ink/20">
+        <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
           <Eye size={24} />
         </div>
         <span className="text-[11px] font-bold tracking-wider uppercase opacity-70">{label}</span>

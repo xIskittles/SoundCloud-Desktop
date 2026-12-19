@@ -8,7 +8,7 @@ import { LanguageFilter } from '../../music/soundwave/language-filter';
 import { VibeButton } from './VibeButton';
 
 const ROUND =
-  'flex size-7 shrink-0 items-center justify-center rounded-full border border-ink/[0.1] bg-ink/[0.04]';
+  'flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-ctrl)]';
 
 export function WaveSettings({
   spinning,
@@ -53,7 +53,7 @@ export function WaveSettings({
       data-ui="wave-settings"
       role="group"
       aria-label={t('flowRedesign.waveSettings')}
-      className="flex flex-col gap-2.5 rounded-[14px] border border-ink/[0.09] bg-ink/[0.025] p-2.5"
+      className="flex flex-col gap-2.5 rounded-[14px] bg-[var(--surface-panel)] p-2.5"
     >
       <div className="flex items-center gap-2.5">
         <span className={`${ROUND} text-ink-60`} aria-hidden>
@@ -68,7 +68,7 @@ export function WaveSettings({
           disabled={spinning}
           title={t('soundwave.refresh')}
           aria-label={t('soundwave.refresh')}
-          className={`${ROUND} cursor-pointer text-ink-60 transition-colors hover:border-ink/[0.2] hover:bg-ink/[0.1] hover:text-ink disabled:cursor-not-allowed disabled:opacity-40`}
+          className={`${ROUND} cursor-pointer text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink disabled:cursor-not-allowed disabled:opacity-40`}
         >
           <RefreshCw size={12} className={spinning ? 'animate-spin' : ''} aria-hidden />
         </button>

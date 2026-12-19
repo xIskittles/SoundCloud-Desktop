@@ -120,7 +120,7 @@ export const Titlebar = React.memo(() => {
   return (
     <div
       data-ui="titlebar"
-      className="relative z-50 h-14 flex items-center gap-3 px-3 select-none shrink-0 border-b border-[color:var(--shell-line)] bg-[var(--shell-top)]"
+      className="relative z-50 h-14 flex items-center gap-3 px-3 select-none shrink-0 bg-transparent"
       data-tauri-drag-region
     >
       <div className="flex items-center gap-3 shrink-0" data-tauri-drag-region>

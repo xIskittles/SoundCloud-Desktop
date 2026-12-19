@@ -9,10 +9,7 @@ import {useFailoverUi} from './useFailoverUi';
 // Плоский тёмный tint с фиолетовой подсветкой (в духе StarBadge), БЕЗ backdrop-filter.
 const PILL_STYLE: React.CSSProperties = {
   background:
-    'linear-gradient(135deg, rgba(139,92,246,0.28), rgba(88,28,135,0.12)), rgb(var(--surface) / 0.94)',
-  border: '0.5px solid rgba(168,85,247,0.35)',
-  boxShadow:
-    'inset 0 0.5px 0 rgba(255,255,255,0.14), 0 8px 24px rgb(var(--shade) / calc(0.45 * var(--shade-alpha))), 0 0 16px rgba(139,92,246,0.22)',
+    'linear-gradient(135deg, rgba(139,92,246,0.22), rgba(88,28,135,0.10)), var(--surface-pop)',
 };
 
 export const HostStatusBanner = React.memo(() => {

@@ -31,7 +31,7 @@ export function ImportDestination() {
       <div
         role="radiogroup"
         aria-label={t('importer.destination')}
-        className="flex gap-0.5 rounded-[11px] border border-ink/[0.08] bg-ink/[0.02] p-[3px]"
+        className="flex gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]"
       >
         {MODES.map(({ id, icon: Icon }) => (
           <button
@@ -42,7 +42,7 @@ export function ImportDestination() {
             onClick={() => setDestination({ mode: id })}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-[7px] text-[12px] font-medium transition-colors cursor-pointer ${
               destination.mode === id
-                ? 'bg-ink/[0.08] text-ink-92 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
                 : 'text-ink-50 hover:text-ink-80'
             }`}
           >
@@ -59,7 +59,7 @@ export function ImportDestination() {
             value={destination.name}
             onChange={(e) => setDestination({ name: e.target.value })}
             placeholder={t('importer.namePlaceholder')}
-            className="min-w-0 flex-1 rounded-xl border border-ink/[0.06] bg-ink/[0.04] px-4 py-2.5 text-[13px] text-ink-80 outline-none transition-all placeholder:text-ink-20 focus:border-ink/[0.12] focus:bg-ink/[0.06]"
+            className="min-w-0 flex-1 rounded-xl bg-[var(--surface-ctrl)] px-4 py-2.5 text-[13px] text-ink-85 outline-none transition-colors placeholder:text-ink-30 focus:bg-[var(--surface-ctrl-hi)]"
           />
           <span className="shrink-0 font-mono text-[12px] text-ink-40">{found}</span>
         </div>
@@ -69,7 +69,7 @@ export function ImportDestination() {
         <select
           value={destination.playlistUrn ?? ''}
           onChange={(e) => setDestination({ playlistUrn: e.target.value || null })}
-          className="w-full rounded-xl border border-ink/[0.06] bg-ink/[0.04] px-4 py-2.5 text-[13px] text-ink-80 outline-none focus:border-ink/[0.12]"
+          className="w-full rounded-xl bg-[var(--surface-ctrl)] px-4 py-2.5 text-[13px] text-ink-85 outline-none focus:bg-[var(--surface-ctrl-hi)]"
         >
           <option value="">{t('importer.pickPlaylist')}</option>
           {mine.playlists.map((playlist) => (

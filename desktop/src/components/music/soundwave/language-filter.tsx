@@ -37,7 +37,7 @@ export const LanguageFilter = React.memo(function LanguageFilter({ selected, onC
       <Popover.Trigger asChild>
         <button
           type="button"
-          className="flex items-center gap-1.5 px-3 h-8 rounded-full bg-ink/[0.06] border border-ink/[0.08] hover:bg-ink/[0.1] hover:border-ink/[0.14] transition-colors duration-200 text-[11px] font-medium text-ink-70 hover:text-ink-95 cursor-pointer"
+          className="flex items-center gap-1.5 px-3 h-8 rounded-full bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] transition-colors duration-150 text-[11px] font-medium text-ink-70 hover:text-ink-95 cursor-pointer"
           title={t('soundwave.languages')}
         >
           <Globe size={12} />
@@ -50,14 +50,7 @@ export const LanguageFilter = React.memo(function LanguageFilter({ selected, onC
         <Popover.Content
           sideOffset={8}
           align="end"
-          className="z-50 w-[240px] p-2 rounded-2xl outline-none"
-          style={{
-            background: 'rgb(var(--surface) / 0.88)',
-            backdropFilter: 'blur(30px) saturate(1.8)',
-            WebkitBackdropFilter: 'blur(30px) saturate(1.8)',
-            border: '1px solid rgb(var(--ink) / 0.08)',
-            boxShadow: '0 20px 60px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)))',
-          }}
+          className="surface-pop z-50 w-[240px] p-2 rounded-xl bg-[var(--surface-pop)] outline-none"
         >
           <div className="flex items-center justify-between px-2 py-1.5">
             <span className="text-[11px] font-semibold text-ink-60 uppercase tracking-wider">
@@ -82,10 +75,10 @@ export const LanguageFilter = React.memo(function LanguageFilter({ selected, onC
                   key={l.code}
                   type="button"
                   onClick={() => toggle(l.code)}
-                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[12px] transition-colors duration-150 cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[12px] transition-colors duration-150 cursor-pointer ${
                     active
                       ? 'text-ink'
-                      : 'text-ink-65 hover:bg-ink/[0.05] hover:text-ink-90'
+                      : 'text-ink-70 hover:bg-[var(--surface-pop-hover)] hover:text-ink-95'
                   }`}
                   style={active ? { background: 'var(--color-accent-glow)' } : undefined}
                 >

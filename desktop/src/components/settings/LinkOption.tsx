@@ -17,7 +17,7 @@ export function LinkOption({
     <button
       type="button"
       onClick={onClick}
-      className="group/opt flex w-full cursor-pointer items-center gap-3 rounded-[12px] border border-[color:var(--set-line)] bg-[var(--set-well)] px-3.5 py-3 text-left transition-colors duration-150 hover:border-[color:var(--shell-line-hi)] hover:bg-[var(--set-well-hi)]"
+      className="group/opt flex w-full cursor-pointer items-center gap-3 rounded-[12px] bg-[var(--set-well)] px-3.5 py-3 text-left transition-colors duration-150 hover:bg-[var(--set-well-hi)]"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--set-well)] text-[var(--color-accent)] [&>svg]:h-4 [&>svg]:w-4">
         {icon}

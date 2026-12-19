@@ -102,7 +102,7 @@ export const Sidebar = React.memo(() => {
       onContextMenu={(e) => {
         if (!e.defaultPrevented) layoutMenu.onContextMenu(e);
       }}
-      className="relative z-[48] shrink-0 flex flex-col h-full overflow-hidden [@media(max-height:560px)]:overflow-y-auto scrollbar-hide border-r border-[color:var(--border-subtle)] bg-[var(--shell-side)] pb-2 transition-[width] duration-300 ease-[var(--ease-apple)]"
+      className="relative z-[48] shrink-0 flex flex-col h-full overflow-hidden [@media(max-height:560px)]:overflow-y-auto scrollbar-hide bg-[var(--shell-side)] pb-2 transition-[width] duration-300 ease-[var(--ease-apple)]"
       style={{
         position: 'relative',
       width: sidebarWidth(collapsed),

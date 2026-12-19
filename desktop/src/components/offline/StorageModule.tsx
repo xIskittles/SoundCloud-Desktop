@@ -40,8 +40,7 @@ function CacheLikesCta({
       <button
         type="button"
         onClick={onStart}
-        className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-[11px] border px-3.5 transition-colors"
-        style={{ borderColor: 'var(--color-accent-glow)', background: 'rgb(var(--ink) / 0.02)' }}
+        className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-[11px] bg-[var(--surface-ctrl)] px-3.5 transition-colors hover:bg-[var(--surface-ctrl-hi)]"
       >
         <ArrowDownToLine size={13} style={{ color: 'var(--color-accent-hover)' }} />
         <span className="text-[12.5px] font-semibold text-ink-85">
@@ -60,10 +59,7 @@ function CacheLikesCta({
   const pct = progress && progress.total > 0 ? Math.min(1, progress.done / progress.total) : 0;
   return (
     <div>
-      <div
-        className="relative flex h-10 w-full items-center gap-2.5 overflow-hidden rounded-[11px] border px-3.5"
-        style={{ borderColor: 'var(--color-accent-glow)' }}
-      >
+      <div className="relative flex h-10 w-full items-center gap-2.5 overflow-hidden rounded-[11px] bg-[var(--surface-ctrl)] px-3.5">
         <span
           className="absolute inset-0 origin-left"
           style={{

@@ -58,7 +58,7 @@ const FolderChip = React.memo(function FolderChip({ folder }: { folder: string }
   return (
     <span
       title={folder}
-      className="group/chip flex h-7 max-w-full items-center gap-1.5 rounded-full border border-ink/[0.08] bg-ink/[0.03] pl-2.5 pr-1 text-[11.5px] font-medium text-ink-65"
+      className="group/chip flex h-7 max-w-full items-center gap-1.5 rounded-full bg-[var(--surface-ctrl)] pl-2.5 pr-1 text-[11.5px] font-medium text-ink-70"
     >
       <FolderOpen size={12} className="flex-none text-ink-40" />
       <span className="truncate">{folderLabel(folder)}</span>
@@ -89,7 +89,7 @@ export const LocalImportPanel = React.memo(function LocalImportPanel({
   return (
     <section className="panel grid overflow-hidden lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-3 p-5">
-        <div className="relative flex items-center gap-4 overflow-hidden rounded-[16px] border border-dashed border-accent/40 bg-accent/[0.05] p-4">
+        <div className="relative flex items-center gap-4 overflow-hidden rounded-[14px] bg-accent/[0.08] p-4">
           <span
             className="flex size-12 flex-none items-center justify-center rounded-2xl"
             style={{
@@ -112,7 +112,7 @@ export const LocalImportPanel = React.memo(function LocalImportPanel({
             type="button"
             disabled={busy}
             onClick={() => void runLocalImport(pickLocalFiles)}
-            className="flex h-9 cursor-pointer items-center gap-2 rounded-[11px] bg-accent px-4 text-[12.5px] font-semibold text-accent-contrast shadow-[0_6px_22px_-8px_var(--color-accent-glow),inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-[11px] bg-accent px-4 text-[12.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={14} strokeWidth={2.2} />
             {t('local.addFiles')}
@@ -121,7 +121,7 @@ export const LocalImportPanel = React.memo(function LocalImportPanel({
             type="button"
             disabled={busy}
             onClick={() => void runLocalImport(pickLocalFolder)}
-            className="flex h-9 cursor-pointer items-center gap-2 rounded-[11px] border border-ink/[0.08] bg-ink/[0.03] px-4 text-[12.5px] font-semibold text-ink-65 transition-colors hover:border-ink/[0.14] hover:text-ink-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-[11px] bg-[var(--surface-ctrl)] px-4 text-[12.5px] font-semibold text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FolderPlus size={14} />
             {t('local.addFolder')}
@@ -131,7 +131,7 @@ export const LocalImportPanel = React.memo(function LocalImportPanel({
 
       <div className="mx-5 h-px bg-[linear-gradient(90deg,transparent,rgb(var(--ink)/0.12)_30%,rgb(var(--ink)/0.12)_70%,transparent)] lg:hidden" />
 
-      <div className="flex min-w-0 flex-col p-5 lg:border-l lg:border-ink/[0.07]">
+      <div className="flex min-w-0 flex-col p-5 lg:border-l lg:border-ink/[0.06]">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-ink-35">
@@ -152,7 +152,7 @@ export const LocalImportPanel = React.memo(function LocalImportPanel({
               disabled={busy}
               onClick={() => void runLocalImport(rescanLocalLibrary)}
               title={t('local.rescanHint')}
-              className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] border border-ink/[0.08] bg-ink/[0.03] px-3 text-[12px] font-medium text-ink-55 transition-colors hover:border-ink/[0.14] hover:text-ink-85 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] bg-[var(--surface-ctrl)] px-3 text-[12px] font-medium text-ink-65 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <RefreshCw size={12} className={busy ? 'animate-spin' : undefined} />
               {t('local.rescan')}

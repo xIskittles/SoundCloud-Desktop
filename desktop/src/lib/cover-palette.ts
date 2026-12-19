@@ -69,7 +69,7 @@ export function accentFromRgb(rgb: Rgb): string | null {
 export function tintFromRgb(rgb: Rgb): Rgb {
   const [h, s, l] = rgbToHsl(rgb);
   if (s < 0.08) return rgb;
-  return hslToRgb(h, clamp(s, 0.45, 0.85), clamp(l, 0.42, 0.6));
+  return hslToRgb(h, clamp(s, 0.52, 0.92), clamp(l, 0.38, 0.54));
 }
 
 function shiftHue(rgb: Rgb, degrees: number): Rgb {

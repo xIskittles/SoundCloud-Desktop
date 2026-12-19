@@ -39,7 +39,7 @@ function TokenForm() {
         placeholder={t('settings.scrobbleTokenPlaceholder')}
         spellCheck={false}
         autoComplete="off"
-        className="h-9 w-full rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] px-3 text-[12.5px] text-ink-90 outline-none transition-colors placeholder:text-ink-35 focus:border-[#eb743b]"
+        className="h-9 w-full rounded-[10px] bg-[var(--surface-panel)] px-3 text-[12.5px] text-ink-90 outline-none transition-colors placeholder:text-ink-35 focus:bg-[var(--set-well-hi)]"
       />
       <p className={`text-[11.5px] leading-snug ${error ? 'text-bad' : 'text-ink-35'}`}>
         {t(error ?? 'settings.scrobbleTokenHint')}

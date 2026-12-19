@@ -22,19 +22,19 @@ export const DislikedTrackRow = React.memo(function DislikedTrackRow({ track }: 
 
   return (
     <div {...mark}
-      className={`group flex items-center gap-4 px-4 py-3 rounded-2xl transition-all duration-300 ease-[var(--ease-apple)] ${
+      className={`group flex items-center gap-4 px-4 py-3 rounded-2xl transition-colors duration-200 ease-[var(--ease-apple)] ${
         isThis
-          ? 'bg-accent/[0.06] ring-1 ring-accent/20'
+          ? 'bg-accent/[0.08]'
           : disliked
-            ? 'hover:bg-ink/[0.03]'
-            : 'bg-ink/[0.03] ring-1 ring-ink/[0.06]'
+            ? 'hover:bg-[var(--surface-ctrl)]'
+            : 'bg-[var(--surface-panel)]'
       }`}
     >
       <button
         type="button"
         onClick={togglePlay}
         aria-label={isThisPlaying ? t('track.pause') : t('track.play')}
-        className={`relative w-11 h-11 rounded-xl overflow-hidden shrink-0 ring-1 ring-ink/[0.08] shadow-md cursor-pointer transition-[filter,opacity] duration-300 ${
+        className={`relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer transition-[filter,opacity] duration-300 ${
           disliked && !isThis
             ? 'grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100'
             : ''
@@ -79,10 +79,10 @@ export const DislikedTrackRow = React.memo(function DislikedTrackRow({ track }: 
         type="button"
         onClick={toggleDislike}
         aria-pressed={disliked}
-        className={`inline-flex items-center gap-2 h-8 px-3.5 rounded-full text-[12px] font-semibold shrink-0 transition-all duration-200 cursor-pointer active:scale-[0.97] ${
+        className={`inline-flex items-center gap-2 h-8 px-3.5 rounded-full text-[12px] font-semibold shrink-0 transition-colors duration-200 cursor-pointer active:scale-[0.97] ${
           disliked
-            ? 'bg-rose-400/[0.12] text-rose-300 ring-1 ring-rose-400/25 hover:bg-rose-400/20 hover:text-rose-200'
-            : 'text-ink-40 ring-1 ring-ink/[0.08] hover:text-ink-80 hover:bg-ink/[0.06]'
+            ? 'bg-rose-400/[0.14] text-rose-300 hover:bg-rose-400/20 hover:text-rose-200'
+            : 'bg-[var(--surface-ctrl)] text-ink-55 hover:text-ink-85 hover:bg-[var(--surface-ctrl-hi)]'
         }`}
       >
         <ThumbsDown size={13} fill={disliked ? 'currentColor' : 'none'} />

@@ -45,7 +45,7 @@ function FilterRowImpl<T extends string>({
           >
             <span>{option.label}</span>
             {option.count != null && (
-              <span className={`text-[10px] tabular-nums ${on ? 'text-ink-50' : 'text-ink-30'}`}>
+              <span className={`text-[10px] tabular-nums ${on ? 'text-paper/65' : 'text-ink-30'}`}>
                 {fc(option.count)}
               </span>
             )}

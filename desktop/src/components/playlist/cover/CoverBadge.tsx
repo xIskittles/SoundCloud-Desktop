@@ -12,12 +12,7 @@ const IMAGE_ERRORS = new Set([
 ]);
 
 const CHIP =
-  'inline-flex h-7 items-center gap-1.5 rounded-full pl-2.5 pr-1 text-[10.5px] font-bold text-ink-85 animate-fade-in-up motion-reduce:animate-none';
-const CHIP_STYLE = {
-  background: 'rgb(var(--paper) / 0.82)',
-  border: '0.5px solid rgb(var(--ink) / 0.14)',
-  boxShadow: '0 8px 20px rgb(var(--shade) / calc(0.4 * var(--shade-alpha)))',
-};
+  'inline-flex h-7 items-center gap-1.5 rounded-full bg-[var(--surface-pop)] pl-2.5 pr-1 text-[10.5px] font-bold text-ink-85 animate-fade-in-up motion-reduce:animate-none';
 const ICON_BUTTON =
   'inline-flex h-5 w-5 items-center justify-center rounded-full text-ink-60 transition-colors hover:bg-ink/[0.12] hover:text-ink-95 cursor-pointer';
 
@@ -44,7 +39,6 @@ export const CoverBadge = React.memo(function CoverBadge({
         data-state="failed"
         role="alert"
         className={CHIP}
-        style={CHIP_STYLE}
       >
         <TriangleAlert size={12} className="text-bad" />
         <span className="max-w-[96px] truncate">{t(error)}</span>
@@ -79,7 +73,6 @@ export const CoverBadge = React.memo(function CoverBadge({
       role="status"
       title={label}
       className={`${CHIP} pr-2.5`}
-      style={CHIP_STYLE}
     >
       {sending ? (
         <Loader2 size={12} className="animate-spin text-accent motion-reduce:animate-none" />

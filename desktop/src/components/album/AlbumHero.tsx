@@ -46,9 +46,9 @@ const ArtistChip = memo(function ArtistChip({
     <button
       type="button"
       onClick={() => navigate(`/artist/${encodeURIComponent(id)}`)}
-      className={`group inline-flex cursor-pointer items-center gap-2.5 rounded-full py-1 pl-1 pr-3.5 ring-1 transition-colors duration-200 hover:bg-ink/[0.08] ${isPrimary ? 'bg-ink/[0.07] ring-ink/20' : 'bg-ink/[0.04] ring-ink/10'}`}
+      className={`group inline-flex cursor-pointer items-center gap-2.5 rounded-full py-1 pl-1 pr-3.5 transition-colors duration-200 hover:bg-[var(--surface-ctrl-hi)] ${isPrimary ? 'bg-[var(--surface-ctrl-hi)]' : 'bg-[var(--surface-ctrl)]'}`}
     >
-      <span className="relative w-7 h-7 rounded-full overflow-hidden ring-1 ring-ink/15">
+      <span className="relative w-7 h-7 rounded-full overflow-hidden">
         <Avatar src={avatarUrl} alt={name} size={28} />
       </span>
       <span className="flex flex-col items-start leading-tight">
@@ -93,11 +93,11 @@ function AlbumHeroImpl({ album, hasStar, aura, glow }: AlbumHeroProps) {
 
         <div className="flex-1 min-w-0 flex flex-col gap-5 text-center @min-[740px]:text-left">
           <div className="flex flex-wrap items-center gap-2 justify-center @min-[740px]:justify-start">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.05] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-70 ring-1 ring-ink/10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-ctrl)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-70">
               <Disc3 size={11} /> {kindLabel}
             </span>
             {album.confidence >= 0.7 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-ok/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ok ring-1 ring-ok/25">
+              <span className="inline-flex items-center gap-1 rounded-full bg-ok/12 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ok">
                 <Check size={11} /> {t('album.verified')}
               </span>
             )}
@@ -153,7 +153,7 @@ function AlbumHeroImpl({ album, hasStar, aura, glow }: AlbumHeroProps) {
               <InfoChip icon={<MicVocal size={11} />}>{dur(totalDuration)}</InfoChip>
             )}
             {indexedCount < album.tracks.length && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink ring-1 ring-accent/30">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
                 {t('album.availability', {
                   indexed: indexedCount,
                   total: album.tracks.length,

@@ -62,7 +62,7 @@ function ThemedTrackRowImpl({ track, index, queue }: ThemedTrackRowProps) {
       onContextMenu={onContextMenu}
       {...pick}
       style={{ contain: 'layout style paint' }}
-      className={`group flex select-none items-center gap-4 rounded-2xl px-4 py-2.5 transition-colors duration-200 ${isThis ? 'bg-accent/[0.07] ring-1 ring-accent/20' : 'hover:bg-ink/[0.04]'}`}
+      className={`group flex select-none items-center gap-4 rounded-2xl px-4 py-2.5 transition-colors duration-200 ${isThis ? 'bg-accent/[0.08]' : 'hover:bg-[var(--surface-ctrl)]'}`}
       onMouseEnter={() => {
         onHoverEnter();
         if (!isMainScrolling()) preloadTrack(track);
@@ -95,7 +95,7 @@ function ThemedTrackRowImpl({ track, index, queue }: ThemedTrackRowProps) {
       </div>
 
       <div
-        className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-ink/[0.08]"
+        className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl"
       >
         {cover ? (
           <img data-ui="artwork" src={cover} alt="" className="w-full h-full object-cover" decoding="async" loading="lazy" />

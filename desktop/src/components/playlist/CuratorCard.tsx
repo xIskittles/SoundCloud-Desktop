@@ -30,10 +30,10 @@ export const CuratorCard = React.memo(function CuratorCard({
   const trimmed = note?.trim();
 
   return (
-    <div className="rounded-2xl border border-ink/[0.07] bg-ink/[0.03] p-4 @min-[512px]:p-5">
+    <div className="rounded-2xl bg-[var(--surface-panel)] p-4 @min-[512px]:p-5">
       <div className="flex items-center gap-3.5">
         <button type="button" onClick={goUser} className="shrink-0 cursor-pointer">
-          <Avatar src={avatarUrl} alt={user.username} size={48} className="ring-1 ring-ink/[0.1]" />
+          <Avatar src={avatarUrl} alt={user.username} size={48} />
         </button>
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink-35">

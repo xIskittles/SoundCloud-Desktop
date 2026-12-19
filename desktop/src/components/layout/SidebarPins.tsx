@@ -89,7 +89,7 @@ export function SidebarPins({ collapsed }: { collapsed: boolean }) {
       </SortableStack>
 
       {pinnedPlaylists.length > 0 && pinnedArtists.length > 0 && (
-        <div className="mx-2 my-1 h-px bg-[var(--border-subtle)]" />
+        <div className="mx-2 my-1 h-px bg-[var(--set-rule)]" />
       )}
 
       {pinnedArtists.map((artist) => (

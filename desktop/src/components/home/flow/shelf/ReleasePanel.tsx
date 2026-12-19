@@ -29,7 +29,7 @@ function Mark({ heard }: { heard: boolean }) {
       role="img"
       aria-label={t('releases.new')}
       title={t('releases.new')}
-      className="absolute left-2 top-2 size-2 rounded-full bg-accent ring-2 ring-black/40"
+      className="absolute left-2 top-2 size-2 rounded-full bg-accent"
     />
   );
 }

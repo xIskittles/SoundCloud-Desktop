@@ -36,7 +36,7 @@ interface OfflineTrackListProps {
 
 function ListHead({ t }: { t: (k: string) => string }) {
   return (
-    <div className="grid h-8 grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.07] bg-ink/[0.015] pl-2 pr-4 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-30 md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)]">
+    <div className="grid h-8 grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.05] pl-2 pr-4 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-30 md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)]">
       <span className="text-center">№</span>
       <span>{t('offline.listTrack')}</span>
       <span className="hidden text-right md:block">{t('offline.listStamp')}</span>
@@ -72,7 +72,7 @@ export const OfflineTrackList = React.memo(function OfflineTrackList({
 
   if (entries.length === 0) {
     return (
-      <div className="panel rounded-[18px] border-dashed bg-ink/[0.015] px-5 py-12 text-center text-[13px] text-ink-30">
+      <div className="panel rounded-2xl bg-[var(--surface-panel)] px-5 py-12 text-center text-[13px] text-ink-35">
         {emptyText}
       </div>
     );
@@ -106,7 +106,7 @@ export const OfflineTrackList = React.memo(function OfflineTrackList({
 
   return (
     <section
-      className="overflow-hidden rounded-[18px] border border-ink/[0.07] bg-[rgb(var(--ink)/0.015)]"
+      className="panel overflow-hidden rounded-2xl bg-[var(--surface-panel)]"
       style={vars}
     >
       <ListHead t={t} />

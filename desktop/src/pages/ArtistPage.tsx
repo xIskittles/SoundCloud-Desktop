@@ -18,6 +18,7 @@ import { LoadErrorState } from '../components/ui/LoadErrorState';
 import { USER_PAGE_KEYFRAMES } from '../components/user/keyframes';
 import { type TabDescriptor, TabDock } from '../components/user/TabDock';
 import { Loader2 } from '../lib/icons';
+import { usePageCover } from '../lib/page-cover';
 import { usePageGlow } from '../lib/page-glow';
 
 export function ArtistPage() {
@@ -29,6 +30,7 @@ export function ArtistPage() {
 
   const { hasStar, aura } = useArtistStar(id);
   const glow = usePageGlow(aura.orbs, hasStar ? 'star' : 'page', hasStar ? aura : null);
+  usePageCover(artist?.avatar_url ?? null);
 
   const [tab, setTab] = useState<ArtistTabId>('tracks');
   const [primarySort, setPrimarySort] = useState<TracksSort>('popular');

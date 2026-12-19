@@ -27,7 +27,7 @@ export const TrackActionRail = React.memo(function TrackActionRail({
     <div className="flex items-center gap-3 flex-wrap">
       <PlayPill isPlaying={isPlaying} onClick={onPlay} />
       <LikeBtn trackUrn={track.urn} count={track.favoritings_count ?? track.likes_count} />
-      <div className="flex h-11 items-center gap-0.5 rounded-2xl border border-ink/[0.07] bg-ink/[0.04] px-1.5">
+      <div className="flex h-11 items-center gap-0.5 rounded-2xl bg-[var(--surface-ctrl)] px-1.5">
         <IconAction
           icon={<MicVocal size={16} />}
           label={t('track.lyrics')}

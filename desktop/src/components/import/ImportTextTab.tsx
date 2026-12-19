@@ -15,7 +15,7 @@ interface Preview {
 }
 
 const FIELD =
-  'w-full px-4 py-3 rounded-xl bg-ink/[0.04] border border-ink/[0.06] text-[13px] text-ink-80 placeholder:text-ink-20 focus:border-ink/[0.12] focus:bg-ink/[0.06] transition-all duration-200 outline-none disabled:opacity-50';
+  'w-full px-4 py-3 rounded-xl bg-[var(--surface-ctrl)] text-[13px] text-ink-85 placeholder:text-ink-30 focus:bg-[var(--surface-ctrl-hi)] transition-colors duration-150 outline-none disabled:opacity-50';
 
 export function ImportTextTab({ text, onText, disabled }: Props) {
   const { t } = useTranslation();

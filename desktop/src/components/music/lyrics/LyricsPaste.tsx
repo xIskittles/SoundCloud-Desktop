@@ -58,7 +58,7 @@ const KindMark = ({ check }: { check: OwnLyricsCheck }) => {
     <span className="shrink-0 inline-flex items-center gap-2">
       <span
         className={`inline-flex items-center gap-1 h-5 px-2 rounded-full text-[10px] font-semibold ${
-          synced ? 'bg-accent/15 text-accent' : 'bg-ink/[0.06] text-ink-40'
+          synced ? 'bg-accent/15 text-accent' : 'bg-[#1d1d20] text-ink-40'
         }`}
       >
         {synced ? <AudioLines size={10} /> : <FileText size={10} />}
@@ -104,7 +104,7 @@ export const LyricsPaste = React.memo(
           aria-label={t('lyricsOwn.pasteTab')}
           aria-invalid={check.kind !== 'empty' && !ready}
           spellCheck={false}
-          className="flex-1 min-h-[160px] resize-none rounded-2xl bg-ink/[0.05] border border-ink/[0.08] focus:border-ink/20 px-4 py-3 font-mono text-[13px] leading-relaxed text-ink outline-none placeholder:text-ink-30 transition-colors"
+          className="flex-1 min-h-[160px] resize-none rounded-2xl bg-[#1d1d20] px-4 py-3 font-mono text-[13px] leading-relaxed text-ink outline-none placeholder:text-ink-30 transition-colors"
         />
         <div className="flex items-center gap-3 min-h-8">
           <div className="min-w-0 flex-1 flex items-center gap-3">
@@ -118,7 +118,7 @@ export const LyricsPaste = React.memo(
             type="button"
             onClick={save}
             disabled={!ready}
-            className="shrink-0 h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-accent"
+            className="shrink-0 h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-accent"
           >
             <Check size={13} />
             {t('lyricsOwn.save')}

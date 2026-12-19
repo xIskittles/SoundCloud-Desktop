@@ -63,7 +63,7 @@ export function MobileAccessRow() {
         data-ui="mobile-access-badge"
         data-state={kind}
         role="status"
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11.5px] font-semibold ${TONE_CLASS[look.tone]}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold ${TONE_CLASS[look.tone]}`}
       >
         <StateIcon kind={kind} />
         {t(look.label)}

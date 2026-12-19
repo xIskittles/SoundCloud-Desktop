@@ -43,7 +43,7 @@ export function NewPlaylist({
   return (
     <form
       data-ui="playlist-picker-new"
-      className="mx-3 mb-2 shrink-0 rounded-2xl bg-ink/[0.045] p-3 ring-1 ring-ink/[0.07]"
+      className="mx-3 mb-2 shrink-0 rounded-2xl bg-[var(--surface-panel)] p-3"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -55,7 +55,7 @@ export function NewPlaylist({
       }}
     >
       <div className="flex items-center gap-3.5">
-        <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-ink/[0.06] ring-1 ring-ink/[0.08]">
+        <span className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--surface-ctrl)]">
           {cover ? (
             <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />
           ) : (
@@ -77,7 +77,7 @@ export function NewPlaylist({
           disabled={create.isPending}
           title={t('common.cancel')}
           aria-label={t('common.cancel')}
-          className="flex size-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-full text-ink-40 transition-colors hover:bg-ink/[0.08] hover:text-ink-90"
+          className="flex size-8 shrink-0 cursor-pointer items-center justify-center self-start rounded-full text-ink-45 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90"
         >
           <X size={15} />
         </button>

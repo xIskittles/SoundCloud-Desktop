@@ -12,14 +12,6 @@ import { WaitChips } from './WaitChips';
 import { WaitClock } from './WaitClock';
 import './sync-wait.css';
 
-const GLASS =
-  'linear-gradient(180deg, rgb(var(--ink) / 0.06), rgb(var(--ink) / 0.012) 58%), rgb(var(--surface) / 0.72)';
-const SOLID = 'rgb(var(--surface) / 0.96)';
-const SHADOW =
-  '0 28px 80px -30px rgb(var(--shade) / calc(0.9 * var(--shade-alpha))), inset 0 1px 0 rgba(255,255,255,0.07)';
-const HAIRLINE =
-  'linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 75%, white), transparent)';
-
 export const WaitCard = memo(function WaitCard({
   kind,
   scope,
@@ -33,7 +25,6 @@ export const WaitCard = memo(function WaitCard({
 }) {
   const { t } = useTranslation();
   const perf = usePerfMode();
-  const blur = perf.blur(24);
   const shape = SHAPE_OF[scope];
 
   return (
@@ -45,12 +36,8 @@ export const WaitCard = memo(function WaitCard({
     >
       <div
         aria-hidden
-        className="sync-wait-fade absolute inset-0 overflow-hidden rounded-[26px] border border-ink/[0.09]"
+        className="sync-wait-fade absolute inset-0 overflow-hidden rounded-[24px] bg-[var(--surface-panel)]"
         style={{
-          background: blur ? GLASS : SOLID,
-          backdropFilter: blur ? `blur(${blur}px) saturate(1.5)` : undefined,
-          WebkitBackdropFilter: blur ? `blur(${blur}px) saturate(1.5)` : undefined,
-          boxShadow: SHADOW,
           contain: 'strict',
           transform: 'translateZ(0)',
         }}
@@ -63,7 +50,6 @@ export const WaitCard = memo(function WaitCard({
             }}
           />
         )}
-        <span className="absolute inset-x-12 top-0 h-px" style={{ background: HAIRLINE }} />
       </div>
 
       <div className="sync-wait-rise relative px-6 pb-6 pt-5" style={{ isolation: 'isolate' }}>

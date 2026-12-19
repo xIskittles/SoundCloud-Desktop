@@ -49,7 +49,7 @@ function SlotCover({
       title={label}
       aria-label={label}
       onClick={() => onPick(track)}
-      className="group relative aspect-square overflow-hidden rounded-xl ring-1 ring-ink/[0.08] transition-all duration-200 hover:ring-superlike-via/70 hover:scale-[1.04] cursor-pointer"
+      className="group relative aspect-square overflow-hidden rounded-xl bg-[var(--surface-ctrl)] transition-transform duration-150 hover:scale-[1.04] cursor-pointer"
     >
       {cover ? (
         <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />

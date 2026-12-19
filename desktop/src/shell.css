@@ -1,55 +1,48 @@
 :root,
 [data-scheme] {
   --shell: var(--bg-primary, rgb(var(--paper)));
-  --shell-side-solid: color-mix(in srgb, var(--shell) 94%, rgb(var(--ink)));
+  --shell-side-solid: var(--surface-panel);
   --shell-side: var(--shell-side-solid);
-  --shell-top: var(--shell);
-  --shell-line: rgb(var(--ink) / 0.08);
-  --shell-line-hi: rgb(var(--ink) / 0.16);
-  --shell-fill: rgb(var(--ink) / 0.045);
-  --shell-fill-hi: rgb(var(--ink) / 0.09);
+  --shell-top: transparent;
+  --shell-line: transparent;
+  --shell-line-hi: transparent;
+  --shell-fill: var(--surface-ctrl);
+  --shell-fill-hi: var(--surface-ctrl-hi);
 }
 
 [data-ui="app"][data-wall] {
   --wall-veil: var(--veil-dark, 50%);
-  --wall-pane: var(--pane-dark, 74%);
+  --wall-pane: var(--pane-dark, 86%);
   --ink-lift: var(--lift-dark, 0.5);
   --ink-lift-mix: var(--lift-mix-dark, 30%);
-  --shell-side: rgb(var(--paper) / 0.56);
-  --shell-top: rgb(var(--paper) / 0.38);
+  --shell-side: rgb(var(--surface) / 0.86);
+  --shell-top: transparent;
   --shell-veil: rgb(var(--paper) / 0.5);
-  --shell-pane: rgb(var(--paper) / 0.74);
-  --shell-pane-hi: var(--shell-pane);
+  --shell-pane: rgb(var(--surface) / 0.86);
+  --shell-pane-hi: var(--surface-ctrl);
 }
 
 @supports (color: color-mix(in srgb, red, red)) {
   [data-ui="app"][data-wall] {
-    --shell-side: color-mix(in srgb, var(--shell-side-solid) 56%, transparent);
-    --shell-top: color-mix(in srgb, var(--shell) 38%, transparent);
+    --shell-side: rgb(var(--surface) / 0.86);
+    --shell-top: transparent;
     --shell-veil: color-mix(in srgb, var(--shell) var(--wall-veil), transparent);
-    --shell-pane: color-mix(in srgb, var(--shell) var(--wall-pane), transparent);
-    --shell-pane-hi: color-mix(in srgb, var(--shell-pane) 94%, rgb(var(--ink)));
+    --shell-pane: rgb(var(--surface) / 0.86);
+    --shell-pane-hi: var(--surface-ctrl);
   }
 }
 
 [data-scheme="white"] [data-ui="app"][data-wall] {
   --wall-veil: var(--veil-white, 50%);
-  --wall-pane: var(--pane-white, 74%);
+  --wall-pane: var(--pane-white, 86%);
   --ink-lift: var(--lift-white, 0.85);
   --ink-lift-mix: var(--lift-mix-white, 51%);
 }
 
-[data-ui="app"][data-wall] [data-ui="sidebar"],
-[data-ui="app"][data-wall] [data-ui="chat-dock"],
-[data-ui="app"][data-wall] [data-ui="titlebar"] {
-  backdrop-filter: blur(var(--glass-blur-soft));
-  -webkit-backdrop-filter: blur(var(--glass-blur-soft));
-}
-
 .surface-pop {
-  background: rgb(var(--surface-hi));
-  border: 1px solid var(--shell-line-hi);
-  box-shadow: 0 14px 36px rgb(var(--shade) / calc(0.4 * var(--shade-alpha)));
+  background: var(--surface-pop);
+  border: 0;
+  box-shadow: none;
 }
 
 .shell-btn {
@@ -60,20 +53,18 @@
   height: 2rem;
   flex: none;
   cursor: pointer;
-  border: 1px solid var(--shell-line);
-  border-radius: 0.5rem;
-  background: var(--shell-fill);
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
   color: rgb(var(--ink) / 0.6);
   transition:
     color 150ms,
-    background-color 150ms,
-    border-color 150ms;
+    background-color 150ms;
 }
 
 .shell-btn:hover:not(:disabled),
 .shell-btn:focus-visible {
-  border-color: var(--shell-line-hi);
-  background: var(--shell-fill-hi);
+  background: var(--surface-ctrl-hi);
   color: rgb(var(--ink));
 }
 
@@ -83,8 +74,7 @@
 }
 
 .shell-btn[aria-current="page"] {
-  border-color: var(--shell-line-hi);
-  background: var(--shell-fill-hi);
+  background: var(--surface-ctrl-hi);
   color: rgb(var(--ink));
 }
 
@@ -203,9 +193,9 @@
 
 @layer components {
   .panel {
-    border: 1px solid var(--shell-line);
-    border-radius: 1.25rem;
-    background: rgb(var(--ink) / 0.02);
+    border: 0;
+    border-radius: 16px;
+    background: rgb(var(--surface));
   }
 
   .panel-fill {
@@ -290,8 +280,8 @@ html, body, #root, [data-ui="app"], [data-ui="main"] {
 [data-ui="sidebar"] {
     margin: var(--panel-gap-top) 0 0 10px !important;
     border-radius: 16px !important;
-    border: 1px solid var(--border-subtle) !important;
-    box-shadow: var(--shadow-2) !important;
+    border: 0 !important;
+    box-shadow: none !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-width: none;
@@ -375,22 +365,19 @@ html, body, #root, [data-ui="app"], [data-ui="main"] {
 [data-ui="app"] [data-ui="sidebar"] {
     position: relative;
     z-index: 48;
-    background: color-mix(in srgb, var(--surface-panel, rgb(var(--surface))) 72%, transparent) !important;
-    -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
-    backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+    background: rgb(var(--surface)) !important;
 }
 
 [data-ui="app"][data-wall] [data-ui="sidebar"] {
-    background: color-mix(in srgb, var(--shell) 56%, transparent) !important;
-    -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
-    backdrop-filter: blur(var(--glass-blur-soft)) saturate(1.25) !important;
+    background: rgb(var(--surface) / 0.86) !important;
 }
 
-[data-perf="light"] [data-ui="app"] [data-ui="sidebar"],
+[data-perf="light"] [data-ui="app"] [data-ui="sidebar"] {
+    background: rgb(var(--surface)) !important;
+}
+
 [data-perf="light"] [data-ui="app"][data-wall] [data-ui="sidebar"] {
-    background: var(--surface-panel, var(--shell-side-solid)) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    background: rgb(var(--surface) / 0.86) !important;
 }
 /* t167: разделитель между группами навигации и быстрого доступа. */
 [data-ui="sidebar"] .nav-divider {

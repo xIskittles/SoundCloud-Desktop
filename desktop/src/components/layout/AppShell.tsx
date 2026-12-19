@@ -39,6 +39,7 @@ import { BackToTop } from './BackToTop';
 import { CoverTint } from './CoverTint';
 import { GlobalBindingsGroup } from './GlobalBindingsGroup';
 import { NowPlayingBar } from './NowPlayingBar';
+import { PageCoverBackdrop } from './PageCoverBackdrop';
 import { PageGlow } from './PageGlow';
 import type { PlayerContext } from './player/PlayerButtons';
 import { ScrollReset } from './ScrollReset';
@@ -131,7 +132,7 @@ const KeybindingsDialog = React.memo(
           <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[80] bg-shade-60" />
           <Dialog.Content className="dialog-content fixed z-[80] top-1/2 left-1/2 w-full max-w-[520px] surface-pop rounded-2xl overflow-hidden">
             {/* Header */}
-            <div className="px-7 pt-6 pb-4 border-b border-ink/[0.06]">
+            <div className="px-7 pt-6 pb-4">
               <Dialog.Title className="text-[18px] font-bold text-ink-90 tracking-tight">
                 {t('kb.title')}
               </Dialog.Title>
@@ -164,7 +165,7 @@ const KeybindingsDialog = React.memo(
             </div>
 
             {/* Footer */}
-            <div className="px-7 py-4 border-t border-ink/[0.06] flex justify-end">
+            <div className="px-7 py-4 flex justify-end">
               <Dialog.Close asChild>
                 <button
                   type="button"
@@ -305,9 +306,11 @@ export const AppShell = React.memo(() => {
   const { pathname } = useLocation();
   const authenticated = useAuthStore((s) => s.isAuthenticated);
   const deckVisible = useVisibleBlocks('home').includes('river');
-  const onHomeRoute = /^\/home\/?$/.test(pathname) && authenticated;
+  const onHomePath = /^\/home\/?$/.test(pathname);
+  const onHomeRoute = onHomePath && authenticated;
+  const onMomentsRoute = /^\/moments\/?$/.test(pathname);
   const onHome = onHomeRoute && deckVisible;
-  const hideNowPlaying = onHome || /^\/moments\/?$/.test(pathname);
+  const hideNowPlaying = onHome || onMomentsRoute;
   const sidebarW = sidebarWidth(useSidebarCollapsed()) + 10;
   const [queueOpen, setQueueOpen] = useState(false);
   const queueUsed = useRef(false);
@@ -557,6 +560,7 @@ export const AppShell = React.memo(() => {
             aria-hidden="true"
           />
         )}
+        {!onHomePath && !onMomentsRoute && !hasWall && !coverTint && <PageCoverBackdrop />}
         <Titlebar />
         <div className="flex flex-1 min-h-0 relative">
           <Sidebar />
@@ -569,7 +573,7 @@ export const AppShell = React.memo(() => {
             data-queue-overlay={queueOverlay ? '1' : undefined}
             data-queue-under={queueUnder ? '1' : undefined}
             style={{ isolation: 'isolate' }}
-            className={`relative z-10 flex-1 overflow-y-auto overflow-x-hidden ${hideNowPlaying ? 'pb-0' : 'pb-[calc(var(--dock-height)+var(--space-1))]'}`}
+            className={`relative z-10 min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${hideNowPlaying ? 'pb-0' : 'pb-[calc(var(--dock-height)+var(--space-1))]'}`}
           >
             <ScrollReset target={mainRef} />
             <StableOutlet context={outletContext} />

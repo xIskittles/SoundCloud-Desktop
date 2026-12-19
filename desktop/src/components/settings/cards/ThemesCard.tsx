@@ -124,7 +124,7 @@ export function ThemesCard() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('settings.themesSearch')}
             spellCheck={false}
-            className="h-9 w-full rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] pr-3 pl-9 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:border-accent"
+            className="h-9 w-full rounded-[10px] bg-[var(--set-well)] pr-3 pl-9 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:bg-[var(--set-well-hi)]"
           />
         </div>
       )}

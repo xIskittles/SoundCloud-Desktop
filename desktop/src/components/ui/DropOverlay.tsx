@@ -10,15 +10,12 @@ interface Props {
 
 export const DropOverlay = React.memo(function DropOverlay({ icon, title, hint, chip }: Props) {
   const perf = usePerfMode();
-  const blur = perf.blur(18);
 
   return (
     <div
       className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center p-5 animate-fade-in-up motion-reduce:animate-none"
       style={{
-        background: blur > 0 ? 'rgb(var(--paper) / 0.55)' : 'rgb(var(--paper) / 0.85)',
-        backdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.3)` : undefined,
-        WebkitBackdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.3)` : undefined,
+        background: 'rgb(var(--paper) / 0.88)',
       }}
     >
       <div
@@ -35,7 +32,6 @@ export const DropOverlay = React.memo(function DropOverlay({ icon, title, hint, 
           style={{
             background: 'var(--color-accent-glow)',
             color: 'var(--color-accent-hover)',
-            boxShadow: perf.glow ? '0 20px 60px -12px var(--color-accent-glow)' : undefined,
           }}
         >
           {perf.idleAnim && (
@@ -53,8 +49,8 @@ export const DropOverlay = React.memo(function DropOverlay({ icon, title, hint, 
           <div className="mt-1.5 max-w-[360px] text-[13px] leading-snug text-ink-55">{hint}</div>
         )}
         <div
-          className="mt-4 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tabular-nums"
-          style={{ borderColor: 'var(--color-accent-glow)', color: 'var(--color-accent-hover)' }}
+          className="mt-4 rounded-full bg-[var(--surface-ctrl)] px-3 py-1 font-mono text-[11px] font-semibold tabular-nums"
+          style={{ color: 'var(--color-accent-hover)' }}
         >
           {chip}
         </div>

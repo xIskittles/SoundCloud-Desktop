@@ -28,7 +28,14 @@ import type { TrackSort } from '../lib/track-sort';
 import { VIDEO_KINDS } from '../lib/video-pick';
 import type { VideoKind } from './player';
 
-export type ThemePreset = 'dark' | 'soundcloud' | 'ocean' | 'forest' | 'crimson' | 'custom';
+export type ThemePreset =
+  | 'dark'
+  | 'soundcloud'
+  | 'spotify'
+  | 'ocean'
+  | 'forest'
+  | 'crimson'
+  | 'custom';
 export type StartupPage = 'home' | 'search' | 'library' | 'settings';
 export type HomeShelfTab =
   | 'liked'
@@ -86,13 +93,18 @@ export interface ThemePresetDef {
 export const THEME_PRESETS: Record<Exclude<ThemePreset, 'custom'>, ThemePresetDef> = {
   dark: {
     accent: '#f5f5f7',
-    bg: '#0a0a0c',
-    preview: ['#f5f5f7', '#0a0a0c', '#18181c'],
+    bg: '#08080a',
+    preview: ['#f5f5f7', '#08080a', '#141416'],
   },
   soundcloud: {
     accent: '#ff5500',
-    bg: '#0a0a0c',
-    preview: ['#ff5500', '#0a0a0c', '#1a1513'],
+    bg: '#08080a',
+    preview: ['#ff5500', '#08080a', '#141416'],
+  },
+  spotify: {
+    accent: '#1db954',
+    bg: '#08080a',
+    preview: ['#1db954', '#08080a', '#141416'],
   },
   ocean: {
     accent: '#38bdf8',
@@ -337,7 +349,7 @@ const DEFAULT_EQ_GAINS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 const DEFAULTS = {
   scheme: 'dark' as SchemeChoice,
   accentColor: '#f5f5f7',
-  bgPrimary: '#0a0a0c',
+  bgPrimary: '#08080a',
   themePreset: 'dark' as ThemePreset,
   perfMode: 'beauty' as PerfMode,
   perfModeUserSet: false,
@@ -670,14 +682,15 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'sc-settings',
       storage: createJSONStorage(() => tauriStorage),
-      version: 28,
+      version: 29,
       migrate: (persistedState, version) => {
         const prev = (persistedState ?? {}) as Partial<SettingsState> & {
           soundwaveDiversity?: number;
           highQualityStreaming?: boolean;
           riverHidden?: string[];
+          uiStyle?: unknown;
         };
-        const { highQualityStreaming, riverHidden, ...kept } = prev;
+        const { highQualityStreaming, riverHidden, uiStyle: _legacyUiStyle, ...kept } = prev;
         // v13 → v14: diversity-slider (0..1) → toggle ('similar' | 'diverse').
         // > 0.5 трактуем как 'diverse', иначе 'similar'.
         const inferredMode: 'similar' | 'diverse' =
@@ -729,6 +742,17 @@ export const useSettingsStore = create<SettingsState>()(
           next.sendErrorReports = false;
           next.releaseNotifications = false;
           next.liveBackground = false;
+        }
+        if (version < 29) {
+          const bgLower = typeof next.bgPrimary === 'string' ? next.bgPrimary.toLowerCase() : '';
+          if (
+            (next.themePreset === 'dark' ||
+              next.themePreset === 'spotify' ||
+              next.themePreset === 'soundcloud') &&
+            (bgLower === '#0a0a0c' || bgLower === '#000000')
+          ) {
+            next.bgPrimary = '#08080a';
+          }
         }
         return next;
       },

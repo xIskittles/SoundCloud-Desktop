@@ -44,7 +44,7 @@ function CoverChip({ url, tilt }: { url: string | null | undefined; tilt: number
   const cover = art(url, 't67x67');
   return (
     <span
-      className="-ml-2 size-6 shrink-0 overflow-hidden rounded-[7px] ring-1 ring-ink/20"
+      className="-ml-2 size-6 shrink-0 overflow-hidden rounded-[7px]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       {cover ? (

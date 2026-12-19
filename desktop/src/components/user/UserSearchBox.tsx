@@ -40,10 +40,10 @@ function UserSearchBoxImpl({ value, onChange, scopeLabel, disabled }: UserSearch
             ? t('user.search.unavailable')
             : t('user.search.placeholder', { scope: scopeLabel })
         }
-        className={`w-full text-[13px] py-2.5 pl-10 pr-24 rounded-2xl outline-none border transition-all duration-300 ${
+        className={`w-full text-[13px] py-2.5 pl-10 pr-24 rounded-2xl outline-none transition-colors duration-200 ${
           disabled
-            ? 'bg-ink/[0.015] border-ink/[0.03] text-ink-30 placeholder:text-ink-15 cursor-not-allowed'
-            : 'bg-ink/[0.03] hover:bg-ink/[0.05] focus:bg-ink/[0.06] border-ink/[0.05] focus:border-accent/30 focus:ring-1 focus:ring-accent/30 text-ink placeholder:text-ink-30'
+            ? 'bg-[var(--surface-ctrl)] opacity-60 text-ink-30 placeholder:text-ink-15 cursor-not-allowed'
+            : 'bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] focus:bg-[var(--surface-ctrl-hi)] focus-visible:outline-2 focus-visible:outline-accent text-ink placeholder:text-ink-30'
         }`}
       />
       <div className="absolute inset-y-0 right-2 flex items-center gap-1.5">
@@ -58,7 +58,7 @@ function UserSearchBoxImpl({ value, onChange, scopeLabel, disabled }: UserSearch
           </button>
         )}
         <div
-          className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] uppercase tracking-widest font-semibold text-ink-40 bg-ink/[0.04] border border-ink/[0.05]"
+          className="flex items-center gap-1 px-2 py-1 rounded-full text-[10px] uppercase tracking-widest font-semibold text-ink-40 bg-[var(--surface-ctrl-hi)]"
           title={t('search.source.dbHint')}
         >
           <Database size={9} />

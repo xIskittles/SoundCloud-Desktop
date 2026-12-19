@@ -1,0 +1,50 @@
+@property --page-cover-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --page-cover-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+.page-cover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+  opacity: 0;
+  background:
+    radial-gradient(
+      80% 42% at 50% 0%,
+      color-mix(in srgb, var(--page-cover-a) 32%, transparent) 0%,
+      color-mix(in srgb, var(--page-cover-a) 14%, transparent) 46%,
+      transparent 78%
+    ),
+    radial-gradient(
+      52% 34% at 78% 4%,
+      color-mix(in srgb, var(--page-cover-b) 20%, transparent) 0%,
+      transparent 74%
+    );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.65) 26%, transparent 56%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.65) 26%, transparent 56%);
+}
+
+.page-cover-backdrop[data-active] {
+  opacity: 1;
+}
+
+[data-scheme="white"] .page-cover-backdrop[data-active] {
+  opacity: 0.45;
+}
+
+.page-cover-backdrop[data-animate] {
+  transition:
+    --page-cover-a 0.9s var(--ease-apple),
+    --page-cover-b 0.9s var(--ease-apple),
+    opacity 0.6s ease;
+}

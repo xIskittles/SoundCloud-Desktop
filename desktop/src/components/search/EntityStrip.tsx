@@ -55,7 +55,7 @@ export const EntityStrip = memo(function EntityStrip({ items, label }: EntityStr
             key={it.key}
             type="button"
             onClick={it.onClick}
-            className="group flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full border border-ink/[0.08] py-1 pl-1 pr-3.5 transition-colors hover:bg-ink/[0.06]"
+            className="group flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-[var(--surface-ctrl)] py-1 pl-1 pr-3.5 transition-colors hover:bg-[var(--surface-ctrl-hi)]"
           >
             <span
               className={`relative h-9 w-9 shrink-0 overflow-hidden bg-ink/[0.05] ${it.round ? 'rounded-full' : 'rounded-lg'}`}

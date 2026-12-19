@@ -8,20 +8,6 @@ import {Modal, ModalClose, ModalContent, ModalTitle, ModalTrigger} from './ui/Mo
 
 // ─── Toast Card (bottom-left) ──────────────────────────────
 
-const accentBorder: Record<string, string> = {
-  violet: 'border-violet-400/20 hover:border-violet-400/30',
-  amber: 'border-amber-400/20 hover:border-amber-400/30',
-  sky: 'border-sky-400/20 hover:border-sky-400/30',
-  emerald: 'border-emerald-400/20 hover:border-emerald-400/30',
-};
-
-const accentGlow: Record<string, string> = {
-  violet: 'shadow-[0_0_30px_rgba(139,92,246,0.08)]',
-  amber: 'shadow-[0_0_30px_rgba(251,191,36,0.08)]',
-  sky: 'shadow-[0_0_30px_rgba(56,189,248,0.08)]',
-  emerald: 'shadow-[0_0_30px_rgba(52,211,153,0.08)]',
-};
-
 const accentDot: Record<string, string> = {
   violet: 'bg-violet-400',
   amber: 'bg-amber-400',
@@ -41,8 +27,6 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
   const dismiss = useNewsStore((s) => s.dismiss);
 
   const accent = item.accent ?? 'violet';
-  const border = accentBorder[accent] ?? accentBorder.violet;
-  const glow = accentGlow[accent] ?? accentGlow.violet;
   const dot = accentDot[accent] ?? accentDot.violet;
 
   // Dismiss from the toast cross — never opens the modal.
@@ -74,7 +58,7 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
         <ModalTrigger asChild>
           <button
             type="button"
-            className={`relative flex w-[340px] cursor-pointer items-start gap-3.5 rounded-2xl border bg-surface-hi/90 px-4 py-3.5 text-left backdrop-blur-xl transition-all duration-300 ease-[var(--ease-apple)] ${border} ${glow} hover:bg-surface-hi/95 hover:scale-[1.01]`}
+            className="surface-pop relative flex w-[340px] cursor-pointer items-start gap-3.5 rounded-2xl bg-[var(--surface-pop)] px-4 py-3.5 text-left transition-all duration-200 hover:bg-[var(--surface-pop-hover)] hover:scale-[1.01]"
           >
             {/* Accent dot */}
             <div className={`mt-1.5 size-2 shrink-0 rounded-full ${dot} animate-pulse`} />
@@ -92,7 +76,7 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
               <img
                 src={proxiedAssetUrl(item.image) ?? item.image}
                 alt=""
-                className="size-11 shrink-0 rounded-xl object-cover ring-1 ring-ink/[0.06]"
+                className="size-11 shrink-0 rounded-xl object-cover"
                 decoding="async"
               />
             )}
@@ -119,7 +103,7 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
               {t(item.titleKey)}
             </ModalTitle>
           </div>
-          <ModalClose className="flex size-7 cursor-pointer items-center justify-center rounded-lg bg-ink/[0.05] text-ink-40 transition-colors hover:bg-ink/[0.1] hover:text-ink-60">
+          <ModalClose className="flex size-7 cursor-pointer items-center justify-center rounded-lg bg-[var(--surface-ctrl)] text-ink-45 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-70">
             <X size={14} />
           </ModalClose>
         </div>
@@ -130,7 +114,7 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
             <img
               src={proxiedAssetUrl(item.image) ?? item.image}
               alt=""
-              className="w-full rounded-xl object-cover ring-1 ring-ink/[0.06]"
+              className="w-full rounded-xl object-cover"
               decoding="async"
             />
           </div>
@@ -145,7 +129,7 @@ const SingleNewsToast = React.memo(function SingleNewsToast({
 
         {/* Actions */}
         <div className="px-5 pb-5">
-          <ModalClose className="w-full cursor-pointer rounded-xl bg-ink/[0.08] py-2.5 text-[13px] font-medium text-ink-70 transition-colors hover:bg-ink/[0.12]">
+          <ModalClose className="w-full cursor-pointer rounded-xl bg-[var(--surface-ctrl)] py-2.5 text-[13px] font-medium text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)]">
             {t('news.close')}
           </ModalClose>
         </div>

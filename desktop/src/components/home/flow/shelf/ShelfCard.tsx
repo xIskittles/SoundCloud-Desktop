@@ -52,9 +52,9 @@ export function ShelfCard({
           type="button"
           aria-label={coverLabel}
           onClick={onOpen}
-          className={`group relative block aspect-square w-full cursor-pointer overflow-hidden bg-ink/[0.06] outline-none transition-[box-shadow,opacity] focus-visible:ring-2 focus-visible:ring-accent/70 ${
+          className={`group relative block aspect-square w-full cursor-pointer overflow-hidden bg-ink/[0.06] outline-none transition-[box-shadow,opacity] focus-visible:outline-2 focus-visible:outline-accent ${
             round ? 'rounded-full' : 'rounded-[8px]'
-          } ${active ? 'ring-2 ring-accent' : 'hover:ring-1 hover:ring-ink/20'} ${
+          } ${active ? 'ring-2 ring-accent' : ''} ${
             dimmed ? 'opacity-70 hover:opacity-100 focus-visible:opacity-100' : ''
           }`}
         >
@@ -76,7 +76,7 @@ export function ShelfCard({
         <Link
           to={titleHref}
           onClick={(event) => event.stopPropagation()}
-          className={`mt-[var(--space-2)] block truncate text-[length:var(--text-body-s)] font-medium text-ink-90 outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent/70 ${round ? 'text-center' : ''}`}
+          className={`mt-[var(--space-2)] block truncate text-[length:var(--text-body-s)] font-medium text-ink-90 outline-none hover:text-ink focus-visible:outline-2 focus-visible:outline-accent ${round ? 'text-center' : ''}`}
         >
           {title}
         </Link>
@@ -92,7 +92,7 @@ export function ShelfCard({
           <Link
             to={subtitleHref}
             onClick={(event) => event.stopPropagation()}
-            className={`block truncate text-[length:var(--text-caption)] text-ink-40 outline-none hover:text-ink-70 focus-visible:ring-2 focus-visible:ring-accent/70 ${round ? 'text-center' : ''}`}
+            className={`block truncate text-[length:var(--text-caption)] text-ink-40 outline-none hover:text-ink-70 focus-visible:outline-2 focus-visible:outline-accent ${round ? 'text-center' : ''}`}
           >
             {subtitle}
           </Link>
@@ -123,7 +123,7 @@ export function ShelfAction({
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="absolute left-1.5 top-1.5 flex size-6 cursor-pointer items-center justify-center rounded-full bg-black/60 text-ink-90 opacity-0 outline-none transition-[opacity,background-color,color] duration-150 group-hover/card:opacity-100 hover:bg-black/80 hover:text-ink focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent/70"
+      className="absolute left-1.5 top-1.5 flex size-6 cursor-pointer items-center justify-center rounded-full bg-black/60 text-ink-90 opacity-0 outline-none transition-[opacity,background-color,color] duration-150 group-hover/card:opacity-100 hover:bg-black/80 hover:text-ink focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent"
     >
       {children}
     </button>

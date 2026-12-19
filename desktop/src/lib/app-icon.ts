@@ -21,7 +21,7 @@ let pushTimer: number | null = null;
 let lastPushedKey = '';
 
 let autoAccent = '#f5f5f7';
-let autoBg = '#0a0a0c';
+let autoBg = '#08080a';
 
 const EMBER_URL = buildIconSvgDataUrl({
   bgTop: '#ff5c0a',
@@ -118,7 +118,7 @@ function contrastRatio(a: Rgb, b: Rgb): number {
  */
 function buildAutoIconSvgDataUrl(accentHex: string, bgHex: string): string {
   const accent = parseHex(accentHex, [245, 245, 247]);
-  const bg = parseHex(bgHex, [10, 10, 12]);
+  const bg = parseHex(bgHex, [8, 8, 10]);
   const [, s] = rgbToHsl(accent);
   const bgLum = relLum(bg);
 

@@ -33,8 +33,8 @@ export const ResultRow = memo(function ResultRow({
       data-active={on ? 'true' : undefined}
       onMouseMove={on ? undefined : onActive}
       onClick={onChoose}
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-colors duration-150 ${
-        on ? 'border-[color:var(--set-line)] bg-[var(--set-well-hi)]' : 'border-transparent'
+      className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors duration-150 ${
+        on ? 'bg-[var(--set-well-hi)]' : 'hover:bg-[var(--set-well)]'
       }`}
     >
       <span

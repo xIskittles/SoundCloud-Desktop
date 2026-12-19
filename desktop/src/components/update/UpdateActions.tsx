@@ -109,14 +109,14 @@ export function UpdateActions({
         <button
           type="button"
           onClick={onDismiss}
-          className="flex-1 py-2.5 rounded-xl bg-ink/[0.05] hover:bg-ink/[0.08] text-[13px] text-ink-50 font-medium transition-colors cursor-pointer"
+          className="flex-1 py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[13px] text-ink-50 font-medium transition-colors cursor-pointer"
         >
           {t('update.later')}
         </button>
         <button
           type="button"
           onClick={install}
-          className="flex-[1.4] py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-[13px] text-accent-contrast font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-[0_0_20px_var(--color-accent-glow)]"
+          className="flex-[1.4] py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-[13px] text-accent-contrast font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
         >
           <RotateCcw size={13} />
           {t('update.installRestart')}

@@ -4,10 +4,11 @@ import { Palette, Plus, RotateCcw } from '../../../lib/icons';
 import { THEME_PRESETS, useSettingsStore } from '../../../stores/settings';
 import { Block, Card, Row } from '../primitives';
 
-const THEME_PRESET_KEYS = ['dark', 'soundcloud', 'ocean', 'forest', 'crimson'] as const;
+const THEME_PRESET_KEYS = ['dark', 'spotify', 'soundcloud', 'ocean', 'forest', 'crimson'] as const;
 
 const PRESET_COLORS = [
   '#f5f5f7',
+  '#1db954',
   '#ff5500',
   '#f43f5e',
   '#a78bfa',
@@ -19,7 +20,7 @@ const PRESET_COLORS = [
   '#ec4899',
 ];
 
-const PRESET_BGS = ['#0a0a0c', '#080c12', '#070d0a', '#0d080a', '#0b0912', '#100d0a'];
+const PRESET_BGS = ['#08080a', '#000000', '#080c12', '#070d0a', '#0d080a', '#0b0912'];
 
 export function ThemeCard() {
   const { t } = useTranslation();
@@ -89,7 +90,7 @@ export function ThemeCard() {
                 <span className="absolute right-2.5 bottom-2 left-2.5 h-4 rounded-[5px] bg-white/[0.10]" />
               </span>
             ) : (
-              <span className="set-tile-art flex h-12 items-center justify-center border border-dashed border-[color:var(--shell-line-hi)] text-ink-45">
+              <span className="set-tile-art flex h-12 items-center justify-center bg-[var(--surface-ctrl)] text-ink-45">
                 <Plus size={16} />
               </span>
             )}
@@ -123,7 +124,7 @@ export function ThemeCard() {
                 type="button"
                 aria-label={t('settings.themeCustom')}
                 onClick={() => accentInputRef.current?.click()}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-dashed border-[color:var(--shell-line-hi)] text-ink-45 transition-colors duration-150 hover:text-ink"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-45 transition-colors duration-150 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink"
               >
                 <Plus size={13} />
               </button>
@@ -141,7 +142,7 @@ export function ThemeCard() {
                   type="button"
                   aria-label={color}
                   onClick={() => setBgPrimary(color)}
-                  className={`h-7 w-7 cursor-pointer rounded-full border border-white/15 outline-offset-2 transition-[outline-color] duration-150 ${
+                  className={`h-7 w-7 cursor-pointer rounded-full outline-offset-2 transition-[outline-color] duration-150 ${
                     bgPrimary.toLowerCase() === color
                       ? 'outline-2 outline-ink'
                       : 'outline-2 outline-transparent'
@@ -153,7 +154,7 @@ export function ThemeCard() {
                 type="button"
                 aria-label={t('settings.backgroundColor')}
                 onClick={() => bgInputRef.current?.click()}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-dashed border-[color:var(--shell-line-hi)] text-ink-45 transition-colors duration-150 hover:text-ink"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-45 transition-colors duration-150 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink"
               >
                 <Plus size={13} />
               </button>

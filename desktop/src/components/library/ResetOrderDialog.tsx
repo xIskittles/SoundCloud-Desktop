@@ -50,7 +50,7 @@ export function ResetOrderDialog({
               type="button"
               onClick={confirm}
               disabled={pending}
-              className="px-4 py-2 rounded-xl text-[13px] font-semibold bg-accent/15 text-accent hover:bg-accent/25 border border-accent/20 transition-all cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-[13px] font-semibold bg-accent/15 text-accent hover:bg-accent/25 transition-colors cursor-pointer disabled:opacity-50"
             >
               {pending ? t('common.loading') : t('likesOrder.resetAction')}
             </button>

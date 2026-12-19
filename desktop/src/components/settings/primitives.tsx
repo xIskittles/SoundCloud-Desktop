@@ -26,7 +26,7 @@ export function Toggle({
       } ${checked ? 'bg-accent' : 'bg-ink/[0.14]'}`}
     >
       <span
-        className={`absolute top-0.5 w-5 h-5 rounded-full shadow-[0_1px_3px_rgb(var(--shade)/calc(0.35*var(--shade-alpha)))] transition-[left,background-color] duration-200 ${
+        className={`absolute top-0.5 w-5 h-5 rounded-full transition-[left,background-color] duration-200 ${
           checked ? 'left-[22px] bg-accent-contrast' : 'left-0.5 bg-white'
         }`}
       />
@@ -229,7 +229,7 @@ export function RangeSlider({
       style={{
         background: `linear-gradient(to right, var(--color-accent) ${fill}%, rgb(var(--ink) / 0.12) ${fill}%)`,
       }}
-      className="h-1 w-full cursor-pointer appearance-none rounded-full [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_1px_4px_rgb(var(--shade)/calc(0.45*var(--shade-alpha))),0_0_0_0.5px_rgb(var(--shade)/0.2)]"
+      className="h-1 w-full cursor-pointer appearance-none rounded-full [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
     />
   );
 }
@@ -246,7 +246,7 @@ export function PremiumBadge() {
 export function LockedToggle() {
   return (
     <div className="relative h-6 w-11 cursor-not-allowed rounded-full bg-ink/[0.14] opacity-40">
-      <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-md" />
+      <div className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white" />
     </div>
   );
 }

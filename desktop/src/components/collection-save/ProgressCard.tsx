@@ -21,10 +21,7 @@ export const ProgressCard = React.memo(function ProgressCard({
   const pct = counts && counts.total > 0 ? Math.min(1, counts.done / counts.total) : 0;
 
   return (
-    <div
-      className="relative overflow-hidden rounded-[14px] border px-3.5 py-3"
-      style={{ borderColor: 'var(--color-accent-glow)', background: 'rgb(var(--ink) / 0.02)' }}
-    >
+    <div className="relative overflow-hidden rounded-[14px] bg-[var(--surface-ctrl)] px-3.5 py-3">
       <span
         className="absolute inset-0 origin-left"
         style={{

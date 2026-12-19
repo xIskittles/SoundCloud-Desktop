@@ -159,7 +159,7 @@ function CustomFontInput() {
           onKeyDown={(e) => e.key === 'Enter' && setCustomFontName(clean)}
           placeholder={t('settings.fontCustomPlaceholder')}
           spellCheck={false}
-          className="h-9 w-full rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] pr-10 pl-3 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:border-accent"
+          className="h-9 w-full rounded-[10px] bg-[var(--set-well)] pr-10 pl-3 text-[13px] text-ink-90 outline-none transition-colors duration-150 placeholder:text-ink-35 focus:bg-[var(--set-well-hi)]"
           style={clean ? { fontFamily: `"${clean}", var(--font-sans)` } : undefined}
         />
         {installed !== null && (

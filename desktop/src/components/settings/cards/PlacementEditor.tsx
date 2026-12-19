@@ -108,7 +108,7 @@ function TransportChip() {
       <div
         title={t('settings.zoneFixed')}
         aria-label={t('settings.zoneFixed')}
-        className="flex items-center gap-2 rounded-full border border-[color:var(--set-line)] bg-[var(--set-well)] py-1 pr-2.5 pl-2.5 text-ink-60"
+        className="flex items-center gap-2 rounded-full bg-[var(--set-well)] py-1 pr-2.5 pl-2.5 text-ink-60"
       >
         <SkipBack size={13} fill="currentColor" />
         <span className="flex size-7 items-center justify-center rounded-full bg-ink text-paper">

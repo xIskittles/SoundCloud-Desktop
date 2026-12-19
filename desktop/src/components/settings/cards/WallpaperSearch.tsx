@@ -89,7 +89,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
   );
 
   return (
-    <div className="space-y-3.5 rounded-[12px] border border-[color:var(--set-line)] bg-[var(--set-well)] p-3.5">
+    <div className="space-y-3.5 rounded-[12px] bg-[var(--set-well)] p-3.5">
       {/* source */}
       <Segmented
         value={source}
@@ -110,7 +110,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={caps.tagBased ? t('settings.wpTags') : t('settings.wpPlaceholder')}
-            className="h-9 w-full rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] pr-3 pl-9 text-[13px] text-ink-90 outline-none transition-colors placeholder:text-ink-35 focus:border-accent"
+            className="h-9 w-full rounded-[10px] bg-[var(--surface-panel)] pr-3 pl-9 text-[13px] text-ink-90 outline-none transition-colors placeholder:text-ink-35 focus:bg-[var(--set-well-hi)]"
           />
         </div>
         {caps.category && (
@@ -136,10 +136,10 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
           <button
             type="button"
             onClick={() => setColor(null)}
-            className={`h-6 px-2.5 rounded-full text-[10.5px] font-semibold border transition-all ${
+            className={`h-6 px-2.5 rounded-full text-[10.5px] font-semibold transition-colors cursor-pointer ${
               color === null
-                ? 'text-ink border-ink/30 bg-ink/[0.08]'
-                : 'text-ink-45 border-ink/[0.08] hover:text-ink-70'
+                ? 'text-ink bg-[var(--set-well-hi)]'
+                : 'bg-[var(--surface-panel)] text-ink-55 hover:text-ink-85'
             }`}
           >
             {t('settings.wpAnyColor')}
@@ -155,8 +155,8 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
                 className="w-6 h-6 rounded-full cursor-pointer transition-transform hover:scale-110"
                 style={{
                   background: `#${c}`,
-                  border: on ? '2px solid rgb(var(--ink))' : '1px solid rgb(var(--ink) / 0.18)',
-                  boxShadow: on ? `0 0 12px #${c}` : undefined,
+                  outline: on ? '2px solid rgb(var(--ink))' : undefined,
+                  outlineOffset: on ? '2px' : undefined,
                 }}
               />
             );
@@ -171,10 +171,10 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
             <button
               type="button"
               onClick={() => setAdult((v) => !v)}
-              className={`h-7 px-3 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+              className={`h-7 px-3 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
                 adult
-                  ? 'text-[var(--color-accent-contrast)] bg-[var(--color-accent)] border-transparent'
-                  : 'text-ink-45 border-ink/[0.1] hover:text-ink-75 hover:border-ink/25'
+                  ? 'text-[var(--color-accent-contrast)] bg-[var(--color-accent)]'
+                  : 'bg-[var(--surface-panel)] text-ink-55 hover:bg-[var(--set-well-hi)] hover:text-ink-85'
               }`}
             >
               18+
@@ -198,10 +198,8 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
                   placeholder={t('settings.wpKeyPlaceholder')}
                   spellCheck={false}
                   autoComplete="off"
-                  className={`w-full h-9 pl-8 pr-3 rounded-xl bg-ink/[0.05] border text-[12px] text-ink-85 placeholder:text-ink-25 outline-none transition-colors font-mono tracking-tight ${
-                    adultBlocked
-                      ? 'border-amber-400/40 focus:border-amber-400/70'
-                      : 'border-ink/[0.08] focus:border-[var(--color-accent)]'
+                  className={`w-full h-9 pl-8 pr-3 rounded-xl bg-[var(--surface-panel)] text-[12px] text-ink-85 placeholder:text-ink-30 outline-none transition-colors font-mono tracking-tight focus:bg-[var(--set-well-hi)] ${
+                    adultBlocked ? 'text-amber-300' : ''
                   }`}
                 />
               </div>
@@ -225,7 +223,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
               key={hit.id}
               type="button"
               onClick={() => handlePick(hit)}
-              className="group relative aspect-video overflow-hidden rounded-xl border border-ink/[0.06] bg-ink/[0.03] cursor-pointer"
+              className="group relative aspect-video overflow-hidden rounded-xl bg-[var(--surface-panel)] cursor-pointer"
             >
               <img
                 src={toScproxyUrl(hit.thumb)}
@@ -238,7 +236,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
                 {picking === hit.id ? (
                   <Loader2 size={20} className="text-ink animate-spin" />
                 ) : (
-                  <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold text-[var(--color-accent-contrast)] bg-[var(--color-accent)] shadow-[0_8px_22px_var(--color-accent-glow)]">
+                  <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold text-[var(--color-accent-contrast)] bg-[var(--color-accent)]">
                     <Check size={12} />
                     {t('settings.wpSet')}
                   </span>
@@ -247,7 +245,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
               {hit.resolution && (
                 <span
                   data-scheme="dark"
-                  className="absolute bottom-1 right-1 text-[9px] font-semibold text-ink-85 bg-black/55 backdrop-blur-sm px-1.5 py-0.5 rounded tabular-nums opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute bottom-1 right-1 text-[9px] font-semibold text-ink-85 bg-black/60 px-1.5 py-0.5 rounded tabular-nums opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   {hit.resolution}
                 </span>
@@ -271,7 +269,7 @@ export function WallpaperSearch({ onPick }: { onPick: (url: string) => Promise<v
             <button
               type="button"
               onClick={() => void run(cursor, true)}
-              className="px-3.5 py-1.5 rounded-xl text-[12px] font-semibold bg-ink/[0.06] text-ink-70 hover:bg-ink/[0.1] border border-ink/[0.06] transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl text-[12px] font-semibold bg-[var(--surface-panel)] text-ink-75 hover:bg-[var(--set-well-hi)] hover:text-ink-95 transition-colors cursor-pointer"
             >
               {t('settings.wpMore')}
             </button>

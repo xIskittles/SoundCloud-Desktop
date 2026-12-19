@@ -43,7 +43,7 @@ export const DislikesTab = React.memo(function DislikesTab({ filter }: { filter:
   if (tracks.length === 0) {
     return (
       <div className="flex flex-col items-center gap-3 py-20 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-ink/[0.04] ring-1 ring-ink/[0.06] flex items-center justify-center text-ink-25">
+        <div className="w-12 h-12 rounded-2xl bg-[var(--surface-ctrl)] flex items-center justify-center text-ink-25">
           <ThumbsDown size={20} />
         </div>
         <p className="text-[14px] font-semibold text-ink-60">{t('dislikes.empty')}</p>

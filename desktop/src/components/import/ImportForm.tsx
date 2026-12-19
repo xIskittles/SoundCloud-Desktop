@@ -71,7 +71,7 @@ export function ImportForm() {
     <div className="space-y-5">
       <div
         role="tablist"
-        className="flex gap-0.5 rounded-[11px] border border-ink/[0.08] bg-ink/[0.02] p-[3px]"
+        className="flex gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]"
       >
         {TABS.map((id) => (
           <button
@@ -82,7 +82,7 @@ export function ImportForm() {
             onClick={() => setTab(id)}
             className={`flex-1 rounded-lg px-3 py-[7px] text-[12px] font-medium transition-colors cursor-pointer ${
               tab === id
-                ? 'bg-ink/[0.08] text-ink-92 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
                 : 'text-ink-50 hover:text-ink-80'
             }`}
           >
@@ -116,7 +116,7 @@ export function ImportForm() {
           type="button"
           onClick={() => ready && void startImport(ready)}
           disabled={!ready}
-          className="px-5 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 text-[13px] font-semibold text-accent border border-accent/20 transition-all cursor-pointer disabled:opacity-30"
+          className="px-5 py-2 rounded-xl bg-accent/20 hover:bg-accent/30 text-[13px] font-semibold text-accent transition-colors cursor-pointer disabled:opacity-30"
         >
           {t('importer.start')}
         </button>

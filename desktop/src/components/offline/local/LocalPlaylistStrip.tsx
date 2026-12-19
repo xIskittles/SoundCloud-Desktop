@@ -7,7 +7,7 @@ import { LocalPlaylistCover } from './LocalPlaylistCover';
 import { PlaylistNameInput } from './PlaylistNameInput';
 
 const TILE =
-  'panel group flex w-[148px] flex-none cursor-pointer flex-col gap-2.5 rounded-[16px] p-2.5 text-left transition-all duration-300 ease-[var(--ease-apple)] hover:-translate-y-0.5 hover:border-ink/[0.13] hover:bg-ink/[0.04]';
+  'panel group flex w-[148px] flex-none cursor-pointer flex-col gap-2.5 rounded-2xl p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--surface-ctrl)]';
 
 const NewPlaylistTile = React.memo(function NewPlaylistTile({
   onCreated,
@@ -34,10 +34,7 @@ const NewPlaylistTile = React.memo(function NewPlaylistTile({
 
   return (
     <button type="button" onClick={() => setEditing(true)} className={TILE}>
-      <div
-        className="flex aspect-square w-full items-center justify-center rounded-[11px] border border-dashed text-ink-45 transition-colors group-hover:text-ink-80"
-        style={{ borderColor: 'var(--color-accent-glow)' }}
-      >
+      <div className="flex aspect-square w-full items-center justify-center rounded-[11px] bg-[var(--surface-ctrl)] text-ink-50 transition-colors group-hover:bg-[var(--surface-ctrl-hi)] group-hover:text-ink-85">
         <Plus size={26} strokeWidth={1.8} />
       </div>
       <div className="truncate px-0.5 text-[12.5px] font-semibold text-ink-70 group-hover:text-ink-90">

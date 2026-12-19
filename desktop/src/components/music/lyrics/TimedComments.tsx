@@ -24,12 +24,12 @@ const TimedCommentCard = React.memo(
             <button
                 type="button"
                 onClick={() => onSeek(commentTime)}
-                className={`w-full text-left rounded-[16px] border px-4 py-3 transition-colors duration-200 cursor-pointer ${
+                className={`w-full text-left rounded-[16px] px-4 py-3 transition-colors duration-200 cursor-pointer ${
                     state === 'active'
-                        ? 'bg-[rgb(22_22_27/0.78)] border-white/[0.12] shadow-[inset_0_1px_0_rgb(255_255_255/0.07)]'
+                        ? 'bg-[#252529]/90'
                         : state === 'past'
-                            ? 'bg-[rgb(12_12_15/0.45)] border-white/[0.04] hover:bg-[rgb(18_18_22/0.62)]'
-                            : 'bg-[rgb(12_12_15/0.55)] border-white/[0.055] hover:bg-[rgb(18_18_22/0.70)]'
+                            ? 'bg-[#141416]/55 hover:bg-[#1d1d20]/75'
+                            : 'bg-[#141416]/85 hover:bg-[#1d1d20]/90'
                 }`}
             >
                 <div className="flex items-start gap-3">
@@ -38,7 +38,7 @@ const TimedCommentCard = React.memo(
                         alt=""
                         decoding="async"
                         loading="lazy"
-                        className="w-9 h-9 rounded-full shrink-0 ring-1 ring-white/[0.08]"
+                        className="w-9 h-9 rounded-full shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">

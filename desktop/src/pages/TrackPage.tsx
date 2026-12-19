@@ -22,6 +22,7 @@ import {
 } from '../lib/hooks';
 import { ChevronLeft } from '../lib/icons';
 import { setLikedUrn } from '../lib/likes';
+import { usePageCover } from '../lib/page-cover';
 import { usePageGlow } from '../lib/page-glow';
 import { seedSuperliked } from '../lib/superlikes';
 import { useAuthStore } from '../stores/auth';
@@ -88,6 +89,7 @@ export const TrackPage = React.memo(function TrackPage() {
 
   const myUrn = useAuthStore((s) => s.user?.urn);
   const glow = usePageGlow(track?.genre ? [genreColor(track.genre)] : [], 'page');
+  usePageCover(track?.artwork_url || track?.user?.avatar_url || null);
 
   useEffect(() => {
     if (track?.user_favorite && track.urn) setLikedUrn(track.urn, true);

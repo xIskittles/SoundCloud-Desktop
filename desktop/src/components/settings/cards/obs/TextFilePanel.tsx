@@ -25,7 +25,7 @@ function Output({ template }: { template: string }) {
     : t('settings.discordRpcStatusSampleArtist');
 
   return (
-    <div className="rounded-xl border border-ink/[0.05] bg-shade-25 px-3 py-2.5">
+    <div className="rounded-xl bg-[var(--set-well)] px-3 py-2.5">
       <p className="whitespace-pre-wrap break-words font-mono text-[13px] text-ink-85">
         {renderTemplate(template, artist, title)}
       </p>
@@ -66,7 +66,7 @@ export function TextFilePanel() {
       checked={enabled}
       onToggle={() => void toggle()}
     >
-      <div className="flex items-center gap-2 rounded-xl border border-ink/[0.06] bg-shade-20 py-1.5 pr-1.5 pl-3">
+      <div className="flex items-center gap-2 rounded-xl bg-[var(--set-well)] py-1.5 pr-1.5 pl-3">
         <p
           className={`min-w-0 flex-1 truncate font-mono text-[12px] ${path ? 'text-ink-70' : 'text-ink-30'}`}
           title={path}
@@ -83,7 +83,7 @@ export function TextFilePanel() {
         </button>
       </div>
       {error && (
-        <div className="rounded-lg border border-[#ff453a]/20 bg-[#ff453a]/[0.08] px-2.5 py-1.5 text-[12px] text-bad">
+        <div className="rounded-lg bg-[#ff453a]/10 px-2.5 py-1.5 text-[12px] text-bad">
           {t('settings.obsTextError', { error })}
         </div>
       )}

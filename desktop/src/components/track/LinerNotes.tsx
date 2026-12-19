@@ -133,7 +133,7 @@ export const LinerNotes = React.memo(function LinerNotes({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="cursor-default rounded-full border border-ink/[0.06] bg-ink/[0.04] px-2.5 py-1 text-[10.5px] font-medium text-ink-50"
+              className="cursor-default rounded-full bg-[var(--surface-ctrl)] px-2.5 py-1 text-[10.5px] font-medium text-ink-50"
             >
               {tag}
             </span>

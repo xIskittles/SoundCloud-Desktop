@@ -65,14 +65,7 @@ export const QrLinkSheet = React.memo(
             </ModalClose>
 
             <div className="flex flex-col items-center text-center mb-5">
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3"
-                style={{
-                  background:
-                    'linear-gradient(135deg, rgb(var(--ink) / 0.06), rgb(var(--ink) / 0.02))',
-                  border: '0.5px solid rgb(var(--ink) / 0.08)',
-                }}
-              >
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3 bg-[var(--surface-ctrl)]">
                 <Smartphone size={20} className="text-ink-60" />
               </div>
               <ModalTitle className="text-lg font-bold text-ink-90 tracking-tight">
@@ -124,14 +117,7 @@ export const QrLinkSheet = React.memo(
 
             {state.status === 'claimed' && (
               <div className="flex flex-col items-center gap-3 py-8">
-                <div
-                  className="w-14 h-14 rounded-full flex items-center justify-center"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, rgba(52,199,89,0.2), rgba(52,199,89,0.05))',
-                    border: '0.5px solid rgba(52,199,89,0.3)',
-                  }}
-                >
+                <div className="w-14 h-14 rounded-full flex items-center justify-center bg-emerald-500/15">
                   <Check size={24} className="text-emerald-400" />
                 </div>
                 <p className="text-[13px] text-ink-70">
@@ -148,7 +134,7 @@ export const QrLinkSheet = React.memo(
                 <button
                   type="button"
                   onClick={() => start()}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink/[0.05] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12px] text-ink-60 hover:text-ink-85 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12px] text-ink-70 hover:text-ink-95 transition-colors cursor-pointer"
                 >
                   <RefreshCw size={12} />
                   {t('qrLink.retry')}

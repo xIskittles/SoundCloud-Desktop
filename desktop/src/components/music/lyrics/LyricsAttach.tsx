@@ -55,7 +55,7 @@ export const LyricsAttach = React.memo(
         <div className="flex items-center justify-between gap-3 mb-4">
           <div
             role="tablist"
-            className="inline-flex items-center gap-0.5 rounded-full border border-ink/[0.06] bg-ink/[0.04] p-0.5"
+            className="inline-flex items-center gap-0.5 rounded-full bg-[#141416] p-0.5"
           >
             {TABS.map(({ id, label, Icon }) => (
               <button
@@ -64,8 +64,10 @@ export const LyricsAttach = React.memo(
                 role="tab"
                 aria-selected={tab === id}
                 onClick={() => onTab(id)}
-                className={`h-7 px-3 flex items-center gap-1.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
-                  tab === id ? 'bg-ink/[0.12] text-ink' : 'text-ink-40 hover:text-ink-80'
+                className={`h-7 px-3 flex items-center gap-1.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer outline-none ${
+                  tab === id
+                    ? 'bg-[#252529] text-white'
+                    : 'text-white/55 hover:text-white hover:bg-[#1d1d20]'
                 }`}
               >
                 <Icon size={13} />
@@ -78,7 +80,7 @@ export const LyricsAttach = React.memo(
             onClick={onClose}
             aria-label={t('common.close')}
             title={`${t('common.close')} (Esc)`}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-ink-30 hover:text-ink-80 hover:bg-ink/10 transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-ink-30 hover:text-ink-80 hover:bg-[#1d1d20] transition-colors cursor-pointer outline-none"
           >
             <X size={15} />
           </button>

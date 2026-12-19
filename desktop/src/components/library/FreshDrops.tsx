@@ -54,7 +54,7 @@ const FreshLead = memo(function FreshLead({
         onClick={togglePlay}
         onMouseEnter={() => preloadTrack(track)}
         onMouseLeave={cancelPreload}
-        className="group relative h-[108px] w-[108px] shrink-0 cursor-pointer overflow-hidden rounded-2xl ring-1 ring-ink/[0.08] md:h-[132px] md:w-[132px]"
+        className="group relative h-[108px] w-[108px] shrink-0 cursor-pointer overflow-hidden rounded-2xl md:h-[132px] md:w-[132px]"
       >
         {cover ? (
           <img
@@ -126,7 +126,7 @@ const FreshDropRow = memo(function FreshDropRow({
         onClick={togglePlay}
         onMouseEnter={() => preloadTrack(track)}
         onMouseLeave={cancelPreload}
-        className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 ring-1 ring-ink/[0.08] cursor-pointer"
+        className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 cursor-pointer"
       >
         {cover ? (
           <img src={cover} alt="" decoding="async" className="w-full h-full object-cover" />

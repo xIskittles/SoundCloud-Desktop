@@ -55,14 +55,14 @@ const NowPlayingHeader = React.memo(() => {
 
   return (
     <div className="flex items-center gap-2.5 px-2 pt-1 pb-1.5">
-      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-ink/[0.05] text-ink-30 ring-1 ring-ink/[0.08]">
+      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-ink/[0.05] text-ink-30">
         {cover ? (
           <img src={cover} alt="" className="h-full w-full object-cover" draggable={false} />
         ) : (
           <Music size={14} />
         )}
         {isPlaying && (
-          <span className="absolute right-1 bottom-1 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--color-accent-glow)]" />
+          <span className="absolute right-1 bottom-1 h-1.5 w-1.5 rounded-full bg-accent" />
         )}
       </div>
       <div className="min-w-0 flex-1">

@@ -15,12 +15,12 @@ function Steps({ active }: { active: number }) {
       {STEPS.map((step, index) => (
         <div key={step} className="flex flex-1 items-center gap-2 last:flex-none">
           <div
-            className={`flex size-6 shrink-0 items-center justify-center rounded-full border text-[11px] transition-colors duration-500 ${
+            className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] transition-colors duration-300 ${
               index < active
-                ? 'border-accent/30 bg-accent/20 text-accent'
+                ? 'bg-accent/20 text-accent'
                 : index === active
-                  ? 'border-accent/40 bg-accent/10 text-accent'
-                  : 'border-ink/[0.08] text-ink-30'
+                  ? 'bg-accent/15 text-accent'
+                  : 'bg-[var(--surface-ctrl)] text-ink-35'
             }`}
           >
             {index < active ? (

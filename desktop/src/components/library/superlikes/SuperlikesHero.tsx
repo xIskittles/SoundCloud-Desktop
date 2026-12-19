@@ -47,7 +47,7 @@ export const SuperlikesHero = memo(function SuperlikesHero({
               type="button"
               onClick={onPlay}
               disabled={loading}
-              className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-superlike-from via-superlike-via to-superlike-to px-5 text-[13px] font-bold text-white shadow-[0_8px_24px_var(--color-superlike-glow)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer disabled:opacity-60"
+              className="inline-flex h-11 items-center gap-2 rounded-2xl bg-gradient-to-r from-superlike-from via-superlike-via to-superlike-to px-5 text-[13px] font-bold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] cursor-pointer disabled:opacity-60"
             >
               {loading ? (
                 <Loader2 size={15} className="animate-spin" />
@@ -62,7 +62,7 @@ export const SuperlikesHero = memo(function SuperlikesHero({
               disabled={loading}
               title={t('superlikes.shuffle')}
               aria-label={t('superlikes.shuffle')}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-ink/[0.1] bg-ink/[0.06] text-ink-80 transition-all duration-200 hover:bg-ink/[0.1] hover:text-ink cursor-pointer disabled:opacity-60"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)] text-ink-80 transition-colors duration-200 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink cursor-pointer disabled:opacity-60"
             >
               <Shuffle size={16} />
             </button>
@@ -90,7 +90,7 @@ function QuotaLine({ quota }: { quota: SuperlikeQuota | undefined }) {
       </span>
       <Link
         to="/star"
-        className="inline-flex items-center gap-1.5 rounded-full border border-ink/[0.1] bg-ink/[0.05] py-0.5 pl-3 pr-1 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-ink/[0.1] hover:text-ink"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-ctrl)] py-0.5 pl-3 pr-1 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink"
       >
         {t('superlikes.unlimitedWith')}
         <StarBadge />

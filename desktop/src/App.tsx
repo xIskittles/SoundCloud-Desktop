@@ -14,7 +14,6 @@ import { ApiError, getSessionId } from './lib/api';
 import { loadBlockedArtists } from './lib/blocked-artists';
 import { CHECK_UPDATES as _CHECK_UPDATES } from './lib/constants';
 import { requestProbe } from './lib/host-status';
-import { usePerfMode } from './lib/perf';
 import { getAppMode, useAppMode, useAppStatusStore } from './stores/app-status';
 import { useAuthStore } from './stores/auth';
 import { useImportStore } from './stores/import';
@@ -171,9 +170,9 @@ export default function App() {
         offset={48}
         toastOptions={{
           style: {
-            background: 'rgb(var(--surface-hi) / 0.9)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgb(var(--ink) / 0.08)',
+            background: 'var(--surface-pop)',
+            border: 'none',
+            boxShadow: 'none',
             color: 'rgb(var(--ink) / calc(0.85 * (1 + var(--ink-lift) * (1 - 0.85))))',
             fontSize: '13px',
           },
@@ -343,21 +342,13 @@ function RouteLoader({ children }: { children: ReactNode }) {
 
 function AppLoadingScreen({ fullscreen = false }: { fullscreen?: boolean }) {
   const { t } = useTranslation();
-  const blur = usePerfMode().blur(28);
 
   return (
     <div
       className={`flex items-center justify-center px-6 py-8 ${fullscreen ? 'h-screen' : 'min-h-[42vh]'}`}
     >
-      <div
-        className="flex items-center gap-3 rounded-[24px] border border-ink/8 bg-ink/[0.035] px-4 py-3 shadow-[0_18px_44px_rgb(var(--shade)/calc(0.24*var(--shade-alpha)))]"
-        style={
-          blur > 0
-            ? { backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)` }
-            : { background: 'rgb(var(--surface) / 0.85)' }
-        }
-      >
-        <div className="flex size-10 items-center justify-center rounded-[16px] border border-accent/18 bg-accent/[0.10]">
+      <div className="flex items-center gap-3 rounded-2xl bg-[var(--surface-panel)] px-4 py-3">
+        <div className="flex size-10 items-center justify-center rounded-xl bg-accent/[0.12]">
           <div className="size-4 rounded-full border-2 border-accent border-t-transparent animate-spin" />
         </div>
         <div className="min-w-0">

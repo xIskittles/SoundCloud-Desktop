@@ -138,12 +138,7 @@ export const CoverStage = React.memo(function CoverStage({
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
       onKeyDown={onKeyDown}
-      className="group/stage relative aspect-square w-[min(300px,72vw)] overflow-hidden rounded-[1.7rem] cursor-grab data-[moving]:cursor-grabbing touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-      style={{
-        background: 'rgb(var(--ink) / 0.05)',
-        boxShadow:
-          '0 24px 50px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))), inset 0 0 0 0.5px rgb(var(--ink) / 0.12)',
-      }}
+      className="group/stage relative aspect-square w-[min(300px,72vw)] overflow-hidden rounded-[1.7rem] bg-[var(--surface-ctrl)] cursor-grab data-[moving]:cursor-grabbing touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
     >
       <img
         ref={img}

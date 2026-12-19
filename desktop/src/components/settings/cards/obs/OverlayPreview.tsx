@@ -11,7 +11,7 @@ export function OverlayPreview({ url }: { url: string }) {
   return (
     <div
       data-scheme="dark"
-      className="relative h-[156px] overflow-hidden rounded-[10px] border border-[color:var(--set-line)]"
+      className="relative h-[156px] overflow-hidden rounded-[10px]"
       style={{ background: `${CHECKER}, rgba(0,0,0,0.35)` }}
     >
       <iframe
@@ -27,7 +27,7 @@ export function OverlayPreview({ url }: { url: string }) {
         </p>
       )}
       <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-70">
-        <span className="size-1.5 animate-pulse rounded-full bg-[#ff3b30] shadow-[0_0_6px_#ff3b30]" />
+        <span className="size-1.5 animate-pulse rounded-full bg-[#ff3b30]" />
         {t('settings.obsPreviewLive')}
       </span>
     </div>

@@ -16,7 +16,7 @@ const rgb = ([r, g, b]: Rgb, alpha = 1) => `rgba(${r}, ${g}, ${b}, ${alpha})`;
 function Swatch({ color }: { color: string }) {
   return (
     <span
-      className="h-5 w-5 rounded-full border border-ink/20"
+      className="h-5 w-5 rounded-full"
       style={{ backgroundColor: color }}
     />
   );
@@ -35,12 +35,12 @@ function CoverPreview({
 
   return (
     <div
-      className="relative h-24 overflow-hidden rounded-[12px] border border-[color:var(--set-line)] transition-[background] duration-700"
+      className="relative h-24 overflow-hidden rounded-[12px] bg-[var(--set-well)] transition-[background] duration-700"
       style={{
         background:
           a && b
-            ? `radial-gradient(80% 120% at 0% 0%, ${rgb(a, 0.55)}, transparent 70%), radial-gradient(70% 110% at 100% 100%, ${rgb(b, 0.4)}, transparent 70%), rgb(var(--ink) / 0.02)`
-            : 'rgb(var(--ink) / 0.02)',
+            ? `radial-gradient(80% 120% at 0% 0%, ${rgb(a, 0.55)}, transparent 70%), radial-gradient(70% 110% at 100% 100%, ${rgb(b, 0.4)}, transparent 70%), var(--set-well)`
+            : undefined,
       }}
     >
       {artwork && palette ? (
@@ -48,7 +48,7 @@ function CoverPreview({
           <img
             src={artwork}
             alt=""
-            className="h-16 w-16 rounded-[10px] object-cover shadow-[0_6px_18px_rgb(var(--shade)/calc(0.35*var(--shade-alpha)))]"
+            className="h-16 w-16 rounded-[10px] object-cover"
           />
           <div className="flex items-center gap-2">
             {a && <Swatch color={rgb(a)} />}

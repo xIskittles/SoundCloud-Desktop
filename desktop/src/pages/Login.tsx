@@ -26,7 +26,6 @@ export function Login() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const perf = usePerfMode();
-  const cardBlur = perf.blur(60);
   const setSession = useAuthStore((s) => s.setSession);
   const fetchUser = useAuthStore((s) => s.fetchUser);
   const setOfflineBypass = useAppStatusStore((s) => s.setOfflineBypass);
@@ -84,28 +83,7 @@ export function Login() {
       <AuthBackdrop />
 
       <div className="relative z-10 w-full max-w-[400px] mx-4" style={{ isolation: 'isolate' }}>
-        <div
-          className="relative overflow-hidden rounded-[2.25rem] px-8 pt-9 pb-7"
-          style={{
-            border: '0.5px solid rgb(var(--ink) / 0.1)',
-            background:
-              cardBlur > 0
-                ? 'linear-gradient(165deg, rgb(var(--ink) / 0.06), rgb(var(--ink) / 0.018) 60%, rgb(var(--ink) / 0.035))'
-                : 'rgb(var(--surface) / 0.85)',
-            backdropFilter: cardBlur > 0 ? `blur(${cardBlur}px) saturate(1.5)` : undefined,
-            WebkitBackdropFilter: cardBlur > 0 ? `blur(${cardBlur}px) saturate(1.5)` : undefined,
-            boxShadow:
-              '0 40px 100px rgb(var(--shade) / calc(0.55 * var(--shade-alpha))), 0 0 80px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.08)',
-          }}
-        >
-          <span
-            aria-hidden
-            className="absolute inset-x-8 top-0 h-px"
-            style={{
-              background: 'linear-gradient(90deg, transparent, rgb(var(--ink) / 0.3), transparent)',
-            }}
-          />
-
+        <div className="relative overflow-hidden rounded-[2rem] bg-[var(--surface-panel)] px-8 pt-9 pb-7">
           <BrandMark subtitle={isPolling ? t('auth.signingIn') : t('auth.tagline')} />
 
           <div className="mt-8">
@@ -117,8 +95,8 @@ export function Login() {
               />
             ) : errorText ? (
               <div className="flex flex-col items-stretch gap-4">
-                <div className="flex flex-col items-center gap-3 rounded-2xl border border-red-500/20 bg-red-500/[0.06] px-5 py-5 text-center">
-                  <div className="flex size-11 items-center justify-center rounded-full border border-red-500/25 bg-red-500/10">
+                <div className="flex flex-col items-center gap-3 rounded-2xl bg-red-500/[0.08] px-5 py-5 text-center">
+                  <div className="flex size-11 items-center justify-center rounded-full bg-red-500/15">
                     <AlertCircle size={20} className="text-red-400" strokeWidth={1.8} />
                   </div>
                   <div>
@@ -151,7 +129,7 @@ export function Login() {
                     <button
                       type="button"
                       onClick={reopen}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[11px] text-ink-55 hover:text-ink-75 transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-55 hover:text-ink-75 transition-colors cursor-pointer"
                     >
                       <ExternalLink size={12} />
                       {t('auth.reopenLink')}
@@ -166,7 +144,7 @@ export function Login() {
                       setCopied(true);
                       setTimeout(() => setCopied(false), 2000);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[11px] text-ink-40 hover:text-ink-60 transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-40 hover:text-ink-60 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -198,7 +176,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={() => setQrOpen(true)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12.5px] font-medium text-ink-45 hover:text-ink-80 hover:bg-ink/[0.04] transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12.5px] font-medium text-ink-45 hover:text-ink-80 hover:bg-[var(--surface-ctrl)] transition-colors cursor-pointer"
                 >
                   <Smartphone size={14} />
                   {t('qrLink.scanQr')}
@@ -236,13 +214,7 @@ function PrimaryButton({
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-full h-12 overflow-hidden rounded-2xl text-sm font-bold cursor-pointer transition-transform duration-200 ease-[var(--ease-apple)] hover:scale-[1.02] active:scale-[0.97]"
-      style={{
-        color: 'var(--color-accent-contrast)',
-        background: 'linear-gradient(180deg, var(--color-accent), var(--color-accent-hover))',
-        boxShadow:
-          '0 14px 40px var(--color-accent-glow), 0 0 30px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.28)',
-      }}
+      className="group relative w-full h-12 overflow-hidden rounded-2xl bg-accent hover:bg-accent-hover text-sm font-bold text-accent-contrast cursor-pointer transition-[background-color,transform] duration-200 ease-[var(--ease-apple)] active:scale-[0.98]"
     >
       {idle && (
         <span

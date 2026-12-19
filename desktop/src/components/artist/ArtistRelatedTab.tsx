@@ -14,7 +14,7 @@ function ArtistRelatedTabImpl({ related }: ArtistRelatedTabProps) {
   if (related.length === 0) {
     return (
       <div className="py-24 flex flex-col items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)]">
           <Users size={24} className="text-ink-15" />
         </div>
         <p className="text-ink-30 text-sm">{t('artist.noRelated')}</p>
@@ -41,9 +41,9 @@ const RelatedCard = memo(({ item, maxWeight }: { item: RelatedArtist; maxWeight:
     <button
       type="button"
       onClick={() => navigate(`/artist/${encodeURIComponent(item.id)}`)}
-      className="group flex cursor-pointer flex-col items-center gap-3 rounded-3xl border border-ink/[0.07] p-5 transition-colors duration-200 hover:bg-ink/[0.05]"
+      className="group flex cursor-pointer flex-col items-center gap-3 rounded-2xl bg-[var(--surface-panel)] p-5 transition-colors duration-200 hover:bg-[var(--surface-ctrl)]"
     >
-      <div className="h-20 w-20 overflow-hidden rounded-full ring-1 ring-ink/10">
+      <div className="h-20 w-20 overflow-hidden rounded-full">
         <Avatar src={item.avatar_url} alt={item.name} size={80} />
       </div>
       <div className="w-full min-w-0 text-center">

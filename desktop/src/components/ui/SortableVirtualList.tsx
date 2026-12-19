@@ -31,7 +31,7 @@ export function useSortableActive(): boolean {
 
 export const LIFTED_ROW_STYLE: React.CSSProperties = {
   transform: 'rotate(1.5deg)',
-  boxShadow: '0 24px 60px rgb(var(--shade) / calc(0.55 * var(--shade-alpha))), inset 0 0 0 0.5px rgba(255,255,255,0.12)',
+  backgroundColor: 'var(--surface-pop)',
 };
 
 function useReorderAccessibility(ids: string[]) {

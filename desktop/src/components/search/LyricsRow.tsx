@@ -68,7 +68,7 @@ export const LyricsRow = memo(function LyricsRow({
             type="button"
             onClick={onMore}
             disabled={isFetchingMore}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl text-[12px] text-ink-55 hover:text-ink transition-colors cursor-pointer bg-ink/[0.03] border border-ink/10"
+            className="flex flex-col items-center justify-center gap-2 rounded-2xl text-[12px] text-ink-55 hover:text-ink transition-colors cursor-pointer bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)]"
           >
             {isFetchingMore ? <Loader2 size={18} className="animate-spin" /> : null}
             {t('search.catalog.showMore')}

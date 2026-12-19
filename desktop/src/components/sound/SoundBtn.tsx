@@ -2,7 +2,6 @@
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SlidersVertical } from '../../lib/icons';
-import { usePerfMode } from '../../lib/perf';
 import { speaksForItself } from '../../lib/sound/live';
 import { useSoundTokens } from '../../lib/sound/use-live';
 import { closeSound, openSound, useSoundWindow } from '../../stores/sound-window';
@@ -14,7 +13,6 @@ export const SoundBtn = memo(function SoundBtn() {
   const open = useSoundWindow((s) => s.open);
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const tokens = useSoundTokens();
-  const blur = usePerfMode().blur(28);
   const live = tokens.length > 0;
   const deck = button?.closest('[data-ui="deck-controls"]') ?? null;
   const inDeck = !deck && !!button?.closest('[data-ui="soundwave"]');
@@ -53,9 +51,7 @@ export const SoundBtn = memo(function SoundBtn() {
           sideOffset={14}
           collisionPadding={12}
           onOpenAutoFocus={(e) => e.preventDefault()}
-          data-glass={blur > 0 ? '' : undefined}
-          style={blur > 0 ? { backdropFilter: `blur(${blur}px) saturate(1.6)` } : undefined}
-          className="sound-pop z-[200] outline-none data-[state=open]:animate-fade-in-up"
+          className="surface-pop sound-pop z-[200] bg-[var(--surface-pop)] outline-none data-[state=open]:animate-fade-in-up"
         >
           <SoundConsole />
         </Popover.Content>

@@ -54,7 +54,7 @@ export function DiagnosticsCard() {
     >
       <Block className="space-y-2">
         <p className="text-[12px] text-ink-50">{t('settings.logFolder')}</p>
-        <div className="flex h-10 items-center gap-2 rounded-[10px] border border-[color:var(--set-line)] bg-[var(--set-well)] pr-1 pl-3">
+        <div className="flex h-10 items-center gap-2 rounded-[10px] bg-[var(--set-well)] pr-1 pl-3">
           {logDir === null ? (
             <Skeleton className="h-[16px] flex-1" />
           ) : (

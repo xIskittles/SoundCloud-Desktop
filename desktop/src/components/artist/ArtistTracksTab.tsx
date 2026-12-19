@@ -128,7 +128,7 @@ function ArtistTracksTabImpl({
   if (tracks.length === 0) {
     return (
       <div className="py-24 flex flex-col items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)]">
           <Music size={24} className="text-ink-15" />
         </div>
         <p className="text-ink-30 text-sm">
@@ -181,7 +181,7 @@ function ArtistTracksTabImpl({
       {wanted.length > 0 && (
         <div className="space-y-3 pt-4">
           <div className="flex items-center gap-3 px-2">
-            <span className="rounded-full bg-accent/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink ring-1 ring-accent/30">
+            <span className="rounded-full bg-accent/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
               {t('artist.comingSoon')}
             </span>
             <span className="text-[11px] text-ink-30 tabular-nums">{fc(wanted.length)}</span>
@@ -305,7 +305,7 @@ const WantedRow = memo(({ track, index }: { track: Track; index: number }) => {
       <div className="w-10 h-10 flex items-center justify-center shrink-0">
         <span className="text-[12px] text-ink-20 tabular-nums font-semibold">{index + 1}</span>
       </div>
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-ctrl)]">
         <Music size={16} className="text-ink-20" />
       </div>
       <div className="flex-1 min-w-0">

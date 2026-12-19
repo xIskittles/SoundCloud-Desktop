@@ -10,14 +10,14 @@ const CHOICES: SchemeChoice[] = ['dark', 'white', 'system'];
 function MiniWindow({ scheme, className = '' }: { scheme: Scheme; className?: string }) {
   return (
     <div data-scheme={scheme} className={`absolute inset-y-0 flex bg-paper ${className}`}>
-      <div className="h-full w-1/4 space-y-1 border-r border-ink/[0.06] bg-ink/[0.05] p-1.5">
+      <div className="h-full w-1/4 space-y-1 bg-ink/[0.06] p-1.5">
         <div className="h-1 w-3/4 rounded-full bg-accent" />
         <div className="h-1 w-full rounded-full bg-ink/20" />
         <div className="h-1 w-2/3 rounded-full bg-ink/20" />
       </div>
       <div className="flex-1 space-y-1.5 p-2">
         <div className="h-1.5 w-1/2 rounded-full bg-ink/60" />
-        <div className="h-5 rounded-md border border-ink/[0.08] bg-ink/[0.06]" />
+        <div className="h-5 rounded-md bg-ink/[0.08]" />
         <div className="h-1 w-3/4 rounded-full bg-ink/20" />
       </div>
     </div>

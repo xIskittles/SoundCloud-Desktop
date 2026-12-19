@@ -61,7 +61,7 @@ export function PlaylistPicker({ track }: { track: Track }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('playlist.findOrCreate')}
           aria-label={t('playlist.findOrCreate')}
-          className="h-11 w-full rounded-2xl bg-ink/[0.06] pl-10 pr-4 text-[13.5px] text-ink-92 outline-none ring-1 ring-ink/[0.07] transition-shadow placeholder:text-ink-40 focus:ring-accent/60 [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-xl bg-[var(--surface-ctrl)] pl-10 pr-4 text-[13.5px] text-ink-92 outline-none transition-colors placeholder:text-ink-40 focus:bg-[var(--surface-ctrl-hi)] [&::-webkit-search-cancel-button]:hidden"
         />
       </form>
 
@@ -97,7 +97,7 @@ export function PlaylistPicker({ track }: { track: Track }) {
 
       <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-ink/[0.06] px-4 py-3">
         <PlaceChoice />
-        <ModalClose className="h-[38px] shrink-0 cursor-pointer rounded-xl bg-ink/[0.1] px-5 text-[12.5px] font-semibold text-ink-92 transition-colors hover:bg-ink/[0.17]">
+        <ModalClose className="h-[38px] shrink-0 cursor-pointer rounded-xl bg-[var(--surface-ctrl)] px-5 text-[12.5px] font-semibold text-ink-92 transition-colors hover:bg-[var(--surface-ctrl-hi)]">
           {t('playlist.pickDone')}
         </ModalClose>
       </footer>

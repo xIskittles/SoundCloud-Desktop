@@ -27,6 +27,7 @@ import {
   useUpdatePlaylistTracks,
 } from '../lib/hooks';
 import { AlertCircle, Check, ChevronLeft, ListMusic, X } from '../lib/icons';
+import { usePageCover } from '../lib/page-cover';
 import { usePageGlow } from '../lib/page-glow';
 import { rawPlaylistCover } from '../lib/playlist-cover';
 import { usePlaylistDelivery } from '../lib/playlist-delivery';
@@ -159,6 +160,7 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
   const toastReordered = useCallback(() => toast.success(t('playlist.reordered')), [t]);
 
   const ownTracks = isOwner ? localTracks : serverTracks;
+  usePageCover(rawPlaylistCover(playlist?.artwork_url, ownTracks));
   const tracks = useMemo(
     () => sortTracks(ownTracks, sort, i18n.language),
     [ownTracks, sort, i18n.language],
@@ -425,7 +427,7 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
           onClick={() => commitOrder(tracks)}
           title={t('trackSort.saveOrderHint')}
           aria-label={t('trackSort.saveOrder')}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[10px] border border-ink/[0.07] bg-ink/[0.03] px-3 text-[11.5px] font-semibold text-ink-60 transition-all duration-200 ease-[var(--ease-apple)] hover:border-ink/[0.14] hover:text-ink-90 active:scale-[0.97]"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--surface-ctrl)] px-3 text-[11.5px] font-semibold text-ink-60 transition-colors duration-150 ease-[var(--ease-apple)] hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90 active:scale-[0.97]"
         >
           <Check size={12} />
           <span className="hidden sm:inline">{t('trackSort.saveOrder')}</span>
@@ -508,8 +510,8 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
 
       <Dialog.Root open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-shade-60 backdrop-blur-sm z-50 animate-fade-in" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[380px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-2xl glass border border-ink/[0.08] shadow-2xl animate-fade-in-up p-6 space-y-4">
+          <Dialog.Overlay className="fixed inset-0 bg-shade-60 z-50 animate-fade-in" />
+          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[380px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-2xl surface-pop animate-fade-in-up p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-bad/10 flex items-center justify-center shrink-0">
                 <AlertCircle size={20} className="text-bad" />
@@ -532,7 +534,7 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deletePlaylist.isPending}
-                className="px-4 py-2 rounded-xl text-[13px] font-semibold bg-bad/15 text-bad hover:bg-bad/25 border border-bad/20 transition-colors cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl text-[13px] font-semibold bg-bad/15 text-bad hover:bg-bad/25 transition-colors cursor-pointer disabled:opacity-50"
               >
                 {deletePlaylist.isPending ? t('common.loading') : t('playlist.delete')}
               </button>

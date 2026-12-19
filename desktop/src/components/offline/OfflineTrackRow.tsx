@@ -34,15 +34,14 @@ function Stamp({
   children: React.ReactNode;
 }) {
   const cls = {
-    raw: 'border-dashed border-ink/[0.18] text-ink-45',
-    forge:
-      'border-[var(--color-accent-glow)] text-[var(--color-accent-hover)] bg-[var(--color-accent-glow)]',
-    cut: 'border-amber-400/40 bg-amber-400/[0.08] text-amber-200/90',
-    missing: 'border-ink/[0.08] text-ink-25',
+    raw: 'bg-ink/[0.07] text-ink-55',
+    forge: 'bg-accent/15 text-[var(--color-accent-hover)]',
+    cut: 'bg-amber-400/15 text-amber-200/90',
+    missing: 'bg-ink/[0.05] text-ink-35',
   }[tone];
   return (
     <span
-      className={`whitespace-nowrap rounded-[5px] border px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] ${cls}`}
+      className={`whitespace-nowrap rounded-[5px] px-[7px] py-[4px] font-mono text-[9px] font-semibold tracking-[0.13em] ${cls}`}
     >
       {children}
     </span>
@@ -109,7 +108,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
   return (
     <div
       onContextMenu={onContextMenu}
-      className={`group relative grid h-full select-none grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.045] pl-2 pr-4 transition-colors md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)] ${
+      className={`group relative grid h-full select-none grid-cols-[28px_minmax(0,1fr)_var(--col-size,88px)_var(--col-time,64px)] items-center gap-3 border-b border-ink/[0.05] pl-2 pr-4 transition-colors md:grid-cols-[28px_minmax(0,1fr)_auto_var(--col-size,88px)_var(--col-time,64px)] ${
         forging ? '' : 'hover:bg-ink/[0.03]'
       } ${!cached && likesSection ? 'opacity-60' : ''}`}
     >
@@ -160,7 +159,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
         <button
           type="button"
           onClick={() => (cached ? onPlay(entry) : onDownload(entry))}
-          className="relative size-[38px] flex-none cursor-pointer overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+          className="relative size-[38px] flex-none cursor-pointer overflow-hidden rounded-lg bg-[var(--surface-ctrl)]"
           aria-label={cached ? t('offline.actPlay') : t('offline.actDownload')}
         >
           {artwork ? (
@@ -245,7 +244,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
             onClick={() => onPlay(entry)}
             title={t('offline.actPlay')}
             aria-label={t('offline.actPlay')}
-            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors hover:border-[var(--color-accent-glow)] hover:text-[var(--color-accent-hover)]"
+            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-[var(--color-accent-hover)]"
           >
             {playWhite14}
           </button>
@@ -256,7 +255,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
             disabled={downloading}
             title={t('offline.actDownload')}
             aria-label={t('offline.actDownload')}
-            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors hover:border-sky-400/40 hover:text-sky-200 disabled:opacity-40"
+            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-sky-200 disabled:opacity-40"
           >
             {downloading ? (
               <Loader2 size={13} className="animate-spin" />
@@ -271,7 +270,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
           disabled={saving}
           title={t('offline.actSave')}
           aria-label={t('offline.actSave')}
-          className="flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors hover:border-ink/[0.25] hover:text-ink-90 disabled:opacity-40"
+          className="flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95 disabled:opacity-40"
         >
           {saving ? <Loader2 size={13} className="animate-spin" /> : <FileDown size={13} />}
         </button>
@@ -282,7 +281,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
             disabled={downloading}
             title={t('offline.actRefetch')}
             aria-label={t('offline.actRefetch')}
-            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors hover:border-sky-400/40 hover:text-sky-200 disabled:opacity-40"
+            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-sky-200 disabled:opacity-40"
           >
             {downloading ? (
               <Loader2 size={13} className="animate-spin" />
@@ -297,7 +296,7 @@ export const OfflineTrackRow = React.memo(function OfflineTrackRow({
             onClick={() => onRemove(entry.urn)}
             title={t('offline.removeCached')}
             aria-label={t('offline.removeCached')}
-            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[9px] border border-ink/[0.12] bg-ink/[0.05] text-ink-55 transition-colors hover:border-rose-400/40 hover:bg-rose-400/10 hover:text-rose-200"
+            className="flex size-[29px] cursor-pointer items-center justify-center rounded-[8px] bg-[var(--surface-ctrl)] text-ink-60 transition-colors hover:bg-rose-400/15 hover:text-rose-200"
           >
             <Trash2 size={13} />
           </button>
@@ -332,7 +331,7 @@ export const OfflineRowClone = React.memo(function OfflineRowClone({
   const artwork = art(entry.track.artwork_url, 't200x200');
   const display = useTrackDisplay(entry.track);
   return (
-    <div className="flex h-[56px] cursor-grabbing items-center gap-3 rounded-xl bg-[rgb(var(--surface-hi)/0.96)] px-3 shadow-[0_20px_50px_rgb(var(--shade)/calc(0.55*var(--shade-alpha)))] ring-1 ring-ink/15 backdrop-blur-xl">
+    <div className="flex h-[56px] cursor-grabbing items-center gap-3 rounded-xl bg-[var(--surface-pop)] px-3">
       <GripVertical size={13} className="flex-none text-ink-45" />
       <div className="size-[38px] flex-none overflow-hidden rounded-lg bg-ink/[0.04]">
         {artwork && (

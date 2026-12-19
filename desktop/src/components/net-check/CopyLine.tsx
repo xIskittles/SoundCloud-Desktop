@@ -40,7 +40,7 @@ export const CopyLine = React.memo(({ text, action = 'copy', label, step }: Copy
   const hint = t(action === 'open' ? 'netCheck.manual.openBrowser' : 'netCheck.manual.copy');
 
   return (
-    <div className="flex items-center gap-2 rounded-2xl bg-shade-20 border border-ink/[0.06] pl-3 pr-1.5 py-1.5">
+    <div className="flex items-center gap-2 rounded-2xl bg-[var(--surface-ctrl)] pl-3 pr-1.5 py-1.5">
       {step !== undefined && (
         <span className="w-4 shrink-0 font-mono text-[10.5px] text-ink-30">{step}</span>
       )}

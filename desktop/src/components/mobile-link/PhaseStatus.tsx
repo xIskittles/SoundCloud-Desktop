@@ -51,11 +51,11 @@ export function PhaseStatus({ phase, hint }: { phase: Phase; hint?: string }) {
         {phase === 'waiting' && (
           <span
             aria-hidden
-            className="absolute inset-0 rounded-full border border-[var(--color-accent)]/40 motion-safe:animate-ping"
+            className="absolute inset-0 rounded-full bg-[var(--color-accent)]/20 motion-safe:animate-ping"
           />
         )}
         <span
-          className={`relative w-14 h-14 rounded-full border flex items-center justify-center ${TONE_CLASS[look.tone]}`}
+          className={`relative w-14 h-14 rounded-full flex items-center justify-center ${TONE_CLASS[look.tone]}`}
         >
           {look.icon}
         </span>

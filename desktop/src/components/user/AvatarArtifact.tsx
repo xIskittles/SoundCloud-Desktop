@@ -38,7 +38,7 @@ function AvatarArtifactImpl({ username, avatarUrl, hasStar, tier = 0, aura }: Av
           />
         </div>
       )}
-      <div className="relative w-[148px] h-[148px] @lg:w-[180px] @lg:h-[180px] rounded-[2rem] overflow-hidden bg-ink/[0.03] ring-1 ring-ink/10">
+      <div className="relative w-[148px] h-[148px] @lg:w-[180px] @lg:h-[180px] rounded-[2rem] overflow-hidden bg-ink/[0.03]">
         {url ? (
           <img
             src={url}

@@ -3,12 +3,10 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { Shuffle, X } from '../../../lib/icons';
-import { usePerfMode } from '../../../lib/perf';
 import { useTrackSelection } from '../../../stores/trackSelection';
 
 export function SelectionBar() {
   const { t } = useTranslation();
-  const blur = usePerfMode().blur(24);
   const count = useTrackSelection((s) => s.picked.length);
   const { pathname } = useLocation();
 
@@ -31,17 +29,7 @@ export function SelectionBar() {
 
   return createPortal(
     <div className="fixed left-[calc(50%-var(--right-dock)/2)] bottom-[calc(var(--dock-height)-11px)] z-[90] -translate-x-1/2">
-      <div
-        className="flex items-center gap-2 rounded-2xl py-2 pl-4 pr-2 animate-fade-in-up"
-        style={{
-          border: '0.5px solid rgb(var(--ink) / 0.14)',
-          background: blur ? 'rgb(var(--surface) / 0.72)' : 'rgb(var(--surface) / 0.95)',
-          backdropFilter: blur ? `blur(${blur}px) saturate(1.4)` : undefined,
-          WebkitBackdropFilter: blur ? `blur(${blur}px) saturate(1.4)` : undefined,
-          boxShadow:
-            '0 18px 50px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))), 0 0 30px var(--color-accent-glow)',
-        }}
-      >
+      <div className="surface-pop flex items-center gap-2 rounded-2xl bg-[var(--surface-pop)] py-2 pl-4 pr-2 animate-fade-in-up">
         <span className="min-w-6 text-center text-[15px] font-bold tabular-nums text-accent">
           {count}
         </span>
@@ -58,7 +46,7 @@ export function SelectionBar() {
           onClick={clear}
           title={t('selection.clear')}
           aria-label={t('selection.clear')}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-ink-55 transition-colors hover:bg-ink/[0.07] hover:text-ink-90"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-ink-55 transition-colors hover:bg-[var(--surface-pop-hover)] hover:text-ink-90"
         >
           <X size={15} />
         </button>

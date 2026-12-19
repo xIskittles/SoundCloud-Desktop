@@ -32,7 +32,7 @@ import { Skeleton } from '../ui/Skeleton';
 
 const CARD = 'panel relative flex items-center gap-6 p-5 select-none @min-[512px]:p-6';
 const COVER =
-  'relative h-[132px] w-[132px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-ink/[0.05] ring-1 ring-ink/[0.08] @min-[512px]:h-[160px] @min-[512px]:w-[160px]';
+  'relative h-[132px] w-[132px] shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-[var(--surface-ctrl)] @min-[512px]:h-[160px] @min-[512px]:w-[160px]';
 
 function PlayDisc({
   playing,
@@ -49,7 +49,7 @@ function PlayDisc({
       type="button"
       onClick={onClick}
       aria-label={playing ? t('track.pause') : t('track.play')}
-      className="flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--disc-line) bg-(--disc) text-(--disc-ink) transition-[filter] hover:brightness-115"
+      className="flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--disc) text-(--disc-ink) transition-[filter] hover:brightness-115"
     >
       {loading ? (
         <Loader2 size={20} className="animate-spin" />
@@ -103,7 +103,7 @@ const FeaturedTitleArtist = React.memo(function FeaturedTitleArtist({
           <img
             src={avatar}
             alt=""
-            className="w-5 h-5 rounded-full ring-1 ring-ink/[0.08] group-hover/artist:ring-ink/[0.15] transition-all duration-150 cursor-pointer"
+            className="w-5 h-5 rounded-full cursor-pointer"
             decoding="async"
             onClick={artistTarget ? () => navigate(artistTarget) : undefined}
           />
@@ -261,7 +261,7 @@ const FeaturedPlaylistHero = React.memo(function FeaturedPlaylistHero({
               <img
                 src={art(playlist.user.avatar_url, 'small') ?? ''}
                 alt=""
-                className="h-5 w-5 rounded-full ring-1 ring-ink/[0.08] transition-all duration-150 group-hover/artist:ring-ink/[0.15]"
+                className="h-5 w-5 rounded-full"
                 decoding="async"
               />
             )}
@@ -295,10 +295,10 @@ const FeaturedUserHero = React.memo(function FeaturedUserHero({ user }: { user: 
 
   return (
     <div
-      className={`${CARD} group cursor-pointer transition-colors hover:border-ink/[0.14]`}
+      className={`${CARD} group cursor-pointer transition-colors`}
       onClick={() => navigate(`/user/${encodeURIComponent(user.urn)}`)}
     >
-      <div className="h-[132px] w-[132px] shrink-0 overflow-hidden rounded-full bg-ink/[0.05] ring-1 ring-ink/[0.08] @min-[512px]:h-[160px] @min-[512px]:w-[160px]">
+      <div className="h-[132px] w-[132px] shrink-0 overflow-hidden rounded-full bg-[var(--surface-ctrl)] @min-[512px]:h-[160px] @min-[512px]:w-[160px]">
         {avatar ? (
           <img src={avatar} alt="" className="h-full w-full object-cover" decoding="async" />
         ) : (

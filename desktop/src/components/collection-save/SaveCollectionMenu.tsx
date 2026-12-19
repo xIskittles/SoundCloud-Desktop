@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { type BulkCacheProgress, bulkCacheErrorText, useBulkCache } from '../../lib/bulk-cache';
 import { type OfflineCollectionMeta, rememberCollection } from '../../lib/offline-index';
-import { usePerfMode } from '../../lib/perf';
 import type { Track } from '../../stores/player';
 import { CacheAction } from './CacheAction';
 import { estimateBytes, useSavedCoverage } from './coverage';
@@ -52,7 +51,6 @@ export const SaveCollectionMenu = React.memo(function SaveCollectionMenu({
   variant,
 }: SaveCollectionProps) {
   const { t } = useTranslation();
-  const perf = usePerfMode();
   const [open, setOpen] = useState(false);
   const coverage = useSavedCoverage(tracks);
   const onFinish = useFinishToast(() => void coverage.refresh());
@@ -92,7 +90,6 @@ export const SaveCollectionMenu = React.memo(function SaveCollectionMenu({
       : complete
         ? t('collectionSave.cacheAllSaved')
         : t('collectionSave.menuLabel');
-  const blur = perf.blur(30);
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -104,14 +101,7 @@ export const SaveCollectionMenu = React.memo(function SaveCollectionMenu({
           sideOffset={10}
           align="center"
           collisionPadding={16}
-          className="z-50 w-[320px] rounded-[20px] p-2 outline-none animate-fade-in-up"
-          style={{
-            background: blur > 0 ? 'rgb(var(--surface) / 0.9)' : 'rgb(var(--surface-hi))',
-            backdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.8)` : undefined,
-            WebkitBackdropFilter: blur > 0 ? `blur(${blur}px) saturate(1.8)` : undefined,
-            border: '1px solid rgb(var(--ink) / 0.08)',
-            boxShadow: '0 24px 70px rgb(var(--shade) / calc(0.55 * var(--shade-alpha))), inset 0 1px 0 rgba(255,255,255,0.05)',
-          }}
+          className="surface-pop z-50 w-[320px] rounded-xl bg-[var(--surface-pop)] p-2 outline-none animate-fade-in-up"
         >
           <div className="px-2.5 pt-2 pb-2.5">
             <div className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-35">

@@ -20,7 +20,7 @@ export const ArtistMiniCard = memo(function ArtistMiniCard({
       className={`group flex shrink-0 cursor-pointer flex-col ${rail ? 'w-[150px] items-start' : 'w-[112px] items-center gap-2.5'}`}
     >
       <div
-        className={`relative overflow-hidden ring-1 ring-ink/[0.08] transition-shadow duration-300 group-hover:ring-ink/20 ${rail ? 'aspect-square w-full rounded-2xl' : 'h-[88px] w-[88px] rounded-full'}`}
+        className={`relative overflow-hidden ${rail ? 'aspect-square w-full rounded-2xl' : 'h-[88px] w-[88px] rounded-full'}`}
       >
         {avatar ? (
           <img src={avatar} alt="" decoding="async" className="h-full w-full object-cover" />

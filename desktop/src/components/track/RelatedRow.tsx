@@ -26,7 +26,7 @@ export const RelatedRow = React.memo(
         {...mark}
         style={{ contain: 'layout style paint' }}
         className={`group flex items-center gap-3 p-2.5 rounded-2xl transition-colors duration-200 ease-[var(--ease-apple)] ${
-          isThis ? 'bg-accent/[0.05] ring-1 ring-accent/20' : 'hover:bg-ink/[0.04]'
+          isThis ? 'bg-accent/[0.08]' : 'hover:bg-[var(--surface-ctrl)]'
         }`}
         onMouseEnter={() => {
           onHoverEnter();
@@ -41,7 +41,7 @@ export const RelatedRow = React.memo(
       >
         <button
           type="button"
-          className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 ring-1 ring-ink/[0.07] cursor-pointer"
+          className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 cursor-pointer"
           onClick={togglePlay}
         >
           {cover ? (
@@ -66,7 +66,7 @@ export const RelatedRow = React.memo(
                 : 'opacity-0 group-hover:bg-black/35 group-hover:opacity-100'
             }`}
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-(--disc-line) bg-(--disc) text-(--disc-ink)">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-(--disc) text-(--disc-ink)">
               {isThisPlaying ? (
                 <Pause size={11} fill="currentColor" strokeWidth={0} />
               ) : (

@@ -53,7 +53,7 @@ export const MomentCard = React.memo(function MomentCard({
           <MomentWave track={track} moment={moment} />
 
           <div className="flex flex-wrap items-center gap-2.5 [&_[data-ui=like-button]]:opacity-100">
-            <span className="flex size-11 items-center justify-center rounded-full bg-ink/[0.06] ring-1 ring-ink/[0.08]">
+            <span className="flex size-11 items-center justify-center rounded-full bg-[var(--surface-ctrl)]">
               <LikeButton track={track} />
             </span>
             <button
@@ -61,7 +61,7 @@ export const MomentCard = React.memo(function MomentCard({
               onClick={() => requestPlaylist(track)}
               title={t('moments.addToPlaylist')}
               aria-label={t('moments.addToPlaylist')}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-ink/[0.06] text-ink-70 ring-1 ring-ink/[0.08] transition-colors hover:bg-ink/[0.1] hover:text-ink"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink"
             >
               <ListPlus size={17} />
             </button>
@@ -69,7 +69,7 @@ export const MomentCard = React.memo(function MomentCard({
               type="button"
               data-ui="moment-listen-full"
               onClick={() => onListenFull(track)}
-              className="flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-accent px-5 text-[13.5px] font-semibold text-accent-contrast shadow-[0_6px_24px_var(--color-accent-glow),inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover px-5 text-[13.5px] font-semibold text-accent-contrast transition-[background-color,transform] hover:-translate-y-0.5 active:translate-y-0"
             >
               <Headphones size={16} />
               {phase === 'handed' ? t('moments.inPlayer') : t('moments.listenFull')}
@@ -100,7 +100,7 @@ function MomentCover({
       type="button"
       onClick={onToggle}
       aria-label={playing ? t('moments.pause') : t('moments.play')}
-      className="group relative aspect-square w-[clamp(140px,calc(100cqh-340px),min(80cqw,440px))] shrink-0 cursor-pointer overflow-hidden rounded-[28px] ring-1 ring-ink/[0.1] shadow-[0_30px_80px_rgb(var(--shade)/calc(0.55*var(--shade-alpha)))] lg:w-[min(calc(100cqh-90px),50cqw,540px)]"
+      className="group relative aspect-square w-[clamp(140px,calc(100cqh-340px),min(80cqw,440px))] shrink-0 cursor-pointer overflow-hidden rounded-[28px] lg:w-[min(calc(100cqh-90px),50cqw,540px)]"
     >
       {cover ? (
         <img
@@ -155,7 +155,7 @@ function CoverBadge({ phase }: { phase: MomentPhase }) {
   const playing = phase === 'playing';
   return (
     <span
-      className={`flex size-[72px] items-center justify-center rounded-full bg-white text-black shadow-2xl transition-all duration-200 ${
+      className={`flex size-[72px] items-center justify-center rounded-full bg-white text-black transition-all duration-200 ${
         playing ? 'scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100' : 'scale-100'
       }`}
     >

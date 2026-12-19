@@ -66,7 +66,7 @@ function RowBody({
         )}
       </div>
 
-      <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 ring-1 ring-ink/[0.06]">
+      <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-[var(--surface-ctrl)]">
         {cover ? (
           <img
             data-ui="artwork"
@@ -134,7 +134,7 @@ const ROW_BASE =
   'group relative flex items-center gap-3.5 pl-4 pr-4 py-3 rounded-xl transition-colors duration-200 ease-[var(--ease-apple)] select-none';
 
 function activeCls(isThis: boolean) {
-  return isThis ? 'bg-accent/[0.06] ring-1 ring-accent/20' : 'hover:bg-ink/[0.03]';
+  return isThis ? 'bg-accent/[0.10]' : 'hover:bg-ink/[0.04]';
 }
 
 type RowQueue = Track[] | (() => Track[]);
@@ -317,7 +317,7 @@ export function SequenceRowOverlay({
   const { isThis, isThisPlaying, togglePlay } = useTrackPlay(track, queue);
   return (
     <div
-      className={`${ROW_BASE} ${activeCls(isThis)} bg-ink/[0.06] cursor-grabbing`}
+      className={`${ROW_BASE} ${activeCls(isThis)} bg-[var(--surface-pop)] cursor-grabbing`}
       style={LIFTED_ROW_STYLE}
     >
       <DragGrip />

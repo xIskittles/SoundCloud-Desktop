@@ -84,13 +84,8 @@ function Glyph({
       style={{
         background: accent
           ? 'linear-gradient(150deg, var(--color-accent-glow), rgb(var(--ink) / 0.03))'
-          : 'linear-gradient(150deg, rgb(var(--ink) / 0.07), rgb(var(--ink) / 0.02))',
-        border: `0.5px solid ${accent ? 'var(--color-accent-glow)' : 'rgb(var(--ink) / 0.10)'}`,
+          : 'var(--set-well)',
         color: accent ? 'var(--color-accent)' : 'rgb(var(--ink) / 0.55)',
-        boxShadow:
-          accent && perf.glow
-            ? '0 0 22px var(--color-accent-glow), inset 0 1px 0 rgb(var(--ink) / 0.12)'
-            : 'inset 0 1px 0 rgb(var(--ink) / 0.08)',
         animation: bob ? 'forge-bob 2.6s ease-in-out infinite' : undefined,
       }}
     >
@@ -214,10 +209,6 @@ function Core({ state, transcoding }: { state: FfmpegState; transcoding: number 
           color: main,
           background:
             'radial-gradient(circle at 35% 30%, rgb(var(--ink) / 0.10), rgb(var(--paper) / 0.85))',
-          border: `0.5px solid ${main}`,
-          boxShadow: perf.glow
-            ? `0 0 20px ${glow}, inset 0 0 12px ${glow}`
-            : `inset 0 0 10px ${glow}`,
         }}
       >
         {center}
@@ -228,7 +219,6 @@ function Core({ state, transcoding }: { state: FfmpegState; transcoding: number 
           className="absolute -top-0.5 -right-0.5 min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-black tabular-nums text-accent-contrast"
           style={{
             background: 'var(--color-accent)',
-            boxShadow: '0 0 14px var(--color-accent-glow)',
           }}
         >
           {transcoding}

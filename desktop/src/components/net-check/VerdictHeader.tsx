@@ -28,9 +28,9 @@ interface Chip {
   label: string;
 }
 
-const CHIP_TONE: Record<ChipTone, { dot: string; glow: string; text: string }> = {
-  amber: { dot: 'bg-amber-400', glow: '0 0 8px rgba(251,191,36,0.7)', text: 'text-amber-300/90' },
-  sky: { dot: 'bg-sky-400', glow: '0 0 8px rgba(56,189,248,0.7)', text: 'text-sky-300/90' },
+const CHIP_TONE: Record<ChipTone, { dot: string; text: string }> = {
+  amber: { dot: 'bg-amber-400', text: 'text-amber-300/90' },
+  sky: { dot: 'bg-sky-400', text: 'text-sky-300/90' },
 };
 
 function backupsCarry(report: NetReport): boolean {
@@ -63,21 +63,12 @@ const EnvChip = React.memo(({ chip }: { chip: Chip }) => {
   const perf = usePerfMode();
   const tone = CHIP_TONE[chip.tone];
   return (
-    <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-      style={{
-        background: 'linear-gradient(135deg, rgb(var(--ink) / 0.05), rgb(var(--ink) / 0.015))',
-        border: '0.5px solid rgb(var(--ink) / 0.08)',
-      }}
-    >
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--surface-ctrl)]">
       <span className="relative flex w-1.5 h-1.5 shrink-0">
         {perf.idleAnim && chip.tone === 'amber' && (
           <span className={`absolute inset-0 rounded-full ${tone.dot} opacity-60 animate-ping`} />
         )}
-        <span
-          className={`relative w-1.5 h-1.5 rounded-full ${tone.dot}`}
-          style={{ boxShadow: tone.glow }}
-        />
+        <span className={`relative w-1.5 h-1.5 rounded-full ${tone.dot}`} />
       </span>
       <span className={`text-[11px] font-medium ${tone.text}`}>{chip.label}</span>
     </span>

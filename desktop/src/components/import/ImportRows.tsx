@@ -54,7 +54,7 @@ export function ImportRows({ editable }: { editable: boolean }) {
       <div className="flex items-center justify-between gap-3">
         <div
           role="tablist"
-          className="flex gap-0.5 rounded-[11px] border border-ink/[0.08] bg-ink/[0.02] p-[3px]"
+          className="flex gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]"
         >
           {(['all', 'missed'] as const).map((id) => (
             <button
@@ -64,7 +64,7 @@ export function ImportRows({ editable }: { editable: boolean }) {
               aria-selected={filter === id}
               onClick={() => setFilter(id)}
               className={`rounded-lg px-3 py-[5px] text-[12px] font-medium transition-colors cursor-pointer ${
-                filter === id ? 'bg-ink/[0.08] text-ink-92' : 'text-ink-50 hover:text-ink-80'
+                filter === id ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi' : 'text-ink-50 hover:text-ink-80'
               }`}
             >
               {t(`importer.filter.${id}`)}{' '}
@@ -80,10 +80,10 @@ export function ImportRows({ editable }: { editable: boolean }) {
           <button
             type="button"
             onClick={copyMissed}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
               copied
-                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
-                : 'border-ink/[0.08] bg-ink/[0.05] text-ink-70 hover:bg-ink/[0.09]'
+                ? 'bg-emerald-500/15 text-emerald-400'
+                : 'bg-[var(--surface-ctrl)] text-ink-75 hover:bg-[var(--surface-ctrl-hi)]'
             }`}
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
@@ -99,7 +99,7 @@ export function ImportRows({ editable }: { editable: boolean }) {
             const el = e.currentTarget;
             following.current = el.scrollHeight - el.scrollTop - el.clientHeight < ROW_HEIGHT * 2;
           }}
-          className="h-[300px] overflow-y-auto rounded-2xl border border-ink/[0.06] bg-ink/[0.02]"
+          className="h-[300px] overflow-y-auto rounded-2xl bg-[var(--surface-panel)]"
         >
           <div style={{ height: virtual.getTotalSize(), position: 'relative' }}>
             {virtual.getVirtualItems().map((item) => {
@@ -200,7 +200,7 @@ function Row({
         <span className="block truncate text-[11px] text-ink-45">{row.artist}</span>
       </span>
       {missed ? (
-        <span className="flex shrink-0 items-center gap-1.5 rounded-lg border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-red-300">
+        <span className="flex shrink-0 items-center gap-1.5 rounded-lg bg-red-500/15 px-2.5 py-1 text-[11px] font-semibold text-red-300">
           <Search size={12} />
           {t('importer.find')}
         </span>

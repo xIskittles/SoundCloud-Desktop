@@ -24,7 +24,7 @@ export const GenreFilter = React.memo(function GenreFilter({ selected, onChange 
       <Popover.Trigger asChild>
         <button
           type="button"
-          className="flex items-center gap-1.5 px-3 h-8 rounded-full bg-ink/[0.06] border border-ink/[0.08] hover:bg-ink/[0.1] hover:border-ink/[0.14] transition-colors duration-200 text-[11px] font-medium text-ink-70 hover:text-ink-95 cursor-pointer"
+          className="flex items-center gap-1.5 px-3 h-8 rounded-full bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] transition-colors duration-150 text-[11px] font-medium text-ink-70 hover:text-ink-95 cursor-pointer"
           title={t('soundwave.genres')}
         >
           <Disc3 size={12} />
@@ -36,7 +36,7 @@ export const GenreFilter = React.memo(function GenreFilter({ selected, onChange 
                 {picked.slice(0, 3).map((g) => (
                   <span
                     key={g.key}
-                    className="size-2.5 rounded-full ring-1 ring-surface"
+                    className="size-2.5 rounded-full"
                     style={{ background: g.color }}
                   />
                 ))}
@@ -50,14 +50,7 @@ export const GenreFilter = React.memo(function GenreFilter({ selected, onChange 
         <Popover.Content
           sideOffset={8}
           align="end"
-          className="z-50 w-[260px] p-2 rounded-2xl outline-none"
-          style={{
-            background: 'rgb(var(--surface) / 0.88)',
-            backdropFilter: 'blur(30px) saturate(1.8)',
-            WebkitBackdropFilter: 'blur(30px) saturate(1.8)',
-            border: '1px solid rgb(var(--ink) / 0.08)',
-            boxShadow: '0 20px 60px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)))',
-          }}
+          className="surface-pop z-50 w-[260px] p-2 rounded-xl bg-[var(--surface-pop)] outline-none"
         >
           <div className="flex items-center justify-between px-2 py-1.5">
             <span className="text-[11px] font-semibold text-ink-60 uppercase tracking-wider">
@@ -83,10 +76,10 @@ export const GenreFilter = React.memo(function GenreFilter({ selected, onChange 
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggle(g.key)}
-                  className={`flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[12px] border transition-colors duration-150 cursor-pointer ${
+                  className={`flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[12px] transition-colors duration-150 cursor-pointer ${
                     active
-                      ? 'text-ink border-transparent'
-                      : 'text-ink-65 border-ink/[0.1] hover:bg-ink/[0.05] hover:text-ink-90'
+                      ? 'text-ink'
+                      : 'bg-[var(--surface-ctrl)] text-ink-70 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95'
                   }`}
                   style={
                     active

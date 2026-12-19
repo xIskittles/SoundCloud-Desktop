@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSetTrackSharing } from '../../lib/hooks';
 import { Ellipsis, Globe, Lock, Pencil, Trash2 } from '../../lib/icons';
-import { usePerfMode } from '../../lib/perf';
 import type { Track } from '../../stores/player';
 import { DeleteTrackDialog } from './DeleteTrackDialog';
 import { EditTrackDialog } from './EditTrackDialog';
@@ -13,7 +12,6 @@ const ITEM_CLASS =
 
 export const OwnerTrackMenu = React.memo(function OwnerTrackMenu({ track }: { track: Track }) {
   const { t } = useTranslation();
-  const b = usePerfMode().blur(30);
   const sharing = useSetTrackSharing(track.urn);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -46,14 +44,7 @@ export const OwnerTrackMenu = React.memo(function OwnerTrackMenu({ track }: { tr
           <Popover.Content
             sideOffset={6}
             align="end"
-            className="z-50 w-[210px] rounded-2xl p-1.5 outline-none animate-fade-in"
-            style={{
-              background: b > 0 ? 'rgb(var(--surface) / 0.88)' : 'rgb(var(--surface-hi))',
-              backdropFilter: b > 0 ? `blur(${b}px) saturate(1.8)` : undefined,
-              WebkitBackdropFilter: b > 0 ? `blur(${b}px) saturate(1.8)` : undefined,
-              border: '1px solid rgb(var(--ink) / 0.08)',
-              boxShadow: '0 20px 60px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)))',
-            }}
+            className="z-50 w-[210px] rounded-2xl bg-[var(--surface-pop)] p-1.5 outline-none animate-fade-in"
           >
             <button
               type="button"

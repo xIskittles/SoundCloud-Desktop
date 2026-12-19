@@ -5,7 +5,7 @@ import { isRefreshPending } from '../../lib/api';
 import { AlertCircle, ChevronLeft, Loader2, RotateCcw } from '../../lib/icons';
 
 const BUTTON =
-  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-ink/10 bg-ink/[0.055] px-4 text-[12px] font-semibold text-ink-75 transition-colors hover:border-ink/[0.18] hover:bg-ink/[0.09] hover:text-ink disabled:opacity-50';
+  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--surface-ctrl)] px-4 text-[12px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink disabled:opacity-50';
 
 export const LoadErrorState = React.memo(function LoadErrorState({
   error,
@@ -22,9 +22,9 @@ export const LoadErrorState = React.memo(function LoadErrorState({
   return (
     <div
       data-ui="error-state"
-      className="relative z-10 mx-auto flex w-full max-w-[390px] flex-col items-center gap-5 rounded-[24px] border border-ink/10 bg-surface/80 px-7 py-8 text-center shadow-[0_24px_70px_rgb(var(--shade)/0.18)]"
+      className="relative z-10 mx-auto flex w-full max-w-[390px] flex-col items-center gap-5 rounded-2xl bg-[var(--surface-panel)] px-7 py-8 text-center"
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-ink/10 bg-ink/[0.05] text-ink-55">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)] text-ink-55">
         <AlertCircle size={21} />
       </div>
       <div className="space-y-1.5">

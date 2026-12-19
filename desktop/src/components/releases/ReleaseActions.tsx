@@ -8,14 +8,14 @@ const LOOKS = {
     row: 'gap-2',
     play: 'h-9 gap-2 bg-accent px-4 text-[12.5px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover',
     queue:
-      'size-9 border border-ink/[0.1] bg-ink/[0.05] text-ink-70 transition-colors hover:bg-ink/[0.1] hover:text-ink',
+      'size-9 bg-[var(--surface-ctrl)] text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink',
     label: '',
     playIcon: 13,
     queueIcon: 15,
   },
   quiet: {
     row: 'gap-1',
-    play: 'h-7 min-w-7 justify-center gap-1.5 whitespace-nowrap border border-ink/[0.1] px-2 text-[11.5px] font-semibold text-ink-60 transition-colors hover:bg-ink/[0.07] hover:text-ink @min-[720px]:px-3',
+    play: 'h-7 min-w-7 justify-center gap-1.5 whitespace-nowrap bg-[var(--surface-ctrl)] px-2 text-[11.5px] font-semibold text-ink-70 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink @min-[720px]:px-3',
     queue: 'size-7 text-ink-50 transition-colors hover:bg-ink/[0.07] hover:text-ink',
     label: 'hidden @min-[720px]:inline',
     playIcon: 10,

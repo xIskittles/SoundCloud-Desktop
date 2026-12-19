@@ -10,7 +10,7 @@ import { TrackRating } from '../music/TrackRating';
 function Cover({ track }: { track: Track }) {
   const cover = art(track.artwork_url, 't200x200');
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-ink/[0.04] ring-1 ring-ink/[0.06]">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--surface-ctrl)]">
       {cover ? (
         <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />
       ) : (
@@ -97,7 +97,7 @@ function Body({
             {groups.map((group) => (
               <div
                 key={group.copies[0].index}
-                className="rounded-2xl bg-ink/[0.03] p-1.5 ring-1 ring-ink/[0.05]"
+                className="rounded-2xl bg-[var(--surface-panel)] p-1.5"
               >
                 <div className="flex items-center gap-3 rounded-xl px-2 py-1.5">
                   <Line track={group.keep} />
@@ -126,10 +126,10 @@ function Body({
                         {sameTrack ? t('playlist.dupesSame') : t('playlist.dupesSimilar')}
                       </span>
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ${
                           on
-                            ? 'border-bad/40 bg-bad/20 text-bad'
-                            : 'border-ink/[0.15] text-transparent'
+                            ? 'bg-bad/20 text-bad'
+                            : 'bg-[var(--surface-ctrl)] text-transparent'
                         }`}
                       >
                         <Check size={13} />
@@ -148,7 +148,7 @@ function Body({
               type="button"
               onClick={confirm}
               disabled={removed.size === 0}
-              className="cursor-pointer rounded-xl border border-bad/20 bg-bad/15 px-4 py-2 text-[13px] font-semibold tabular-nums text-bad transition-colors hover:bg-bad/25 disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer rounded-xl bg-bad/15 px-4 py-2 text-[13px] font-semibold tabular-nums text-bad transition-colors hover:bg-bad/25 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t('playlist.dupesRemove', { count: removed.size })}
             </button>
@@ -173,8 +173,8 @@ export function DuplicatesDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-shade-60 backdrop-blur-sm animate-fade-in" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[480px] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl glass border border-ink/[0.08] shadow-2xl animate-fade-in-up">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-shade-60 animate-fade-in" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 flex max-h-[80vh] w-[480px] max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl bg-[var(--surface-pop)] animate-fade-in-up">
           <Body tracks={tracks} onClose={() => onOpenChange(false)} onRemove={onRemove} />
         </Dialog.Content>
       </Dialog.Portal>

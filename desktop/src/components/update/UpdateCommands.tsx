@@ -19,7 +19,7 @@ export function UpdateCommands({ commands }: { commands: string[] }) {
       {commands.map((command) => (
         <div
           key={command}
-          className="flex items-center gap-2 rounded-lg bg-shade-30 border border-ink/[0.06] pl-3 pr-1 py-1"
+          className="flex items-center gap-2 rounded-lg bg-[var(--surface-panel)] pl-3 pr-1 py-1"
         >
           <span className="shrink-0 font-mono text-[11px] text-accent/70 select-none">$</span>
           <code

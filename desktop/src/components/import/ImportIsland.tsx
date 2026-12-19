@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/shallow';
 import { Check, Loader2, X } from '../../lib/icons';
-import { usePerfMode } from '../../lib/perf';
 import { importStageOf, useImportStore } from '../../stores/import';
 import { ImportBar } from './ImportBar';
 import { ImportSourceIcon } from './ImportSourceIcon';
@@ -9,7 +8,6 @@ import { etaOf, formatEta } from './importFormat';
 
 export function ImportIsland() {
   const { t } = useTranslation();
-  const blur = usePerfMode().blur(30);
   const s = useImportStore(
     useShallow((state) => {
       const matched = state.rows.filter((row) => row.urn).length;
@@ -44,15 +42,7 @@ export function ImportIsland() {
 
   return (
     <div className="pointer-events-none fixed bottom-[calc(var(--dock-height)-3px)] left-[calc(50%-var(--right-dock)/2)] z-[70] -translate-x-1/2 animate-fade-in-up motion-reduce:animate-none">
-      <div
-        className="pointer-events-auto relative flex w-[380px] max-w-[92vw] items-center gap-3 overflow-hidden rounded-[22px] border border-ink/[0.14] bg-shade-25 py-2.5 pr-2.5 pl-3 shadow-[0_16px_48px_rgb(var(--shade)/calc(0.3*var(--shade-alpha)))]"
-        style={
-          blur > 0
-            ? { backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)` }
-            : { background: 'rgb(var(--surface) / 0.9)' }
-        }
-      >
-        <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-ink/25" />
+      <div className="pointer-events-auto relative flex w-[380px] max-w-[92vw] items-center gap-3 overflow-hidden rounded-[20px] bg-[var(--surface-pop)] py-2.5 pr-2.5 pl-3">
         <button
           type="button"
           onClick={() => openDialog()}

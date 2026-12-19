@@ -321,9 +321,9 @@ export function UserConnectionsTab({
       <button
         type="button"
         onClick={() => nav(`/user/${encodeURIComponent(user.urn)}`)}
-        className="group relative h-full w-full flex flex-col items-center gap-3 p-6 rounded-3xl border border-ink/[0.08] bg-ink/[0.025] transition-colors duration-200 cursor-pointer overflow-hidden hover:border-ink/[0.14] hover:bg-ink/[0.04]"
+        className="group relative h-full w-full flex flex-col items-center gap-3 p-6 rounded-2xl bg-[var(--surface-panel)] transition-colors duration-200 cursor-pointer overflow-hidden hover:bg-[var(--surface-ctrl)]"
       >
-        <div className="w-20 h-20 rounded-full overflow-hidden ring-1 ring-ink/10 group-hover:ring-ink/20 transition-shadow duration-200">
+        <div className="w-20 h-20 rounded-full overflow-hidden">
           <Avatar src={user.avatar_url} alt={user.username} size={80} />
         </div>
         <div className="text-center min-w-0 w-full">

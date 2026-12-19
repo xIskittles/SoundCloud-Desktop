@@ -39,11 +39,7 @@ export const WaitStrip = memo(function WaitStrip({
       data-ui="sync-wait"
       data-stage={long ? 'long' : 'calm'}
       data-kind={kind}
-      className="relative flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[18px] px-4 py-3"
-      style={{
-        background: 'rgb(var(--ink) / 0.03)',
-        boxShadow: 'inset 0 0 0 1px rgb(var(--ink) / 0.06)',
-      }}
+      className="relative flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[18px] bg-[var(--surface-ctrl)] px-4 py-3"
     >
       {lane && (
         <span

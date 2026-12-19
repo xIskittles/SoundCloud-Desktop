@@ -28,7 +28,6 @@ function ProgressBar({ ratio, pulsing }: { ratio: number; pulsing: boolean }) {
         className={`h-full rounded-full bg-accent transition-[width] duration-300 ease-out ${pulsing ? 'animate-pulse' : ''}`}
         style={{
           width: `${Math.max(2, Math.round(ratio * 100))}%`,
-          boxShadow: '0 0 16px var(--color-accent-glow)',
         }}
       />
     </div>
@@ -139,7 +138,7 @@ function Failed() {
   };
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-red-500/[0.07] border border-red-500/15">
+      <div className="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-red-500/10">
         <AlertCircle size={16} className="text-red-400 shrink-0 mt-0.5" />
         <div className="space-y-1 min-w-0">
           <p className="text-[13px] text-ink-80 leading-relaxed">

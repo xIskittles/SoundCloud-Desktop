@@ -40,7 +40,7 @@ const WantedRow = memo(function WantedRow({ track, position }: { track: Track; p
       <div className="w-10 h-10 flex items-center justify-center shrink-0">
         <span className="text-[13px] text-ink-25 tabular-nums font-semibold">{position}</span>
       </div>
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-ctrl)]">
         <Music size={14} className="text-ink-20" />
       </div>
       <div className="flex-1 min-w-0">
@@ -65,7 +65,7 @@ function AlbumTrackListImpl({ tracks }: AlbumTrackListProps) {
   if (tracks.length === 0) {
     return (
       <div className="py-24 flex flex-col items-center gap-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-ink/[0.03] ring-1 ring-ink/[0.07]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-ctrl)]">
           <Music size={24} className="text-ink-15" />
         </div>
         <p className="text-ink-30 text-sm">{t('album.noTracks')}</p>
@@ -103,7 +103,7 @@ function AlbumTrackListImpl({ tracks }: AlbumTrackListProps) {
       {wanted.length > 0 && (
         <div className="mt-6 space-y-3">
           <div className="flex items-center gap-3 px-3">
-            <span className="rounded-full bg-accent/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink ring-1 ring-accent/30">
+            <span className="rounded-full bg-accent/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
               {t('album.comingSoon')}
             </span>
             <span className="text-[11px] text-ink-30 tabular-nums">{fc(wanted.length)}</span>

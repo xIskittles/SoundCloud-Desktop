@@ -86,13 +86,7 @@ export function MomentsWaiting({ onRetry }: { onRetry: () => void }) {
   return (
     <div data-ui="moments-empty" className="flex flex-1 items-center justify-center px-6 pb-14">
       <div className="flex max-w-[380px] flex-col items-center gap-4 text-center">
-        <span
-          className="flex size-16 items-center justify-center rounded-[20px] ring-1 ring-ink/[0.1]"
-          style={{
-            background: 'linear-gradient(160deg, var(--color-accent-glow), rgb(var(--ink) / 0.03))',
-            color: 'var(--color-accent)',
-          }}
-        >
+        <span className="flex size-16 items-center justify-center rounded-[20px] bg-[var(--surface-panel)] text-accent">
           <GalleryVerticalEnd size={28} />
         </span>
         <h2 className="text-[20px] font-bold text-ink-92">{t('moments.waitingTitle')}</h2>
@@ -100,7 +94,7 @@ export function MomentsWaiting({ onRetry }: { onRetry: () => void }) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-1 flex h-10 cursor-pointer items-center gap-2 rounded-full bg-ink/[0.08] px-5 text-[13px] font-semibold text-ink-85 ring-1 ring-ink/[0.1] transition-colors hover:bg-ink/[0.12]"
+          className="mt-1 flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[var(--surface-ctrl)] px-5 text-[13px] font-semibold text-ink-85 transition-colors hover:bg-[var(--surface-ctrl-hi)]"
         >
           <RefreshCw size={14} />
           {t('common.retry')}

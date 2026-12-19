@@ -38,12 +38,12 @@ export const RoomSleeve = React.memo(function RoomSleeve({
       <button
         type="button"
         onClick={() => navigate(`/user/${encodeURIComponent(u.urn)}`)}
-        className={`${PANEL} group/ac flex w-full cursor-pointer flex-col items-center gap-3.5 p-6 text-center transition-colors duration-200 hover:border-ink/[0.14] hover:bg-ink/[0.04]`}
+        className="group/ac flex w-full cursor-pointer flex-col items-center gap-3.5 rounded-2xl bg-[var(--surface-panel)] p-6 text-center transition-colors duration-200 hover:bg-[var(--surface-ctrl)]"
       >
         <img
           src={art(u.avatar_url, 't200x200') ?? ''}
           alt=""
-          className="h-20 w-20 rounded-full object-cover ring-1 ring-ink/[0.12]"
+          className="h-20 w-20 rounded-full object-cover"
         />
         <div>
           <p className="text-[15px] font-bold text-ink-90 group-hover/ac:text-ink transition-colors">
@@ -78,7 +78,7 @@ export const RoomSleeve = React.memo(function RoomSleeve({
                     src={art(fu.avatar_url, 'small') ?? ''}
                     alt={fu.username}
                     loading="lazy"
-                    className="h-9 w-9 rounded-full object-cover ring-2 ring-paper transition-shadow duration-200 hover:ring-ink/30"
+                    className="h-9 w-9 rounded-full object-cover"
                   />
                 </button>
               ))}

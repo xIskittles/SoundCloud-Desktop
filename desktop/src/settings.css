@@ -1,26 +1,28 @@
 @layer components {
   [data-page="settings"] {
-    --set-panel: rgb(var(--ink) / 0.025);
-    --set-line: var(--shell-line);
-    --set-rule: rgb(var(--ink) / 0.065);
-    --set-well: rgb(var(--ink) / 0.05);
-    --set-well-hi: rgb(var(--ink) / 0.09);
-    --set-seg-on: rgb(var(--ink) / 0.13);
+    --set-panel: var(--surface-panel);
+    --set-line: transparent;
+    --set-rule: rgb(255 255 255 / 0.06);
+    --set-well: var(--surface-ctrl);
+    --set-well-hi: var(--surface-ctrl-hi);
+    --set-seg-on: #2e2e34;
     --set-seg-shadow: none;
     container: settings / inline-size;
   }
 
   [data-scheme="white"] [data-page="settings"],
   [data-page="settings"][data-scheme="white"] {
-    --set-panel: rgb(var(--surface) / 0.72);
-    --set-well: rgb(var(--ink) / 0.045);
-    --set-well-hi: rgb(var(--ink) / 0.08);
-    --set-seg-on: rgb(var(--surface));
-    --set-seg-shadow: 0 1px 3px rgb(var(--shade) / 0.22);
+    --set-panel: var(--surface-panel);
+    --set-line: transparent;
+    --set-rule: rgb(22 20 28 / 0.07);
+    --set-well: var(--surface-ctrl);
+    --set-well-hi: var(--surface-ctrl-hi);
+    --set-seg-on: #ffffff;
+    --set-seg-shadow: none;
   }
 
   [data-ui="app"][data-wall] [data-page="settings"] {
-    --set-panel: var(--shell-pane);
+    --set-panel: rgb(var(--surface) / 0.86);
   }
 
   .set-layout {
@@ -57,8 +59,8 @@
     gap: 11px;
     height: 36px;
     padding: 0 10px;
-    border: 1px solid transparent;
-    border-radius: 10px;
+    border: 0;
+    border-radius: 8px;
     color: rgb(var(--ink) / 0.62);
     font-size: 13px;
     font-weight: 500;
@@ -66,18 +68,17 @@
     cursor: pointer;
     transition:
       color 150ms,
-      background-color 150ms,
-      border-color 150ms;
+      background-color 150ms;
   }
 
   .set-nav-item:hover {
-    background: var(--shell-fill);
+    background: var(--set-well);
     color: rgb(var(--ink));
   }
 
   .set-nav-item[aria-current="page"] {
-    border-color: var(--shell-line);
-    background: var(--shell-fill-hi);
+    border: 0;
+    background: var(--set-well-hi);
     color: rgb(var(--ink));
   }
 
@@ -97,7 +98,7 @@
   }
 
   .set-panel {
-    border: 1px solid var(--set-line);
+    border: 0;
     border-radius: 16px;
     background: var(--set-panel);
   }
@@ -117,8 +118,8 @@
     grid-auto-flow: column;
     gap: 2px;
     padding: 2px;
-    border: 1px solid var(--set-line);
-    border-radius: 10px;
+    border: 0;
+    border-radius: 8px;
     background: var(--set-well);
   }
 
@@ -176,8 +177,8 @@
     height: 32px;
     padding: 0 12px;
     flex: none;
-    border: 1px solid var(--set-line);
-    border-radius: 10px;
+    border: 0;
+    border-radius: 8px;
     background: var(--set-well);
     color: rgb(var(--ink) / 0.82);
     font-size: 12.5px;
@@ -186,12 +187,10 @@
     cursor: pointer;
     transition:
       color 150ms,
-      background-color 150ms,
-      border-color 150ms;
+      background-color 150ms;
   }
 
   .set-btn:hover:not(:disabled) {
-    border-color: var(--shell-line-hi);
     background: var(--set-well-hi);
     color: rgb(var(--ink));
   }
@@ -262,25 +261,23 @@
     flex-direction: column;
     min-width: 0;
     padding: 4px;
-    border: 1px solid var(--set-line);
-    border-radius: 14px;
+    border: 0;
+    border-radius: 12px;
     background: var(--set-well);
     text-align: left;
     cursor: pointer;
     transition:
-      border-color 150ms,
       background-color 150ms,
       box-shadow 150ms;
   }
 
   .set-tile:hover:not(:disabled) {
-    border-color: var(--shell-line-hi);
     background: var(--set-well-hi);
   }
 
   .set-tile[data-active="true"] {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 1px var(--color-accent);
+    background: var(--set-well-hi);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
   }
 
   .set-tile-art {
@@ -322,7 +319,7 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border: 1px solid var(--set-line);
+    border: 0;
     border-radius: 10px;
     background: var(--set-well);
     color: rgb(var(--ink) / 0.5);
@@ -330,26 +327,24 @@
     font-weight: 500;
     cursor: pointer;
     transition:
-      border-color 150ms,
+      background-color 150ms,
       box-shadow 150ms,
       color 150ms,
       opacity 150ms;
   }
 
   .set-thumb:hover:not(:disabled) {
-    border-color: var(--shell-line-hi);
+    background: var(--set-well-hi);
     color: rgb(var(--ink) / 0.85);
   }
 
   .set-thumb[data-dashed] {
-    border-style: dashed;
-    border-color: var(--shell-line-hi);
-    background: transparent;
+    border: 0;
+    background: var(--set-well);
   }
 
   .set-thumb[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 1px var(--color-accent);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
     color: rgb(var(--ink));
   }
 
@@ -406,7 +401,7 @@
     max-width: 100%;
     gap: 2px;
     padding: 3px;
-    border: 1px solid var(--set-line);
+    border: 0;
     border-radius: 12px;
     background: var(--set-well);
   }
@@ -446,24 +441,20 @@
   [data-ui="app"][data-wall] .set-tabs,
   [data-ui="app"][data-wall] [data-ui="settings-header"] {
     background: var(--set-panel);
-    backdrop-filter: blur(var(--glass-blur-soft));
-    -webkit-backdrop-filter: blur(var(--glass-blur-soft));
   }
 
   [data-ui="app"][data-wall] [data-ui="settings-header"] {
     padding: 10px 16px 10px 10px;
-    border: 1px solid var(--set-line);
+    border: 0;
     border-radius: 16px;
   }
 
   @container settings (width >= 780px) {
     [data-ui="app"][data-wall] .set-rail {
       padding: 10px;
-      border: 1px solid var(--set-line);
+      border: 0;
       border-radius: 16px;
       background: var(--set-panel);
-      backdrop-filter: blur(var(--glass-blur-soft));
-      -webkit-backdrop-filter: blur(var(--glass-blur-soft));
     }
   }
 
@@ -483,9 +474,7 @@
       margin: 0 -12px;
       padding: 10px 12px;
       border-bottom: 1px solid var(--set-rule);
-      background: color-mix(in srgb, var(--shell) 88%, transparent);
-      backdrop-filter: blur(var(--glass-blur-soft));
-      -webkit-backdrop-filter: blur(var(--glass-blur-soft));
+      background: var(--set-panel);
     }
 
     .set-rail > [data-ui="settings-search"] {
@@ -529,10 +518,10 @@
       padding: 5px 9px;
       overflow: visible;
       clip-path: none;
-      border: 1px solid var(--shell-line-hi);
+      border: 0;
       border-radius: 8px;
-      background: rgb(var(--surface-hi));
-      box-shadow: 0 10px 28px rgb(var(--shade) / calc(0.35 * var(--shade-alpha)));
+      background: var(--surface-pop);
+      box-shadow: none;
       color: rgb(var(--ink) / 0.85);
       font-size: 12px;
       pointer-events: none;

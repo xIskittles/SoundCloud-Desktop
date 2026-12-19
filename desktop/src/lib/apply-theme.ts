@@ -16,24 +16,33 @@ function parseHex(hex: string, fallback: [number, number, number]): [number, num
     ];
 }
 
-/** Write the accent CSS variables (+contrast) onto a root element. */
-export function applyAccentVars(accentColor: string, root: HTMLElement = document.documentElement) {
+/** Compute the accent CSS variables (+contrast) for an accent hex color. */
+export function getAccentCssVars(accentColor: string): Record<string, string> {
     const [r, g, b] = parseHex(accentColor, [245, 245, 247]);
     const rgb = `${r}, ${g}, ${b}`;
     const hover = `rgb(${Math.min(255, r + 24)}, ${Math.min(255, g + 24)}, ${Math.min(255, b + 24)})`;
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    root.style.setProperty('--color-accent', accentColor);
-    root.style.setProperty('--color-accent-hover', hover);
-    root.style.setProperty('--accent-rgb', `${r} ${g} ${b}`);
-    root.style.setProperty('--color-accent-glow', `rgba(${rgb}, 0.18)`);
-    root.style.setProperty('--color-accent-selection', `rgba(${rgb}, 0.26)`);
-    root.style.setProperty('--accent-soft', `rgba(${rgb}, 0.14)`);
-    root.style.setProperty('--color-accent-contrast', lum > 160 ? '#0a0a0c' : '#ffffff');
+    return {
+        '--color-accent': accentColor,
+        '--color-accent-hover': hover,
+        '--accent-rgb': `${r} ${g} ${b}`,
+        '--color-accent-glow': `rgba(${rgb}, 0.18)`,
+        '--color-accent-selection': `rgba(${rgb}, 0.26)`,
+        '--accent-soft': `rgba(${rgb}, 0.14)`,
+        '--color-accent-contrast': lum > 160 ? '#08080a' : '#ffffff',
+    };
+}
+
+/** Write the accent CSS variables (+contrast) onto a root element. */
+export function applyAccentVars(accentColor: string, root: HTMLElement = document.documentElement) {
+    for (const [key, value] of Object.entries(getAccentCssVars(accentColor))) {
+        root.style.setProperty(key, value);
+    }
 }
 
 /** Write the background CSS variables onto a root element. */
 export function applyBgVars(bgPrimary: string, root: HTMLElement = document.documentElement) {
-    const [r, g, b] = parseHex(bgPrimary, [10, 10, 12]);
+    const [r, g, b] = parseHex(bgPrimary, [8, 8, 10]);
     root.style.setProperty('--bg-primary', bgPrimary);
     root.style.setProperty('--color-bg-primary', bgPrimary);
     root.style.setProperty('--paper', `${r} ${g} ${b}`);

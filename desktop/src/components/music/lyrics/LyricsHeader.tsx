@@ -21,8 +21,8 @@ const TabButton = React.memo(
             aria-pressed={active}
             className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors duration-150 cursor-pointer outline-none ${
                 active
-                    ? 'bg-white/[0.13] text-white'
-                    : 'text-white/50 hover:text-white/85 hover:bg-white/[0.06]'
+                    ? 'bg-[#252529] text-white'
+                    : 'text-white/55 hover:text-white hover:bg-white/[0.07]'
             }`}
         >
             {children}
@@ -31,7 +31,7 @@ const TabButton = React.memo(
 );
 
 const glassBtn =
-    'w-8 h-8 rounded-full flex items-center justify-center text-white/55 hover:text-white hover:bg-white/[0.08] transition-colors duration-150 cursor-pointer outline-none';
+    'w-8 h-8 rounded-full flex items-center justify-center text-white/55 hover:text-white hover:bg-[#252529] transition-colors duration-150 cursor-pointer outline-none';
 
 interface LyricsHeaderProps {
     track: Track;
@@ -55,7 +55,7 @@ export const LyricsHeader = React.memo(
             >
                 {/* centred tabs */}
                 <div
-                    className="absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-[rgb(12_12_15/0.58)] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]">
+                    className="absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 rounded-full bg-[#141416]/90 p-1">
                     <TabButton
                         active={rightPanelOpen && tab === 'lyrics'}
                         onClick={() => onSelectTab('lyrics')}
@@ -71,7 +71,7 @@ export const LyricsHeader = React.memo(
                 </div>
 
                 {/* fixed right cluster — always top-right */}
-                <div className="flex items-center gap-1 rounded-full border border-white/[0.06] bg-[rgb(12_12_15/0.58)] p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.055)]">
+                <div className="flex items-center gap-1 rounded-full bg-[#141416]/90 p-1">
                     <VideoToggle track={track} className={glassBtn}/>
                     <button
                         type="button"

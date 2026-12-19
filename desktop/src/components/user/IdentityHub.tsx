@@ -195,7 +195,7 @@ export function IdentityHub({
             <ShareButton
               embed={userEmbed(user)}
               size={15}
-              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-ink/[0.08] bg-ink/[0.04] text-ink-50 transition-all duration-300 ease-[var(--ease-apple)] hover:border-ink/[0.14] hover:bg-ink/[0.08] hover:text-ink-80"
+              className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-55 transition-colors duration-200 ease-[var(--ease-apple)] hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-85"
             />
             {!isOwnProfile && <BlockArtistButton target={blockTarget} />}
             {hasStar && isOwnProfile && (

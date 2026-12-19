@@ -124,10 +124,10 @@ export const SplitDivider = React.memo(
                         }`}
                     />
                     <div
-                        className={`absolute left-1/2 top-1/2 flex h-14 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-150 ${
+                        className={`absolute left-1/2 top-1/2 flex h-14 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-colors duration-150 ${
                             active
-                                ? 'border-ink/18 bg-ink/[0.12] shadow-[0_0_20px_rgba(255,255,255,0.08)]'
-                                : 'border-ink/[0.08] bg-ink/[0.04] group-hover/splitter:border-ink/14 group-hover/splitter:bg-ink/[0.08]'
+                                ? 'bg-ink/[0.18]'
+                                : 'bg-ink/[0.08] group-hover/splitter:bg-ink/[0.14]'
                         }`}
                     >
                         <div className="flex flex-col gap-1.5">

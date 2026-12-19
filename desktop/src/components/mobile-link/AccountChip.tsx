@@ -9,14 +9,14 @@ export function AccountChip({ account }: { account: LinkAccount | null }) {
       <div
         data-ui="mobile-link-account"
         aria-hidden
-        className="h-[52px] w-full rounded-2xl bg-ink/[0.03] border border-ink/[0.06] motion-safe:animate-pulse"
+        className="h-[52px] w-full rounded-2xl bg-[var(--surface-ctrl)] motion-safe:animate-pulse"
       />
     );
   }
   return (
     <div
       data-ui="mobile-link-account"
-      className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-2xl bg-ink/[0.03] border border-ink/[0.06]"
+      className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-2xl bg-[var(--surface-ctrl)]"
     >
       <Avatar src={account.avatarUrl} alt="" size={32} />
       <div className="min-w-0">

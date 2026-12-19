@@ -40,11 +40,11 @@ export const PlaylistRow = memo(function PlaylistRow({
       title={inside ? t('playlist.removeTrack') : t('playlist.addToPlaylist')}
       data-ui="playlist-picker-row"
       data-state={busy ? 'busy' : inside ? 'inside' : 'outside'}
-      className={`group flex h-full w-full cursor-pointer items-center gap-3.5 rounded-2xl px-2.5 text-left transition-colors duration-150 disabled:cursor-default ${
-        inside ? 'bg-accent/[0.1] hover:bg-accent/[0.15]' : 'hover:bg-ink/[0.06]'
+      className={`group flex h-full w-full cursor-pointer items-center gap-3.5 rounded-xl px-2.5 text-left transition-colors duration-150 disabled:cursor-default ${
+        inside ? 'bg-accent/[0.12] hover:bg-accent/[0.18]' : 'hover:bg-[var(--surface-pop-hover)]'
       }`}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-ink/[0.05] ring-1 ring-ink/[0.07]">
+      <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--surface-ctrl)]">
         {cover ? (
           <img src={cover} alt="" className="h-full w-full object-cover" decoding="async" />
         ) : (
@@ -64,7 +64,7 @@ export const PlaylistRow = memo(function PlaylistRow({
         className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ${
           inside
             ? 'bg-accent text-accent-contrast'
-            : 'bg-ink/[0.06] text-ink-45 group-hover:bg-ink/[0.12] group-hover:text-ink-90'
+            : 'bg-[var(--surface-ctrl)] text-ink-50 group-hover:bg-[var(--surface-ctrl-hi)] group-hover:text-ink-90'
         }`}
       >
         {busy ? (

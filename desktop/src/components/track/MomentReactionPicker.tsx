@@ -54,12 +54,7 @@ export const MomentReactionPicker = React.memo(function MomentReactionPicker({
           side="top"
           sideOffset={8}
           collisionPadding={12}
-          className="z-[200] flex items-center gap-1 rounded-2xl p-1.5 outline-none data-[state=open]:animate-fade-in-up"
-          style={{
-            background: 'rgb(var(--surface-hi) / 0.96)',
-            border: '0.5px solid rgb(var(--ink) / 0.12)',
-            boxShadow: '0 16px 40px rgb(var(--shade) / calc(0.5 * var(--shade-alpha)))',
-          }}
+          className="z-[200] flex items-center gap-1 rounded-2xl bg-[var(--surface-pop)] p-1.5 outline-none data-[state=open]:animate-fade-in-up"
         >
           <span className="px-2 text-[11px] font-semibold tabular-nums text-ink-45">
             {durLong(second * 1000)}
@@ -73,8 +68,8 @@ export const MomentReactionPicker = React.memo(function MomentReactionPicker({
               onClick={() => pick(value.valueUrn)}
               className={`w-10 h-10 rounded-xl text-[20px] leading-none cursor-pointer transition-all duration-200 ease-[var(--ease-apple)] hover:scale-110 active:scale-95 ${
                 own === value.valueUrn
-                  ? 'bg-accent/25 ring-1 ring-accent/60'
-                  : 'hover:bg-ink/[0.07]'
+                  ? 'bg-accent/25 outline-2 outline-accent/60'
+                  : 'hover:bg-[var(--surface-pop-hover)]'
               }`}
             >
               {value.emoji}

@@ -25,7 +25,7 @@ function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-2 rounded-xl border border-ink/[0.06] bg-ink/[0.04] px-3.5 py-2 text-[12.5px] font-medium transition-all cursor-pointer hover:bg-ink/[0.08] ${
+      className={`inline-flex items-center gap-2 rounded-xl bg-[var(--surface-ctrl)] px-3.5 py-2 text-[12.5px] font-medium transition-colors cursor-pointer hover:bg-[var(--surface-ctrl-hi)] ${
         danger ? 'text-red-300/80 hover:text-red-200' : 'text-ink-65 hover:text-ink-90'
       }`}
     >
@@ -38,7 +38,7 @@ function ActionButton({
 function Swatch({ color }: { color: string }) {
   return (
     <span
-      className="h-4 w-4 rounded-full border border-ink/15"
+      className="h-4 w-4 rounded-full"
       style={{ background: color }}
       title={color}
     />
@@ -76,7 +76,7 @@ export function ThemeDetails({ item, onClose }: { item: ThemeItem | null; onClos
           ) : (
             <ThemeSwatch
               accent={shown?.accent ?? '#ffffff'}
-              background={shown?.background ?? '#0b0b0e'}
+              background={shown?.background ?? '#08080a'}
             />
           )}
         </div>
@@ -101,7 +101,7 @@ export function ThemeDetails({ item, onClose }: { item: ThemeItem | null; onClos
               </div>
             </div>
             {active ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--color-accent)] px-4 py-2 text-[12.5px] font-semibold text-ink">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-accent/15 px-4 py-2 text-[12.5px] font-semibold text-accent">
                 <Check size={14} strokeWidth={3} />
                 {t('settings.themesActive')}
               </span>
@@ -111,7 +111,6 @@ export function ThemeDetails({ item, onClose }: { item: ThemeItem | null; onClos
                 disabled={!canApply}
                 onClick={apply}
                 className="shrink-0 rounded-xl bg-[var(--color-accent)] px-5 py-2 text-[13px] font-semibold text-[var(--color-accent-contrast)] transition-all cursor-pointer hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
-                style={canApply ? { boxShadow: '0 0 20px var(--color-accent-glow)' } : undefined}
               >
                 {t('settings.themesApply')}
               </button>

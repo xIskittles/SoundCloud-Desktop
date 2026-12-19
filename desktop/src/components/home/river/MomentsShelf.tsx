@@ -68,8 +68,8 @@ function FanTile({ track, tilt, onOpen }: { track: Track; tilt: number; onOpen: 
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       <span
-        className={`absolute inset-0 overflow-hidden rounded-2xl shadow-[0_14px_34px_rgb(var(--shade)/calc(0.5*var(--shade-alpha)))] ring-2 transition-[box-shadow] duration-300 ${
-          previewing ? 'ring-[var(--color-accent)]' : 'ring-ink/[0.08]'
+        className={`absolute inset-0 overflow-hidden rounded-2xl transition-colors duration-200 ${
+          previewing ? 'outline-2 outline-[var(--color-accent)]' : ''
         }`}
       >
         {cover ? (

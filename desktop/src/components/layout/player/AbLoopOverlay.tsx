@@ -5,10 +5,10 @@ import { AB_MIN_GAP, usePlayerStore } from '../../../stores/player';
 const clampPct = (v: number) => Math.max(0, Math.min(100, v));
 const handleClass =
   'absolute top-1/2 z-[3] flex h-5 w-3.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center';
-const markClass = 'h-3.5 w-[3px] rounded-full bg-accent shadow-[0_0_8px_var(--color-accent-glow)]';
+const markClass = 'h-3.5 w-[3px] rounded-full bg-accent';
 
 export const tipClass =
-  'pointer-events-none absolute bottom-[calc(100%+7px)] z-[4] -translate-x-1/2 whitespace-nowrap rounded-md border border-ink/10 bg-surface-hi px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-ink opacity-0 shadow-lg transition-opacity duration-100';
+  'pointer-events-none absolute bottom-[calc(100%+7px)] z-[4] -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--surface-pop)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-ink opacity-0 transition-opacity duration-100';
 
 export const AbLoopOverlay = React.memo(({ duration }: { duration: number }) => {
   const abLoop = usePlayerStore((s) => s.abLoop);

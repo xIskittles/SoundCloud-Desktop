@@ -20,25 +20,13 @@ export interface RelocateTarget {
 
 type Phase = 'confirm' | 'moving' | 'restarting';
 
-const PLAIN_TILE = {
-  background: 'rgb(var(--ink) / 0.03)',
-  border: '0.5px solid rgb(var(--ink) / 0.08)',
-};
-
-const ACCENT_TILE = {
-  background: 'linear-gradient(135deg, var(--color-accent-glow), rgb(var(--ink) / 0.02))',
-  border: '0.5px solid var(--color-accent-glow)',
-};
-
-const ICON_BADGE = {
-  background: 'linear-gradient(135deg, var(--color-accent-glow), rgb(var(--ink) / 0.04))',
-  border: '0.5px solid var(--color-accent-glow)',
-  boxShadow: '0 0 18px var(--color-accent-glow), inset 0 1px 0 rgba(255,255,255,0.18)',
-};
-
 function PathTile({ label, path, accent }: { label: string; path: string; accent?: boolean }) {
   return (
-    <div className="min-w-0 flex-1 rounded-2xl px-4 py-3" style={accent ? ACCENT_TILE : PLAIN_TILE}>
+    <div
+      className={`min-w-0 flex-1 rounded-2xl px-4 py-3 ${
+        accent ? 'bg-accent/15' : 'bg-[var(--surface-ctrl)]'
+      }`}
+    >
       <p className="text-[10.5px] uppercase tracking-[0.12em] text-ink-35 font-semibold">{label}</p>
       <p className="mt-1 text-[12px] text-ink-80 font-mono truncate" title={path} dir="rtl">
         <bdi>{path}</bdi>
@@ -72,7 +60,7 @@ function MoveProgress() {
       </div>
       <div className="h-1.5 bg-ink/[0.06] rounded-full overflow-hidden">
         <div
-          className="h-full bg-[var(--color-accent)] transition-[width] duration-300 shadow-[0_0_12px_var(--color-accent-glow)]"
+          className="h-full bg-[var(--color-accent)] transition-[width] duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -129,10 +117,7 @@ export function StorageRelocateDialog({
       <ModalContent size="md" showClose={!busy}>
         <div className="px-7 pt-7 pb-6 space-y-5">
           <div className="flex items-center gap-3 pr-8">
-            <div
-              className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 text-[var(--color-accent)]"
-              style={ICON_BADGE}
-            >
+            <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 bg-accent/15 text-[var(--color-accent)]">
               <HardDrive size={18} />
             </div>
             <div className="min-w-0">
@@ -156,7 +141,7 @@ export function StorageRelocateDialog({
             </div>
           ) : (
             <>
-              <div className="flex items-center justify-between rounded-2xl px-4 py-3 bg-ink/[0.03] border border-ink/[0.06]">
+              <div className="flex items-center justify-between rounded-2xl px-4 py-3 bg-[var(--surface-ctrl)]">
                 <span className="text-[12.5px] text-ink-55">{t('settings.storageMoveSize')}</span>
                 {cacheSize === null ? (
                   <Skeleton className="w-16 h-[16px]" />
@@ -170,7 +155,7 @@ export function StorageRelocateDialog({
                 <button
                   type="button"
                   onClick={() => void run(true)}
-                  className="w-full py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-[13px] text-accent-contrast font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-[0_0_20px_var(--color-accent-glow)]"
+                  className="w-full py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-[13px] text-accent-contrast font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
                   <FolderInput size={14} />
                   {t('settings.storageMoveAndRestart')}
@@ -178,7 +163,7 @@ export function StorageRelocateDialog({
                 <button
                   type="button"
                   onClick={() => void run(false)}
-                  className="w-full py-2.5 rounded-xl text-[12.5px] font-semibold bg-ink/[0.04] text-ink-60 hover:bg-ink/[0.08] hover:text-ink-80 border border-ink/[0.06] transition-all duration-200 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl text-[12.5px] font-semibold bg-[var(--surface-ctrl)] text-ink-70 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-90 transition-colors cursor-pointer"
                 >
                   {t('settings.storageStartEmpty')}
                 </button>

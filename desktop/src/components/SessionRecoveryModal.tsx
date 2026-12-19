@@ -93,15 +93,7 @@ export const SessionRecoveryModal = React.memo(() => {
 
           {/* Icon + title */}
           <div className="flex flex-col items-center text-center mb-6">
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgb(var(--ink) / 0.06), rgb(var(--ink) / 0.02))',
-                border: '0.5px solid rgb(var(--ink) / 0.08)',
-                boxShadow: '0 4px 20px rgb(var(--shade) / calc(0.3 * var(--shade-alpha)))',
-              }}
-            >
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 bg-[var(--surface-ctrl)]">
               <Lock size={24} className="text-ink-60" />
             </div>
             <ModalTitle className="text-lg font-bold text-ink-90 tracking-tight">
@@ -131,7 +123,7 @@ export const SessionRecoveryModal = React.memo(() => {
                     <button
                       type="button"
                       onClick={reopen}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[11px] text-ink-45 hover:text-ink-65 transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-55 hover:text-ink-80 transition-colors cursor-pointer"
                     >
                       <ExternalLink size={11} />
                       {t('auth.reopenLink')}
@@ -146,7 +138,7 @@ export const SessionRecoveryModal = React.memo(() => {
                       setCopied(true);
                       setTimeout(() => setCopied(false), 2000);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[11px] text-ink-30 hover:text-ink-50 transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-45 hover:text-ink-70 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -197,7 +189,7 @@ export const SessionRecoveryModal = React.memo(() => {
                 <button
                   type="button"
                   onClick={retry}
-                  className="w-full py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-all duration-200 cursor-pointer shadow-[0_0_30px_var(--color-accent-glow),0_2px_8px_rgb(var(--shade)/calc(0.3*var(--shade-alpha)))]"
+                  className="w-full py-3 rounded-xl bg-accent text-accent-contrast font-semibold text-[13px] hover:bg-accent-hover active:scale-[0.97] transition-colors duration-150 cursor-pointer"
                 >
                   {t(asked ? 'sync.signIn' : 'recovery.signIn')}
                 </button>
@@ -205,7 +197,7 @@ export const SessionRecoveryModal = React.memo(() => {
                   <button
                     type="button"
                     onClick={reset}
-                    className="w-full py-2.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12.5px] text-ink-55 hover:text-ink-80 transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12.5px] text-ink-65 hover:text-ink-90 transition-colors cursor-pointer"
                   >
                     {t('common.close')}
                   </button>
@@ -214,7 +206,7 @@ export const SessionRecoveryModal = React.memo(() => {
                     <button
                       type="button"
                       onClick={handleRenew}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-ink/[0.04] hover:bg-ink/[0.08] border border-ink/[0.06] text-[12.5px] text-ink-55 hover:text-ink-80 transition-all cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[12.5px] text-ink-65 hover:text-ink-90 transition-colors cursor-pointer"
                     >
                       <RefreshCw size={13} />
                       {t('recovery.retry')}

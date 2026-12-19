@@ -55,9 +55,9 @@ function toPick(candidate: LyricsCandidate): Pick | null {
 }
 
 const primaryButton =
-  'h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
+  'h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none';
 const quietButton =
-  'h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold text-ink-60 bg-ink/[0.06] hover:bg-ink/[0.12] hover:text-ink transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
+  'h-8 px-4 flex items-center gap-1.5 rounded-full text-[12px] font-semibold text-ink-60 bg-[#1d1d20] hover:bg-[#252529] hover:text-ink transition-colors cursor-pointer outline-none';
 
 const FindState = ({
   icon,
@@ -90,7 +90,7 @@ const KindBadge = ({ synced }: { synced: boolean }) => {
       {t('lyricsOwn.synced')}
     </span>
   ) : (
-    <span className="shrink-0 inline-flex items-center gap-1 h-5 px-2 rounded-full bg-ink/[0.06] text-ink-40 text-[10px] font-semibold">
+    <span className="shrink-0 inline-flex items-center gap-1 h-5 px-2 rounded-full bg-[#1d1d20] text-ink-40 text-[10px] font-semibold">
       <FileText size={10} />
       {t('lyricsOwn.plain')}
     </span>
@@ -132,8 +132,8 @@ const CandidateRow = React.memo(
         data-state={active ? 'active' : undefined}
         onClick={onSelect}
         onDoubleClick={current ? undefined : onUse}
-        className={`rounded-2xl border px-4 py-3 cursor-pointer transition-colors ${
-          active ? 'bg-ink/[0.07] border-ink/[0.12]' : 'border-transparent hover:bg-ink/[0.04]'
+        className={`rounded-2xl px-4 py-3 cursor-pointer transition-colors ${
+          active ? 'bg-[#1d1d20]' : 'hover:bg-[#1d1d20]/70'
         }`}
       >
         <div className="flex items-center gap-3">
@@ -269,7 +269,7 @@ export const LyricsFind = React.memo(
 
     return (
       <div className="flex-1 min-h-0 flex flex-col gap-3">
-        <label className="flex items-center gap-2.5 h-11 px-4 rounded-2xl bg-ink/[0.05] border border-ink/[0.08] focus-within:border-ink/20 transition-colors">
+        <label className="flex items-center gap-2.5 h-11 px-4 rounded-2xl bg-[#1d1d20] focus-within:bg-[#141416] transition-colors">
           {waiting ? (
             <Loader2 size={15} className="shrink-0 animate-spin text-ink-40" />
           ) : (

@@ -53,10 +53,10 @@ const CastCard = memo(function CastCard({
     <button
       type="button"
       onClick={() => navigate(`/artist/${encodeURIComponent(artist.id)}`)}
-      className="group relative flex cursor-pointer items-center gap-3 rounded-2xl bg-ink/[0.03] p-2.5 ring-1 ring-ink/[0.07] transition-colors duration-200 hover:bg-ink/[0.07]"
+      className="group relative flex cursor-pointer items-center gap-3 rounded-2xl bg-[var(--surface-ctrl)] p-2.5 transition-colors duration-200 hover:bg-[var(--surface-ctrl-hi)]"
     >
       <span
-        className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-1 ring-ink/10"
+        className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full"
       >
         <Avatar src={artist.avatar_url} alt={artist.name} size={48} />
       </span>

@@ -49,10 +49,10 @@ export const SaveTrigger = React.memo(
         type="button"
         title={label}
         {...rest}
-        className={`relative inline-flex items-center gap-2 h-11 pl-3 pr-4 rounded-full text-[12.5px] font-semibold border transition-all duration-300 ease-[var(--ease-apple)] cursor-pointer active:scale-[0.96] ${
+        className={`relative inline-flex items-center gap-2 h-11 pl-3 pr-4 rounded-full text-[12.5px] font-semibold transition-colors duration-150 cursor-pointer active:scale-[0.96] ${
           lit
-            ? 'bg-accent/12 text-accent border-accent/30'
-            : 'bg-ink/[0.04] border-ink/[0.08] text-ink-70 hover:bg-ink/[0.07] hover:text-ink-95'
+            ? 'bg-accent/15 text-accent hover:bg-accent/20'
+            : 'bg-[var(--surface-ctrl)] text-ink-75 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95'
         }`}
       >
         <span className="relative flex size-7 items-center justify-center">

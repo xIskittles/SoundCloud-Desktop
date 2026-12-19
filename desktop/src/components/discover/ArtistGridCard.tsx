@@ -102,7 +102,7 @@ function ArtistAvatar({ artist }: { artist: CatalogArtist }) {
           }}
         />
       )}
-      <div className="relative h-full w-full overflow-hidden rounded-full bg-ink/[0.05] ring-1 ring-ink/[0.08] transition-shadow duration-300 group-hover:ring-ink/20">
+      <div className="relative h-full w-full overflow-hidden rounded-full bg-[var(--surface-ctrl)]">
         {artist.avatar_url ? (
           <img
             src={artist.avatar_url}

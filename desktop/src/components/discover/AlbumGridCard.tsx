@@ -23,7 +23,7 @@ function AlbumGridCardImpl({ album }: { album: CatalogAlbum }) {
       onClick={() => navigate(`/album/${encodeURIComponent(album.id)}`)}
       className="group flex h-full w-full cursor-pointer flex-col text-left"
     >
-      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-ink/[0.05] ring-1 ring-ink/[0.08] transition-shadow duration-300 group-hover:ring-ink/20">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[var(--surface-ctrl)]">
         {album.cover_url ? (
           <img
             src={album.cover_url}

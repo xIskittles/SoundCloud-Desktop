@@ -37,11 +37,11 @@ const VolumeTip = React.memo(
     const { t } = useTranslation();
     return (
       <span
-        className={`pointer-events-none absolute z-10 flex items-center gap-1 whitespace-nowrap rounded-lg border bg-surface/96 px-1.5 py-0.5 text-[10px] font-medium tabular-nums shadow-[0_8px_24px_rgb(var(--shade)/calc(0.5*var(--shade-alpha)))] ${
+        className={`pointer-events-none absolute z-10 flex items-center gap-1 whitespace-nowrap rounded-lg bg-[var(--surface-pop)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums ${
           vertical
             ? 'left-full top-1/2 ml-2.5 -translate-y-1/2'
             : 'bottom-full left-1/2 mb-2.5 -translate-x-1/2'
-        } ${fine ? 'border-accent/40 text-accent' : 'border-ink/[0.10]'} ${
+        } ${fine ? 'text-accent' : ''} ${
           volume > 100 ? 'text-bad' : fine ? '' : 'text-ink-85'
         }`}
       >
@@ -116,7 +116,7 @@ export const VolumeSlider = React.memo(
               dragging
                 ? 'scale-100 opacity-100'
                 : 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100'
-            } ${fine ? 'ring-2 ring-accent/50' : ''} ${isOver100 ? 'bg-amber-400' : 'bg-ink'}`}
+            } ${isOver100 ? 'bg-amber-400' : fine ? 'bg-accent' : 'bg-ink'}`}
           >
             {dragging && <VolumeTip volume={volume} fine={fine} vertical={vertical} />}
           </Slider.Thumb>
@@ -306,7 +306,7 @@ const VerticalVolumeSlider = React.memo(() => {
       }}
     >
       {/* трек */}
-      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full bg-white/[0.14]" />
+      <span className="pointer-events-none absolute inset-y-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full bg-ink/[0.14]" />
       {/* насечки — 50/100/150% */}
       {[
         { at: 25, point: 50 },
@@ -317,20 +317,20 @@ const VerticalVolumeSlider = React.memo(() => {
           key={point}
           aria-hidden
           className={`pointer-events-none absolute left-1/2 w-[4px] -translate-x-1/2 rounded-full ${
-            point === 100 ? 'h-[2px] bg-white/30' : 'h-px bg-white/15'
+            point === 100 ? 'h-[2px] bg-ink/30' : 'h-px bg-ink/15'
           }`}
           style={{ bottom: `${at}%`, zIndex: 1 }}
         />
       ))}
       {/* заливка уровня */}
       <span
-        className={`pointer-events-none absolute bottom-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full ${isOver100 ? 'bg-amber-400/90' : 'bg-[#f5f5f7]'}`}
+        className={`pointer-events-none absolute bottom-0 left-1/2 w-[4px] -translate-x-1/2 rounded-full ${isOver100 ? 'bg-amber-400/90' : 'bg-ink'}`}
         style={{ height: `${pct}%`, zIndex: 2 }}
       />
       {/* ползунок */}
       <span
         className={`pointer-events-none absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full transition-[opacity,transform] duration-150 ${
-          isOver100 ? 'bg-amber-400' : 'bg-white'
+          isOver100 ? 'bg-amber-400' : 'bg-ink'
         } ${dragging ? 'scale-100 opacity-100' : 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100'}`}
         style={{ bottom: `${pct}%`, zIndex: 3 }}
       />
@@ -342,8 +342,8 @@ export const VolumeFlyout = React.memo(() => (
   <VolumeArea className="npb-vol">
     <ControlVolumeBtn size="player" />
     <div className="npb-vol-pop">
-      <div className="npb-vol-card flex flex-col items-center gap-2.5 rounded-[18px] border border-white/[0.08] bg-[rgb(16_16_20/0.92)] px-2.5 py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_16px_40px_rgb(0_0_0/0.55)]">
-        <VolumeLabel className="text-center font-semibold !text-white/75" />
+      <div className="npb-vol-card flex flex-col items-center gap-2.5 rounded-xl bg-[var(--surface-pop)] px-2.5 py-3">
+        <VolumeLabel className="text-center font-semibold !text-ink-75" />
         <VerticalVolumeSlider />
       </div>
     </div>

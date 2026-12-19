@@ -65,10 +65,10 @@ export const EqPreamp = memo(function EqPreamp() {
         title={t('eq.preampAuto')}
         className={`h-[18px] shrink-0 cursor-pointer rounded-full px-1.5 text-[10px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/50 ${
           auto
-            ? 'bg-ink/[0.12] text-ink'
+            ? 'bg-[var(--surface-ctrl-hi)] text-ink'
             : clipping
               ? 'bg-bad/15 text-bad hover:bg-bad/25'
-              : 'text-ink-35 hover:text-ink-70'
+              : 'text-ink-40 hover:bg-[var(--surface-ctrl)] hover:text-ink-75'
         }`}
       >
         {t('eq.auto')}

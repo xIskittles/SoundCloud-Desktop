@@ -31,7 +31,7 @@ export function SearchWaveTail({
         data-no-drag
         onClick={onContinue}
         disabled={busy}
-        className="flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-accent px-6 text-[14px] font-semibold text-accent-contrast shadow-[0_6px_24px_var(--color-accent-glow),inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-default disabled:hover:translate-y-0"
+        className="flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover px-6 text-[14px] font-semibold text-accent-contrast transition-[background-color,transform] hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-default disabled:hover:translate-y-0"
       >
         {busy ? <Loader2 size={17} className="animate-spin" /> : <Waves size={17} />}
         {t('search.view.continueWave')}
@@ -44,7 +44,7 @@ function TailCover({ track, tilt }: { track: Track; tilt: number }) {
   const cover = art(track.artwork_url, 't300x300');
   return (
     <span
-      className="-ml-8 size-[min(22vh,132px)] shrink-0 overflow-hidden rounded-2xl ring-1 ring-ink/[0.1] shadow-[0_18px_44px_rgb(var(--shade)/calc(0.5*var(--shade-alpha)))]"
+      className="-ml-8 size-[min(22vh,132px)] shrink-0 overflow-hidden rounded-2xl"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       {cover ? (

@@ -105,7 +105,7 @@ export function QualityChips() {
     return (
       <span
         title={t('local.badge')}
-        className="flex h-6 items-center gap-1 rounded-md border border-ink/[0.08] bg-ink/[0.04] px-2 text-ink-50"
+        className="flex h-6 items-center gap-1 rounded-md bg-[var(--surface-ctrl)] px-2 text-ink-50"
       >
         <HardDrive size={12} />
       </span>
@@ -115,10 +115,10 @@ export function QualityChips() {
     <>
       {quality && (
         <span
-          className={`inline-flex h-6 items-center rounded-md border px-2 text-[9px] font-semibold tracking-[0.14em] ${
+          className={`inline-flex h-6 items-center rounded-md px-2 text-[9px] font-semibold tracking-[0.14em] ${
             quality !== 'sq'
-              ? 'border-ink/[0.14] bg-ink/[0.08] text-ink-92'
-              : 'border-ink/[0.08] bg-ink/[0.04] text-ink-68'
+              ? 'bg-[var(--surface-ctrl-hi)] text-ink-92'
+              : 'bg-[var(--surface-ctrl)] text-ink-68'
           }`}
         >
           {t(QUALITY_LABEL_KEYS[quality])}

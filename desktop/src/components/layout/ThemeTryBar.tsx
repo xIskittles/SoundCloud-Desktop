@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { usePerfMode } from '../../lib/perf';
 import { TRIAL_MS, useThemesStore } from '../../stores/themes';
 
 const RING_SIZE = 28;
@@ -50,7 +49,6 @@ function CountdownRing({ until }: { until: number }) {
 export function ThemeTryBar() {
   const { t } = useTranslation();
   const trial = useThemesStore((s) => s.trial);
-  const blur = usePerfMode().blur(24);
 
   useEffect(() => {
     if (!trial) return;
@@ -69,16 +67,7 @@ export function ThemeTryBar() {
 
   return createPortal(
     <div className="fixed left-1/2 top-[68px] z-[95] -translate-x-1/2">
-      <div
-        className="flex items-center gap-3 rounded-2xl py-2 pl-3 pr-2 animate-fade-in-up"
-        style={{
-          border: '0.5px solid rgb(var(--ink) / 0.14)',
-          background: blur ? 'rgb(var(--surface) / 0.72)' : 'rgb(var(--surface) / 0.95)',
-          backdropFilter: blur ? `blur(${blur}px) saturate(1.4)` : undefined,
-          WebkitBackdropFilter: blur ? `blur(${blur}px) saturate(1.4)` : undefined,
-          boxShadow: '0 18px 50px rgb(var(--shade) / calc(0.5 * var(--shade-alpha))), 0 0 30px var(--color-accent-glow)',
-        }}
-      >
+      <div className="flex items-center gap-3 rounded-2xl bg-[var(--surface-pop)] py-2 pl-3 pr-2 animate-fade-in-up">
         <CountdownRing key={trial.until} until={trial.until} />
         <span className="max-w-[200px] truncate text-[13px] font-semibold text-ink-85">
           {trial.version.name}

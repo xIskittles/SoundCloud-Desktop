@@ -35,7 +35,7 @@ export function MobileLinkDialog() {
           </ModalClose>
 
           <div className="flex flex-col items-center text-center mb-5">
-            <span className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 bg-ink/[0.05] border border-ink/[0.08] text-ink-60">
+            <span className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 bg-[var(--surface-ctrl)] text-ink-60">
               <Shield size={19} />
             </span>
             <ModalTitle className="text-[17px] font-bold text-ink-90 tracking-tight">

@@ -34,7 +34,6 @@ function StatusPill({ live }: { live: boolean }) {
     >
       <span
         className={`w-1.5 h-1.5 rounded-full ${live ? 'bg-[var(--color-accent)]' : 'bg-ink/30'}`}
-        style={live ? { boxShadow: '0 0 8px var(--color-accent)' } : undefined}
       />
       {live ? t('settings.customCssLive') : t('settings.customCssOff')}
     </span>
@@ -62,8 +61,8 @@ export const CustomCssEditor = forwardRef<
   };
 
   return (
-    <div className="overflow-hidden rounded-[12px] border border-[color:var(--set-line)] bg-shade-30 transition-colors duration-150 focus-within:border-[color:var(--shell-line-hi)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[color:var(--set-rule)] bg-ink/[0.02] px-3 py-1.5">
+    <div className="overflow-hidden rounded-[12px] bg-[var(--set-well)] transition-colors duration-150">
+      <div className="flex items-center justify-between gap-3 border-b border-[color:var(--set-rule)] px-3 py-1.5">
         <div className="flex items-center gap-2.5 min-w-0 pl-1">
           <span className="font-mono text-[11.5px] text-ink-55 truncate">custom.css</span>
           {value.trim() && <StatusPill live={live} />}

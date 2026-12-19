@@ -1,110 +1,87 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {getWallpaperUrl} from '../../../lib/cache';
-import {coverSrc, extractPalette, type Rgb} from '../../../lib/cover-palette';
-import {usePerfMode} from '../../../lib/perf';
-import {useSettingsStore} from '../../../stores/settings';
-import {CrossfadeImage} from '../../ui/CrossfadeImage';
+import React, { useEffect, useRef, useState } from 'react';
+import { getWallpaperUrl } from '../../../lib/cache';
+import { coverSrc, extractPalette, type Rgb } from '../../../lib/cover-palette';
+import { usePerfMode } from '../../../lib/perf';
+import { useSettingsStore } from '../../../stores/settings';
+import { CrossfadeImage } from '../../ui/CrossfadeImage';
+import './lyrics-backdrop.css';
 
 const FALLBACK_COLOR: Rgb = [110, 110, 125];
 
 export function useArtworkColor(artworkUrl: string | null): Rgb {
-    const [color, setColor] = useState<Rgb>(FALLBACK_COLOR);
-    const prevArtRef = useRef<string | null>(null);
+  const [color, setColor] = useState<Rgb>(FALLBACK_COLOR);
+  const resolvedArtRef = useRef<string | null>(null);
 
-    useEffect(() => {
-        const src = coverSrc(artworkUrl);
-        if (!src) {
-            prevArtRef.current = null;
-            setColor(FALLBACK_COLOR);
-            return;
-        }
-        if (src === prevArtRef.current) return;
-        prevArtRef.current = src;
-        let cancelled = false;
-        extractPalette(src).then((p) => {
-            if (!cancelled) setColor(p?.average ?? FALLBACK_COLOR);
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, [artworkUrl]);
+  useEffect(() => {
+    const src = coverSrc(artworkUrl);
+    if (!src) {
+      resolvedArtRef.current = null;
+      setColor(FALLBACK_COLOR);
+      return;
+    }
+    if (src === resolvedArtRef.current) return;
+    let cancelled = false;
+    extractPalette(src).then((p) => {
+      if (!cancelled) {
+        resolvedArtRef.current = src;
+        setColor(p?.primary ?? p?.average ?? FALLBACK_COLOR);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [artworkUrl]);
 
-    return color;
+  return color;
 }
 
 /* ── Immersive backdrop ────────────────────────────────────────
- * Priority: the user's wallpaper (softly blurred, so the lyrics screen lives in
- * the same world as the rest of the app) → else the track artwork → else a flat
- * colour glow. The track's dominant colour always blooms on top as accent, and
- * a vertical veil keeps the lyrics legible. */
+ * Priority: the user's wallpaper (softly blurred and faded into #08080a with a
+ * subtle localized dominant-color aura) → else a localized blurred cover aura
+ * mirroring Home's `.deck-backdrop` → else a soft localized radial gradient
+ * using the extracted dominant color (light mode or missing cover). */
 
 export const LyricsBackdrop = React.memo(
-    ({artworkSrc, color}: { artworkSrc: string | null; color: [number, number, number] }) => {
-        const perf = usePerfMode();
-        const bgName = useSettingsStore((s) => s.backgroundImage);
-        const wallpaperUrl = bgName ? getWallpaperUrl(bgName) : null;
-        const blur = perf.blur(wallpaperUrl ? 52 : 72);
-        const [r, g, b] = color;
+  ({ artworkSrc, color }: { artworkSrc: string | null; color: [number, number, number] }) => {
+    const perf = usePerfMode();
+    const bgName = useSettingsStore((s) => s.backgroundImage);
+    const wallpaperUrl = bgName ? getWallpaperUrl(bgName) : null;
+    const wallpaperBlur = perf.blur(52);
+    const [r, g, b] = color;
 
-        return (
+    return (
+      <div data-ui="lyrics-backdrop" aria-hidden="true">
+        {wallpaperUrl ? (
+          <>
+            <CrossfadeImage
+              src={wallpaperUrl}
+              fade={perf.mode !== 'light'}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{
+                filter: wallpaperBlur > 0 ? `blur(${wallpaperBlur}px) saturate(1.12)` : undefined,
+                opacity: 0.72,
+                transform: 'scale(1.08) translateZ(0)',
+              }}
+            />
+            <div className="lyrics-backdrop-wallpaper-fade" />
             <div
-                data-ui="lyrics-backdrop"
-                className="absolute inset-0 pointer-events-none"
-                style={{contain: 'strict', transform: 'translateZ(0)'}}
-            >
-                {wallpaperUrl ? (
-                    <CrossfadeImage
-                        src={wallpaperUrl}
-                        fade={perf.mode !== 'light'}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        style={{
-                            filter: blur > 0 ? `blur(${blur}px) saturate(1.12)` : undefined,
-                            opacity: 0.78,
-                            transform: 'scale(1.08) translateZ(0)',
-                        }}
-                    />
-                ) : artworkSrc && blur > 0 ? (
-                    <img
-                        src={artworkSrc}
-                        alt=""
-                        className="w-full h-full object-cover scale-[1.2] opacity-30"
-                        style={{filter: `blur(${blur}px) saturate(1.2)`}}
-                        loading="eager"
-                        decoding="async"
-                    />
-                ) : (
-                    <div
-                        className="absolute inset-0"
-                        style={{
-                            background: `
-                radial-gradient(ellipse at 25% 50%, rgba(${r},${g},${b},0.2) 0%, transparent 60%),
-                radial-gradient(ellipse at 75% 70%, rgba(${r},${g},${b},0.12) 0%, transparent 50%)
-              `,
-                        }}
-                    />
-                )}
-
-                {/* track-colour bloom — ties the song's hue into the scene */}
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background: `
-              radial-gradient(60% 55% at 26% 28%, rgba(${r},${g},${b},0.30) 0%, transparent 60%),
-              radial-gradient(55% 55% at 80% 78%, rgba(${r},${g},${b},0.18) 0%, transparent 60%)
-            `,
-                    }}
-                />
-
-                {/* readability veil — lighter when there's a wallpaper so it stays visible */}
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background: wallpaperUrl
-                            ? 'linear-gradient(180deg, rgb(var(--paper) / 0.42) 0%, rgb(var(--paper) / 0.5) 46%, rgb(var(--paper) / 0.72) 100%)'
-                            : 'linear-gradient(180deg, rgb(var(--paper) / 0.3) 0%, rgb(var(--paper) / 0.56) 48%, rgb(var(--paper) / 0.84) 100%)',
-                    }}
-                />
-            </div>
-        );
-    },
+              className="lyrics-backdrop-fallback"
+              style={{
+                background: `radial-gradient(ellipse 44% 50% at 50% 42%, rgba(${r},${g},${b},0.22) 0%, rgba(${r},${g},${b},0.08) 45%, transparent 78%)`,
+              }}
+            />
+          </>
+        ) : artworkSrc && perf.mode !== 'light' ? (
+          <div className="lyrics-backdrop-aura" style={{ backgroundImage: `url(${artworkSrc})` }} />
+        ) : (
+          <div
+            className="lyrics-backdrop-fallback"
+            style={{
+              background: `radial-gradient(ellipse 44% 50% at 50% 42%, rgba(${r},${g},${b},0.28) 0%, rgba(${r},${g},${b},0.10) 45%, transparent 78%)`,
+            }}
+          />
+        )}
+      </div>
+    );
+  },
 );

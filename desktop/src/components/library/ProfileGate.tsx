@@ -9,7 +9,7 @@ import { Skeleton } from '../ui/Skeleton';
 const SLOW_PROFILE_MS = 4_000;
 
 const ACTION =
-  'inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.05] px-4 py-2 text-[12.5px] font-semibold text-ink-75 transition-colors hover:border-ink/[0.16] hover:bg-ink/[0.09] hover:text-ink-95 disabled:cursor-default disabled:opacity-50';
+  'inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--surface-ctrl)] px-4 py-2 text-[12.5px] font-semibold text-ink-75 transition-colors hover:bg-[var(--surface-ctrl-hi)] hover:text-ink-95 disabled:cursor-default disabled:opacity-50';
 
 export const ProfileGate = memo(function ProfileGate() {
   const { t } = useTranslation();
@@ -45,7 +45,7 @@ export const ProfileGate = memo(function ProfileGate() {
 
   return (
     <div className="space-y-8">
-      <div className="panel flex items-center gap-5 rounded-[2rem] border-ink/[0.06] p-6">
+      <div className="panel flex items-center gap-5 rounded-2xl p-6">
         <Skeleton rounded="full" className="h-20 w-20 shrink-0" />
         <div className="flex-1 space-y-3">
           <Skeleton className="h-3 w-24" />

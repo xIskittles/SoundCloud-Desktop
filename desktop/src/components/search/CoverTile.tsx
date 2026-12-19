@@ -84,29 +84,9 @@ export const CoverTile = memo(function CoverTile({
         gridRow: span,
       }}
     >
-      {kind === 'vibe' &&
-        (() => {
-          const hb = perf.blur(18);
-          // Light: no blurred halo — a crisp accent ring on hover instead.
-          if (hb <= 0)
-            return (
-              <div
-                className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ boxShadow: 'inset 0 0 0 1.5px var(--color-accent)' }}
-              />
-            );
-          return (
-            <div
-              className="absolute -inset-1.5 rounded-3xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700"
-              style={{
-                background:
-                  'radial-gradient(60% 60% at 50% 50%, var(--color-accent-glow), transparent 70%)',
-                filter: `blur(${hb}px)`,
-                mixBlendMode: 'screen',
-              }}
-            />
-          );
-        })()}
+      {kind === 'vibe' && (
+        <div className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 outline-2 -outline-offset-2 outline-[var(--color-accent)]" />
+      )}
 
       <div
         className="tg-breath relative w-full h-full"
@@ -196,7 +176,6 @@ export const CoverTile = memo(function CoverTile({
                 width: hero ? 40 : 30,
                 height: hero ? 40 : 30,
                 background: 'rgb(var(--shade) / 0.62)',
-                border: '0.5px solid rgb(var(--ink) / 0.18)',
               }}
             >
               {isThisPlaying ? (
@@ -226,7 +205,7 @@ export const CoverTile = memo(function CoverTile({
                 useSearchPrefsStore.getState().momentsFrom(track.urn);
               }}
               data-scheme="dark"
-              className={`absolute ${hero ? 'top-24 right-3' : 'top-[84px] right-[7px]'} w-8 h-8 flex items-center justify-center rounded-full bg-black/50 text-ink-80 hover:text-accent hover:bg-black/70 opacity-0 group-hover:opacity-100 group-hover:backdrop-blur-md transition-all duration-200 cursor-pointer`}
+              className={`absolute ${hero ? 'top-24 right-3' : 'top-[84px] right-[7px]'} w-8 h-8 flex items-center justify-center rounded-full bg-black/50 text-ink-80 hover:text-accent hover:bg-black/70 opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-pointer`}
             >
               <GalleryVerticalEnd size={15} />
             </button>
@@ -236,10 +215,7 @@ export const CoverTile = memo(function CoverTile({
         {/* Rings live OUTSIDE the hover-scaled .tg-lift so the 15s progress arc
             keeps a fixed, readable size on small tiles instead of inflating. */}
         {isThis && (
-          <div
-            className="absolute inset-0 rounded-2xl pointer-events-none"
-            style={{ boxShadow: 'inset 0 0 0 2px var(--color-accent)' }}
-          />
+          <div className="absolute inset-0 rounded-2xl pointer-events-none outline-2 -outline-offset-2 outline-[var(--color-accent)]" />
         )}
         {previewing && <PreviewRing />}
       </div>

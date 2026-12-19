@@ -22,12 +22,6 @@ const FILL: Record<Tone, string> = {
   bad: 'bg-bad',
 };
 
-const EDGE: Record<Tone, string> = {
-  calm: 'var(--shell-line-hi)',
-  warn: 'color-mix(in srgb, var(--color-amber-400) 45%, transparent)',
-  bad: 'rgb(var(--bad) / 0.5)',
-};
-
 function toneOf(status: StarStatus | null): Tone {
   if (status?.kind === 'renews') return status.soon ? 'warn' : 'calm';
   if (status?.kind === 'relink' || status?.kind === 'confirm') return 'warn';
@@ -71,8 +65,7 @@ export const StarCard = memo(function StarCard({ collapsed }: { collapsed: boole
               ? `${t('star.title')} · ${line}`
               : t('star.title')
         }
-        className="relative flex items-center justify-center w-full py-2.5 rounded-lg cursor-pointer transition-colors duration-150 hover:bg-ink/[0.08] group"
-        style={{ background: 'var(--shell-fill)', border: `1px solid ${EDGE[tone]}` }}
+        className="relative flex items-center justify-center w-full py-2.5 rounded-lg bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] cursor-pointer transition-colors duration-150 group"
       >
         <span className="text-amber-400">
           <Star size={16} fill="currentColor" />
@@ -95,8 +88,7 @@ export const StarCard = memo(function StarCard({ collapsed }: { collapsed: boole
       data-ui="star-card"
       data-tone={tone}
       onClick={open}
-      className="relative flex w-full px-3 py-2.5 rounded-lg cursor-pointer transition-colors duration-150 hover:bg-ink/[0.08] overflow-hidden group"
-      style={{ background: 'var(--shell-fill)', border: `1px solid ${EDGE[tone]}` }}
+      className="relative flex w-full px-3 py-2.5 rounded-lg bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] cursor-pointer transition-colors duration-150 overflow-hidden group"
     >
       <div className="relative flex w-full flex-col gap-2">
         <div className="flex items-center gap-2.5">

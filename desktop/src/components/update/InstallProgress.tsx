@@ -25,7 +25,7 @@ export function InstallProgress({
 
   return (
     <div className="px-5 pb-5" aria-live="polite">
-      <div className="rounded-xl border border-ink/[0.08] bg-shade-30 px-4 py-3.5">
+      <div className="rounded-xl bg-[var(--surface-ctrl)] px-4 py-3.5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <Loader2 size={13} className="shrink-0 animate-spin text-accent" />
@@ -52,7 +52,6 @@ export function InstallProgress({
             }`}
             style={{
               width: installing || total ? `${percent}%` : undefined,
-              boxShadow: '0 0 12px var(--color-accent-glow)',
             }}
           />
         </div>

@@ -58,7 +58,7 @@ export function FollowBtn({ userUrn }: FollowBtnProps) {
       disabled={busy}
       className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-[13px] font-semibold transition-colors duration-200 disabled:opacity-60 ${
         following
-          ? 'border border-ink/[0.14] bg-ink/[0.06] text-ink-80 hover:bg-ink/[0.1] hover:text-ink'
+          ? 'bg-[var(--surface-ctrl)] text-ink-80 hover:bg-[var(--surface-ctrl-hi)] hover:text-ink'
           : 'bg-accent text-accent-contrast hover:bg-accent-hover'
       }`}
     >

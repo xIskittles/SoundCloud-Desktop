@@ -16,7 +16,7 @@ export function ReleaseTeaser() {
   return (
     <div
       data-ui="shelf-locked"
-      className="relative h-[136px] overflow-hidden rounded-[16px] border border-ink/[0.07]"
+      className="relative h-[136px] overflow-hidden rounded-[16px]"
     >
       <div
         aria-hidden
@@ -36,7 +36,7 @@ export function ReleaseTeaser() {
         ))}
       </div>
       <div className="absolute inset-0 flex items-center gap-4 bg-[linear-gradient(90deg,rgb(var(--paper)/0.9)_0%,rgb(var(--paper)/0.72)_42%,rgb(var(--paper)/0.18)_100%)] px-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] text-ink-70 ring-1 ring-ink/[0.1]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-ctrl)] text-ink-70">
           <Lock size={16} aria-hidden />
         </span>
         <div className="min-w-0 max-w-[400px]">

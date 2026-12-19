@@ -59,7 +59,7 @@ export function PasteFallback({ invalid, onApply, onEdit }: PasteFallbackProps) 
               placeholder="sc://auth?code=…&state=…"
               spellCheck={false}
               autoComplete="off"
-              className="min-w-0 flex-1 px-3 py-2 rounded-xl text-[12px] font-mono bg-ink/[0.04] text-ink-80 placeholder:text-ink-25 border border-ink/[0.08] focus:border-[var(--color-accent)] focus:outline-none"
+              className="min-w-0 flex-1 px-3 py-2 rounded-xl text-[12px] font-mono bg-[var(--surface-ctrl)] text-ink-85 placeholder:text-ink-30 focus:bg-[var(--surface-ctrl-hi)] focus:outline-none"
             />
             <button type="submit" disabled={!text.trim() || busy} className={QUIET_BUTTON}>
               {t('mobileLink.paste.apply')}
