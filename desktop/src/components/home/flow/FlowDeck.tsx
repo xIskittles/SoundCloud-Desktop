@@ -72,11 +72,11 @@ export function FlowDeck({ feed, canPlay, onPlayWave, spinning, onRefresh }: Pro
       data-ui="soundwave"
       data-layout={threeCol ? 'wide' : 'stacked'}
       data-queue-open={queueBesideActive ? '1' : undefined}
-      className="@container relative isolate"
+      className="@container relative isolate flex min-h-0 w-full min-w-0 flex-1 flex-col"
     >
       {/* Сетка деки: data-layout="wide" — три колонки (волна / дека / «Далее»),
           data-layout="stacked" — вертикальный стек (дека сверху, волна + настройки под ней). */}
-      <div className="deck-grid relative z-[1] grid items-start gap-y-[var(--space-6)]">
+      <div className="deck-grid relative z-[1] grid min-h-0 w-full min-w-0 flex-1 items-start gap-y-[var(--space-4)]">
         {/* Левая колонка: единая «Волна» (настройки открываются из шапки). */}
         <div
           data-part="wave"

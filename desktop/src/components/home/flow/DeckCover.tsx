@@ -7,7 +7,7 @@ import type { Track } from '../../../stores/player';
 import { usePlayerStore } from '../../../stores/player';
 import { SceneBackground } from './scene/SceneBackground';
 
-export const DECK_COVER_SIZE = 'min(100%, clamp(240px, min(29vw, 27vh), 310px))';
+export const DECK_COVER_SIZE = 'min(100%, clamp(250px, min(28vw, 33vh), 350px))';
 
 function Cover({ src, title }: { src: string | null; title: string }) {
   const { t } = useTranslation();

@@ -11,12 +11,12 @@
 @import "./glow.css";
 
 @theme {
-  --color-bg-primary: rgb(var(--paper) / 0.95);
-  --color-bg-glass: rgb(var(--ink) / 0.03);
-  --color-bg-glass-hover: rgb(var(--ink) / 0.06);
-  --color-bg-glass-active: rgb(var(--ink) / 0.09);
-  --color-border-glass: rgb(var(--ink) / 0.06);
-  --color-border-glass-hi: rgb(var(--ink) / 0.12);
+  --color-bg-primary: rgb(var(--paper));
+  --color-bg-glass: var(--surface-ctrl);
+  --color-bg-glass-hover: var(--surface-ctrl-hi);
+  --color-bg-glass-active: var(--surface-ctrl-active);
+  --color-border-glass: transparent;
+  --color-border-glass-hi: transparent;
   --color-text-primary: rgb(var(--ink) / 0.92);
   --color-text-secondary: rgb(var(--ink) / 0.55);
   --color-text-tertiary: rgb(var(--ink) / 0.25);
@@ -50,19 +50,19 @@
    class can't override. backdrop-filter:blur is the single most expensive CSS op,
    so these vars + the light-mode solid-tint swaps below are the biggest lever. */
 :root {
-    --glass-blur: 40px; /* .glass and frosted panels */
-    --glass-blur-strong: 60px; /* .glass-featured (SoundWave blocks) */
-    --glass-blur-soft: 28px; /* .npb-glass (now-playing pill) */
-    /* fallback 96px: С„Р°РєС‚РёС‡РµСЃРєСѓСЋ РІС‹СЃРѕС‚Сѓ РёР·РјРµСЂСЏРµС‚ useDockHeight() РёР· .npb
-       (РєРѕРјРїР°РєС‚РЅС‹Р№ РґРѕРє С„Р°Р·С‹ 1 вЂ” 98px = 8 + 82 + 8), СЃРј. .npb/.npb-dock РЅРёР¶Рµ. */
+    --glass-blur: 0px;
+    --glass-blur-strong: 0px;
+    --glass-blur-soft: 0px;
+    /* fallback 96px: фактическую высоту измеряет useDockHeight() из .npb
+       (компактный док фазы 1 — 98px = 8 + 82 + 8), см. .npb/.npb-dock ниже. */
     --dock-height: 96px;
     --right-dock: 0px;
 }
 
 [data-perf="medium"] {
-    --glass-blur: 18px;
-    --glass-blur-strong: 26px;
-    --glass-blur-soft: 16px;
+    --glass-blur: 0px;
+    --glass-blur-strong: 0px;
+    --glass-blur-soft: 0px;
 }
 
 [data-perf="light"] {
@@ -269,22 +269,17 @@ select,
 
 /* РІвЂќР‚РІвЂќР‚ Glass РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .glass {
-  background: var(--shell-fill);
-  border: 1px solid var(--shell-line);
-}
-
-[data-wall] .glass {
-  backdrop-filter: blur(var(--glass-blur));
+  background: rgb(var(--surface));
+  border: 0;
 }
 
 .glass-hover:hover {
-  background: rgb(var(--ink) / 0.05);
-  border-color: rgb(var(--ink) / 0.1);
+  background: var(--surface-ctrl);
 }
 
 .glass-flat {
-  background: var(--shell-fill);
-  border: 1px solid var(--shell-line);
+  background: rgb(var(--surface));
+  border: 0;
 }
 
 /* РІвЂќР‚РІвЂќР‚ Shimmer РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
@@ -469,17 +464,13 @@ select,
 
 /* РІвЂќР‚РІвЂќР‚ Featured card glass РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
 .glass-featured {
-  background: rgb(var(--ink) / 0.02);
-    backdrop-filter: blur(var(--glass-blur-strong)) saturate(2);
-  border: 1px solid rgb(var(--ink) / 0.07);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-    0 8px 40px rgb(var(--shade) / calc(0.3 * var(--shade-alpha)));
+  background: rgb(var(--surface));
+  border: 0;
+  box-shadow: none;
 }
 
 .glass-featured:hover {
-  background: rgb(var(--ink) / 0.035);
-  border-color: rgb(var(--ink) / 0.1);
+  background: rgb(var(--surface));
 }
 
 /* РІвЂќР‚РІвЂќР‚ Synced lyrics lines РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚РІвЂќР‚ */
@@ -975,20 +966,13 @@ select,
     z-index: var(--z-player);
     pointer-events: auto;
     width: 1128px;
-    /* Р¤РѕСЂРє: С†РµРЅС‚СЂ РїРѕ РІСЃРµРјСѓ РѕРєРЅСѓ, РЅРѕ РЅРµ Р·Р°Р»РµР·Р°РµРј РЅР° Р±РѕРєРѕРІСѓСЋ РїР°РЅРµР»СЊ */
     max-width: calc(100% - 2 * var(--npb-side, 0px) - 16px);
-    /* DESIGN В§9.6: --radius-xl = 20px. Р“Р»РѕР±Р°Р»СЊРЅРѕ РЅРµ Р·Р°РІРѕРґРёРј вЂ” РєРѕРЅС„Р»РёРєС‚ СЃ
-       Tailwind-РїРµСЂРµРјРµРЅРЅС‹РјРё `--radius-*` (СЃРј. scheme.css). */
-    border-radius: 20px;
+    border-radius: 18px;
     container: npb / inline-size;
-    /* РµРґРёРЅСЃС‚РІРµРЅРЅР°СЏ С‚РµРЅСЊ РґРѕРєР° вЂ” С‚РµРЅСЊ РїР»Р°РІР°СЋС‰РµР№ РїР°РЅРµР»Рё (DESIGN В§9.7) */
-    box-shadow: var(--shadow-2);
+    box-shadow: none;
     animation: npb-rise var(--duration-enter) var(--ease-apple) backwards;
 }
 
-/* РћРґРёРЅ СЃС‚РµРєР»СЏРЅРЅС‹Р№ СЃР»РѕР№ РЅР° РґРѕРє: С„РѕРЅ, 1px-РіСЂР°РЅРёС†Р° Рё blur. РћС‚РґРµР»СЊРЅС‹Рµ blur-СЃР»РѕРё
-   РїРѕРґ РїРѕР»РѕСЃРѕР№ (.npb::before/::after) СѓР±СЂР°РЅС‹ вЂ” СЌС‚Рѕ Р±С‹Р» РІС‚РѕСЂРѕР№ Рё С‚СЂРµС‚РёР№ blur
-   РЅР° РІРµСЃСЊ СЌРєСЂР°РЅ. */
 .npb-glass {
     position: absolute;
     inset: 0;
@@ -996,10 +980,8 @@ select,
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    background: color-mix(in srgb, var(--shell-side-solid) 95%, transparent);
-    border: 1px solid var(--border-subtle);
-    backdrop-filter: blur(var(--glass-blur-soft));
-    -webkit-backdrop-filter: blur(var(--glass-blur-soft));
+    background: rgb(var(--surface) / 0.96);
+    border: 0;
     contain: strict;
     transform: translateZ(0);
 }
@@ -1242,7 +1224,6 @@ html[data-zone-drag] * {
     border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
-    box-shadow: inset 0 0 0 1px var(--border-subtle);
     transition: transform var(--duration-fast) var(--ease-standard);
 }
 
@@ -1425,14 +1406,11 @@ html[data-zone-drag] * {
     width: max-content;
     min-width: 260px;
     max-width: min(420px, calc(100vw - 24px));
-    border-radius: 20px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgb(var(--ink) / 0.09);
-    background: rgb(var(--surface) / 0.82);
-    backdrop-filter: blur(28px) saturate(1.4);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    box-shadow: 0 24px 60px -18px rgb(var(--shade) / calc(0.8 * var(--shade-alpha))),
-    0 0 40px -14px var(--color-accent-glow);
+    border: 0;
+    background: var(--surface-pop);
+    box-shadow: none;
     transform-origin: var(--radix-popover-content-transform-origin);
     animation: npb-namecard-in 0.22s var(--ease-apple);
 }
@@ -1484,7 +1462,6 @@ html[data-zone-drag] * {
     flex: 0 0 auto;
     border-radius: 12px;
     object-fit: cover;
-    box-shadow: 0 8px 20px -8px rgb(var(--shade) / calc(0.7 * var(--shade-alpha)));
 }
 
 .npb-namecard-title {
@@ -1518,22 +1495,19 @@ html[data-zone-drag] * {
     gap: 6px;
     height: 28px;
     padding: 0 10px;
-    /* DESIGN В§9.6: --radius-sm = 8px; 9px Р±С‹Р»Рѕ РІРЅРµ С€РєР°Р»С‹ */
     border-radius: 8px;
-    border: 1px solid rgb(var(--ink) / 0.07);
-    background: rgb(var(--ink) / 0.06);
+    border: 0;
+    background: var(--surface-ctrl);
     font-size: 11.5px;
     font-weight: 600;
-    color: rgb(var(--ink) / 0.7);
+    color: rgb(var(--ink) / 0.78);
     cursor: pointer;
     transition: background 0.2s var(--ease-apple),
-    color 0.2s var(--ease-apple),
-    border-color 0.2s var(--ease-apple),
-    box-shadow 0.2s var(--ease-apple);
+    color 0.2s var(--ease-apple);
 }
 
 .npb-namecard-chip:hover {
-    background: rgb(var(--ink) / 0.11);
+    background: var(--surface-ctrl-hi);
     color: rgb(var(--ink));
 }
 
@@ -1554,8 +1528,7 @@ html[data-zone-drag] * {
 
 .npb-namecard-chip.is-done {
     color: rgb(var(--ink));
-    border-color: var(--color-accent);
-    box-shadow: 0 0 14px var(--color-accent-glow);
+    background: var(--surface-ctrl-hi);
 }
 
 .npb-play {
@@ -1819,10 +1792,15 @@ html[data-zone-drag] * {
 
 .cover-tint {
     background:
-        radial-gradient(75% 65% at 0% 0%, color-mix(in srgb, var(--cover-a) 26%, transparent) 0%, transparent 72%),
-        radial-gradient(60% 55% at 100% 6%, color-mix(in srgb, var(--cover-b) 18%, transparent) 0%, transparent 70%),
-        radial-gradient(90% 60% at 50% 108%, color-mix(in srgb, var(--cover-a) 16%, transparent) 0%, transparent 70%),
-        linear-gradient(180deg, color-mix(in srgb, var(--cover-a) 7%, transparent), color-mix(in srgb, var(--cover-b) 4%, transparent));
+        radial-gradient(70% 58% at 50% 6%, color-mix(in srgb, var(--cover-a) 44%, transparent) 0%, transparent 74%),
+        radial-gradient(56% 52% at 14% 12%, color-mix(in srgb, var(--cover-a) 30%, transparent) 0%, transparent 72%),
+        radial-gradient(56% 52% at 86% 14%, color-mix(in srgb, var(--cover-b) 28%, transparent) 0%, transparent 72%),
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--cover-a) 22%, transparent) 0%,
+            color-mix(in srgb, var(--cover-b) 10%, transparent) 42%,
+            transparent 78%
+        );
 }
 
 .cover-tint[data-animate] {
@@ -2124,18 +2102,44 @@ html[data-zone-drag] * {
 }
 
 /* Р Р°Р·РјС‹С‚Р°СЏ РѕР±Р»РѕР¶РєР° С„РѕРЅРѕРј РґРµРєРё (РЅР°СЃС‚СЂРѕР№РєР° В«Р¤РѕРЅ РёР· РѕР±Р»РѕР¶РєРёВ»). */
+/* Локализованная аура обложки за центральным плеером (в стиле Яндекс Музыки):
+   мягкое цветовое свечение только в области плеера, полностью растворяющееся
+   в тёмный фон к краям экрана и к нижней полке */
 .deck-backdrop {
     position: fixed;
-    inset: -4%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: var(--sidebar-w, 0px);
     z-index: 0;
     pointer-events: none;
-    background-size: cover;
-    background-position: center;
+    background-size: min(76vw, 760px) min(76vw, 760px);
+    background-repeat: no-repeat;
+    background-position: 50% 38%;
     border-radius: 0;
-    filter: blur(64px) saturate(150%);
-    opacity: 0.18;
+    filter: blur(78px) saturate(210%) brightness(0.86);
+    opacity: 0.68;
+    -webkit-mask-image: radial-gradient(
+        ellipse 42% 48% at 50% 38%,
+        #000 0%,
+        rgb(0 0 0 / 0.72) 38%,
+        rgb(0 0 0 / 0.18) 70%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 42% 48% at 50% 38%,
+        #000 0%,
+        rgb(0 0 0 / 0.72) 38%,
+        rgb(0 0 0 / 0.18) 70%,
+        transparent 100%
+    );
     contain: strict;
     transform: translateZ(0);
+    transition: background-image 0.7s ease, opacity 0.6s ease;
+}
+
+.deck-backdrop::after {
+    content: none;
 }
 
 /* в”Ђв”Ђ Р”РµРєР°: РєР°РїСЃСѓР»Р° вЂ” РєРѕРјРїР°РєС‚РЅР°СЏ РїРѕРґР»РѕР¶РєР°: Р»Р°Р№Рє, РІСЂРµРјСЏ Рё Р·РІСѓРє СЃРІРµСЂС…Сѓ, РїРѕР»РѕСЃР°
@@ -2873,21 +2877,21 @@ html[data-zone-drag] * {
    hover; РѕС‚Р»РёС‡РёРµ вЂ” РЅР° С€Р°Рі СЃРІРµС‚Р»РµРµ (color-mix СЃ ink), Р±РµР· rgba/backdrop-filter.
    РљР»Р°СЃСЃ РІРµС€Р°РµС‚СЃСЏ РІ ui/HorizontalScroll (ScrollArrow). */
 .hscroll-arrow {
-    background: var(--surface-panel);
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-2);
-    color: rgb(var(--ink) / 0.7);
+    background: var(--surface-ctrl);
+    border: 0;
+    box-shadow: none;
+    color: rgb(var(--ink) / 0.72);
 }
 
 .hscroll-arrow:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--surface-panel) 92%, rgb(var(--ink)) 8%);
-    border-color: var(--border-strong, var(--border-subtle));
+    background: var(--surface-ctrl-hi);
+    border: 0;
     color: rgb(var(--ink) / 0.95);
-    box-shadow: var(--shadow-3, var(--shadow-2));
+    box-shadow: none;
 }
 
 .hscroll-arrow:active:not(:disabled) {
-    background: color-mix(in srgb, var(--surface-panel) 86%, rgb(var(--ink)) 14%);
+    background: var(--surface-ctrl-active, var(--surface-ctrl-hi));
 }
 
 .hscroll-arrow:focus-visible {
@@ -2988,9 +2992,9 @@ html[data-zone-drag] * {
     width: 44px !important;
     padding: 10px 6px !important;
     border-radius: 16px !important;
-    background: var(--surface-panel) !important;
-    border: 1px solid var(--border-subtle) !important;
-    box-shadow: var(--shadow-2) !important;
+    background: var(--surface-pop) !important;
+    border: 0 !important;
+    box-shadow: none !important;
 }
 
 /* кнопки внутри поповера не должны быть «квадратными утилитами» */
@@ -3295,7 +3299,7 @@ html[data-zone-drag] * {
     border-radius: 9999px !important;
     z-index: 3 !important;
     pointer-events: auto !important;
-    box-shadow: 0 1px 3px rgb(var(--shade) / calc(0.45 * var(--shade-alpha))) !important;
+    box-shadow: none !important;
 }
 
 /* t206: полоса утолщается ТОЛЬКО при наведении на неё саму.

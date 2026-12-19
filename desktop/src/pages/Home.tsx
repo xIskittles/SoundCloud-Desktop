@@ -57,11 +57,11 @@ export function Home() {
       {/* Ритм первого экрана (§9.3): только токены шкалы 4 px.
           min-h-full + mt-auto у полки прижимают её к низу рабочей области,
           пока контент помещается; если не помещается — обычный поток. */}
-      <div className="mx-auto flex min-h-full grow max-w-[1800px] flex-col gap-[var(--space-5)] px-[clamp(var(--space-5),3.5vw,var(--space-16))] pb-[var(--panel-bottom,10px)] pt-[var(--panel-gap-top,10px)]">
+      <div className="mx-auto flex min-h-full w-full min-w-0 grow max-w-[1920px] flex-col gap-[10px] px-[var(--panel-gap,10px)] pb-[var(--panel-bottom,10px)] pt-[var(--panel-gap-top,10px)]">
         {groups.map((group) => {
           if (group.kind === 'river') {
             return (
-              <div key="river" className="relative">
+              <div key="river" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                 <RiverFlow />
                 <SoundWaveLockOverlay />
               </div>
@@ -70,7 +70,7 @@ export function Home() {
           if (group.kind === 'moments') return <MomentsShelf key="moments" />;
           if (group.kind === 'shelf')
             return authenticated ? (
-              <div key="shelf" data-ui="home-shelf-wrap" className="mt-auto w-full">
+              <div key="shelf" data-ui="home-shelf-wrap" className="w-full min-w-0 shrink-0">
                 <HomeShelf />
               </div>
             ) : null;

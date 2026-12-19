@@ -48,9 +48,9 @@
 
 [data-ui="app"][data-wall] [data-ui="home-shelf"] {
   overflow: hidden;
-  padding: var(--space-4);
+  padding: var(--space-3);
   border: 0;
-  border-radius: 16px; /* Р В РІР‚в„ўР вЂ™Р’В§9.6 --radius-lg */
+  border-radius: 16px; /* §9.6 --radius-lg */
   background: var(--shell-pane);
 }
 
@@ -111,21 +111,21 @@
 }
 
 .deck-capsule {
-  border-color: var(--round-line);
+  border-color: transparent;
   background: var(--round-fill);
-  box-shadow: var(--round-shadow);
+  box-shadow: none;
 }
 
 .deck-time {
-  border-color: var(--round-line);
-  background: color-mix(in srgb, rgb(var(--paper)) 78%, transparent);
+  border-color: transparent;
+  background: transparent;
 }
 
 .deck-round .pbtn,
 .deck-title .pbtn {
-  border: 1px solid var(--round-line);
+  border: 0;
   background: var(--round-fill);
-  box-shadow: var(--round-shadow);
+  box-shadow: none;
 }
 
 .deck-round .pbtn {
@@ -137,10 +137,10 @@
   width: calc(var(--deck-btn, 46px) * 2);
   height: var(--deck-btn, 46px);
   gap: 7px;
-  border: 1px solid var(--round-line);
+  border: 0;
   border-radius: var(--radius-full);
   background: var(--round-fill);
-  box-shadow: var(--round-shadow);
+  box-shadow: none;
 }
 
 .deck-round [data-ui="player-quality"]:empty {
@@ -234,13 +234,13 @@
   width: 76px;
   height: 76px;
   margin: 0;
-  border: 1px solid var(--disc-line);
+  border: 0;
   background: var(--disc);
   color: var(--disc-ink);
 }
 
 .deck-round .npb-play:hover {
-  border-color: var(--disc-line);
+  border: 0;
   background: var(--disc);
   filter: brightness(1.15);
 }
@@ -265,8 +265,8 @@
 [data-ui="page"][data-page="home"] [data-ui="wave-settings"],
 [data-ui="page"][data-page="home"] .deck-aside,
 [data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
+    background: rgb(var(--surface) / 0.86);
+    border: 0;
     border-radius: 16px;
     box-shadow: none;
     backdrop-filter: none;
@@ -295,8 +295,8 @@
 [data-ui="page"][data-page="home"] [data-ui="wave-pane"],
 [data-ui="page"][data-page="home"] .deck-aside,
 [data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
-    background: var(--surface-hi);
-    border: 1px solid var(--border-subtle);
+    background: rgb(var(--surface) / 0.86);
+    border: 0;
     border-radius: 16px;
     padding: var(--space-4);
     box-shadow: none;
@@ -663,21 +663,17 @@
    --surface-panel Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В· Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’ВР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“ (surface + Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’ВР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚вЂњР В Р’В Р РЋРІР‚Сћ ink), Р В Р’В Р РЋРІР‚вЂќР В Р’В Р РЋРІР‚СћР В Р Р‹Р В Р Р‰Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р’В Р РЋР’ВР В Р Р‹Р РЋРІР‚Сљ Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В°Р В Р’В Р РЋР’В
    Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В РІР‚в„–Р В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ dark/white; Р В Р Р‹Р Р†Р вЂљР’В Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ў Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В·Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р вЂ Р В РІР‚С™Р Р†Р вЂљРЎСљ Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В° Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В±Р В Р’В Р РЋРІР‚СћР В Р Р‹Р В Р РЏР В Р Р‹Р Р†Р вЂљР’В¦ (data-wall) Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р вЂ°
    Р В Р’В Р РЋРІР‚СћР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’ВР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р’В Р Р†РІР‚С›РІР‚вЂњ. Р В Р’В Р Р†Р вЂљРІвЂћСћР В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚Сћ Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р’В Р вЂ™Р’В° Р В Р вЂ Р В РІР‚С™Р Р†Р вЂљРЎСљ Р В Р’В Р В РІР‚В Р В Р’В Р В РІР‚В¦Р В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р В РІР‚В¦Р В Р Р‹Р В Р РЏР В Р Р‹Р В Р РЏ 1px Р В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚ВР В Р Р‹Р В Р РЏ Р В Р Р‹Р В РЎвЂњР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р Р‹Р РЋРІР‚Сљ. */
-:root {
-    --surface-panel: color-mix(in srgb, rgb(var(--surface)) 92%, rgb(var(--ink)) 8%);
-}
-
 [data-ui="page"][data-page="home"] :is(
     [data-ui="wave-settings"],
     [data-ui="wave-pane"],
     .deck-aside,
     [data-ui="home-shelf"]
 ) {
-    background: var(--surface-panel) !important;
-    border: 1px solid var(--border-subtle) !important;
+    background: rgb(var(--surface) / 0.86) !important;
+    border: 0 !important;
     border-radius: 16px !important;
     padding: var(--space-4) !important;
-    box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.04) !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
@@ -844,8 +840,8 @@
     pointer-events: none;
     background: linear-gradient(
         to bottom,
-        rgb(var(--surface-panel) / 1) 0%,
-        rgb(var(--surface-panel) / 0) 100%
+        rgb(var(--surface) / 1) 0%,
+        rgb(var(--surface) / 0) 100%
     );
 }
 
@@ -861,8 +857,8 @@
     pointer-events: none;
     background: linear-gradient(
         to top,
-        rgb(var(--surface-panel, var(--surface)) / 1) 0%,
-        rgb(var(--surface-panel, var(--surface)) / 0) 100%
+        rgb(var(--surface) / 1) 0%,
+        rgb(var(--surface) / 0) 100%
     );
     border-radius: 0 0 16px 16px;
 }
@@ -998,9 +994,15 @@
     border-radius: 999px !important;
     padding-inline: var(--space-3) !important;
     padding-block: var(--space-1) !important;
-    background: rgb(var(--ink) / 0.03) !important;
-    border: 1px solid rgb(var(--ink) / 0.1) !important;
-    color: rgb(var(--ink) / 0.8) !important;
+    background: var(--surface-ctrl) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: rgb(var(--ink) / 0.86) !important;
+}
+
+[data-ui="page"][data-page="home"] [data-ui="wave-settings"] > div:not(:first-child) button:hover:not(:disabled) {
+    background: var(--surface-ctrl-hi) !important;
+    color: rgb(var(--ink)) !important;
 }
 /* t122: Р В Р’В Р вЂ™Р’В¤Р В Р’В Р вЂ™Р’ВР В Р’В Р РЋРЎС™Р В Р’В Р РЋРІР‚в„ўР В Р’В Р Р†Р вЂљРЎвЂќР В Р’В Р вЂ™Р’В¬Р В Р’В Р РЋРЎС™Р В Р’В Р РЋРІР‚С”Р В Р’В Р Р†Р вЂљРЎС› Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚Сћ open-Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В¶Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’В° Р В Р вЂ Р В РІР‚С™Р Р†Р вЂљРЎСљ Р В Р’В Р СћРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’Вµ Р В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚В (wave + deck), aside Р В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РІР‚С™Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р Р‹Р Р†Р вЂљРЎв„ў.
    Р В Р’В Р В Р вЂ№Р В Р’В Р РЋРІР‚вЂќР В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљР’В Р В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљРЎвЂєР В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚СћР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р’В Р РЋРІР‚ВР В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В° t76 (#root + Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’Вµ Р В Р’В Р вЂ™Р’В¶Р В Р’В Р вЂ™Р’Вµ Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В±Р В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“ + Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚ВР В Р’В Р Р†РІР‚С›РІР‚вЂњ .deck-grid),
@@ -1510,19 +1512,20 @@ html [data-ui="main"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][d
 html #root [data-ui="main"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid,
 html [data-ui="main"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid {
     display: grid !important;
-    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(240px, 320px) !important;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr) minmax(260px, 360px) !important;
     grid-template-areas: "wave deck aside" !important;
-    column-gap: clamp(var(--space-4), 2vw, var(--space-8)) !important;
+    column-gap: var(--panel-gap, 10px) !important;
     width: 100% !important;
     max-width: 100% !important;
-    min-height: clamp(360px, 50dvh, 600px) !important;
+    flex: 1 1 auto !important;
+    min-height: clamp(380px, 56dvh, 720px) !important;
     align-items: stretch !important;
 }
 
 html #root [data-ui="main"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid > [data-part="deck"],
 html [data-ui="main"] [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] .deck-grid > [data-part="deck"] {
-    padding-top: clamp(18px, 3.4vh, 42px) !important;
-    padding-bottom: 6px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
     justify-content: center !important;
 }
 
