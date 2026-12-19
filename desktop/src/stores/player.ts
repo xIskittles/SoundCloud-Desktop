@@ -216,6 +216,17 @@ export function shuffleArray<T>(arr: T[]): void {
   }
 }
 
+function dedupeTracks(tracks: Track[], exclude?: ReadonlySet<string>): Track[] {
+  const seen = new Set<string>(exclude);
+  const out: Track[] = [];
+  for (const track of tracks) {
+    if (!track?.urn || seen.has(track.urn)) continue;
+    seen.add(track.urn);
+    out.push(track);
+  }
+  return out;
+}
+
 export type QueueOrigin = 'added' | 'auto';
 
 function withOrigin(
@@ -333,12 +344,13 @@ export const usePlayerStore = create<PlayerState>()(
           onPlaybackContextReset?.();
         if (queue) {
           const { shuffle } = get();
-          const idx = queue.findIndex((t) => t.urn === track.urn);
+          const uniqueQueue = dedupeTracks(queue);
+          const idx = uniqueQueue.findIndex((t) => t.urn === track.urn);
           const realIdx = idx >= 0 ? idx : 0;
 
           if (shuffle) {
-            const original = [...queue];
-            const rest = [...queue.slice(0, realIdx), ...queue.slice(realIdx + 1)];
+            const original = [...uniqueQueue];
+            const rest = [...uniqueQueue.slice(0, realIdx), ...uniqueQueue.slice(realIdx + 1)];
             shuffleArray(rest);
             set({
               currentTrack: track,
@@ -356,7 +368,7 @@ export const usePlayerStore = create<PlayerState>()(
               currentTrack: track,
               startedUrn: track.urn,
               playSeq: get().playSeq + 1,
-              queue,
+              queue: uniqueQueue,
               queueIndex: realIdx,
               isPlaying: true,
               originalQueue: null,
@@ -366,11 +378,12 @@ export const usePlayerStore = create<PlayerState>()(
           }
         } else {
           const { queue: currentQueue } = get();
+          const withoutDup = currentQueue.filter((t) => t.urn !== track.urn);
           set({
             currentTrack: track,
             startedUrn: track.urn,
-            queue: [...currentQueue, track],
-            queueIndex: currentQueue.length,
+            queue: [...withoutDup, track],
+            queueIndex: withoutDup.length,
             isPlaying: true,
           });
         }
@@ -457,73 +470,92 @@ export const usePlayerStore = create<PlayerState>()(
 
       setQueue: (queue) =>
         set((s) => {
-          const idx = s.currentTrack ? queue.findIndex((t) => t.urn === s.currentTrack!.urn) : -1;
+          const uniqueQueue = dedupeTracks(queue);
+          const idx = s.currentTrack
+            ? uniqueQueue.findIndex((t) => t.urn === s.currentTrack!.urn)
+            : -1;
           if (s.shuffle && idx >= 0) {
             // Shuffle everything after current track
-            const after = [...queue.slice(0, idx), ...queue.slice(idx + 1)];
+            const after = [...uniqueQueue.slice(0, idx), ...uniqueQueue.slice(idx + 1)];
             shuffleArray(after);
             return {
-              queue: [queue[idx], ...after],
+              queue: [uniqueQueue[idx], ...after],
               queueIndex: 0,
-              originalQueue: [...queue],
+              originalQueue: [...uniqueQueue],
             };
           }
           return {
-            queue,
-            queueIndex: idx >= 0 ? idx : s.queueIndex,
-            originalQueue: s.shuffle ? [...queue] : null,
+            queue: uniqueQueue,
+            queueIndex: idx >= 0 ? idx : Math.min(s.queueIndex, uniqueQueue.length - 1),
+            originalQueue: s.shuffle ? [...uniqueQueue] : null,
           };
         }),
 
       addToQueue: (tracks, origin) =>
         set((s) => {
-          const queueOrigins = withOrigin(s.queueOrigins, tracks, origin);
+          const existing = new Set(s.queue.map((t) => t.urn));
+          const unique = dedupeTracks(tracks, existing);
+          if (unique.length === 0) return {};
+          const queueOrigins = withOrigin(s.queueOrigins, unique, origin);
           if (s.shuffle && s.queueIndex >= 0) {
             // Insert new tracks at random positions after current index
             const queue = [...s.queue];
-            for (const track of tracks) {
+            for (const track of unique) {
               const pos =
                 s.queueIndex + 1 + Math.floor(Math.random() * (queue.length - s.queueIndex));
               queue.splice(pos, 0, track);
             }
             return {
               queue,
-              originalQueue: s.originalQueue ? [...s.originalQueue, ...tracks] : null,
+              originalQueue: s.originalQueue ? [...s.originalQueue, ...unique] : null,
               queueOrigins,
             };
           }
           return {
-            queue: [...s.queue, ...tracks],
-            originalQueue: s.originalQueue ? [...s.originalQueue, ...tracks] : null,
+            queue: [...s.queue, ...unique],
+            originalQueue: s.originalQueue ? [...s.originalQueue, ...unique] : null,
             queueOrigins,
           };
         }),
 
       addToQueueNext: (tracks) =>
         set((s) => {
-          const queue = [...s.queue];
+          const incoming = dedupeTracks(tracks);
+          if (incoming.length === 0) return {};
+          const incomingUrns = new Set(incoming.map((t) => t.urn));
+          const base = s.queueIndex >= 0 ? s.queueIndex + 1 : 0;
+          // Remove any existing upcoming duplicates so "Play next" moves them up cleanly
+          const head = s.queue.slice(0, base);
+          const tail = s.queue.slice(base).filter((t) => !incomingUrns.has(t.urn));
+          const queue = [...head, ...tail];
           const cursor = s.playNextCursor;
           const advanced = cursor ? s.queueIndex - cursor.index : -1;
           const queued =
             cursor && cursor.queue === s.queue && advanced >= 0
               ? Math.max(0, cursor.count - advanced)
               : 0;
-          const base = s.queueIndex >= 0 ? s.queueIndex + 1 : 0;
-          queue.splice(Math.min(base + queued, queue.length), 0, ...tracks);
+          queue.splice(Math.min(base + queued, queue.length), 0, ...incoming);
+          const origExisting = s.originalQueue ? new Set(s.originalQueue.map((t) => t.urn)) : null;
+          const origAdd = origExisting ? incoming.filter((t) => !origExisting.has(t.urn)) : [];
           return {
             queue,
-            originalQueue: s.originalQueue ? [...s.originalQueue, ...tracks] : null,
-            playNextCursor: { queue, index: s.queueIndex, count: queued + tracks.length },
-            queueOrigins: withOrigin(s.queueOrigins, tracks, 'added'),
+            originalQueue: s.originalQueue ? [...s.originalQueue, ...origAdd] : null,
+            playNextCursor: { queue, index: s.queueIndex, count: queued + incoming.length },
+            queueOrigins: withOrigin(s.queueOrigins, incoming, 'added'),
           };
         }),
 
       addToQueueEnd: (tracks) =>
-        set((s) => ({
-          queue: [...s.queue, ...tracks],
-          originalQueue: s.originalQueue ? [...s.originalQueue, ...tracks] : null,
-          queueOrigins: withOrigin(s.queueOrigins, tracks, 'added'),
-        })),
+        set((s) => {
+          const existing = new Set(s.queue.map((t) => t.urn));
+          const unique = dedupeTracks(tracks, existing);
+          if (unique.length === 0) return {};
+          return {
+            queue: [...s.queue, ...unique],
+            originalQueue: s.originalQueue ? [...s.originalQueue, ...unique] : null,
+            queueOrigins: withOrigin(s.queueOrigins, unique, 'added'),
+          };
+        }),
 
       setQueueOrigin: (urn, origin) =>
         set((s) => {
@@ -663,6 +695,17 @@ export const usePlayerStore = create<PlayerState>()(
       version: 4,
       migrate: (stored, version) =>
         version === 3 ? volumesByEar(stored as Partial<PlayerState>) : {},
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted as Partial<PlayerState>) };
+        if (Array.isArray(merged.queue) && merged.queue.length > 0) {
+          const clean = dedupeTracks(merged.queue);
+          const activeUrn = merged.currentTrack?.urn ?? merged.queue[merged.queueIndex]?.urn;
+          const idx = activeUrn ? clean.findIndex((t) => t.urn === activeUrn) : -1;
+          merged.queue = clean;
+          merged.queueIndex = idx >= 0 ? idx : Math.min(merged.queueIndex, clean.length - 1);
+        }
+        return merged;
+      },
       partialize: (state) => {
         const start = Math.max(0, state.queueIndex - PERSISTED_QUEUE_BEHIND);
         const queue = state.queue.slice(start, start + PERSISTED_QUEUE_WINDOW);

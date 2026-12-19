@@ -57,7 +57,7 @@ export function UpNext({ id, entries, narrow, onOpen }: Props) {
             onClick={onOpen}
             title={t('player.queue')}
             aria-label={t('player.queue')}
-            className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-60 outline-none transition-colors duration-[var(--duration-fast)] hover:bg-[var(--state-hover)] hover:text-ink focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+            className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-60 outline-none transition-colors duration-[var(--duration-fast)] hover:bg-[var(--state-hover)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <ChevronRight size={14} />
           </button>
@@ -70,8 +70,8 @@ export function UpNext({ id, entries, narrow, onOpen }: Props) {
           entries.length > NARROW_ROWS ? (scrolled ? LIST_TAIL_TOP : LIST_TAIL) : ''
         }`}
       >
-        {entries.map((entry) => (
-          <li key={entry.track.urn} data-ui="up-next-row" className="snap-start">
+        {entries.map((entry, i) => (
+          <li key={`${entry.track.urn}-${i}`} data-ui="up-next-row" className="snap-start">
             <TrackRow track={entry.track} onPlay={entry.start} framed />
           </li>
         ))}

@@ -121,14 +121,19 @@ async function continueFromContextSource(stale: () => boolean): Promise<boolean>
       setQueueContinuationSource(null);
       return false;
     }
-    const freshOnes = batch.filter((t) => !existing.has(t.urn));
+    const freshOnes: Track[] = [];
+    for (const t of batch) {
+      if (!existing.has(t.urn)) {
+        existing.add(t.urn);
+        freshOnes.push(t);
+      }
+    }
     if (freshOnes.length > 0) {
       console.debug(`[autopilot] source "${source.kind}" +${freshOnes.length} tracks`);
       usePlayerStore.getState().addToQueue(freshOnes);
       usePlayerStore.getState().next();
       return true;
     }
-    for (const t of batch) existing.add(t.urn);
   }
 }
 
@@ -218,7 +223,13 @@ async function topUpQueue(): Promise<void> {
     const current = usePlayerStore.getState();
     if (current.currentTrack?.urn !== seed.urn) return;
     const known = new Set(current.queue.map((track) => track.urn));
-    const fresh = candidates.filter((track) => !known.has(track.urn));
+    const fresh: Track[] = [];
+    for (const track of candidates) {
+      if (!known.has(track.urn)) {
+        known.add(track.urn);
+        fresh.push(track);
+      }
+    }
     if (fresh.length > 0) current.addToQueue(fresh, source ? undefined : 'auto');
   } catch (error) {
     console.debug('[autopilot] queue top-up failed:', error);
