@@ -10,6 +10,7 @@ import { TRACK_COLUMN_DEFAULTS, useSettingsStore } from '../../../stores/setting
 import { TrackColumnsHeader } from './TrackColumnsHeader';
 
 const MIN_TITLE = 220;
+const MIN_TITLE_FOR_ACTIONS = 80;
 const RATING_WIDTH = 18;
 
 export interface RowShape {
@@ -70,6 +71,9 @@ function fit(
 ): TrackColumnsLayout {
   const { gap } = shape;
   const taken = shape.fixed + shape.actions + shape.duration + shape.tail + RATING_WIDTH + gap;
+  if (width < taken + MIN_TITLE_FOR_ACTIONS) {
+    return HIDDEN;
+  }
   let free = width - taken - MIN_TITLE;
   const layout = { ...HIDDEN, actions: shape.actions };
   if (free >= wanted.plays + gap) {

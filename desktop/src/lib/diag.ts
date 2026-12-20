@@ -1,6 +1,7 @@
+import i18n from '../i18n';
 import { ApiError, apiRequest, getSessionId } from './api-client';
 import { trackedInvoke as invoke, onDiagQueueFull } from './diagnostics';
-import i18n from '../i18n';
+import { isAndroid } from './platform';
 import { getIsPremium } from './premium-cache';
 import { requestedQuality } from './streaming';
 
@@ -64,11 +65,13 @@ async function flushEvents() {
 }
 
 export function startDiag(enabled: boolean) {
+  if (isAndroid()) return;
   void invoke('diag_set_reporting', { enabled });
   onDiagQueueFull(() => void flushEvents());
   window.setInterval(() => void flushEvents(), FLUSH_EVERY_MS);
 }
 
 export function setReporting(enabled: boolean) {
+  if (isAndroid()) return;
   void invoke('diag_set_reporting', { enabled });
 }

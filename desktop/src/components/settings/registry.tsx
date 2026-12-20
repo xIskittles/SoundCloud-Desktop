@@ -40,6 +40,7 @@ import { SoundCard } from './cards/SoundCard';
 import { SoundForgeCard } from './cards/SoundForgeCard';
 import { StartupCard } from './cards/StartupCard';
 import { StorageLocationCard } from './cards/StorageLocationCard';
+import { SyncCard } from './cards/SyncCard';
 import { ScrobbleCard } from './cards/scrobble/ScrobbleCard';
 import { ThemeCard } from './cards/ThemeCard';
 import { UiScaleCard } from './cards/UiScaleCard';
@@ -129,7 +130,12 @@ export const SETTINGS_CATEGORIES: SettingsCategory[] = [
     labelKey: 'settings.catAccount',
     summaryKey: 'settings.sumAccount',
     icon: <User size={ICON} />,
-    Body: () => <AccountCard />,
+    Body: () => (
+      <>
+        <AccountCard />
+        <SyncCard />
+      </>
+    ),
   },
   {
     id: 'advanced',

@@ -2472,6 +2472,43 @@
       "notFound": "SoundCloud에서 이 목록을 찾을 수 없어요",
       "forbidden": "SoundCloud가 이 목록에 대한 접근을 막았어요",
       "unavailable": "SoundCloud가 데이터를 주지 않아요"
+    },
+    "cloud": {
+      "title": "클라우드 동기화 (데스크톱 ↔ Android)",
+      "desc": "Supabase를 통해 좋아요, 재생목록, 기록, 대기열, 재생 위치를 양방향 실시간 동기화",
+      "enabled": "클라우드 동기화 사용",
+      "enabledDesc": "실시간으로 기기를 동기화하고 오프라인 변경 사항을 대기열에 저장",
+      "url": "Supabase URL",
+      "urlDesc": "Supabase 프로젝트 URL (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Supabase Anon Key",
+      "anonKeyDesc": "Supabase Project Settings → API의 공개 anon 키",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "공유 동기화 키",
+      "syncKeyDesc": "데스크톱과 Android에 동일한 비밀 키를 입력하세요",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "생성",
+      "copy": "복사",
+      "copied": "동기화 키가 복사됨",
+      "show": "보기",
+      "hide": "숨기기",
+      "deviceName": "기기 이름",
+      "deviceNameDesc": "충돌 해결 시 이 기기를 식별하는 이름",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "동기화 상태",
+      "syncNow": "지금 동기화",
+      "resetWatermarks": "전체 다시 동기화",
+      "outboxCount_other": "{{count}}개 대기 중",
+      "lastSynced": "마지막 동기화: {{time}}",
+      "neverSynced": "아직 동기화되지 않음",
+      "notConfigured": "Supabase URL, Anon Key, Sync Key를 입력하세요",
+      "stateDisabled": "꺼짐",
+      "stateIdle": "대기",
+      "stateConnecting": "연결 중",
+      "stateSynced": "동기화됨",
+      "stateSyncing": "동기화 중",
+      "stateOffline": "오프라인",
+      "stateError": "오류"
     }
   },
   "upload": {
@@ -3153,6 +3190,31 @@
       "eightD": "8D",
       "bass": "베이스",
       "custom": "사용자"
+    }
+  },
+  "mobile": {
+    "home": "홈",
+    "search": "검색",
+    "moments": "모멘트",
+    "library": "보관함",
+    "settings": "설정",
+    "openPlayer": "플레이어 열기",
+    "closePlayer": "플레이어 닫기",
+    "swipeDownHint": "아래로 스와이프하여 닫기",
+    "queue": "대기열",
+    "lyrics": "가사",
+    "like": "좋아요",
+    "unlike": "좋아요 취소",
+    "searchPlaceholder": "트랙, 아티스트, 링크 검색...",
+    "noTrack": "재생 중인 트랙 없음",
+    "profile": "프로필",
+    "more": "더보기",
+    "route": {
+      "track": "트랙",
+      "playlist": "플레이리스트",
+      "user": "프로필",
+      "artist": "아티스트",
+      "album": "앨범"
     }
   }
 }

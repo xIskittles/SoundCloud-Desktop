@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 import i18n from '../i18n';
 import { useSettingsStore } from '../stores/settings';
 import { hotkeysSuspended } from './hotkeys/runtime';
+import { isAndroid } from './platform';
 
 export const UI_SCALE_MIN = 80;
 export const UI_SCALE_MAX = 130;
@@ -131,6 +132,7 @@ function onKeyUp(e: KeyboardEvent) {
 }
 
 export async function initUiScale() {
+  if (isAndroid()) return;
   baseZoom = await measureBaseZoom();
   await applyZoom(useSettingsStore.getState().uiScale);
   useSettingsStore.subscribe((state, prev) => {

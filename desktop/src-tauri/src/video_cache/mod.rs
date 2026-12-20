@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod desk;
 mod fetch;
 mod loader;

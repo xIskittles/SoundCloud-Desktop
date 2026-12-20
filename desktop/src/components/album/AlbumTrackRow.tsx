@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { cancelPreload, preloadTrack } from '../../lib/audio';
 import { art, dur, fc } from '../../lib/formatters';
 import { headphones11, heart11, Music, pauseWhite14, playWhite14 } from '../../lib/icons';
+import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { useRowPick } from '../../lib/useRowPick';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
@@ -11,7 +12,6 @@ import { useTrackColumns } from '../music/columns/TrackColumns';
 import { LikeButton } from '../music/LikeButton';
 import { PlayNextButton } from '../music/PlayNextButton';
 import { SaveOfflineRowButton } from '../music/SaveOfflineButton';
-import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { TrackRating } from '../music/TrackRating';
 import { TrackTitleArtist } from '../music/TrackTitleArtist';
 
@@ -105,21 +105,23 @@ function AlbumTrackRowImpl({ track, position, queue }: AlbumTrackRowProps) {
         </span>
       )}
 
-      <div
-        className="flex shrink-0 items-center justify-end gap-0.5"
-        style={{ width: columns.actions }}
-      >
-        <LikeButton track={track} />
-        <SaveOfflineRowButton track={track} />
-        <AddToPlaylistButton
-          track={track}
-          className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
-        />
-        <PlayNextButton
-          track={track}
-          className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
-        />
-      </div>
+      {columns.actions > 0 && (
+        <div
+          className="flex shrink-0 items-center justify-end gap-0.5"
+          style={{ width: columns.actions }}
+        >
+          <LikeButton track={track} />
+          <SaveOfflineRowButton track={track} />
+          <AddToPlaylistButton
+            track={track}
+            className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
+          />
+          <PlayNextButton
+            track={track}
+            className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
+          />
+        </div>
+      )}
 
       <span className="text-[12px] text-ink-30 tabular-nums font-medium shrink-0 w-12 text-right">
         {dur(track.duration)}

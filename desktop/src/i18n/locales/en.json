@@ -2645,6 +2645,44 @@
       "notFound": "SoundCloud cannot find this list",
       "forbidden": "SoundCloud closed access to this list",
       "unavailable": "SoundCloud is not returning data"
+    },
+    "cloud": {
+      "title": "Cloud sync (Desktop ↔ Android)",
+      "desc": "Instant two-way sync of likes, playlists, history, queue, and playback position via Supabase",
+      "enabled": "Enable cloud sync",
+      "enabledDesc": "Keep this device synchronized in real time and queue changes while offline",
+      "url": "Supabase URL",
+      "urlDesc": "Your Supabase project URL (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Supabase Anon Key",
+      "anonKeyDesc": "Public anon API key from Supabase Project Settings → API",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "Shared Sync Key",
+      "syncKeyDesc": "Enter the same secret key on Desktop and Android to isolate and encrypt account access",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "Generate",
+      "copy": "Copy",
+      "copied": "Sync key copied",
+      "show": "Show",
+      "hide": "Hide",
+      "deviceName": "Device name",
+      "deviceNameDesc": "Label used to identify this device during conflict resolution",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "Sync status",
+      "syncNow": "Sync now",
+      "resetWatermarks": "Full resync",
+      "outboxCount_one": "{{count}} pending",
+      "outboxCount_other": "{{count}} pending",
+      "lastSynced": "Last synced at {{time}}",
+      "neverSynced": "Not synced yet",
+      "notConfigured": "Enter Supabase URL, Anon Key, and Sync Key to connect",
+      "stateDisabled": "Off",
+      "stateIdle": "Idle",
+      "stateConnecting": "Connecting",
+      "stateSynced": "Synced",
+      "stateSyncing": "Syncing",
+      "stateOffline": "Offline",
+      "stateError": "Error"
     }
   },
   "upload": {
@@ -3214,6 +3252,31 @@
       "eightD": "8D",
       "bass": "Bass",
       "custom": "Custom"
+    }
+  },
+  "mobile": {
+    "home": "Home",
+    "search": "Search",
+    "moments": "Moments",
+    "library": "Library",
+    "settings": "Settings",
+    "openPlayer": "Open player",
+    "closePlayer": "Close player",
+    "swipeDownHint": "Swipe down to close",
+    "queue": "Queue",
+    "lyrics": "Lyrics",
+    "like": "Like",
+    "unlike": "Unlike",
+    "searchPlaceholder": "Search tracks, artists, links...",
+    "noTrack": "Nothing playing",
+    "profile": "Profile",
+    "more": "More",
+    "route": {
+      "track": "Track",
+      "playlist": "Playlist",
+      "user": "Profile",
+      "artist": "Artist",
+      "album": "Album"
     }
   }
 }

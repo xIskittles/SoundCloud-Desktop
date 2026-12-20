@@ -56,7 +56,7 @@ impl Watch {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(target_os = "android")))]
 mod tests {
     use std::net::{IpAddr, Ipv4Addr};
     use std::sync::Arc;

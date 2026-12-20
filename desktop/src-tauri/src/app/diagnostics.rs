@@ -1,22 +1,60 @@
 use std::backtrace::Backtrace;
 use std::fs;
 use std::path::PathBuf;
+#[cfg(target_os = "android")]
+use std::sync::OnceLock;
 
-use crate::app::{APP_IDENTIFIER, log_sink};
+use crate::app::log_sink;
+#[cfg(not(target_os = "android"))]
+use crate::app::APP_IDENTIFIER;
 use crate::rt::AppHandle;
+#[cfg(not(target_os = "android"))]
 use tauri_plugin_opener::OpenerExt;
 
+#[cfg(target_os = "android")]
+static ANDROID_LOG_DIR: OnceLock<PathBuf> = OnceLock::new();
+
 fn log_dir() -> Result<PathBuf, String> {
+    #[cfg(target_os = "android")]
+    {
+        ANDROID_LOG_DIR
+            .get()
+            .cloned()
+            .ok_or_else(|| "failed to resolve app log dir".to_string())
+    }
     #[cfg(target_os = "macos")]
-    let dir = dirs::home_dir().map(|home| home.join("Library").join("Logs").join(APP_IDENTIFIER));
-    #[cfg(not(target_os = "macos"))]
-    let dir = dirs::data_local_dir().map(|data| data.join(APP_IDENTIFIER).join("logs"));
-    dir.ok_or_else(|| "failed to resolve app log dir".to_string())
+    {
+        dirs::home_dir()
+            .map(|home| home.join("Library").join("Logs").join(APP_IDENTIFIER))
+            .ok_or_else(|| "failed to resolve app log dir".to_string())
+    }
+    #[cfg(all(not(target_os = "macos"), not(target_os = "android")))]
+    {
+        dirs::data_local_dir()
+            .map(|data| data.join(APP_IDENTIFIER).join("logs"))
+            .ok_or_else(|| "failed to resolve app log dir".to_string())
+    }
 }
 
 pub fn init_log_file() {
+    #[cfg(not(target_os = "android"))]
     if let Err(err) = log_dir().and_then(|dir| log_sink::init(&dir)) {
         eprintln!("[Diagnostics] {err}");
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn init_for_app(app: &AppHandle) {
+    use tauri::Manager;
+    let dir = app
+        .path()
+        .app_log_dir()
+        .or_else(|_| app.path().app_data_dir().map(|d| d.join("logs")));
+    if let Ok(dir) = dir {
+        let _ = ANDROID_LOG_DIR.set(dir.clone());
+        if let Err(err) = log_sink::init(&dir) {
+            eprintln!("[Diagnostics] {err}");
+        }
     }
 }
 
@@ -82,33 +120,48 @@ pub fn diagnostics_log_dir() -> Result<String, String> {
 
 #[tauri::command]
 pub fn diagnostics_open_log_dir(app: AppHandle) -> Result<(), String> {
-    let dir = log_dir()?;
-    fs::create_dir_all(&dir).map_err(|e| format!("failed to create app log dir: {e}"))?;
-    let target = log_sink::path()
-        .filter(|path| path.exists())
-        .map(|path| path.to_path_buf());
-    match target {
-        Some(file) => app.opener().reveal_item_in_dir(file),
-        None => app
-            .opener()
-            .open_path(dir.to_string_lossy().into_owned(), None::<&str>),
+    #[cfg(target_os = "android")]
+    {
+        let _ = app;
+        Err("unsupported on android".to_string())
     }
-    .map_err(|e| format!("failed to open log dir: {e}"))
+    #[cfg(not(target_os = "android"))]
+    {
+        let dir = log_dir()?;
+        fs::create_dir_all(&dir).map_err(|e| format!("failed to create app log dir: {e}"))?;
+        let target = log_sink::path()
+            .filter(|path| path.exists())
+            .map(|path| path.to_path_buf());
+        match target {
+            Some(file) => app.opener().reveal_item_in_dir(file),
+            None => app
+                .opener()
+                .open_path(dir.to_string_lossy().into_owned(), None::<&str>),
+        }
+        .map_err(|e| format!("failed to open log dir: {e}"))
+    }
 }
 
 #[tauri::command]
 pub async fn diagnostics_reveal_log() -> Result<(), String> {
-    let path = match log_sink::path() {
-        Some(path) => path.to_path_buf(),
-        None => log_sink::init(&log_dir()?)?,
-    };
-    fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(&path)
-        .map_err(|e| format!("failed to open log file: {e}"))?;
-    tauri_plugin_opener::reveal_item_in_dir(&path)
-        .map_err(|e| format!("failed to reveal log file: {e}"))
+    #[cfg(target_os = "android")]
+    {
+        Err("unsupported on android".to_string())
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let path = match log_sink::path() {
+            Some(path) => path.to_path_buf(),
+            None => log_sink::init(&log_dir()?)?,
+        };
+        fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&path)
+            .map_err(|e| format!("failed to open log file: {e}"))?;
+        tauri_plugin_opener::reveal_item_in_dir(&path)
+            .map_err(|e| format!("failed to reveal log file: {e}"))
+    }
 }
 
 #[cfg(target_os = "linux")]

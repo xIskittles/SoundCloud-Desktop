@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 use std::net::SocketAddr;
 
 use warp::hyper::Body;

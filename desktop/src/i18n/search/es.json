@@ -1509,5 +1509,54 @@
     "likes sin conexión",
     "guardar favoritos"
   ],
-  "settings.cacheLimits": ["límite de caché", "tamaño máximo de caché", "cuánto disco usar"]
+  "settings.cacheLimits": ["límite de caché", "tamaño máximo de caché", "cuánto disco usar"],
+  "sync.cloud.title": [
+    "sincronización en la nube",
+    "sincronización con supabase",
+    "sincronizar escritorio y android",
+    "sincronizar me gusta listas cola",
+    "posición de reproducción compartida"
+  ],
+  "sync.cloud.enabled": [
+    "activar sincronización en la nube",
+    "desactivar sincronización",
+    "sincronización automática entre dispositivos",
+    "sincronización en tiempo real",
+    "interruptor de sincronización"
+  ],
+  "sync.cloud.url": [
+    "url del proyecto supabase",
+    "dirección del servidor de sincronización",
+    "endpoint de supabase",
+    "host de base de datos en la nube",
+    "url de respaldo sync"
+  ],
+  "sync.cloud.anonKey": [
+    "clave anon de supabase",
+    "clave pública api supabase",
+    "token de acceso supabase",
+    "clave de cliente en la nube",
+    "anon key del proyecto"
+  ],
+  "sync.cloud.syncKey": [
+    "clave secreta de sincronización",
+    "vincular dispositivos con clave",
+    "generar clave de sincronización",
+    "copiar sync key",
+    "frase secreta compartida"
+  ],
+  "sync.cloud.deviceName": [
+    "nombre del dispositivo",
+    "etiqueta de este dispositivo",
+    "renombrar dispositivo sincronizado",
+    "nombre de escritorio o android",
+    "identificador del dispositivo"
+  ],
+  "sync.cloud.status": [
+    "estado de sincronización",
+    "sincronizar ahora",
+    "cambios pendientes sin conexión",
+    "forzar resincronización",
+    "última sincronización"
+  ]
 }

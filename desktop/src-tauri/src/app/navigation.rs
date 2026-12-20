@@ -7,9 +7,9 @@ use tauri_plugin_opener::OpenerExt;
 
 use crate::app::diagnostics;
 
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "android"))]
 const APP_ORIGIN: (&str, &str) = ("http", "tauri.localhost");
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "android")))]
 const APP_ORIGIN: (&str, &str) = ("tauri", "localhost");
 const OVERLAY_HOST: &str = "127.0.0.1";
 const OVERLAY_PATH: &str = "/overlay";
@@ -21,9 +21,11 @@ static ASKING: AtomicBool = AtomicBool::new(false);
 
 pub fn plugin<R: Runtime>() -> TauriPlugin<R> {
     let builder = Builder::new("navigation").on_navigation(|webview, url| {
-        if webview.label() == crate::pay_card::page::LABEL
-            || allowed(url, dev_server(webview).as_ref())
-        {
+        #[cfg(not(target_os = "android"))]
+        if webview.label() == crate::pay_card::page::LABEL {
+            return true;
+        }
+        if allowed(url, dev_server(webview).as_ref()) {
             return true;
         }
         diagnostics::warn(format!(
@@ -47,6 +49,14 @@ fn allowed(url: &Url, dev_server: Option<&Url>) -> bool {
         || dev_server.is_some_and(|dev| url.origin() == dev.origin())
 }
 
+#[cfg(target_os = "android")]
+fn is_app(url: &Url) -> bool {
+    matches!(url.scheme(), "http" | "https")
+        && url.host_str() == Some("tauri.localhost")
+        && url.port().is_none()
+}
+
+#[cfg(not(target_os = "android"))]
 fn is_app(url: &Url) -> bool {
     url.scheme() == APP_ORIGIN.0 && url.host_str() == Some(APP_ORIGIN.1) && url.port().is_none()
 }
@@ -158,17 +168,20 @@ mod tests {
         } else {
             "tauri://localhost/"
         };
-        for blocked in [
+        let mut blocked = vec![
             other_runtime,
-            "https://tauri.localhost/",
             "http://tauri.localhost:8080/",
             "https://soundcloud.com/discover",
             "https://api.scnative.dev/health",
             "data:text/html,<p>x</p>",
             "file:///etc/passwd",
             "blob:https://evil.example/1",
-        ] {
-            assert!(!allowed(&url(blocked), None), "{blocked}");
+        ];
+        if cfg!(not(target_os = "android")) {
+            blocked.push("https://tauri.localhost/");
+        }
+        for url_str in blocked {
+            assert!(!allowed(&url(url_str), None), "{url_str}");
         }
     }
 

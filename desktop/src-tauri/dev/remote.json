@@ -49,6 +49,9 @@
       "allow": [
         {
           "path": "$APPDATA"
+        },
+        {
+          "path": "$APPCACHE"
         }
       ]
     },
@@ -120,6 +123,9 @@
           "path": "$APPDATA/sc-settings.json"
         },
         {
+          "path": "$APPDATA/sc-sync.json"
+        },
+        {
           "path": "$APPDATA/sc-themes.json"
         },
         {
@@ -163,6 +169,9 @@
         },
         {
           "path": "$APPCACHE/wallpapers/*"
+        },
+        {
+          "path": "$APPCACHE/android-current-track*.m4a"
         }
       ],
       "deny": [

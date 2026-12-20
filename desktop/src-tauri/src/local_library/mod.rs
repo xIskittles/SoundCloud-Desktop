@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod scan;
 mod tags;
 

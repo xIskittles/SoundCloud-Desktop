@@ -1585,5 +1585,55 @@
     "how much disk to use",
     "limit storage",
     "cache cap"
+  ],
+  "sync.cloud.title": [
+    "cloud sync",
+    "supabase sync",
+    "sync desktop and android",
+    "instant two way sync",
+    "sync likes playlists queue",
+    "playback position sync"
+  ],
+  "sync.cloud.enabled": [
+    "enable cloud sync",
+    "turn on realtime sync",
+    "disable cloud synchronization",
+    "toggle supabase sync",
+    "automatic cross device sync"
+  ],
+  "sync.cloud.url": [
+    "supabase project url",
+    "sync server address",
+    "cloud database endpoint",
+    "supabase host",
+    "sync backend url"
+  ],
+  "sync.cloud.anonKey": [
+    "supabase anon key",
+    "public api key",
+    "supabase client key",
+    "cloud sync token",
+    "database anon key"
+  ],
+  "sync.cloud.syncKey": [
+    "shared sync secret",
+    "pair devices with key",
+    "sync passphrase",
+    "generate sync key",
+    "copy sync secret key"
+  ],
+  "sync.cloud.deviceName": [
+    "sync device label",
+    "name of this device",
+    "desktop android device name",
+    "rename synced device",
+    "device identifier label"
+  ],
+  "sync.cloud.status": [
+    "sync status",
+    "sync now",
+    "pending outbox mutations",
+    "force full resync",
+    "last synced time"
   ]
 }

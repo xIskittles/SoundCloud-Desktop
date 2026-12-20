@@ -2,6 +2,7 @@ import React, { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { type CoverPalette, tintFromRgb, useCoverPalette } from '../../lib/cover-palette';
+import { useIsMobileLayout } from '../../lib/mobile-layout';
 import { QUEUE_DOCK_WIDTH } from '../../lib/queue-dock';
 import { usePlayerStore } from '../../stores/player';
 import { QueueEmpty } from './queue/QueueEmpty';
@@ -39,6 +40,8 @@ function QueueFrame({
   phase: Phase;
 }) {
   const { t } = useTranslation();
+  const mobile = useIsMobileLayout();
+  const effectiveBeside = mobile ? false : beside;
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [playedOpen, setPlayedOpen] = useState(false);
@@ -50,37 +53,43 @@ function QueueFrame({
   const onHome = useLocation().pathname === '/home';
 
   useEffect(() => {
-    if (phase === 'open' && !beside) panelRef.current?.focus({ preventScroll: true });
-  }, [phase, beside]);
+    if (phase === 'open' && !effectiveBeside) panelRef.current?.focus({ preventScroll: true });
+  }, [phase, effectiveBeside]);
 
   const toTop = () => scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
     <>
-      {!beside && (
+      {!effectiveBeside && (
         <div
           className="queue-scrim fixed"
           data-state={phase}
-          style={{ '--queue-right': `${right}px` } as CSSProperties}
+          data-mobile={mobile ? '1' : undefined}
+          style={{ '--queue-right': `${mobile ? 0 : right}px` } as CSSProperties}
           onClick={onClose}
         />
       )}
       <div
         ref={panelRef}
-        role={beside ? 'complementary' : 'dialog'}
+        role={effectiveBeside ? 'complementary' : 'dialog'}
         aria-label={t('player.queue')}
         tabIndex={-1}
         data-ui="queue"
         data-state={phase}
-        data-beside={beside || undefined}
+        data-mobile={mobile ? '1' : undefined}
+        data-beside={effectiveBeside || undefined}
         style={
           {
             ...paletteStyle(palette),
-            '--queue-right': `${right}px`,
-            width: beside ? QUEUE_DOCK_WIDTH : undefined,
+            '--queue-right': `${mobile ? 0 : right}px`,
+            width: effectiveBeside ? QUEUE_DOCK_WIDTH : undefined,
           } as CSSProperties
         }
-        className="queue-panel fixed flex flex-col overflow-hidden outline-none"
+        className={`queue-panel fixed flex flex-col overflow-hidden outline-none ${
+          mobile
+            ? 'inset-x-0 bottom-0 top-auto h-[82dvh] max-h-[82dvh] rounded-t-[16px] rounded-b-none'
+            : ''
+        }`}
       >
         <div className="queue-bg absolute inset-0" />
         <div
@@ -88,12 +97,17 @@ function QueueFrame({
           className="queue-wash pointer-events-none absolute inset-x-0 top-0 h-[520px]"
         />
         <div className="relative flex min-h-0 flex-1 flex-col" style={{ isolation: 'isolate' }}>
+          {mobile && (
+            <div className="flex justify-center pt-2" aria-hidden="true">
+              <span className="h-1 w-9 rounded-full bg-ink/20" />
+            </div>
+          )}
           <QueueHeader compact={gone && !empty} onClose={onClose} onTop={toTop} />
-          <div className="relative min-h-0 flex-1">
+          <div className="relative flex min-h-0 flex-1 flex-col">
             <div
               ref={scrollRef}
               data-scroll-root
-              className="h-full overflow-x-hidden overflow-y-auto overscroll-contain"
+              className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
             >
               {empty ? (
                 <QueueEmpty />
@@ -107,7 +121,11 @@ function QueueFrame({
                   <div
                     className="px-3 pb-3"
                     style={{
-                      paddingBottom: abovePlayer ? 'calc(var(--dock-height, 104px) + 12px)' : undefined,
+                      paddingBottom: mobile
+                        ? 'calc(16px + env(safe-area-inset-bottom, 0px))'
+                        : abovePlayer
+                          ? 'calc(var(--dock-height, 104px) + 12px)'
+                          : undefined,
                     }}
                   >
                     <QueueList

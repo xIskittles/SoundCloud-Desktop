@@ -1,8 +1,8 @@
 import * as Popover from '@radix-ui/react-popover';
-import React, {useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import {Check, ChevronDown, playWhite12, Search, Shuffle, X} from '../../lib/icons';
-import type {OfflineSection, SortMode} from './types';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Check, ChevronDown, playWhite12, Search, Shuffle, X } from '../../lib/icons';
+import type { OfflineSection, SortMode } from './types';
 
 const SORT_MODES: SortMode[] = ['custom', 'recent', 'title', 'artist', 'duration', 'size'];
 
@@ -104,22 +104,20 @@ export const OfflineToolbar = React.memo(function OfflineToolbar({
     <button
       type="button"
       onClick={() => onSection(key)}
-      className={`flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-[7px] text-[12.5px] font-medium transition-colors ${
+      className={`flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-[7px] text-[12.5px] font-medium transition-colors whitespace-nowrap ${
         section === key
           ? 'bg-[var(--surface-ctrl-hi)] text-ink-95 [[data-scheme=white]_&]:bg-surface-hi'
           : 'text-ink-55 hover:text-ink-85'
       }`}
     >
       {label}
-      <span className="font-mono text-[10.5px] font-medium text-ink-35 tabular-nums">
-        {count}
-      </span>
+      <span className="font-mono text-[10.5px] font-medium text-ink-35 tabular-nums">{count}</span>
     </button>
   );
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
-      <div className="flex gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]">
+    <div className="flex flex-wrap items-center gap-2.5 max-w-full min-w-0">
+      <div className="flex max-w-full overflow-x-auto scrollbar-hide gap-0.5 rounded-[11px] bg-[var(--surface-ctrl)] p-[3px]">
         {tab('likes', t('offline.likesTitle'), likesCount)}
         {tab('playlists', t('offline.playlistsTitle'), playlistsCount)}
         {tab('cached', t('offline.cachedTitle'), cachedCount)}
@@ -145,9 +143,9 @@ export const OfflineToolbar = React.memo(function OfflineToolbar({
         {t('offline.shuffle')}
       </button>
 
-      <div className="flex-1" />
+      <div className="hidden sm:block flex-1" />
 
-      <label className="flex h-9 w-[220px] items-center gap-2 rounded-[11px] bg-[var(--surface-ctrl)] px-3 text-ink-40 transition-colors focus-within:bg-[var(--surface-ctrl-hi)] focus-within:text-ink-65">
+      <label className="flex h-9 w-full min-w-0 sm:w-[220px] items-center gap-2 rounded-[11px] bg-[var(--surface-ctrl)] px-3 text-ink-40 transition-colors focus-within:bg-[var(--surface-ctrl-hi)] focus-within:text-ink-65">
         <Search size={13} strokeWidth={1.8} />
         <input
           value={query}

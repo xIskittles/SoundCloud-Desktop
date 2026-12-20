@@ -8,8 +8,9 @@ import {
 } from '../../lib/audioPreview';
 import { art, dur, fc } from '../../lib/formatters';
 import { Music, pauseWhite14, playWhite14 } from '../../lib/icons';
-import { useRowPick } from '../../lib/useRowPick';
 import { isMainScrolling, useScrollSafeHover } from '../../lib/scroll-activity';
+import { sameScdMeta, sameVideos } from '../../lib/track-rating';
+import { useRowPick } from '../../lib/useRowPick';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
 import type { Track } from '../../stores/player';
@@ -19,7 +20,6 @@ import { useTrackColumns } from '../music/columns/TrackColumns';
 import { LikeButton } from '../music/LikeButton';
 import { PlayNextButton } from '../music/PlayNextButton';
 import { SaveOfflineRowButton } from '../music/SaveOfflineButton';
-import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { TrackRating } from '../music/TrackRating';
 import { TrackTitleArtist } from '../music/TrackTitleArtist';
 import { PreviewRing } from '../search/PreviewRing';
@@ -159,34 +159,36 @@ export const LibraryTrackRow = React.memo(
           </span>
         )}
 
-        <div
-          className="flex shrink-0 items-center justify-end gap-0.5 opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100 group-focus-within:opacity-100"
-          style={{ width: columns.actions }}
-        >
-          {hovered && (
-            <>
-              <LikeButton track={track} />
-              <SaveOfflineRowButton track={track} />
+        {columns.actions > 0 && (
+          <div
+            className="flex shrink-0 items-center justify-end gap-0.5 opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100 group-focus-within:opacity-100"
+            style={{ width: columns.actions }}
+          >
+            {hovered && (
+              <>
+                <LikeButton track={track} />
+                <SaveOfflineRowButton track={track} />
 
-              <AddToPlaylistButton
-                track={track}
-                size={16}
-                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
-              />
+                <AddToPlaylistButton
+                  track={track}
+                  size={16}
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+                />
 
-              <AlbumLinkButton
-                track={track}
-                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
-              />
+                <AlbumLinkButton
+                  track={track}
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+                />
 
-              <PlayNextButton
-                track={track}
-                size={16}
-                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
-              />
-            </>
-          )}
-        </div>
+                <PlayNextButton
+                  track={track}
+                  size={16}
+                  className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ink-40 transition-colors hover:bg-[var(--state-hover)] hover:text-ink-80"
+                />
+              </>
+            )}
+          </div>
+        )}
 
         <span className="w-11 shrink-0 text-right text-[length:var(--text-label)] font-medium tabular-nums text-ink-40">
           {dur(track.duration)}

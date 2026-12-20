@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { AuthBackdrop } from '../components/auth/AuthBackdrop';
@@ -16,9 +16,11 @@ import {
   RefreshCw,
   Smartphone,
 } from '../lib/icons';
+import { useIsMobileLayout } from '../lib/mobile-layout';
 import { usePerfMode } from '../lib/perf';
 import { queryClient } from '../lib/query-client';
 import { useOAuthFlow } from '../lib/use-oauth-flow';
+import '../mobile.css';
 import { useAppStatusStore } from '../stores/app-status';
 import { useAuthStore } from '../stores/auth';
 
@@ -26,11 +28,20 @@ export function Login() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const perf = usePerfMode();
+  const isMobile = useIsMobileLayout();
   const setSession = useAuthStore((s) => s.setSession);
   const fetchUser = useAuthStore((s) => s.fetchUser);
   const setOfflineBypass = useAppStatusStore((s) => s.setOfflineBypass);
   const [copied, setCopied] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    },
+    [],
+  );
 
   const handleEnterOffline = () => {
     setOfflineBypass(true);
@@ -79,14 +90,22 @@ export function Login() {
           : t('auth.stepWaiting');
 
   return (
-    <div data-ui="page" data-page="login" className="h-screen flex items-center justify-center relative overflow-hidden">
+    <div
+      data-ui="page"
+      data-page="login"
+      data-mobile={isMobile ? '1' : undefined}
+      className="min-h-[100dvh] md:h-screen flex items-center justify-center relative overflow-x-hidden overflow-y-auto px-3 py-4"
+    >
       <AuthBackdrop />
 
-      <div className="relative z-10 w-full max-w-[400px] mx-4" style={{ isolation: 'isolate' }}>
-        <div className="relative overflow-hidden rounded-[2rem] bg-[var(--surface-panel)] px-8 pt-9 pb-7">
+      <div
+        className="relative z-10 w-full max-w-[400px] min-w-0 sm:mx-4"
+        style={{ isolation: 'isolate' }}
+      >
+        <div className="relative overflow-hidden rounded-[16px] bg-[var(--surface-panel)] px-5 sm:px-8 pt-7 sm:pt-9 pb-6 sm:pb-7">
           <BrandMark subtitle={isPolling ? t('auth.signingIn') : t('auth.tagline')} />
 
-          <div className="mt-8">
+          <div className="mt-7 sm:mt-8">
             {keychain ? (
               <KeychainCard
                 reason={keychain}
@@ -95,7 +114,7 @@ export function Login() {
               />
             ) : errorText ? (
               <div className="flex flex-col items-stretch gap-4">
-                <div className="flex flex-col items-center gap-3 rounded-2xl bg-red-500/[0.08] px-5 py-5 text-center">
+                <div className="flex flex-col items-center gap-3 rounded-[12px] bg-red-500/[0.08] px-5 py-5 text-center">
                   <div className="flex size-11 items-center justify-center rounded-full bg-red-500/15">
                     <AlertCircle size={20} className="text-red-400" strokeWidth={1.8} />
                   </div>
@@ -129,7 +148,7 @@ export function Login() {
                     <button
                       type="button"
                       onClick={reopen}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-55 hover:text-ink-75 transition-colors cursor-pointer"
+                      className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-55 hover:text-ink-75 transition-colors cursor-pointer"
                     >
                       <ExternalLink size={12} />
                       {t('auth.reopenLink')}
@@ -142,9 +161,10 @@ export function Login() {
                     onClick={() => {
                       navigator.clipboard.writeText(authUrl);
                       setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
+                      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+                      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-40 hover:text-ink-60 transition-colors cursor-pointer"
+                    className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)] text-[11px] text-ink-40 hover:text-ink-60 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -162,7 +182,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={cancel}
-                  className="text-[11.5px] text-ink-35 hover:text-ink-65 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-3 text-[11.5px] text-ink-35 hover:text-ink-65 transition-colors cursor-pointer"
                 >
                   {t('common.cancel')}
                 </button>
@@ -176,7 +196,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={() => setQrOpen(true)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12.5px] font-medium text-ink-45 hover:text-ink-80 hover:bg-[var(--surface-ctrl)] transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 rounded-[8px] text-[12.5px] font-medium text-ink-45 hover:text-ink-80 hover:bg-[var(--surface-ctrl)] transition-colors cursor-pointer"
                 >
                   <Smartphone size={14} />
                   {t('qrLink.scanQr')}

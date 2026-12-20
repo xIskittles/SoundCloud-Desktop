@@ -212,8 +212,7 @@ export const Library = React.memo(() => {
 
   return (
     <LibraryFrame>
-      <div className="space-y-9">
-
+      <div className="min-w-0 max-w-full space-y-6 md:space-y-9">
         {libraryEmpty && (
           <div className="py-6">
             {notice ? (

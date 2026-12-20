@@ -1336,5 +1336,54 @@
   "settings.sound": ["ajustes de som", "qualidade e volume", "como soa", "processamento de áudio"],
   "settings.lyricsAndComments": ["ajustes de letra", "letra e comentários", "comentários na faixa"],
   "settings.cacheLikes": ["baixar todas as curtidas", "curtidas offline", "salvar favoritos"],
-  "settings.cacheLimits": ["limite de cache", "tamanho máximo do cache", "quanto disco usar"]
+  "settings.cacheLimits": ["limite de cache", "tamanho máximo do cache", "quanto disco usar"],
+  "sync.cloud.title": [
+    "sincronização na nuvem",
+    "sincronização com supabase",
+    "sincronizar desktop e android",
+    "sincronizar curtidas playlists fila",
+    "posição de reprodução compartilhada"
+  ],
+  "sync.cloud.enabled": [
+    "ativar sincronização na nuvem",
+    "desativar sincronização",
+    "sincronização automática entre dispositivos",
+    "sincronização em tempo real",
+    "alternar sincronização"
+  ],
+  "sync.cloud.url": [
+    "url do projeto supabase",
+    "endereço do servidor de sincronização",
+    "endpoint do supabase",
+    "host do banco na nuvem",
+    "link do backend sync"
+  ],
+  "sync.cloud.anonKey": [
+    "chave anon do supabase",
+    "chave pública api supabase",
+    "token de acesso supabase",
+    "chave do cliente na nuvem",
+    "anon key do projeto"
+  ],
+  "sync.cloud.syncKey": [
+    "chave secreta de sincronização",
+    "vincular dispositivos com chave",
+    "gerar chave de sincronização",
+    "copiar sync key",
+    "segredo compartilhado"
+  ],
+  "sync.cloud.deviceName": [
+    "nome do dispositivo",
+    "rótulo deste dispositivo",
+    "renomear dispositivo sincronizado",
+    "nome desktop ou android",
+    "identificador do dispositivo"
+  ],
+  "sync.cloud.status": [
+    "status da sincronização",
+    "sincronizar agora",
+    "alterações pendentes offline",
+    "forçar ressincronização",
+    "última sincronização"
+  ]
 }

@@ -1,14 +1,11 @@
-import {Lock} from 'lucide-react';
+import { Lock } from 'lucide-react';
 import React from 'react';
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { cancelPreload, preloadTrack } from '../../lib/audio';
 import { art, dur, fc } from '../../lib/formatters';
-import {
-  Music,
-  pauseWhite14,
-  playWhite14,
-} from '../../lib/icons';
+import { Music, pauseWhite14, playWhite14 } from '../../lib/icons';
 import { isMainScrolling, useScrollSafeHover } from '../../lib/scroll-activity';
+import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { useRowPick } from '../../lib/useRowPick';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
@@ -18,9 +15,8 @@ import { AddToPlaylistButton } from '../music/AddToPlaylistButton';
 import { useTrackColumns } from '../music/columns/TrackColumns';
 import { LikeButton } from '../music/LikeButton';
 import { PlayNextButton } from '../music/PlayNextButton';
-import {SaveOfflineRowButton} from '../music/SaveOfflineButton';
-import {sameScdMeta, sameVideos} from '../../lib/track-rating';
-import {TrackRating} from '../music/TrackRating';
+import { SaveOfflineRowButton } from '../music/SaveOfflineButton';
+import { TrackRating } from '../music/TrackRating';
 import { TrackTitleArtist } from '../music/TrackTitleArtist';
 import { OwnerTrackMenu } from '../track/OwnerTrackMenu';
 
@@ -94,17 +90,22 @@ function ThemedTrackRowImpl({ track, index, queue }: ThemedTrackRowProps) {
         )}
       </div>
 
-      <div
-        className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl"
-      >
+      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
         {cover ? (
-          <img data-ui="artwork" src={cover} alt="" className="w-full h-full object-cover" decoding="async" loading="lazy" />
+          <img
+            data-ui="artwork"
+            src={cover}
+            alt=""
+            className="w-full h-full object-cover"
+            decoding="async"
+            loading="lazy"
+          />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-ink/[0.04]">
             <Music size={16} className="text-ink-20" />
           </div>
         )}
-          {track.sharing === 'private' && <PrivateLockBadge />}
+        {track.sharing === 'private' && <PrivateLockBadge />}
       </div>
 
       <TrackTitleArtist track={track} highlight={isThis} size="md" className="flex-1 min-w-0" />
@@ -131,23 +132,28 @@ function ThemedTrackRowImpl({ track, index, queue }: ThemedTrackRowProps) {
         </span>
       )}
 
-      <div className="flex shrink-0 items-center justify-end gap-0.5" style={{ width: columns.actions }}>
-        {hovered && (
-          <>
-            <LikeButton track={track} />
-            <SaveOfflineRowButton track={track} />
-            <AddToPlaylistButton
-              track={track}
-              className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
-            />
-            <PlayNextButton
-              track={track}
-              className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
-            />
-            <OwnerAction track={track} />
-          </>
-        )}
-      </div>
+      {columns.actions > 0 && (
+        <div
+          className="flex shrink-0 items-center justify-end gap-0.5"
+          style={{ width: columns.actions }}
+        >
+          {hovered && (
+            <>
+              <LikeButton track={track} />
+              <SaveOfflineRowButton track={track} />
+              <AddToPlaylistButton
+                track={track}
+                className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
+              />
+              <PlayNextButton
+                track={track}
+                className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-30 hover:text-ink-80 hover:bg-ink/[0.06] opacity-0 group-hover:opacity-100 transition-all"
+              />
+              <OwnerAction track={track} />
+            </>
+          )}
+        </div>
+      )}
 
       <span className="text-[12px] text-ink-30 tabular-nums font-medium shrink-0 w-12 text-right">
         {dur(track.duration)}
@@ -159,13 +165,13 @@ function ThemedTrackRowImpl({ track, index, queue }: ThemedTrackRowProps) {
 const areEqual = (prev: ThemedTrackRowProps, next: ThemedTrackRowProps) =>
   prev.track.urn === next.track.urn &&
   prev.index === next.index &&
-    prev.track.user_favorite === next.track.user_favorite &&
-    prev.track.sharing === next.track.sharing &&
-    prev.track.title === next.track.title &&
-    prev.track.description === next.track.description &&
-    prev.track.genre === next.track.genre &&
-    prev.track.tag_list === next.track.tag_list &&
-    sameScdMeta(prev.track._scd_meta, next.track._scd_meta) &&
-    sameVideos(prev.track.videos, next.track.videos);
+  prev.track.user_favorite === next.track.user_favorite &&
+  prev.track.sharing === next.track.sharing &&
+  prev.track.title === next.track.title &&
+  prev.track.description === next.track.description &&
+  prev.track.genre === next.track.genre &&
+  prev.track.tag_list === next.track.tag_list &&
+  sameScdMeta(prev.track._scd_meta, next.track._scd_meta) &&
+  sameVideos(prev.track.videos, next.track.videos);
 
 export const ThemedTrackRow = React.memo(ThemedTrackRowImpl, areEqual);

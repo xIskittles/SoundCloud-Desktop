@@ -1,5 +1,5 @@
-import {appCacheDir, join} from '@tauri-apps/api/path';
-import {mkdir, readDir, remove, writeFile} from '@tauri-apps/plugin-fs';
+import { appCacheDir, join } from '@tauri-apps/api/path';
+import { mkdir, readDir, remove, writeFile } from '@tauri-apps/plugin-fs';
 import {
   type PlaybackQuality,
   type PlaybackSource,
@@ -7,17 +7,18 @@ import {
   type TrackScdMeta,
   usePlayerStore,
 } from '../stores/player';
-import {useSettingsStore} from '../stores/settings';
-import {toScproxyUrl} from './asset-url';
-import {CACHE_UNLIMITED, isAudioCacheOff} from './cache-limit';
-import {getStaticPort} from './constants';
-import {isDesktopWallpaper} from './desktop-wallpaper';
-import {trackedInvoke as invoke} from './diagnostics';
-import {sanitizeFilename} from './filename';
-import {onIdle} from './idle';
-import {forgetAllPinned, forgetLikedUrn, forgetPinned, getOfflineKeptUrns} from './offline-index';
+import { useSettingsStore } from '../stores/settings';
+import { toScproxyUrl } from './asset-url';
+import { CACHE_UNLIMITED, isAudioCacheOff } from './cache-limit';
+import { getStaticPort } from './constants';
+import { isDesktopWallpaper } from './desktop-wallpaper';
+import { trackedInvoke as invoke } from './diagnostics';
+import { sanitizeFilename } from './filename';
+import { onIdle } from './idle';
+import { forgetAllPinned, forgetLikedUrn, forgetPinned, getOfflineKeptUrns } from './offline-index';
+import { isAndroid } from './platform';
 import { requestedQuality } from './streaming';
-import {enforceVideoCacheLimit} from './video-cache';
+import { enforceVideoCacheLimit } from './video-cache';
 
 type StorageQuality = TrackScdMeta['storage_quality'];
 
@@ -41,22 +42,27 @@ export interface TrackCacheInfo {
 }
 
 export function isCached(urn: string): Promise<boolean> {
+  if (isAndroid()) return Promise.resolve(false);
   return invoke<boolean>('track_is_cached', { urn });
 }
 
 export function getCacheFilePath(urn: string): Promise<string | null> {
+  if (isAndroid()) return Promise.resolve(null);
   return invoke<string | null>('track_get_cache_path', { urn });
 }
 
 export function getCacheInfo(urn: string): Promise<TrackCacheInfo | null> {
+  if (isAndroid()) return Promise.resolve(null);
   return invoke<TrackCacheInfo | null>('track_get_cache_info', { urn });
 }
 
 export function getPinnedUrns(urns: string[]): Promise<string[]> {
+  if (isAndroid()) return Promise.resolve([]);
   return invoke<string[]>('track_pinned_urns', { urns });
 }
 
 export function markTrackPlayed(urn: string): Promise<void> {
+  if (isAndroid()) return Promise.resolve();
   return invoke('track_mark_played', { urn });
 }
 
@@ -78,6 +84,17 @@ export interface TranscodeStatus {
 }
 
 export function getTranscodeStatus(): Promise<TranscodeStatus> {
+  if (isAndroid()) {
+    return Promise.resolve({
+      ffmpeg: 'unavailable',
+      incoming: 0,
+      incomingBytes: 0,
+      transcoding: 0,
+      transcodingUrns: [],
+      clean: 0,
+      cleanBytes: 0,
+    });
+  }
   return invoke<TranscodeStatus>('track_transcode_status');
 }
 
@@ -116,6 +133,9 @@ export async function ensureTrackCached(
   storageQuality?: StorageQuality,
   background = false,
 ): Promise<TrackCacheInfo> {
+  if (isAndroid()) {
+    throw new Error('track cache is unavailable on android');
+  }
   const cached = await getCacheInfo(urn);
   if (cached) {
     return cached;
@@ -131,6 +151,9 @@ export async function saveTrackOffline(
   durationMs?: number,
   storageQuality?: StorageQuality,
 ): Promise<TrackCacheInfo> {
+  if (isAndroid()) {
+    throw new Error('track cache is unavailable on android');
+  }
   const request = await buildCacheRequest(urn, requestedQuality(), durationMs, storageQuality);
   return invoke<TrackCacheInfo>('track_save_offline', { request, refetch });
 }
@@ -140,34 +163,41 @@ export async function upgradeCachedTrack(
   durationMs?: number,
   storageQuality?: StorageQuality,
 ): Promise<boolean> {
+  if (isAndroid()) return false;
   const request = await buildCacheRequest(urn, requestedQuality(), durationMs, storageQuality);
   return invoke<boolean>('track_upgrade_cached', { request });
 }
 
 export function getCacheSize(): Promise<number> {
+  if (isAndroid()) return Promise.resolve(0);
   return invoke<number>('track_cache_size');
 }
 
 export function getLikedCacheSize(): Promise<number> {
+  if (isAndroid()) return Promise.resolve(0);
   return invoke<number>('track_liked_cache_size');
 }
 
 export function clearCache(): Promise<void> {
+  if (isAndroid()) return Promise.resolve();
   return invoke('track_clear_cache');
 }
 
 export async function clearLikedCache(): Promise<void> {
+  if (isAndroid()) return;
   await invoke('track_clear_liked_cache');
   await forgetAllPinned();
 }
 
 export async function removeCachedTrack(urn: string): Promise<boolean> {
+  if (isAndroid()) return false;
   const removed = await invoke<boolean>('track_remove_cached', { urn });
   await forgetPinned(urn);
   return removed;
 }
 
 export function demoteLikedTrack(urn: string): Promise<boolean> {
+  if (isAndroid()) return Promise.resolve(false);
   return invoke<boolean>('track_demote_liked', { urn });
 }
 
@@ -178,6 +208,7 @@ export async function forgetOfflineLike(urn: string): Promise<void> {
 }
 
 export function listCachedUrns(): Promise<string[]> {
+  if (isAndroid()) return Promise.resolve([]);
   return invoke<string[]>('track_list_cached');
 }
 
@@ -199,6 +230,7 @@ export interface CacheInventoryEntry {
 }
 
 export function getCacheInventory(): Promise<CacheInventoryEntry[]> {
+  if (isAndroid()) return Promise.resolve([]);
   return invoke<CacheInventoryEntry[]>('track_cache_inventory');
 }
 
@@ -222,14 +254,17 @@ export interface BulkCacheStatus {
 }
 
 export function startBulkCache(scope: string, entries: BulkCacheEntry[]): Promise<void> {
+  if (isAndroid()) return Promise.resolve();
   return invoke('track_bulk_cache_start', { scope, entries });
 }
 
 export function getBulkCacheStatus(): Promise<BulkCacheStatus | null> {
+  if (isAndroid()) return Promise.resolve(null);
   return invoke<BulkCacheStatus | null>('track_bulk_cache_status');
 }
 
 export function cancelBulkCache(): Promise<void> {
+  if (isAndroid()) return Promise.resolve();
   return invoke('track_bulk_cache_cancel');
 }
 
@@ -249,6 +284,7 @@ function purgePlayedTracks(): Promise<number> {
 export async function enforceAudioCacheLimit(
   limitMb = useSettingsStore.getState().audioCacheLimitMB,
 ): Promise<void> {
+  if (isAndroid()) return;
   if (limitChangeTimer !== null) return;
   if (isAudioCacheOff(limitMb)) {
     await purgePlayedTracks();
@@ -261,6 +297,7 @@ export async function enforceAudioCacheLimit(
 /* ── Cache maintenance ───────────────────────────────────── */
 
 export function setupCacheMaintenance() {
+  if (isAndroid()) return;
   if (cacheMaintenanceStarted) return;
   cacheMaintenanceStarted = true;
 
@@ -276,7 +313,10 @@ export function setupCacheMaintenance() {
   });
 
   window.setTimeout(() => void enforceImageCacheLimit(), IMAGE_TRIM_STARTUP_DELAY_MS);
-  window.setTimeout(() => void enforceVideoCacheLimit().catch(() => {}), IMAGE_TRIM_STARTUP_DELAY_MS);
+  window.setTimeout(
+    () => void enforceVideoCacheLimit().catch(() => {}),
+    IMAGE_TRIM_STARTUP_DELAY_MS,
+  );
   onIdle(IDLE_TRIM_MS, trimWhileIdle);
 
   // Pause maintenance while the window is hidden — the WebView does not throttle timers.
@@ -308,10 +348,12 @@ export function setupCacheMaintenance() {
 /* ── Image cache (permanent, Rust) ───────────────────────── */
 
 export function getImageCacheSize(): Promise<number> {
+  if (isAndroid()) return Promise.resolve(0);
   return invoke<number>('image_cache_size');
 }
 
 export function clearImageCache(): Promise<void> {
+  if (isAndroid()) return Promise.resolve();
   return invoke('image_cache_clear');
 }
 
@@ -320,7 +362,7 @@ let imageTrimQueue: Promise<unknown> = Promise.resolve();
 export function enforceImageCacheLimit(
   limitMb = useSettingsStore.getState().imageCacheLimitMB,
 ): Promise<unknown> {
-  if (limitMb === CACHE_UNLIMITED) return imageTrimQueue;
+  if (isAndroid() || limitMb === CACHE_UNLIMITED) return imageTrimQueue;
   imageTrimQueue = imageTrimQueue
     .catch(() => {})
     .then(() => invoke<number>('image_cache_enforce_limit', { limitMb }));

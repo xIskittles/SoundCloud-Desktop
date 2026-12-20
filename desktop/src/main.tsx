@@ -10,15 +10,16 @@ import { initAuthBridge } from './lib/auth-session';
 import { setupCacheMaintenance } from './lib/cache';
 import { initCloseAction } from './lib/close-action';
 import { setServerPorts } from './lib/constants';
+import { startDiag } from './lib/diag';
 import {
   describeError,
-  reportError,
   trackedInvoke as invoke,
   logError,
+  reportError,
   setupUiWatchdog,
 } from './lib/diagnostics';
-import { startDiag } from './lib/diag';
 import { initEdge } from './lib/edge';
+import { isAndroid } from './lib/platform';
 import { queryClient } from './lib/query-client';
 import { initReloadKeys } from './lib/reload';
 import { bootstrapPremium } from './lib/subscription';
@@ -39,7 +40,7 @@ useSettingsStore.persist.onFinishHydration((state) => {
   }
 });
 
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && !isAndroid()) {
   const script = document.createElement('script');
   script.src = 'https://unpkg.com/react-scan/dist/auto.global.js';
   script.crossOrigin = 'anonymous';
@@ -59,40 +60,52 @@ function scheduleAfterFirstPaint(task: () => void) {
 }
 
 function startDeferredRuntime() {
+  const android = isAndroid();
   scheduleAfterFirstPaint(() => {
     setupUiWatchdog();
-    setupCacheMaintenance();
-    void import('./lib/tray');
-    void import('./lib/tray-menu').then((m) => m.initTrayMenu());
     void import('./lib/audio');
-    void import('./lib/track-sound').then((m) => m.initTrackSound());
-    void import('./lib/effects').then((m) => m.initEffects());
     void import('./lib/queue-autopilot');
-    void import('./lib/discord');
-    void import('./lib/hotkeys').then((m) => m.initGlobalHotkeys());
     void import('./lib/scrobble/tracker');
-    void import('./lib/obs/bridge');
-    void import('./lib/perf-probe').then((m) => {
-      void m.probeSoftwareRendering();
-    });
     void import('./lib/host-status').then((m) => m.initHostStatus());
     void import('./lib/own-lyrics').then((m) => m.startOwnLyricsSync());
-    void import('./lib/storage-location').then((m) => m.warnIfStorageUnavailable());
+    if (!android) {
+      setupCacheMaintenance();
+      void import('./lib/tray');
+      void import('./lib/tray-menu').then((m) => m.initTrayMenu());
+      void import('./lib/track-sound').then((m) => m.initTrackSound());
+      void import('./lib/effects').then((m) => m.initEffects());
+      void import('./lib/discord');
+      void import('./lib/hotkeys').then((m) => m.initGlobalHotkeys());
+      void import('./lib/obs/bridge');
+      void import('./lib/perf-probe').then((m) => {
+        void m.probeSoftwareRendering();
+      });
+      void import('./lib/storage-location').then((m) => m.warnIfStorageUnavailable());
+    }
   });
 }
 
 async function bootstrap() {
+  const android = isAndroid();
   await useSettingsStore.persist.rehydrate();
-  await initUiScale();
+  if (!android) {
+    await initUiScale();
+  }
   initReloadKeys();
 
   const settings = useSettingsStore.getState();
-  startDiag(false);
+  if (!android) {
+    startDiag(false);
+  }
   await changeAppLanguage(settings.language);
-  initCloseAction();
-  initAppIcon();
+  if (!android) {
+    initCloseAction();
+    initAppIcon();
+  }
 
-  const [staticPort, proxyPort] = await invoke<[number, number]>('get_server_ports');
+  const [staticPort, proxyPort] = await invoke<[number, number]>('get_server_ports').catch(
+    () => [0, 0] as [number, number],
+  );
   setServerPorts(staticPort, proxyPort);
 
   // Р’РµСЂРґРёРєС‚ С‚СЂР°РЅСЃРїРѕСЂС‚Р° (РїСЂСЏРјРѕР№ / relay / РІРѕСЂРєРµСЂС‹) вЂ” РґРѕ РїРµСЂРІРѕРіРѕ Р·Р°РїСЂРѕСЃР°,

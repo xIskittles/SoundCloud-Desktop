@@ -1,3 +1,4 @@
+#![cfg(not(target_os = "android"))]
 #![cfg_attr(feature = "chat-lab", allow(dead_code))]
 
 pub mod backdrop;

@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod commands;
 mod server;
 mod snapshot;

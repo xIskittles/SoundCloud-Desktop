@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { HomeShelf } from '../components/home/flow/shelf/HomeShelf';
 import { type ArchiveShelf, ArchiveStation } from '../components/home/river/ArchiveStation';
 import { MomentsShelf } from '../components/home/river/MomentsShelf';
@@ -30,7 +30,7 @@ function groupBlocks(blocks: LayoutId<'home'>[]): HomeGroup[] {
   return groups;
 }
 
-export function Home() {
+export const Home = React.memo(function Home() {
   const authenticated = useAuthStore((s) => s.isAuthenticated);
   const likedTracksQuery = useLikedTracks(100);
   const blocks = useVisibleBlocks('home');
@@ -49,7 +49,7 @@ export function Home() {
     <div
       data-ui="page"
       data-page="home"
-      className="relative flex min-h-full w-full flex-col"
+      className="relative flex min-h-full w-full min-w-0 flex-col overflow-x-hidden"
       onContextMenu={(event) => {
         if (!event.defaultPrevented) menu.onContextMenu(event);
       }}
@@ -91,4 +91,4 @@ export function Home() {
       {menu.menu}
     </div>
   );
-}
+});

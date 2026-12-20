@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { art } from '../../../lib/formatters';
 import { Eye, MicVocal } from '../../../lib/icons';
+import { useIsMobileLayout } from '../../../lib/mobile-layout';
 import { useArtistDisplay, useArtistLinkItems, useDisplayTitle } from '../../../lib/track-display';
 import { useVideoOpaque } from '../../../lib/video-element';
 import type { Track } from '../../../stores/player';
@@ -70,11 +71,18 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
     };
   }, [isSwitching]);
 
-  const widthClass = `w-full ${maxArt ?? 'max-w-[min(360px,42vh)]'}`;
+  const isMobile = useIsMobileLayout();
+  const widthClass = `w-full max-w-full ${maxArt ?? 'max-w-[min(360px,42vh)]'}`;
   const artistLabel = artistLinks.map((item) => item.name).join(', ');
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-[clamp(10px,1.6vh,20px)] overflow-y-auto scrollbar-hide px-10 py-5">
+    <div
+      className={
+        isMobile
+          ? 'flex h-full min-h-0 w-full flex-col items-center gap-2.5 overflow-y-auto scrollbar-hide px-4 py-3'
+          : 'flex h-full min-h-0 w-full flex-col items-center justify-center gap-[clamp(10px,1.6vh,20px)] overflow-y-auto scrollbar-hide px-10 py-5'
+      }
+    >
       <div className={`${widthClass} aspect-square relative group/art`}>
         <div
           className="size-full rounded-[20px] overflow-hidden relative transition-opacity duration-200"
@@ -197,13 +205,7 @@ export const TrackColumn = React.memo(({ track, maxArt }: { track: Track; maxArt
   );
 });
 
-function OpenButton({
-  label,
-  onClick,
-}: {
-  label: string;
-  onClick: () => void;
-}) {
+function OpenButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       type="button"

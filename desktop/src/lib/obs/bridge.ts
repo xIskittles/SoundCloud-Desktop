@@ -5,6 +5,7 @@ import { type SettingsState, useSettingsStore } from '../../stores/settings';
 import { imageCacheKey } from '../asset-url';
 import { getCurrentTime, getDuration } from '../audio';
 import { trackedInvoke as invoke } from '../diagnostics';
+import { isAndroid } from '../platform';
 import { getArtistDisplay, getDisplayTitle } from '../track-display';
 import { isValidPort } from './format';
 
@@ -78,6 +79,7 @@ function push() {
 }
 
 export function configureObs() {
+  if (isAndroid()) return Promise.resolve();
   const s = useSettingsStore.getState();
   const config = {
     server: s.obsEnabled && s.obsServer && isValidPort(s.obsPort),
@@ -98,31 +100,33 @@ function expectedPosition(): number {
   return anchor.position + (performance.now() - anchor.at) / 1000;
 }
 
-usePlayerStore.subscribe((state) => {
-  if (!enabled()) return;
-  const track = state.currentTrack;
-  const label = track ? `${getDisplayTitle(track)}\n${getArtistDisplay(track).primary}` : '';
-  const urn = track?.urn ?? null;
-  if (urn === lastUrn && label === lastLabel && state.isPlaying === lastPlaying) return;
-  lastUrn = urn;
-  lastLabel = label;
-  lastPlaying = state.isPlaying;
-  push();
-});
+if (!isAndroid() && typeof window !== 'undefined') {
+  usePlayerStore.subscribe((state) => {
+    if (!enabled()) return;
+    const track = state.currentTrack;
+    const label = track ? `${getDisplayTitle(track)}\n${getArtistDisplay(track).primary}` : '';
+    const urn = track?.urn ?? null;
+    if (urn === lastUrn && label === lastLabel && state.isPlaying === lastPlaying) return;
+    lastUrn = urn;
+    lastLabel = label;
+    lastPlaying = state.isPlaying;
+    push();
+  });
 
-useSettingsStore.subscribe((state, prev) => {
-  if (CONFIG_KEYS.some((key) => state[key] !== prev[key])) {
-    void configureObs();
-    return;
-  }
-  if (state.accentColor !== prev.accentColor) push();
-});
+  useSettingsStore.subscribe((state, prev) => {
+    if (CONFIG_KEYS.some((key) => state[key] !== prev[key])) {
+      void configureObs();
+      return;
+    }
+    if (state.accentColor !== prev.accentColor) push();
+  });
 
-listen<number>('audio:tick', (event) => {
-  if (!enabled() || !usePlayerStore.getState().currentTrack) return;
-  const drift = Math.abs(event.payload - expectedPosition());
-  const stale = performance.now() - anchor.at > RESYNC_MS;
-  if (drift > DRIFT_SEC || (anchor.playing && stale)) push();
-});
+  listen<number>('audio:tick', (event) => {
+    if (!enabled() || !usePlayerStore.getState().currentTrack) return;
+    const drift = Math.abs(event.payload - expectedPosition());
+    const stale = performance.now() - anchor.at > RESYNC_MS;
+    if (drift > DRIFT_SEC || (anchor.playing && stale)) push();
+  });
 
-if (enabled()) void configureObs();
+  if (enabled()) void configureObs();
+}

@@ -2,6 +2,7 @@ import * as Slider from '@radix-ui/react-slider';
 import { Gauge } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useIsMobileLayout } from '../../../lib/mobile-layout';
 import { formatRate } from '../../../lib/sound/live';
 import { useWheelStep } from '../../../lib/useWheelStep';
 import {
@@ -13,6 +14,7 @@ import {
 
 export const PlaybackRateSlider = React.memo(() => {
   const { t } = useTranslation();
+  const isMobile = useIsMobileLayout();
   const playbackRate = usePlayerStore((s) => s.playbackRate);
   const setPlaybackRate = usePlayerStore((s) => s.setPlaybackRate);
   const resetPlaybackRate = usePlayerStore((s) => s.resetPlaybackRate);
@@ -31,10 +33,10 @@ export const PlaybackRateSlider = React.memo(() => {
         }}
         title={isDefault ? t('player.playbackSpeed') : t('player.playbackSpeedReset')}
         aria-label={t('player.playbackSpeed')}
-        className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-colors ${
-          isDefault
-            ? 'cursor-default text-white/45'
-            : 'cursor-pointer text-white hover:bg-white/[0.08]'
+        className={`flex ${
+          isMobile ? 'min-h-[44px] min-w-[44px] size-11' : 'size-7'
+        } shrink-0 items-center justify-center rounded-full transition-colors ${
+          isDefault ? 'cursor-default text-ink-45' : 'cursor-pointer text-ink hover:bg-ink/[0.08]'
         }`}
       >
         <Gauge size={14} />
@@ -50,10 +52,10 @@ export const PlaybackRateSlider = React.memo(() => {
         onDoubleClick={resetPlaybackRate}
         onValueChange={([v]) => setPlaybackRate(v)}
       >
-        <Slider.Track className="relative h-[3px] grow rounded-full bg-white/[0.12]">
-          <Slider.Range className="absolute h-full rounded-full bg-white/60" />
+        <Slider.Track className="relative h-[3px] grow rounded-full bg-ink/[0.12]">
+          <Slider.Range className="absolute h-full rounded-full bg-ink/60" />
         </Slider.Track>
-        <Slider.Thumb className="block h-2.5 w-2.5 rounded-full bg-[#f5f5f7] scale-0 opacity-0 transition-[transform,opacity] duration-150 group-hover/rate:scale-100 group-hover/rate:opacity-100 focus-visible:scale-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70" />
+        <Slider.Thumb className="block h-2.5 w-2.5 rounded-full bg-[#f5f5f7] scale-0 opacity-0 transition-[transform,opacity] duration-150 group-hover/rate:scale-100 group-hover/rate:opacity-100 focus-visible:scale-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/70" />
       </Slider.Root>
       <button
         type="button"
@@ -62,7 +64,7 @@ export const PlaybackRateSlider = React.memo(() => {
           if (!isDefault) resetPlaybackRate();
         }}
         className={`w-[36px] shrink-0 text-right text-[11px] font-medium tabular-nums transition-colors ${
-          isDefault ? 'cursor-default text-white/45' : 'cursor-pointer text-white hover:text-white/80'
+          isDefault ? 'cursor-default text-ink-45' : 'cursor-pointer text-ink hover:text-ink-80'
         }`}
       >
         {formatRate(playbackRate)}

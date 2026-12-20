@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 pub mod analyser;
 pub mod commands;
 mod crossfade;

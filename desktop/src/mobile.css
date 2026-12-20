@@ -1,0 +1,359 @@
+/* ============================================================================
+   SCD Mobile Layout & Android Adaptation
+   Strictly preserves desktop theme.css palette (#08080a / #141416 / #1d1d20 / #252529),
+   white scheme (#f5f5f7 / #ffffff / #ececef / #e2e2e7), zero borders, zero box-shadows,
+   zero live backdrop-filter blur, and concentric radii (16 / 12 / 8 / 6 px + 9999px).
+   ============================================================================ */
+
+[data-ui="mobile-topbar"],
+[data-ui="mobile-bottom-nav"],
+[data-ui="mobile-mini-player"],
+[data-ui="mobile-player-sheet"] {
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-ui="mobile-mini-player"] {
+  border-radius: 16px !important;
+  background: rgb(var(--surface)) !important;
+}
+
+[role="dialog"][data-ui="mobile-player-sheet"] {
+  background-color: rgb(var(--paper)) !important;
+  border-radius: 0 !important;
+}
+
+[data-ui="mobile-bottom-nav"] {
+  border-radius: 0 !important;
+  background: rgb(var(--surface)) !important;
+}
+
+[data-ui="mobile-mini-player"] [data-ui="play-button"],
+[data-ui="mobile-player-sheet"] [data-ui="play-button"] {
+  border-radius: 9999px !important;
+  background: var(--color-accent) !important;
+  color: var(--color-accent-contrast) !important;
+  box-shadow: none !important;
+}
+
+[data-ui="mobile-mini-player"] [data-ui="play-button"]:hover:not(:disabled),
+[data-ui="mobile-player-sheet"] [data-ui="play-button"]:hover:not(:disabled) {
+  background: var(--color-accent-hover) !important;
+}
+
+/* Mobile Queue bottom sheet */
+[data-ui="app"] > [data-ui="queue"][data-mobile="1"] {
+  z-index: 70 !important;
+  top: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: 82dvh !important;
+  max-height: 82dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transform: translateY(100%);
+  transition:
+    transform 320ms var(--ease-apple),
+    opacity 220ms ease;
+}
+
+[data-ui="app"] > [data-ui="queue"][data-mobile="1"][data-state="open"] {
+  transform: translateY(0) !important;
+  opacity: 1;
+}
+
+.queue-scrim[data-mobile="1"] {
+  inset: 0 !important;
+  right: 0 !important;
+  z-index: 68 !important;
+}
+
+/* Mobile Lyrics single-column layout */
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-split"] {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-top: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-focus"] {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-top: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-track-col"] {
+  flex: 0 0 auto;
+}
+
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-track-col"] > div {
+  padding: 8px 16px !important;
+  gap: 8px !important;
+}
+
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-track-col"] .aspect-square {
+  max-width: 96px !important;
+  border-radius: 12px !important;
+}
+
+[data-ui="lyrics"][data-mobile="1"] [data-ui="lyrics-right-col"] {
+  flex: 1 1 0%;
+  min-height: 240px;
+}
+
+[data-ui="lyrics"][data-mobile="1"] button.rounded-full {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* AppShell mobile viewport & overflow protection */
+[data-ui="app"][data-mobile="1"] {
+  height: 100dvh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+[data-ui="app"][data-mobile="1"] [data-ui="main"] {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+[data-ui="app"][data-mobile="1"] [data-ui="back-to-top"] {
+  bottom: calc(var(--mobile-dock-h, 124px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+  right: 14px !important;
+}
+
+/* Generic mobile layout & overflow rules (both [data-mobile="1"] and <=767px) */
+@media (max-width: 767px) {
+  #root,
+  [data-ui="app"] {
+    height: 100dvh;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  [data-ui="main"] {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  [data-ui="app"] > [data-ui="queue"] {
+    z-index: 70 !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: 82dvh !important;
+    max-height: 82dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translateY(100%);
+  }
+
+  [data-ui="app"] > [data-ui="queue"][data-state="open"] {
+    transform: translateY(0) !important;
+  }
+
+  .queue-scrim {
+    inset: 0 !important;
+    right: 0 !important;
+    z-index: 68 !important;
+  }
+}
+
+/* Shared page-level overflow guards for all primary & secondary routes */
+[data-ui="app"][data-mobile="1"] [data-ui="page"],
+[data-ui="app"][data-mobile="1"] [data-ui="moments"],
+[data-ui="page"][data-page="login"][data-mobile="1"] {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  [data-ui="page"],
+  [data-ui="moments"] {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+  }
+
+  [data-ui="page"] :is(header, section, article, main, form, [class*="grid"], [class*="flex"]) {
+    min-width: 0;
+  }
+
+  [data-ui="page"] :is(img, video, canvas, svg) {
+    max-width: 100%;
+  }
+
+  [data-ui="page"]
+    :is(.panel, .glass, .glass-flat, .glass-featured, [data-ui="glass-card"], [data-ui="hero"]) {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 16px !important;
+  }
+
+  [role="dialog"]:not([data-ui="mobile-player-sheet"]):not([data-ui="queue"]),
+  .modal-content {
+    max-width: calc(100vw - 24px) !important;
+    max-height: 85dvh !important;
+    border-radius: 16px !important;
+  }
+
+  [data-radix-popper-content-wrapper] {
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  /* Home mobile adaptations */
+  [data-ui="page"][data-page="home"] > div {
+    padding-inline: 10px !important;
+    padding-top: 8px !important;
+    gap: 10px !important;
+  }
+
+  [data-ui="page"][data-page="home"] [data-ui="deck-frame"] {
+    width: min(240px, 68vw) !important;
+  }
+
+  [data-ui="page"][data-page="home"] [data-ui="wave-settings"],
+  [data-ui="page"][data-page="home"] [data-ui="wave-pane"],
+  [data-ui="page"][data-page="home"] [data-ui="home-shelf"] {
+    padding: 12px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 16px !important;
+  }
+
+  [data-ui="page"][data-page="home"] [data-ui="deck-controls"] {
+    max-width: 100% !important;
+  }
+
+  [data-ui="page"][data-page="home"] .deck-pill {
+    max-width: 100% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Settings mobile adaptations */
+  [data-ui="page"][data-page="settings"] > div {
+    padding: 14px 12px 32px !important;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 16px !important;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-rail {
+    position: static !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-rail-list {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-rail-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-nav-item {
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 auto;
+  }
+
+  [data-ui="page"][data-page="settings"] [data-ui="settings-row"] {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding-inline: 12px !important;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-seg,
+  [data-ui="page"][data-page="settings"] .set-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [data-ui="page"][data-page="settings"] .set-lang {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100%;
+  }
+
+  /* Login mobile adaptations */
+  [data-ui="page"][data-page="login"] {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: max(16px, env(safe-area-inset-top, 0px)) 12px
+      max(16px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  [data-ui="page"][data-page="login"] > div {
+    margin-inline: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Also apply Home / Settings / Login mobile overrides when [data-mobile="1"] is forced (e.g. Android) */
+[data-ui="app"][data-mobile="1"]
+  [data-ui="page"]
+  :is(header, section, article, main, form, [class*="grid"], [class*="flex"]) {
+  min-width: 0;
+}
+
+[data-ui="app"][data-mobile="1"]
+  [data-ui="page"]
+  :is(.panel, .glass, .glass-flat, .glass-featured, [data-ui="glass-card"], [data-ui="hero"]) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+[data-ui="app"][data-mobile="1"] [data-ui="page"][data-page="settings"] > div {
+  padding: 14px 12px 32px !important;
+}
+
+[data-ui="app"][data-mobile="1"] [data-ui="page"][data-page="settings"] .set-rail {
+  margin: 0 !important;
+  border-radius: 16px !important;
+  border: 0 !important;
+}
+
+[data-ui="app"][data-mobile="1"] [data-ui="page"][data-page="settings"] [data-ui="settings-row"] {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}

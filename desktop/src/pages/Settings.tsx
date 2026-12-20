@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { scrollMainToTop } from '../components/layout/ScrollReset';
 import { findPlace, pagesOf, SETTINGS_CATEGORIES } from '../components/settings/registry';
@@ -8,7 +8,7 @@ import { SearchField } from '../components/settings/search/SearchField';
 import { RESULTS_ID, SearchResults } from '../components/settings/search/SearchResults';
 import { useSettingsSearchView } from '../components/settings/search/useSettingsSearchView';
 
-export function Settings() {
+export const Settings = React.memo(function Settings() {
   const categories = SETTINGS_CATEGORIES;
   const asked = (useLocation().state as { category?: string } | null)?.category;
   const [target, setTarget] = useState(() => asked ?? 'general');
@@ -38,8 +38,12 @@ export function Settings() {
   const Body = page.Body;
 
   return (
-    <div data-ui="page" data-page="settings" className="min-h-full w-full">
-      <div className="mx-auto max-w-[1060px] px-8 pt-7 pb-40">
+    <div
+      data-ui="page"
+      data-page="settings"
+      className="min-h-full w-full min-w-0 overflow-x-hidden"
+    >
+      <div className="mx-auto max-w-[1060px] px-3.5 pt-4 pb-10 sm:px-6 md:px-8 md:pt-7 md:pb-40">
         <div className="set-layout">
           <SettingsNav
             categories={categories}
@@ -87,4 +91,4 @@ export function Settings() {
       </div>
     </div>
   );
-}
+});

@@ -9,13 +9,15 @@ import { ownsSpace, watchClickedButton } from '../../lib/clicked-button';
 import { customCssHotkeyLabel } from '../../lib/custom-css';
 import { useDesktopWallpaper } from '../../lib/desktop-wallpaper';
 import { art } from '../../lib/formatters';
+import { useIsMobileLayout } from '../../lib/mobile-layout';
 import { usePerfMode } from '../../lib/perf';
-import { isLinux, isMac } from '../../lib/platform';
+import { isAndroid, isLinux, isMac } from '../../lib/platform';
 import { markMainScrolling } from '../../lib/scroll-activity';
 import { useVisibleBlocks } from '../../lib/use-layout';
 import { useWallTone } from '../../lib/wall-tone';
 import { useWallpaperRotation } from '../../lib/wallpaper-rotation';
 import { toggleWindowFullscreen } from '../../lib/window';
+import '../../mobile.css';
 import { useAuthStore } from '../../stores/auth';
 import { useLyricsStore } from '../../stores/lyrics';
 import { usePlayerStore } from '../../stores/player';
@@ -38,6 +40,10 @@ import { useAppContextMenu } from './AppContextMenu';
 import { BackToTop } from './BackToTop';
 import { CoverTint } from './CoverTint';
 import { GlobalBindingsGroup } from './GlobalBindingsGroup';
+import { MobileBottomNav } from './MobileBottomNav';
+import { MobileMiniPlayer } from './MobileMiniPlayer';
+import { MobilePlayerSheet } from './MobilePlayerSheet';
+import { MobileTopBar } from './MobileTopBar';
 import { NowPlayingBar } from './NowPlayingBar';
 import { PageCoverBackdrop } from './PageCoverBackdrop';
 import { PageGlow } from './PageGlow';
@@ -311,17 +317,24 @@ export const AppShell = React.memo(() => {
   const onMomentsRoute = /^\/moments\/?$/.test(pathname);
   const onHome = onHomeRoute && deckVisible;
   const hideNowPlaying = onHome || onMomentsRoute;
-  const sidebarW = sidebarWidth(useSidebarCollapsed()) + 10;
+  const isMobile = useIsMobileLayout();
+  const sidebarCollapsed = useSidebarCollapsed();
+  const sidebarW = isMobile ? 0 : sidebarWidth(sidebarCollapsed) + 10;
   const [queueOpen, setQueueOpen] = useState(false);
+  const [playerSheetOpen, setPlayerSheetOpen] = useState(false);
   const queueUsed = useRef(false);
   if (queueOpen) queueUsed.current = true;
   const hasWall = useSettingsStore((s) => !!s.backgroundImage);
   const coverTint = useSettingsStore((s) => s.coverTint);
   const homeCoverBackdrop = useSettingsStore((s) => s.homeCoverBackdrop);
+  const hasTrack = usePlayerStore((s) => s.currentTrack !== null);
   const trackArtwork = usePlayerStore((s) =>
     s.currentTrack ? s.currentTrack.artwork_url || s.currentTrack.user?.avatar_url || null : null,
   );
-  const homeCover = useMemo(() => (trackArtwork ? art(trackArtwork, 't500x500') : null), [trackArtwork]);
+  const homeCover = useMemo(
+    () => (trackArtwork ? art(trackArtwork, 't500x500') : null),
+    [trackArtwork],
+  );
   const [wideHome, setWideHome] = useState(() =>
     typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1500px)').matches,
   );
@@ -332,6 +345,9 @@ export const AppShell = React.memo(() => {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+  useEffect(() => {
+    if (!isMobile || !hasTrack) setPlayerSheetOpen(false);
+  }, [isMobile, hasTrack]);
   const kbOpen = useShortcutsStore((s) => s.open);
   const setKbOpen = useShortcutsStore((s) => s.setOpen);
   const lyricsOpen = useLyricsStore((s) => s.open);
@@ -342,15 +358,20 @@ export const AppShell = React.memo(() => {
   });
   const onQueueToggle = useCallback(() => setQueueOpen((v) => !v), []);
   const onQueueClose = useCallback(() => setQueueOpen(false), []);
+  const onOpenPlayerSheet = useCallback(() => setPlayerSheetOpen(true), []);
+  const onClosePlayerSheet = useCallback(() => setPlayerSheetOpen(false), []);
+  const onOpenQueueFromSheet = useCallback(() => setQueueOpen(true), []);
   const queueDock = useQueueDock(queueOpen);
-  const queueBeside = queueDock.beside;
+  const queueBeside = isMobile ? false : queueDock.beside;
   const outletContext = useMemo(
     () => ({ onQueueToggle, queueOpen, queueBeside }),
     [onQueueToggle, queueOpen, queueBeside],
   );
   const queueOverlay = queueOpen && !queueBeside;
   const queueUnder = queueOpen && (!queueBeside || (onHomeRoute && wideHome));
-  const spacerWidth = queueOpen && queueBeside && !queueUnder ? queueDock.width : 0;
+  const spacerWidth = !isMobile && queueOpen && queueBeside && !queueUnder ? queueDock.width : 0;
+  const showMobileMiniPlayer = isMobile && !onMomentsRoute && hasTrack;
+  const mobileDockH = showMobileMiniPlayer ? 126 : 62;
   const onShowShortcuts = useCallback(() => useShortcutsStore.getState().setOpen(true), []);
   useAppContextMenu({ queueOpen, toggleQueue: onQueueToggle, showShortcuts: onShowShortcuts });
   const mainRef = useRef<HTMLElement>(null);
@@ -425,7 +446,7 @@ export const AppShell = React.memo(() => {
       }
 
       // F11 — toggle fullscreen (always)
-      if (code === 'F11' && !e.repeat) {
+      if (code === 'F11' && !e.repeat && !isAndroid()) {
         e.preventDefault();
         void toggleWindowFullscreen();
         return;
@@ -531,9 +552,18 @@ export const AppShell = React.memo(() => {
     };
   }, []);
 
+  const mainPadBottom = isMobile
+    ? onMomentsRoute
+      ? 'pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))]'
+      : 'pb-[calc(var(--mobile-dock-h,120px)+env(safe-area-inset-bottom,0px))]'
+    : hideNowPlaying
+      ? 'pb-0'
+      : 'pb-[calc(var(--dock-height)+var(--space-1))]';
+
   return (
     <div
       data-ui="app"
+      data-mobile={isMobile ? '1' : undefined}
       data-home={onHomeRoute ? '' : undefined}
       data-wall={hasWall ? '' : undefined}
       data-cover-tint={coverTint ? '' : undefined}
@@ -543,16 +573,17 @@ export const AppShell = React.memo(() => {
           '--queue-right': `${queueDock.right}px`,
           '--queue-dock-w': `${queueOpen && queueBeside ? queueDock.width : 0}px`,
           '--chat-dock-w': `${queueDock.right}px`,
+          '--mobile-dock-h': `${mobileDockH}px`,
         } as React.CSSProperties
       }
       className="flex flex-col h-screen relative overflow-hidden"
     >
       <div className="under-lyrics contents">
-        <WallpaperRotator />
-        <CustomBackground />
+        {!isMobile && <WallpaperRotator />}
+        {!isMobile && <CustomBackground />}
         <CoverTint />
         <PageGlow />
-        <AmbientGlow />
+        {!isMobile && <AmbientGlow />}
         {onHome && homeCoverBackdrop && homeCover && (
           <div
             className="deck-backdrop"
@@ -561,9 +592,9 @@ export const AppShell = React.memo(() => {
           />
         )}
         {!onHomePath && !onMomentsRoute && !hasWall && !coverTint && <PageCoverBackdrop />}
-        <Titlebar />
+        {isMobile ? <MobileTopBar /> : <Titlebar />}
         <div className="flex flex-1 min-h-0 relative">
-          <Sidebar />
+          {!isMobile && <Sidebar />}
           {/* pb clears the floating now-playing dock, which overlays (doesn't push) content */}
           <main
             ref={mainRef}
@@ -573,21 +604,36 @@ export const AppShell = React.memo(() => {
             data-queue-overlay={queueOverlay ? '1' : undefined}
             data-queue-under={queueUnder ? '1' : undefined}
             style={{ isolation: 'isolate' }}
-            className={`relative z-10 min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${hideNowPlaying ? 'pb-0' : 'pb-[calc(var(--dock-height)+var(--space-1))]'}`}
+            className={`relative z-10 min-w-0 flex-1 overflow-y-auto overflow-x-hidden ${mainPadBottom}`}
           >
             <ScrollReset target={mainRef} />
             <StableOutlet context={outletContext} />
           </main>
-          <div aria-hidden className="shrink-0" style={{ width: spacerWidth }} />
+          {spacerWidth > 0 && (
+            <div aria-hidden className="shrink-0" style={{ width: spacerWidth }} />
+          )}
           <BackToTop target={mainRef} />
         </div>
-        {!hideNowPlaying && (
-          <NowPlayingBar
-            onQueueToggle={onQueueToggle}
-            queueOpen={queueOpen}
-            queueBeside={queueBeside}
-            queueRight={queueDock.right}
-          />
+        {isMobile ? (
+          <>
+            {showMobileMiniPlayer && (
+              <MobileMiniPlayer
+                onOpenPlayer={onOpenPlayerSheet}
+                onQueueToggle={onQueueToggle}
+                queueOpen={queueOpen}
+              />
+            )}
+            <MobileBottomNav />
+          </>
+        ) : (
+          !hideNowPlaying && (
+            <NowPlayingBar
+              onQueueToggle={onQueueToggle}
+              queueOpen={queueOpen}
+              queueBeside={queueBeside}
+              queueRight={queueDock.right}
+            />
+          )
         )}
       </div>
       <AddToPlaylistHost />
@@ -595,10 +641,17 @@ export const AppShell = React.memo(() => {
       <UploadTrackDialog />
       <ImportHost />
       <MobileLinkHost />
+      {isMobile && playerSheetOpen && (
+        <MobilePlayerSheet
+          open={playerSheetOpen}
+          onClose={onClosePlayerSheet}
+          onOpenQueue={onOpenQueueFromSheet}
+        />
+      )}
       {queueUsed.current && (
         <QueuePanel
           open={queueOpen}
-          beside={queueDock.beside}
+          beside={queueBeside}
           right={queueDock.right}
           abovePlayer={!hideNowPlaying}
           onClose={onQueueClose}
@@ -609,7 +662,7 @@ export const AppShell = React.memo(() => {
           <LyricsPanel />
         </Suspense>
       )}
-      <KeybindingsDialog open={kbOpen} onOpenChange={setKbOpen} />
+      {!isMobile && <KeybindingsDialog open={kbOpen} onOpenChange={setKbOpen} />}
       <DropImportOverlay />
       <TrackContextMenu />
       <SelectionBar />

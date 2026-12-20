@@ -7,9 +7,14 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CHAT_LAB").is_some() {
         lab_identifier();
     }
-    let windows = tauri_build::WindowsAttributes::new()
-        .app_manifest(include_str!("windows-app-manifest.xml"));
-    let attributes = tauri_build::Attributes::new().windows_attributes(windows);
+    let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+    let attributes = if target_os == "windows" {
+        let windows = tauri_build::WindowsAttributes::new()
+            .app_manifest(include_str!("windows-app-manifest.xml"));
+        tauri_build::Attributes::new().windows_attributes(windows)
+    } else {
+        tauri_build::Attributes::new()
+    };
     tauri_build::try_build(attributes).expect("tauri build");
 }
 

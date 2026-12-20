@@ -1,11 +1,20 @@
 import { listen } from '@tauri-apps/api/event';
 import { useSyncExternalStore } from 'react';
 import { type Track, usePlayerStore } from '../../stores/player';
+import {
+  buildStorageUrls,
+  downloadFallbackUrls,
+  getSessionId,
+  requestedQuality,
+  streamFallbackUrls,
+} from '../api';
 import { claimPreviewChannel, nextPreviewGen } from '../audioPreview';
 import { ensureTrackCached, expectedDurationMs } from '../cache';
 import { trackedInvoke as invoke } from '../diagnostics';
+import { edgeFetch } from '../edge';
 import { recordSeek } from '../events';
 import { type MomentWindow, momentWindow, trackMoment } from '../moment';
+import { isAndroid } from '../platform';
 import type { PlaybackClock } from '../video-sync';
 import { volumeGain } from '../volume';
 
@@ -34,25 +43,160 @@ let token = 0;
 let onWindowEnd: ((urn: string) => void) | null = null;
 let endTimer: ReturnType<typeof setTimeout> | null = null;
 let pausedMainForMoment = false;
+let androidAudio: HTMLAudioElement | null = null;
+let androidBlobUrl: string | null = null;
+let androidAbort: AbortController | null = null;
 
 const progressListeners = new Set<() => void>();
 const phaseListeners = new Set<() => void>();
 
+function clampHtmlVolume(gain: number): number {
+  if (!Number.isFinite(gain)) return 1;
+  return Math.max(0, Math.min(1, gain));
+}
+
+function cleanupAndroidPreview(): void {
+  if (androidAbort) {
+    androidAbort.abort();
+    androidAbort = null;
+  }
+  if (androidAudio) {
+    androidAudio.pause();
+    androidAudio.removeAttribute('src');
+    androidAudio.load();
+    androidAudio = null;
+  }
+  if (androidBlobUrl) {
+    URL.revokeObjectURL(androidBlobUrl);
+    androidBlobUrl = null;
+  }
+}
+
+function extractRedirectUrl(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const obj = payload as Record<string, unknown>;
+  for (const key of ['url', 'streamUrl', 'stream_url', 'redirect', 'hls', 'hls_url']) {
+    const val = obj[key];
+    if (typeof val === 'string' && /^https?:\/\//i.test(val)) {
+      return val;
+    }
+  }
+  return null;
+}
+
+async function resolveAndroidPreviewSource(
+  track: Track,
+  signal: AbortSignal,
+): Promise<{ src: string; revokeOnDone: boolean }> {
+  const quality = requestedQuality();
+  const candidates = [
+    ...streamFallbackUrls(track.urn, quality),
+    ...downloadFallbackUrls(track.urn),
+    ...buildStorageUrls(track.urn),
+  ];
+
+  const sessionId = getSessionId();
+  const headers = new Headers();
+  if (sessionId && sessionId !== 'undefined' && sessionId !== 'null') {
+    headers.set('x-session-id', sessionId);
+  }
+
+  let lastError: unknown = null;
+  for (const candidateUrl of candidates) {
+    if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+    try {
+      const res = await edgeFetch(candidateUrl, { headers, signal });
+      if (!res.ok) {
+        lastError = new Error(`HTTP ${res.status}`);
+        continue;
+      }
+
+      const contentType = res.headers.get('content-type')?.toLowerCase() ?? '';
+      if (contentType.includes('application/json')) {
+        const json = await res.json();
+        const directUrl = extractRedirectUrl(json);
+        if (directUrl) {
+          return { src: directUrl, revokeOnDone: false };
+        }
+        lastError = new Error('no stream available');
+        continue;
+      }
+
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.byteLength === 0) {
+        lastError = new Error('empty audio response');
+        continue;
+      }
+
+      const mime = contentType.split(';')[0] || 'audio/mp4';
+      const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+      return { src: blobUrl, revokeOnDone: true };
+    } catch (err) {
+      if (signal.aborted) throw err;
+      lastError = err;
+    }
+  }
+
+  throw lastError ?? new Error('no stream available');
+}
+
+function waitForAudioMetadata(el: HTMLAudioElement, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) {
+    return Promise.reject(new DOMException('Aborted', 'AbortError'));
+  }
+  if (el.error) {
+    return Promise.reject(new Error(el.error.message || 'failed to decode preview audio'));
+  }
+  if (el.readyState >= 1) {
+    return Promise.resolve();
+  }
+  return new Promise<void>((resolve, reject) => {
+    const cleanup = () => {
+      el.removeEventListener('loadedmetadata', onLoaded);
+      el.removeEventListener('error', onError);
+      signal.removeEventListener('abort', onAbort);
+    };
+    const onLoaded = () => {
+      cleanup();
+      resolve();
+    };
+    const onError = () => {
+      cleanup();
+      reject(new Error(el.error?.message || 'failed to decode preview audio'));
+    };
+    const onAbort = () => {
+      cleanup();
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    el.addEventListener('loadedmetadata', onLoaded, { once: true });
+    el.addEventListener('error', onError, { once: true });
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
 export function openMoments(onEnd: (urn: string) => void): () => void {
   onWindowEnd = onEnd;
   claimPreviewChannel(true);
-  const unlisten = [
-    listen<{ gen: number; ms: number }>('audio:preview-tick', (event) =>
-      onTick(event.payload.gen, event.payload.ms),
-    ),
-    listen<number>('audio:preview-ended', (event) => onEnded(event.payload)),
-  ];
+  const unlisten = isAndroid()
+    ? []
+    : [
+        listen<{ gen: number; ms: number }>('audio:preview-tick', (event) =>
+          onTick(event.payload.gen, event.payload.ms),
+        ),
+        listen<number>('audio:preview-ended', (event) => onEnded(event.payload)),
+      ];
   const unsubscribe = usePlayerStore.subscribe((state, prev) => {
     if (state.isPlaying && !prev.isPlaying && phase === 'playing' && !pausedMainForMoment) {
       pauseMoment();
     }
     if (state.volume !== prev.volume && live) {
-      invoke('audio_preview_volume', { volume: previewVolume() }).catch(() => {});
+      if (isAndroid()) {
+        if (androidAudio) {
+          androidAudio.volume = clampHtmlVolume(previewVolume());
+        }
+      } else {
+        invoke('audio_preview_volume', { volume: previewVolume() }).catch(() => {});
+      }
     }
   });
   return () => {
@@ -69,6 +213,97 @@ export async function playMoment(track: Track, crossfadeMs: number): Promise<boo
   disarmActiveWindow();
   setPhase('loading', track.urn);
   let pausedForThisMoment = false;
+
+  if (isAndroid()) {
+    cleanupAndroidPreview();
+    const abort = new AbortController();
+    androidAbort = abort;
+    try {
+      const [resolved, moment] = await Promise.all([
+        resolveAndroidPreviewSource(track, abort.signal),
+        momentWindow(track),
+      ]);
+      if (mine !== token || abort.signal.aborted) {
+        if (resolved.revokeOnDone) URL.revokeObjectURL(resolved.src);
+        return false;
+      }
+      const player = usePlayerStore.getState();
+      if (player.isPlaying) {
+        player.pause();
+        pausedMainForMoment = true;
+        pausedForThisMoment = true;
+      }
+
+      const el = document.createElement('audio');
+      el.preload = 'auto';
+      el.volume = clampHtmlVolume(previewVolume());
+      if (resolved.revokeOnDone) {
+        androidBlobUrl = resolved.src;
+      }
+      androidAudio = el;
+      el.src = resolved.src;
+      el.load();
+
+      await waitForAudioMetadata(el, abort.signal);
+      if (mine !== token || abort.signal.aborted || androidAudio !== el) {
+        cleanupAndroidPreview();
+        return false;
+      }
+
+      const gen = nextPreviewGen();
+      const startMs = moment.startMs > 0 ? moment.startMs : 0;
+      if (startMs > 0) {
+        const startSec = startMs / 1000;
+        const maxSec = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : startSec;
+        el.currentTime = Math.max(0, Math.min(maxSec, startSec));
+      }
+
+      el.addEventListener('timeupdate', () => {
+        onTick(gen, Math.round((el.currentTime || 0) * 1000));
+      });
+      el.addEventListener('ended', () => {
+        onEnded(gen);
+      });
+
+      const next: Live = {
+        urn: track.urn,
+        path: resolved.src,
+        window: { ...moment, startMs },
+        gen,
+        endFired: false,
+      };
+      live = next;
+
+      await el.play();
+      if (mine !== token || abort.signal.aborted || androidAudio !== el) {
+        cleanupAndroidPreview();
+        return false;
+      }
+
+      scheduleWindowEnd(next, startMs);
+      setPosition(startMs);
+      notifyProgress();
+      setPhase('playing', track.urn);
+      return true;
+    } catch (e) {
+      console.debug('[moments] android play failed', e);
+      if (androidAbort === abort) {
+        cleanupAndroidPreview();
+      }
+      if (pausedForThisMoment && mine === token) {
+        pausedMainForMoment = false;
+        usePlayerStore.getState().resume();
+      }
+      if (mine === token) {
+        live = null;
+        if (!(e instanceof DOMException && e.name === 'AbortError')) {
+          setPhase('failed', track.urn);
+        }
+      }
+      return false;
+    }
+  }
+
   try {
     const [info, moment] = await Promise.all([
       ensureTrackCached(
@@ -131,13 +366,23 @@ export async function playMoment(track: Track, crossfadeMs: number): Promise<boo
 export function pauseMoment(): void {
   if (!live || phase !== 'playing') return;
   clearWindowEnd();
-  invoke('audio_preview_pause', { paused: true, gen: live.gen }).catch(() => {});
+  if (isAndroid()) {
+    androidAudio?.pause();
+  } else {
+    invoke('audio_preview_pause', { paused: true, gen: live.gen }).catch(() => {});
+  }
   setPhase('paused', live.urn);
 }
 
 export function resumeMoment(): boolean {
   if (!live || phase !== 'paused' || live.endFired) return false;
-  invoke('audio_preview_pause', { paused: false, gen: live.gen }).catch(() => {});
+  if (isAndroid()) {
+    if (androidAudio) {
+      void androidAudio.play().catch(() => {});
+    }
+  } else {
+    invoke('audio_preview_pause', { paused: false, gen: live.gen }).catch(() => {});
+  }
   scheduleWindowEnd(live, positionMs || live.window.startMs);
   setPhase('playing', live.urn);
   return true;
@@ -148,6 +393,27 @@ export async function seekMoment(urn: string, share: number): Promise<void> {
   if (!current || current.urn !== urn) return;
   const { startMs, lengthMs } = current.window;
   const targetMs = Math.round(startMs + Math.min(0.98, Math.max(0, share)) * lengthMs);
+
+  if (isAndroid()) {
+    if (!androidAudio) return;
+    const targetSec = targetMs / 1000;
+    const maxSec =
+      Number.isFinite(androidAudio.duration) && androidAudio.duration > 0
+        ? androidAudio.duration
+        : targetSec;
+    androidAudio.currentTime = Math.max(0, Math.min(maxSec, targetSec));
+    if (androidAudio.paused) {
+      void androidAudio.play().catch(() => {});
+    }
+    live = { ...current, endFired: false };
+    scheduleWindowEnd(live, targetMs);
+    recordSeek(urn, targetMs, positionMs, 'moment');
+    setPosition(targetMs);
+    notifyProgress();
+    setPhase('playing', urn);
+    return;
+  }
+
   const mine = ++token;
   disarmActiveWindow();
   const gen = nextPreviewGen();
@@ -198,7 +464,11 @@ export function handOffMoment(urn: string): void {
   clearWindowEnd();
   live = null;
   pausedMainForMoment = false;
-  invoke('audio_preview_stop', { fadeMs: STOP_FADE_MS, gen: 0 }).catch(() => {});
+  if (isAndroid()) {
+    cleanupAndroidPreview();
+  } else {
+    invoke('audio_preview_stop', { fadeMs: STOP_FADE_MS, gen: 0 }).catch(() => {});
+  }
   setPhase('handed', urn);
 }
 
@@ -208,7 +478,11 @@ export function stopMoments(fadeMs: number): void {
   const wasLive = live !== null;
   live = null;
   positionMs = 0;
-  if (wasLive) invoke('audio_preview_stop', { fadeMs, gen: 0 }).catch(() => {});
+  if (isAndroid()) {
+    cleanupAndroidPreview();
+  } else if (wasLive) {
+    invoke('audio_preview_stop', { fadeMs, gen: 0 }).catch(() => {});
+  }
   setPhase('idle', null);
   if (pausedMainForMoment) {
     pausedMainForMoment = false;
@@ -217,6 +491,7 @@ export function stopMoments(fadeMs: number): void {
 }
 
 export function prefetchMoment(track: Track): void {
+  if (isAndroid()) return;
   ensureTrackCached(
     track.urn,
     undefined,

@@ -2531,6 +2531,43 @@
       "notFound": "SoundCloud bu listeyi bulamıyor",
       "forbidden": "SoundCloud bu listeye erişimi kapattı",
       "unavailable": "SoundCloud veri döndürmüyor"
+    },
+    "cloud": {
+      "title": "Bulut eşitleme (Masaüstü ↔ Android)",
+      "desc": "Supabase üzerinden beğeni, çalma listesi, geçmiş, sıra ve konum için anlık çift yönlü eşitleme",
+      "enabled": "Bulut eşitlemeyi aç",
+      "enabledDesc": "Gerçek zamanlı eşitler ve çevrimdışı değişiklikleri sıraya alır",
+      "url": "Supabase URL",
+      "urlDesc": "Supabase proje adresiniz (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Supabase Anon Key",
+      "anonKeyDesc": "Supabase Project Settings → API altındaki genel anon anahtarı",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "Paylaşılan Eşitleme Anahtarı",
+      "syncKeyDesc": "Masaüstü ve Android'de aynı gizli anahtarı girin",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "Oluştur",
+      "copy": "Kopyala",
+      "copied": "Eşitleme anahtarı kopyalandı",
+      "show": "Göster",
+      "hide": "Gizle",
+      "deviceName": "Cihaz adı",
+      "deviceNameDesc": "Çakışma çözümlemesinde bu cihazı tanımlayan ad",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "Eşitleme durumu",
+      "syncNow": "Şimdi eşitle",
+      "resetWatermarks": "Tam yeniden eşitle",
+      "outboxCount": "{{count}} bekliyor",
+      "lastSynced": "Son eşitleme: {{time}}",
+      "neverSynced": "Henüz eşitlenmedi",
+      "notConfigured": "Bağlanmak için Supabase URL, Anon Key ve Sync Key girin",
+      "stateDisabled": "Kapalı",
+      "stateIdle": "Beklemede",
+      "stateConnecting": "Bağlanıyor",
+      "stateSynced": "Eşitlendi",
+      "stateSyncing": "Eşitleniyor",
+      "stateOffline": "Çevrimdışı",
+      "stateError": "Hata"
     }
   },
   "upload": {
@@ -3250,6 +3287,31 @@
       "eightD": "8D",
       "bass": "Bas",
       "custom": "Özel"
+    }
+  },
+  "mobile": {
+    "home": "Ana Sayfa",
+    "search": "Ara",
+    "moments": "Anlar",
+    "library": "Kitaplık",
+    "settings": "Ayarlar",
+    "openPlayer": "Oynatıcıyı aç",
+    "closePlayer": "Oynatıcıyı kapat",
+    "swipeDownHint": "Kapatmak için aşağı kaydır",
+    "queue": "Sıra",
+    "lyrics": "Şarkı sözleri",
+    "like": "Beğen",
+    "unlike": "Beğeniyi kaldır",
+    "searchPlaceholder": "Parça, sanatçı, bağlantı ara...",
+    "noTrack": "Şu an çalan yok",
+    "profile": "Profil",
+    "more": "Daha fazla",
+    "route": {
+      "track": "Parça",
+      "playlist": "Çalma listesi",
+      "user": "Profil",
+      "artist": "Sanatçı",
+      "album": "Albüm"
     }
   }
 }

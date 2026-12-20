@@ -1659,3 +1659,15 @@ html [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"
 html [data-ui="page"][data-page="home"] [data-ui="soundwave"][data-layout="wide"] [data-part="aside"] [data-ui="up-next"] ul::-webkit-scrollbar {
     display: none;
 }
+
+@media (max-width: 767px) {
+    [data-ui="page"][data-page="home"] {
+        overflow-x: hidden;
+    }
+
+    [data-ui="page"][data-page="home"] .deck-pill {
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod progress;
 
 use std::collections::HashMap;

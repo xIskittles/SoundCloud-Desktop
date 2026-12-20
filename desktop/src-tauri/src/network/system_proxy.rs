@@ -150,7 +150,16 @@ fn carrier() -> Option<&'static wreq::Client> {
         .as_ref()
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "android")]
+fn read_system() -> Snapshot {
+    Snapshot {
+        matcher: Matcher::from_env(),
+        settings: None,
+        read_at: Instant::now(),
+    }
+}
+
+#[cfg(all(not(windows), not(target_os = "android")))]
 fn read_system() -> Snapshot {
     Snapshot {
         matcher: Matcher::from_system(),
@@ -187,7 +196,7 @@ fn internet_settings() -> Option<(String, String)> {
     Some((server, overrides))
 }
 
-#[cfg(any(windows, test))]
+#[cfg(any(windows, all(test, not(target_os = "android"))))]
 fn registry_matcher(server: &str, overrides: &str) -> Matcher {
     let mut builder = Matcher::builder().no(bypass_list(overrides));
     let (http, https) = registry_servers(server);
@@ -254,7 +263,7 @@ fn intercept(matcher: &Matcher, dst: &Uri) -> Option<String> {
     matcher.intercept(dst).map(|proxy| proxy.uri().to_string())
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(target_os = "android")))]
 mod tests {
     use std::sync::Arc;
     use std::sync::atomic::{AtomicBool, Ordering};

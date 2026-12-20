@@ -3,7 +3,7 @@ mod cred_move;
 mod file;
 #[cfg(feature = "chat-lab")]
 mod memory;
-#[cfg(all(not(windows), not(feature = "chat-lab")))]
+#[cfg(all(not(windows), not(target_os = "android"), not(feature = "chat-lab")))]
 mod os;
 mod reset;
 #[cfg(test)]
@@ -23,7 +23,7 @@ use super::runtime::database_path;
 use crate::app::diagnostics;
 
 use file::FileVault;
-#[cfg(all(not(windows), not(feature = "chat-lab")))]
+#[cfg(all(not(windows), not(target_os = "android"), not(feature = "chat-lab")))]
 use os::OsVault;
 #[cfg(all(windows, not(feature = "chat-lab")))]
 use wincred::CredVault;

@@ -1,0 +1,66 @@
+export {
+  ensureSyncRuntimeStarted,
+  getActiveSyncEngine,
+  notifyLikeChanged,
+  notifyPlaylistCreated,
+  notifyPlaylistDeleted,
+  notifyPlaylistDetails,
+  notifyPlaylistEdit,
+  notifyPlaylistSharing,
+  stopSyncRuntime,
+  triggerManualSync,
+} from './bindings';
+export {
+  createSyncClock,
+  estimateClockOffsetMs,
+  nextSyncTimestamp,
+  type SyncClock,
+  winsLww,
+} from './clock';
+export {
+  createMemorySyncStorage,
+  type SyncApplyAdapter,
+  SyncEngine,
+  type SyncEngineOptions,
+  type SyncStorageAdapter,
+} from './engine';
+export {
+  coalesceMutation,
+  makeEntityKey,
+  markAttemptFailed,
+  removeSettledMutations,
+} from './outbox';
+export {
+  type IncomingSyncNudge,
+  type PostgresChangePayload,
+  SupabaseSyncTransport,
+  SyncHttpError,
+  type SyncNudgePayload,
+  type TransportCallbacks,
+} from './supabase-transport';
+export {
+  type AnySyncRow,
+  emptyWatermarks,
+  fromTrackSummary,
+  HISTORY_SYNC_LIMIT,
+  isSyncConfigured,
+  type LwwStamp,
+  type OutboxMutation,
+  PERSISTED_QUEUE_BEHIND,
+  PERSISTED_QUEUE_WINDOW,
+  SYNC_TABLES,
+  type SyncBaseRow,
+  type SyncConfig,
+  type SyncConnectionStatus,
+  type SyncHistoryRow,
+  type SyncLikeRow,
+  type SyncPlaybackRow,
+  type SyncPlaylistRow,
+  type SyncQueueRow,
+  type SyncRowMap,
+  type SyncSnapshot,
+  type SyncTableName,
+  type SyncWatermarks,
+  type TrackSummary,
+  toTrackSummary,
+} from './types';

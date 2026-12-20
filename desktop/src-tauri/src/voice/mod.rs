@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod api;
 mod catalog;
 mod chat;

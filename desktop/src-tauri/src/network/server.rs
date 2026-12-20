@@ -1,6 +1,9 @@
+#[cfg(not(target_os = "android"))]
 use std::path::PathBuf;
+#[cfg(not(target_os = "android"))]
 use std::sync::Arc;
 
+#[cfg(not(target_os = "android"))]
 use crate::video_cache::VideoCache;
 
 pub struct ServerState {
@@ -13,6 +16,7 @@ pub fn get_server_ports(state: tauri::State<'_, std::sync::Arc<ServerState>>) ->
     (state.static_port, state.proxy_port)
 }
 
+#[cfg(not(target_os = "android"))]
 pub fn cors() -> warp::cors::Builder {
     warp::cors()
         .allow_any_origin()
@@ -29,6 +33,7 @@ pub fn cors() -> warp::cors::Builder {
         .expose_headers(vec!["content-range", "content-length", "accept-ranges"])
 }
 
+#[cfg(not(target_os = "android"))]
 pub async fn start_all(
     wallpapers_dir: PathBuf,
     local_covers_dir: PathBuf,

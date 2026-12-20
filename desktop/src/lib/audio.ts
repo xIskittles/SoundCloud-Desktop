@@ -1,11 +1,11 @@
-import {listen} from '@tauri-apps/api/event';
-import {openUrl} from '@tauri-apps/plugin-opener';
-import {toast} from 'sonner';
+import { listen } from '@tauri-apps/api/event';
+import { openUrl } from '@tauri-apps/plugin-opener';
+import { toast } from 'sonner';
 import i18n from '../i18n';
-import {useBlockedArtistsStore} from '../stores/blocked-artists';
-import type {Track} from '../stores/player';
-import {playbackAllowed, usePlayerStore} from '../stores/player';
-import {useSettingsStore} from '../stores/settings';
+import { useBlockedArtistsStore } from '../stores/blocked-artists';
+import type { Track } from '../stores/player';
+import { playbackAllowed, usePlayerStore } from '../stores/player';
+import { useSettingsStore } from '../stores/settings';
 import {
   dropAltUpload,
   findAltUpload,
@@ -26,6 +26,21 @@ import {
   wantsUpgrade,
 } from './api';
 import {
+  androidApplyVolume,
+  androidPause,
+  androidPlay,
+  androidSeek,
+  androidSetPlaybackRate,
+  androidStop,
+  initAndroidAudio,
+  loadAndroidTrack,
+  resyncAndroidAudio,
+  updateAndroidMediaPosition,
+  updateAndroidMetadata,
+  updateAndroidPlaybackState,
+} from './audio-android';
+import { isTrackBlocked } from './blocked-artists';
+import {
   enforceAudioCacheLimit,
   ensureTrackCached,
   expectedDurationMs,
@@ -37,16 +52,20 @@ import {
   type TrackCacheInfo,
   upgradeCachedTrack,
 } from './cache';
-import {isTrackBlocked} from './blocked-artists';
-import {STATUS_PAGE_URL} from './constants';
-import {trackedInvoke as invoke, reportError} from './diagnostics';
-import {isBelow} from './playback-quality';
-import {restartsOnPrev} from './prev-track';
-import {offerUndislike} from './dislike-actions';
-import {isUrnDisliked} from './dislikes';
-import {recordEvent, recordSeek} from './events';
-import {playbackServersDown} from './host-status';
-import {trackUrn} from './ids';
+import { STATUS_PAGE_URL } from './constants';
+import { trackedInvoke as invoke, reportError } from './diagnostics';
+import { offerUndislike } from './dislike-actions';
+import { isUrnDisliked } from './dislikes';
+import { recordEvent, recordSeek } from './events';
+import { playbackServersDown } from './host-status';
+import { trackUrn } from './ids';
+import { createListenedMeter } from './listened';
+import {
+  forgetDownloadSource,
+  noteDownloadSource,
+  type RaceHandle,
+  raceWithCopy,
+} from './load-race';
 import {
   bumpLoadWatch,
   resetSkipStreak,
@@ -55,17 +74,18 @@ import {
   takeSkipAttempt,
   watchLoad,
 } from './load-watchdog';
-import { forgetDownloadSource, noteDownloadSource, type RaceHandle, raceWithCopy } from './load-race';
-import {localTrackPath, markLocalMissing, noteLocalDuration} from './local-import';
-import {createListenedMeter} from './listened';
-import {isLocalUrn} from './local-library';
-import {notifyError} from './notify';
-import {rememberTracks} from './offline-index';
-import {getUrnCluster, recordClusterFeedback} from './recsFeedback';
-import {getArtistDisplay, getDisplayTitle} from './track-display';
-import type {PlaybackClock} from './video-sync';
-import {volumeGain} from './volume';
-import {LATE_SKIP_SHARE} from './wave-feedback';
+import { localTrackPath, markLocalMissing, noteLocalDuration } from './local-import';
+import { isLocalUrn } from './local-library';
+import { notifyError } from './notify';
+import { rememberTracks } from './offline-index';
+import { isAndroid } from './platform';
+import { isBelow } from './playback-quality';
+import { restartsOnPrev } from './prev-track';
+import { getUrnCluster, recordClusterFeedback } from './recsFeedback';
+import { getArtistDisplay, getDisplayTitle } from './track-display';
+import type { PlaybackClock } from './video-sync';
+import { volumeGain } from './volume';
+import { LATE_SKIP_SHARE } from './wave-feedback';
 
 const SKIP_THRESHOLD_SEC = 30;
 const SLOW_LOAD_HINT_MS = 60_000;
@@ -114,16 +134,71 @@ let crossfadeGen = -1;
 let crossfadeCheckedGen = -1;
 let roomCrossfade = false;
 let startGate: ((urn: string) => Promise<number | null>) | null = null;
-let pendingStart: {urn: string; at: number} | null = null;
+export interface PlayAtOptions {
+  fromRemoteSync?: boolean;
+  paused?: boolean;
+}
+
+export interface LoadErrorEvent {
+  track: Track;
+  error: unknown;
+  fromRemoteSync: boolean;
+}
+
+interface PendingStart {
+  urn: string;
+  at: number;
+  fromRemoteSync: boolean;
+  paused: boolean;
+}
+
+interface DeferredPlaySession {
+  urn: string;
+  gen: number;
+  fromRemoteSync: boolean;
+}
+
+let pendingStart: PendingStart | null = null;
+let deferredPlaySession: DeferredPlaySession | null = null;
+let activeLoadFromRemoteSync = false;
 const listeners = new Set<() => void>();
+const loadErrorListeners = new Set<(event: LoadErrorEvent) => void>();
 const listened = createListenedMeter((id, ms) => {
   api(`/history/${id}/listened`, {
     method: 'POST',
-    body: JSON.stringify({listenedMs: ms}),
+    body: JSON.stringify({ listenedMs: ms }),
   }).catch(() => {});
 });
 const seekListeners = new Set<(seconds: number) => void>();
+export interface PlaySessionEvent {
+  track: Track;
+  startedAtMs: number;
+}
+const playSessionListeners = new Set<(event: PlaySessionEvent) => void>();
 const API_PREVIEW_DURATION_MS = 30_000;
+
+export function isRemoteSyncLoad(): boolean {
+  return activeLoadFromRemoteSync;
+}
+
+export function subscribeLoadError(listener: (event: LoadErrorEvent) => void): () => void {
+  loadErrorListeners.add(listener);
+  return () => loadErrorListeners.delete(listener);
+}
+
+function emitLoadError(event: LoadErrorEvent) {
+  for (const listener of loadErrorListeners) listener(event);
+}
+
+export function subscribePlaySession(listener: (event: PlaySessionEvent) => void): () => void {
+  playSessionListeners.add(listener);
+  return () => playSessionListeners.delete(listener);
+}
+
+function emitPlaySession(track: Track) {
+  const event: PlaySessionEvent = { track, startedAtMs: Date.now() };
+  for (const listener of playSessionListeners) listener(event);
+}
 
 // The 10Hz tick fan-out drives every UI subscriber (progress, waveform clip-path,
 // time readouts). When the window is hidden it's pure waste — the WebView doesn't
@@ -134,15 +209,45 @@ function notify() {
   for (const l of listeners) l();
 }
 
+function applyAndroidTick(timeSec: number, durationSec: number, shouldNotify = true): boolean {
+  cachedTime = timeSec;
+  tickAt = performance.now();
+  if (durationSec > 0) cachedDuration = durationSec;
+  else if (cachedDuration <= 0) cachedDuration = fallbackDuration;
+  const player = usePlayerStore.getState();
+  listened.tick(
+    cachedTime,
+    tickAt,
+    player.playbackRate,
+    player.isPlaying && hasTrack && downloadProgress === null,
+  );
+  if (player.abLoop?.b != null && timeSec >= player.abLoop.b) {
+    seekQuiet(player.abLoop.a);
+    return true;
+  }
+  if (shouldNotify) {
+    notify();
+  }
+  return false;
+}
+
 // Re-sync subscribers the moment the window comes back, so nothing shows a stale frame.
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
+      if (isAndroid()) {
+        const snap = resyncAndroidAudio();
+        if (snap && applyAndroidTick(snap.timeSec, snap.durationSec, false)) {
+          return;
+        }
+      }
       for (const l of listeners) l();
     } else {
       listened.snapshot();
     }
   });
+}
+if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', () => listened.snapshot());
 }
 
@@ -181,8 +286,16 @@ function setDownloadProgress(value: number | null): void {
 
 export function cancelTrackLoad(): void {
   loadGen++;
+  activeLoadFromRemoteSync = false;
+  deferredPlaySession = null;
   stopLoadWatch();
   setDownloadProgress(null);
+  if (isAndroid()) {
+    androidStop();
+    hasTrack = false;
+    cachedTime = 0;
+    notify();
+  }
   usePlayerStore.getState().pause();
 }
 
@@ -224,7 +337,11 @@ function seekQuiet(seconds: number): boolean {
 
 export function alignTo(seconds: number) {
   if (!hasTrack) return;
-  invoke('audio_seek', { position: seconds }).catch(console.error);
+  if (isAndroid()) {
+    androidSeek(seconds);
+  } else {
+    invoke('audio_seek', { position: seconds }).catch(console.error);
+  }
   cachedTime = seconds;
   tickAt = performance.now();
   notify();
@@ -237,23 +354,81 @@ export function replayCurrent(): void {
   if (track) void loadTrack(track);
 }
 
-export function playAt(track: Track, seconds: number) {
+export function playAt(track: Track, seconds: number, opts?: PlayAtOptions) {
   const st = usePlayerStore.getState();
   const isCurrent = st.currentTrack?.urn === track.urn;
+  const fromRemoteSync = Boolean(opts?.fromRemoteSync);
+  const paused = Boolean(opts?.paused);
+
   if (isCurrent && hasTrack) {
-    seek(seconds);
-    if (!st.isPlaying) st.resume();
+    if (fromRemoteSync) {
+      alignTo(seconds);
+    } else {
+      seek(seconds);
+    }
+    if (paused) {
+      if (st.isPlaying) st.pause();
+    } else if (!st.isPlaying) {
+      st.resume();
+    }
     return;
   }
-  pendingStart = {urn: track.urn, at: seconds};
-  if (isCurrent) st.resume();
-  else st.play(track, [track]);
+
+  pendingStart = { urn: track.urn, at: seconds, fromRemoteSync, paused };
+  if (paused) {
+    if (isCurrent) {
+      if (st.isPlaying) st.pause();
+      const pending = takePendingStart(track.urn);
+      void loadTrack(track, pending.at, {
+        fromRemoteSync: pending.fromRemoteSync,
+        paused: pending.paused,
+      });
+    } else {
+      st.play(track, [track]);
+      if (usePlayerStore.getState().isPlaying) {
+        usePlayerStore.getState().pause();
+      }
+      if (usePlayerStore.getState().currentTrack?.urn !== track.urn) {
+        pendingStart = null;
+      }
+    }
+    return;
+  }
+
+  if (isCurrent) {
+    if (!st.isPlaying) {
+      st.resume();
+    } else {
+      const pending = takePendingStart(track.urn);
+      void loadTrack(track, pending.at, {
+        fromRemoteSync: pending.fromRemoteSync,
+        paused: pending.paused,
+      });
+    }
+  } else {
+    st.play(track, [track]);
+    if (usePlayerStore.getState().currentTrack?.urn !== track.urn) {
+      pendingStart = null;
+    }
+  }
 }
 
-function takePendingStart(urn: string): number {
-  const at = pendingStart?.urn === urn ? pendingStart.at : 0;
+function takePendingStart(urn: string): {
+  at: number;
+  fromRemoteSync: boolean;
+  paused: boolean;
+} {
+  if (pendingStart?.urn === urn) {
+    const matched = pendingStart;
+    pendingStart = null;
+    return {
+      at: matched.at,
+      fromRemoteSync: matched.fromRemoteSync,
+      paused: matched.paused,
+    };
+  }
   pendingStart = null;
-  return at;
+  return { at: 0, fromRemoteSync: false, paused: false };
 }
 
 export function handlePrev() {
@@ -267,12 +442,17 @@ export function handlePrev() {
 /* ── Native audio control ────────────────────────────────────── */
 
 function stopTrack() {
-  invoke('audio_stop').catch(console.error);
+  if (isAndroid()) {
+    androidStop();
+  } else {
+    invoke('audio_stop').catch(console.error);
+  }
   hasTrack = false;
   cachedTime = 0;
 }
 
 export async function switchAudioDevice(deviceName: string | null, manual = false) {
+  if (isAndroid()) return;
   if (manual) {
     await invoke('audio_set_follow_default_output', { follow: deviceName == null });
   }
@@ -282,6 +462,7 @@ export async function switchAudioDevice(deviceName: string | null, manual = fals
 
 /** Reload the current track on new audio device, preserving position */
 export async function reloadCurrentTrack() {
+  if (isAndroid()) return;
   const track = usePlayerStore.getState().currentTrack;
   if (!track) return;
   const wasPlaying = usePlayerStore.getState().isPlaying;
@@ -485,14 +666,19 @@ async function loadCachedFile(
   }
 }
 
-async function playLocalFile(track: Track, gen: number, resumeAt: number) {
+async function playLocalFile(
+  track: Track,
+  gen: number,
+  resumeAt: number,
+  loadOpts?: PlayAtOptions,
+) {
   const path = await localTrackPath(track.urn);
   if (!path) throw new Error(i18n.t('local.fileMissing'));
   if (gen !== loadGen) return;
   const loadResult = await invoke<{ duration_secs: number | null }>('audio_load_file', {
     path,
     cacheKey: track.urn,
-    startPaused: resumeAt > 0 || !usePlayerStore.getState().isPlaying,
+    startPaused: resumeAt > 0 || Boolean(loadOpts?.paused) || !usePlayerStore.getState().isPlaying,
   });
   if (gen !== loadGen) return;
   if (loadResult?.duration_secs) {
@@ -502,11 +688,15 @@ async function playLocalFile(track: Track, gen: number, resumeAt: number) {
     updateMetadata(track, loadResult.duration_secs);
     notify();
   }
-  await afterLoad(track, gen, resumeAt);
+  await afterLoad(track, gen, resumeAt, loadOpts);
 }
 
-async function loadTrack(track: Track, resumeAt = 0) {
+async function loadTrack(track: Track, resumeAt = 0, loadOpts?: PlayAtOptions) {
   const gen = ++loadGen;
+  const fromRemoteSync = Boolean(loadOpts?.fromRemoteSync);
+  const startPaused = Boolean(loadOpts?.paused);
+  activeLoadFromRemoteSync = fromRemoteSync;
+  deferredPlaySession = null;
   listened.flush();
   const isNewTrack = currentUrn !== track.urn;
   const crossfadeMs = pendingCrossfadeMs;
@@ -546,6 +736,50 @@ async function loadTrack(track: Track, resumeAt = 0) {
   usePlayerStore.getState().setPlaybackTransport(null, null);
   notify();
 
+  if (isAndroid()) {
+    try {
+      if (local) {
+        throw new Error(i18n.t('local.fileMissing'));
+      }
+      setDownloadProgress(0);
+      const { durationSecs } = await loadAndroidTrack(
+        track,
+        () => gen === loadGen,
+        resumeAt,
+        startGate == null && !startPaused,
+      );
+      if (gen !== loadGen) return;
+      setDownloadProgress(null);
+      if (durationSecs && durationSecs > 0) {
+        fallbackDuration = durationSecs;
+        cachedDuration = durationSecs;
+        updateMetadata(track, durationSecs);
+        notify();
+      }
+      usePlayerStore.getState().setPlaybackTransport('hq', 'api');
+      await afterLoad(track, gen, resumeAt, loadOpts);
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') {
+        if (gen === loadGen) activeLoadFromRemoteSync = false;
+        return;
+      }
+      console.error('[AudioAndroid] Load failed:', e);
+      if (gen !== loadGen) return;
+      reportPlaybackFailure(e, track);
+      setDownloadProgress(null);
+      usePlayerStore.getState().setPlaybackTransport(null, null);
+      const errorText = getLoadErrorText(e);
+      notifyError(i18n.t('track.loadError'), {
+        id: 'track-load-error',
+        description: errorText ? `${track.title}: ${errorText}` : track.title,
+      });
+      emitLoadError({ track, error: e, fromRemoteSync });
+      if (!skipUnloadable(track, false)) usePlayerStore.getState().pause();
+      if (gen === loadGen) activeLoadFromRemoteSync = false;
+    }
+    return;
+  }
+
   // Sync EQ state to Rust
   const { eqEnabled, eqGains, eqPreamp, normalizeVolume, skipSilence } =
     useSettingsStore.getState();
@@ -560,7 +794,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
 
   try {
     if (local) {
-      await playLocalFile(track, gen, resumeAt);
+      await playLocalFile(track, gen, resumeAt, loadOpts);
       return;
     }
 
@@ -605,7 +839,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
       const loadResult = await loadCachedFile(
         file.urn,
         cached.path,
-        resumeAt > 0 || !usePlayerStore.getState().isPlaying || startGate != null,
+        resumeAt > 0 || startPaused || !usePlayerStore.getState().isPlaying || startGate != null,
         reResolve,
         crossfadeMs,
       );
@@ -616,7 +850,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
         updateMetadata(track, loadResult.duration_secs);
         notify();
       }
-      await afterLoad(track, gen, resumeAt);
+      await afterLoad(track, gen, resumeAt, loadOpts);
       return;
     }
 
@@ -642,12 +876,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
 
     const fetchFile = async (): Promise<TrackCacheInfo> => {
       try {
-        return await ensureTrackCached(
-          file.urn,
-          quality,
-          expectedDurationMs(file),
-          storageQuality,
-        );
+        return await ensureTrackCached(file.urn, quality, expectedDurationMs(file), storageQuality);
       } catch (error) {
         const premiumRefused = getLoadErrorText(error)?.includes('HTTP 403 Forbidden: forbidden');
         if (quality === 'sq' || !premiumRefused || gen !== loadGen) throw error;
@@ -696,7 +925,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
     const loadResult = await loadCachedFile(
       file.urn,
       cachedInfo.path,
-      resumeAt > 0 || !usePlayerStore.getState().isPlaying || startGate != null,
+      resumeAt > 0 || startPaused || !usePlayerStore.getState().isPlaying || startGate != null,
       reResolve,
     );
     if (loadResult?.duration_secs) {
@@ -706,7 +935,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
       notify();
     }
     if (gen !== loadGen) return;
-    await afterLoad(track, gen, resumeAt);
+    await afterLoad(track, gen, resumeAt, loadOpts);
   } catch (e) {
     console.error('[Audio] Load failed:', e);
     if (gen !== loadGen) return;
@@ -729,7 +958,7 @@ async function loadTrack(track: Track, resumeAt = 0) {
         if (gen !== loadGen) return;
         setDownloadProgress(null);
         if (found) {
-          void loadTrack(track, resumeAt);
+          void loadTrack(track, resumeAt, loadOpts);
           return;
         }
       }
@@ -743,7 +972,9 @@ async function loadTrack(track: Track, resumeAt = 0) {
         description: errorText ? `${track.title}: ${errorText}` : track.title,
       });
     }
+    emitLoadError({ track, error: e, fromRemoteSync });
     if (!skipUnloadable(track, false)) usePlayerStore.getState().pause();
+    if (gen === loadGen) activeLoadFromRemoteSync = false;
   }
 }
 
@@ -791,23 +1022,7 @@ function skipUnloadable(track: Track, stuck: boolean): boolean {
   return usePlayerStore.getState().currentTrack?.urn !== track.urn;
 }
 
-async function afterLoad(track: Track, gen: number, resumeAt: number) {
-  if (gen !== loadGen) {
-    invoke('audio_stop').catch(console.error);
-    return;
-  }
-  if (resumeAt > 0) {
-    await invoke('audio_seek', { position: resumeAt }).catch(console.error);
-    if (gen !== loadGen) return;
-    cachedTime = resumeAt;
-    notify();
-  }
-  hasTrack = true;
-  void markTrackPlayed(fileUrn ?? track.urn)
-    .catch(console.error)
-    .finally(() => enforceAudioCacheLimit().catch(console.error));
-  resetSkipStreak();
-
+function recordPlaySessionAndHistory(track: Track, suppressSyncEmit: boolean) {
   const historyTrack =
     usePlayerStore.getState().currentTrack?.urn === track.urn
       ? usePlayerStore.getState().currentTrack
@@ -816,7 +1031,10 @@ async function afterLoad(track: Track, gen: number, resumeAt: number) {
   // Record to listening history (fire-and-forget), skip on repeat-one (same track looping)
   const historyUrn = trackUrn(historyTrack?.urn);
   if (historyUrn && historyTrack?.title && usePlayerStore.getState().repeat !== 'one') {
-    const recorded = api<{id?: string} | null>('/history', {
+    if (!suppressSyncEmit) {
+      emitPlaySession(historyTrack);
+    }
+    const recorded = api<{ id?: string } | null>('/history', {
       method: 'POST',
       body: JSON.stringify({
         scTrackId: historyUrn,
@@ -831,22 +1049,67 @@ async function afterLoad(track: Track, gen: number, resumeAt: number) {
       .catch(() => null);
     listened.begin(recorded);
   }
+}
+
+async function afterLoad(track: Track, gen: number, resumeAt: number, loadOpts?: PlayAtOptions) {
+  if (gen !== loadGen) {
+    if (isAndroid()) {
+      androidStop();
+    } else {
+      invoke('audio_stop').catch(console.error);
+    }
+    return;
+  }
+  if (resumeAt > 0) {
+    if (!isAndroid()) {
+      await invoke('audio_seek', { position: resumeAt }).catch(console.error);
+      if (gen !== loadGen) return;
+    }
+    cachedTime = resumeAt;
+    notify();
+  }
+  hasTrack = true;
+  if (!isAndroid()) {
+    void markTrackPlayed(fileUrn ?? track.urn)
+      .catch(console.error)
+      .finally(() => enforceAudioCacheLimit().catch(console.error));
+  }
+  resetSkipStreak();
+
+  const fromRemoteSync = Boolean(loadOpts?.fromRemoteSync);
+  const startPaused = Boolean(loadOpts?.paused);
+  if (startPaused || !usePlayerStore.getState().isPlaying) {
+    deferredPlaySession = { urn: track.urn, gen, fromRemoteSync };
+  } else {
+    deferredPlaySession = null;
+    recordPlaySessionAndHistory(track, fromRemoteSync);
+  }
 
   if (startGate) {
     const startAt = await startGate(track.urn).catch(() => null);
     if (gen !== loadGen) return;
     if (startAt != null) {
-      await invoke('audio_seek', { position: startAt }).catch(console.error);
-      if (gen !== loadGen) return;
+      if (isAndroid()) {
+        androidSeek(startAt);
+      } else {
+        await invoke('audio_seek', { position: startAt }).catch(console.error);
+        if (gen !== loadGen) return;
+      }
       cachedTime = startAt;
       notify();
     }
   }
 
-  const isPlaying = usePlayerStore.getState().isPlaying;
-  invoke(isPlaying ? 'audio_play' : 'audio_pause').catch(console.error);
+  const isPlaying = !startPaused && usePlayerStore.getState().isPlaying;
+  if (isAndroid()) {
+    if (isPlaying) androidPlay();
+    else androidPause();
+  } else {
+    invoke(isPlaying ? 'audio_play' : 'audio_pause').catch(console.error);
+  }
   updatePlaybackState(isPlaying);
   updateMediaPosition();
+  if (gen === loadGen) activeLoadFromRemoteSync = false;
   preloadQueue();
 }
 
@@ -944,54 +1207,98 @@ export function upcomingTrack(): Track | null {
 
 function canCrossfade(): boolean {
   const state = usePlayerStore.getState();
-  return state.isPlaying && state.repeat !== 'one' && !state.abLoop && (startGate == null || roomCrossfade);
+  return (
+    state.isPlaying &&
+    state.repeat !== 'one' &&
+    !state.abLoop &&
+    (startGate == null || roomCrossfade)
+  );
 }
 
 function maybeStartCrossfade() {
   const lengthSec = useSettingsStore.getState().crossfadeSec;
-  if (trackEndHeld || lengthSec <= 0 || !hasTrack || !currentUrn || crossfadeCheckedGen === loadGen) return;
+  if (trackEndHeld || lengthSec <= 0 || !hasTrack || !currentUrn || crossfadeCheckedGen === loadGen)
+    return;
   const duration = cachedDuration > 0 ? cachedDuration : fallbackDuration;
   if (duration <= lengthSec * 2 || cachedTime < duration - lengthSec - CROSSFADE_LEAD_SEC) return;
   crossfadeCheckedGen = loadGen;
   const next = upcomingTrack();
   if (!canCrossfade() || !next || isUrnDisliked(next.urn) || isTrackBlocked(next)) return;
   const gen = loadGen;
-  void startFile(next).then((file) => getCacheInfo(file.urn)).then((info) => {
-    if (!info?.path || gen !== loadGen || !hasTrack || !currentUrn) return;
-    if (!canCrossfade() || upcomingTrack()?.urn !== next.urn) return;
-    recordFullPlay(currentUrn, true);
-    markEnded(currentUrn);
-    pendingCrossfadeMs = lengthSec * 1000;
-    currentUrn = null;
-    usePlayerStore.getState().next();
-    pendingCrossfadeMs = 0;
-  });
+  void startFile(next)
+    .then((file) => getCacheInfo(file.urn))
+    .then((info) => {
+      if (!info?.path || gen !== loadGen || !hasTrack || !currentUrn) return;
+      if (!canCrossfade() || upcomingTrack()?.urn !== next.urn) return;
+      recordFullPlay(currentUrn, true);
+      markEnded(currentUrn);
+      pendingCrossfadeMs = lengthSec * 1000;
+      currentUrn = null;
+      usePlayerStore.getState().next();
+      pendingCrossfadeMs = 0;
+    });
 }
 
-listen<number>('audio:tick', (event) => {
-  if (isCrossfadeLoading()) return;
-  cachedTime = event.payload;
-  tickAt = performance.now();
-  const player = usePlayerStore.getState();
-  listened.tick(
-    cachedTime,
-    tickAt,
-    player.playbackRate,
-    player.isPlaying && hasTrack && downloadProgress === null,
-  );
-  if (cachedDuration <= 0) cachedDuration = fallbackDuration;
-  notify();
-  maybeStartCrossfade();
-});
+if (isAndroid()) {
+  initAndroidAudio({
+    onTick: (timeSec, durationSec) => {
+      applyAndroidTick(timeSec, durationSec, true);
+    },
+    onLoadedDuration: (durationSec) => {
+      if (durationSec > 0) {
+        fallbackDuration = durationSec;
+        cachedDuration = durationSec;
+        const track = usePlayerStore.getState().currentTrack;
+        if (track) updateMetadata(track, durationSec);
+        notify();
+      }
+    },
+    onEnded: () => {
+      listened.flush();
+      const held = trackEndHeld;
+      if (currentUrn) {
+        recordFullPlay(currentUrn, true);
+        markEnded(currentUrn);
+      }
+      hasTrack = false;
+      if (held) return;
+      handleTrackEnd();
+    },
+    onError: (err) => {
+      const track = usePlayerStore.getState().currentTrack;
+      if (track) reportPlaybackFailure(err, track);
+      usePlayerStore.getState().pause();
+    },
+    onPrev: () => handlePrev(),
+    onNext: () => usePlayerStore.getState().next(),
+    onSeek: (seconds) => seek(seconds),
+  });
+} else if (typeof window !== 'undefined') {
+  listen<number>('audio:tick', (event) => {
+    if (isCrossfadeLoading()) return;
+    cachedTime = event.payload;
+    tickAt = performance.now();
+    const player = usePlayerStore.getState();
+    listened.tick(
+      cachedTime,
+      tickAt,
+      player.playbackRate,
+      player.isPlaying && hasTrack && downloadProgress === null,
+    );
+    if (cachedDuration <= 0) cachedDuration = fallbackDuration;
+    notify();
+    maybeStartCrossfade();
+  });
 
-listen<{ urn: string; progress: number; source?: string }>('track:download-progress', (event) => {
-  const { urn, progress, source } = event.payload;
-  if (urn === fileUrn) noteDownloadSource(urn, source);
-  if ((urn === fileUrn || urn === raceUrn) && downloadProgress !== null) {
-    if (progress > downloadProgress || raceUrn) bumpLoadWatch();
-    setDownloadProgress(Math.max(downloadProgress, progress));
-  }
-});
+  listen<{ urn: string; progress: number; source?: string }>('track:download-progress', (event) => {
+    const { urn, progress, source } = event.payload;
+    if (urn === fileUrn) noteDownloadSource(urn, source);
+    if ((urn === fileUrn || urn === raceUrn) && downloadProgress !== null) {
+      if (progress > downloadProgress || raceUrn) bumpLoadWatch();
+      setDownloadProgress(Math.max(downloadProgress, progress));
+    }
+  });
+}
 
 // Засчитываем full_play только если трек реально игрался: либо ≥30s,
 // либо проиграно ≥50% длительности (для коротких треков). Иначе это
@@ -1012,32 +1319,34 @@ function recordFullPlay(urn: string, complete: boolean) {
   if (cluster) recordClusterFeedback(cluster, 'complete');
 }
 
-listen<number>('audio:lead-skipped', (event) => {
-  audibleFrom = event.payload;
-});
+if (!isAndroid() && typeof window !== 'undefined') {
+  listen<number>('audio:lead-skipped', (event) => {
+    audibleFrom = event.payload;
+  });
 
-listen<boolean | null>('audio:ended', (event) => {
-  if (isCrossfadeLoading()) return;
-  const silentTail = event.payload === true;
-  listened.flush();
-  if (!silentTail && maybeHealEarlyEnd()) return;
-  const held = trackEndHeld;
-  if (currentUrn) {
-    recordFullPlay(currentUrn, silentTail);
-    markEnded(currentUrn);
-  }
-  hasTrack = false;
-  if (held) return;
-  handleTrackEnd();
-});
+  listen<boolean | null>('audio:ended', (event) => {
+    if (isCrossfadeLoading()) return;
+    const silentTail = event.payload === true;
+    listened.flush();
+    if (!silentTail && maybeHealEarlyEnd()) return;
+    const held = trackEndHeld;
+    if (currentUrn) {
+      recordFullPlay(currentUrn, silentTail);
+      markEnded(currentUrn);
+    }
+    hasTrack = false;
+    if (held) return;
+    handleTrackEnd();
+  });
 
-listen('audio:device-reconnected', () => {
-  console.log('[Audio] Device reconnected');
-});
+  listen('audio:device-reconnected', () => {
+    console.log('[Audio] Device reconnected');
+  });
 
-listen<string>('audio:default-device-changed', (event) => {
-  console.log(`[Audio] Default output changed to '${event.payload}'`);
-});
+  listen<string>('audio:default-device-changed', (event) => {
+    console.log(`[Audio] Default output changed to '${event.payload}'`);
+  });
+}
 
 const BLOCKED_SKIP_TOAST_GAP_MS = 20_000;
 let lastBlockedSkipToast = 0;
@@ -1046,7 +1355,7 @@ function announceBlockedSkip(track: Track) {
   const now = Date.now();
   if (now - lastBlockedSkipToast < BLOCKED_SKIP_TOAST_GAP_MS) return;
   lastBlockedSkipToast = now;
-  toast(i18n.t('blocklist.skipped'), {description: track.title});
+  toast(i18n.t('blocklist.skipped'), { description: track.title });
 }
 
 /* ── Store subscriber ────────────────────────────────────────── */
@@ -1092,7 +1401,11 @@ usePlayerStore.subscribe((state, prev) => {
       }
       if (disliked) offerUndislike(state.currentTrack);
       updateMetadata(state.currentTrack);
-      void loadTrack(state.currentTrack, takePendingStart(state.currentTrack.urn));
+      const pending = takePendingStart(state.currentTrack.urn);
+      void loadTrack(state.currentTrack, pending.at, {
+        fromRemoteSync: pending.fromRemoteSync,
+        paused: pending.paused,
+      });
     } else {
       stopTrack();
       currentUrn = null;
@@ -1107,10 +1420,29 @@ usePlayerStore.subscribe((state, prev) => {
   if (playToggled && !trackChanged) {
     if (state.isPlaying) {
       if (!hasTrack && state.currentTrack) {
-        void loadTrack(state.currentTrack, takePendingStart(state.currentTrack.urn));
+        const pending = takePendingStart(state.currentTrack.urn);
+        void loadTrack(state.currentTrack, pending.at, {
+          fromRemoteSync: pending.fromRemoteSync,
+          paused: pending.paused,
+        });
       } else {
-        invoke('audio_play').catch(console.error);
+        if (
+          deferredPlaySession &&
+          state.currentTrack &&
+          deferredPlaySession.urn === state.currentTrack.urn &&
+          deferredPlaySession.gen === loadGen
+        ) {
+          deferredPlaySession = null;
+          recordPlaySessionAndHistory(state.currentTrack, false);
+        }
+        if (isAndroid()) {
+          androidPlay();
+        } else {
+          invoke('audio_play').catch(console.error);
+        }
       }
+    } else if (isAndroid()) {
+      androidPause();
     } else {
       invoke('audio_pause').catch(console.error);
     }
@@ -1130,7 +1462,7 @@ usePlayerStore.subscribe((state, prev) => {
   }
 
   // A-B loop: only push an active region (both bounds set); otherwise clear it.
-  if (state.abLoop !== prev.abLoop) {
+  if (state.abLoop !== prev.abLoop && !isAndroid()) {
     const ab = state.abLoop;
     const active = ab != null && ab.b != null;
     invoke('audio_set_ab_loop', {
@@ -1141,12 +1473,20 @@ usePlayerStore.subscribe((state, prev) => {
 });
 
 export function applyVolume(factor = 1) {
+  if (isAndroid()) {
+    androidApplyVolume(factor);
+    return;
+  }
   const gain = volumeGain(usePlayerStore.getState().volume) * factor;
   invoke('audio_set_volume', { gain }).catch(console.error);
 }
 
 function syncPlaybackRateAndPitch() {
   const { playbackRate, pitchControlMode, pitchSemitones } = usePlayerStore.getState();
+  if (isAndroid()) {
+    androidSetPlaybackRate(playbackRate);
+    return;
+  }
   const ratio = pitchControlMode === 'manual' ? 2 ** (pitchSemitones / 12) / playbackRate : 1;
   invoke('audio_set_pitch_ratio', { ratio }).catch(console.error);
   invoke('audio_set_playback_rate', { rate: playbackRate }).catch(console.error);
@@ -1155,6 +1495,7 @@ function syncPlaybackRateAndPitch() {
 /* ── EQ settings subscriber ──────────────────────────────────── */
 
 useSettingsStore.subscribe((state, prev) => {
+  if (isAndroid()) return;
   if (
     state.eqEnabled !== prev.eqEnabled ||
     state.eqGains !== prev.eqGains ||
@@ -1188,6 +1529,10 @@ function mediaControlsCover(url: string | null | undefined): string | undefined 
 }
 
 function updateMetadata(track: Track, durationSecs?: number) {
+  if (isAndroid()) {
+    updateAndroidMetadata(track);
+    return;
+  }
   const coverUrl = mediaControlsCover(track.artwork_url);
   const display = getArtistDisplay(track);
   const title = getDisplayTitle(track);
@@ -1200,28 +1545,38 @@ function updateMetadata(track: Track, durationSecs?: number) {
 }
 
 function updatePlaybackState(playing: boolean) {
+  if (isAndroid()) {
+    updateAndroidPlaybackState(playing);
+    return;
+  }
   invoke('audio_set_playback_state', { playing }).catch(console.error);
 }
 
 function updateMediaPosition() {
+  if (isAndroid()) {
+    updateAndroidMediaPosition();
+    return;
+  }
   invoke('audio_set_media_position', { position: getCurrentTime() }).catch(console.error);
 }
 
 // Listen for media control events from souvlaki (MPRIS/SMTC)
-listen('media:play', () => usePlayerStore.getState().resume());
-listen('media:pause', () => usePlayerStore.getState().pause());
-listen('media:toggle', () => usePlayerStore.getState().togglePlay());
-listen('media:next', () => usePlayerStore.getState().next());
-listen('media:prev', () => handlePrev());
-listen<number>('media:seek', (e) => seek(e.payload));
-listen<number>('media:seek-relative', (e) => {
-  const offset = e.payload;
-  if (offset > 0) {
-    seek(Math.min(getCurrentTime() + offset, getDuration()));
-  } else {
-    seek(Math.max(getCurrentTime() + offset, 0));
-  }
-});
+if (!isAndroid() && typeof window !== 'undefined') {
+  listen('media:play', () => usePlayerStore.getState().resume());
+  listen('media:pause', () => usePlayerStore.getState().pause());
+  listen('media:toggle', () => usePlayerStore.getState().togglePlay());
+  listen('media:next', () => usePlayerStore.getState().next());
+  listen('media:prev', () => handlePrev());
+  listen<number>('media:seek', (e) => seek(e.payload));
+  listen<number>('media:seek-relative', (e) => {
+    const offset = e.payload;
+    if (offset > 0) {
+      seek(Math.min(getCurrentTime() + offset, getDuration()));
+    } else {
+      seek(Math.max(getCurrentTime() + offset, 0));
+    }
+  });
+}
 
 /* ── Preloading ──────────────────────────────────────────────── */
 
@@ -1242,13 +1597,13 @@ function preloadEntry(track: Track) {
 }
 
 function preloadNow(tracks: Track[]) {
-  if (tracks.length === 0) return;
+  if (isAndroid() || tracks.length === 0) return;
   invoke('track_preload', { entries: tracks.map(preloadEntry) }).catch(console.error);
 }
 
 export function preloadTrack(track: Track) {
   cancelPreload();
-  if (!isHoverPreloadEnabled() || isLocalUrn(track.urn)) return;
+  if (isAndroid() || !isHoverPreloadEnabled() || isLocalUrn(track.urn)) return;
   preloadTimer = setTimeout(() => preloadNow([track]), 800);
 }
 
@@ -1262,12 +1617,12 @@ function canPreload(track: Track): boolean {
 }
 
 export function preloadUpcoming(track: Track) {
-  if (isAudioCacheDisabled() || !canPreload(track)) return;
+  if (isAndroid() || isAudioCacheDisabled() || !canPreload(track)) return;
   preloadNow([track]);
 }
 
 export function preloadQueue() {
-  if (isAudioCacheDisabled()) return;
+  if (isAndroid() || isAudioCacheDisabled()) return;
   const { queue, queueIndex } = usePlayerStore.getState();
   const upcoming = queue
     .slice(queueIndex + 1)

@@ -1514,5 +1514,54 @@
     "likes hors ligne",
     "enregistrer mes favoris"
   ],
-  "settings.cacheLimits": ["limite du cache", "taille max du cache", "combien d'espace utiliser"]
+  "settings.cacheLimits": ["limite du cache", "taille max du cache", "combien d'espace utiliser"],
+  "sync.cloud.title": [
+    "synchronisation cloud",
+    "synchronisation supabase",
+    "synchroniser bureau et android",
+    "synchroniser likes playlists file",
+    "position de lecture partagée"
+  ],
+  "sync.cloud.enabled": [
+    "activer la synchronisation cloud",
+    "désactiver la synchronisation",
+    "synchronisation automatique entre appareils",
+    "synchronisation temps réel",
+    "interrupteur de synchronisation"
+  ],
+  "sync.cloud.url": [
+    "url du projet supabase",
+    "adresse du serveur de synchronisation",
+    "point de terminaison supabase",
+    "hôte base de données cloud",
+    "lien backend sync"
+  ],
+  "sync.cloud.anonKey": [
+    "clé anon supabase",
+    "clé publique api supabase",
+    "jeton d'accès supabase",
+    "clé client cloud",
+    "anon key du projet"
+  ],
+  "sync.cloud.syncKey": [
+    "clé secrète de synchronisation",
+    "associer les appareils par clé",
+    "générer une clé de synchronisation",
+    "copier la sync key",
+    "secret partagé"
+  ],
+  "sync.cloud.deviceName": [
+    "nom de l'appareil",
+    "libellé de cet appareil",
+    "renommer l'appareil synchronisé",
+    "nom bureau ou android",
+    "identifiant d'appareil"
+  ],
+  "sync.cloud.status": [
+    "état de la synchronisation",
+    "synchroniser maintenant",
+    "modifications en attente hors ligne",
+    "forcer la resynchronisation",
+    "dernière synchronisation"
+  ]
 }

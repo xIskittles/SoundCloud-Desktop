@@ -28,10 +28,10 @@ export const SequenceFilter = React.memo(function SequenceFilter({
 
   return (
     <div
-      className={`relative flex h-8 items-center rounded-[10px] transition-all duration-300 ease-[var(--ease-apple)] focus-within:w-[240px] focus-within:bg-[var(--surface-ctrl-hi)] ${
+      className={`relative flex h-8 min-w-0 max-w-full flex-1 sm:flex-none items-center rounded-[10px] transition-all duration-300 ease-[var(--ease-apple)] sm:focus-within:w-[240px] focus-within:bg-[var(--surface-ctrl-hi)] ${
         active
-          ? 'w-[240px] bg-[var(--surface-ctrl-hi)]'
-          : 'w-[168px] bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)]'
+          ? 'sm:w-[240px] bg-[var(--surface-ctrl-hi)]'
+          : 'sm:w-[168px] bg-[var(--surface-ctrl)] hover:bg-[var(--surface-ctrl-hi)]'
       }`}
     >
       <span

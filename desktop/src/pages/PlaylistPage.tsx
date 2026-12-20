@@ -420,7 +420,7 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
   const trackCount = declaredCount || tracks.length;
   const canArrange = !hasNextPage && localTracks.length > 1;
   const sortToolbar = (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 max-w-full">
       {isOwner && sorted && canArrange && (
         <button
           type="button"
@@ -447,7 +447,7 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
       <style>{PLAYLIST_KEYFRAMES}</style>
 
       <div
-        className="relative z-10 max-w-[1320px] mx-auto px-4 md:px-8 pt-5 pb-10 space-y-7"
+        className="relative z-10 max-w-[1320px] min-w-0 mx-auto px-4 md:px-8 pt-5 pb-10 space-y-7"
         style={{ isolation: 'isolate' }}
       >
         <button
@@ -479,7 +479,6 @@ export const PlaylistPage = React.memo(function PlaylistPage() {
         />
 
         <CrateLedger playlist={playlist} tracks={ownTracks} />
-
 
         <SequenceList
           tracks={tracks}

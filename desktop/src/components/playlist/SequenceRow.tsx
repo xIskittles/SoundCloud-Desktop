@@ -2,13 +2,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { cancelPreload, preloadTrack } from '../../lib/audio';
 import { art, dur, fc } from '../../lib/formatters';
+import { musicIcon12, pauseWhite12, playWhite12, Trash2 } from '../../lib/icons';
 import { useScrollSafeHover } from '../../lib/scroll-activity';
-import {
-  musicIcon12,
-  pauseWhite12,
-  playWhite12,
-  Trash2,
-} from '../../lib/icons';
+import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { useRowPick } from '../../lib/useRowPick';
 import { useTrackContextMenu } from '../../lib/useTrackContextMenu';
 import { useTrackPlay } from '../../lib/useTrackPlay';
@@ -17,10 +13,14 @@ import { useTrackColumns } from '../music/columns/TrackColumns';
 import { LikeButton } from '../music/LikeButton';
 import { PlayNextButton } from '../music/PlayNextButton';
 import { SaveOfflineRowButton } from '../music/SaveOfflineButton';
-import { sameScdMeta, sameVideos } from '../../lib/track-rating';
 import { TrackRating } from '../music/TrackRating';
 import { TrackTitleArtist } from '../music/TrackTitleArtist';
-import { DragGrip, LIFTED_ROW_STYLE, useSortableActive, useSortableRow } from '../ui/SortableVirtualList';
+import {
+  DragGrip,
+  LIFTED_ROW_STYLE,
+  useSortableActive,
+  useSortableRow,
+} from '../ui/SortableVirtualList';
 
 const STATIC_GRIP = <DragGrip />;
 
@@ -107,21 +107,23 @@ function RowBody({
         </span>
       )}
 
-      <div
-        className="flex shrink-0 items-center justify-end gap-0.5"
-        style={{ width: columns.actions }}
-      >
-        {hovered && (
-          <>
-            <LikeButton track={track} />
-            <SaveOfflineRowButton track={track} />
-            <PlayNextButton
-              track={track}
-              className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-20 hover:text-ink-60 opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
-            />
-          </>
-        )}
-      </div>
+      {columns.actions > 0 && (
+        <div
+          className="flex shrink-0 items-center justify-end gap-0.5"
+          style={{ width: columns.actions }}
+        >
+          {hovered && (
+            <>
+              <LikeButton track={track} />
+              <SaveOfflineRowButton track={track} />
+              <PlayNextButton
+                track={track}
+                className="cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center text-ink-20 hover:text-ink-60 opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
+              />
+            </>
+          )}
+        </div>
+      )}
 
       <span className="text-[11px] text-ink-25 tabular-nums font-medium shrink-0 w-10 text-right">
         {dur(track.duration)}

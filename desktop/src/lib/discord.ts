@@ -8,6 +8,7 @@ import { getCurrentTime } from './audio';
 import { trackedInvoke as invoke } from './diagnostics';
 import { discordLyricLine, resetDiscordLyrics } from './discord-lyrics';
 import { isLocalUrn } from './local-library';
+import { isAndroid } from './platform';
 import { ROOM_CAPACITY } from './together/types';
 import { getArtistDisplay, getDisplayTitle } from './track-display';
 
@@ -195,108 +196,110 @@ function schedulePresenceSync(delayMs: number) {
   }, delayMs);
 }
 
-usePlayerStore.subscribe((state) => {
-  const { currentTrack, isPlaying } = state;
+if (!isAndroid() && typeof window !== 'undefined') {
+  usePlayerStore.subscribe((state) => {
+    const { currentTrack, isPlaying } = state;
 
-  const trackChanged = (currentTrack?.urn ?? null) !== lastUrn;
-  const playChanged = isPlaying !== lastPlaying;
+    const trackChanged = (currentTrack?.urn ?? null) !== lastUrn;
+    const playChanged = isPlaying !== lastPlaying;
 
-  if (!currentTrack) {
-    if (lastPlaying || trackChanged) {
-      void updatePresence();
+    if (!currentTrack) {
+      if (lastPlaying || trackChanged) {
+        void updatePresence();
+      }
+      if (syncTimer) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+      }
+      lastUrn = null;
+      lastLabel = '';
+      lastPlaying = false;
+      lastElapsed = 0;
+      return;
     }
-    if (syncTimer) {
-      clearTimeout(syncTimer);
-      syncTimer = null;
+
+    const label = `${getDisplayTitle(currentTrack)}\n${getArtistDisplay(currentTrack).primary}`;
+
+    if (trackChanged || playChanged || label !== lastLabel) {
+      cancelLyricSync();
+      lastUrn = currentTrack.urn;
+      lastLabel = label;
+      lastPlaying = isPlaying;
+      lastElapsed = Math.round(getCurrentTime());
+      schedulePresenceSync(CHANGE_DEBOUNCE_MS);
     }
-    lastUrn = null;
-    lastLabel = '';
-    lastPlaying = false;
-    lastElapsed = 0;
-    return;
-  }
+  });
 
-  const label = `${getDisplayTitle(currentTrack)}\n${getArtistDisplay(currentTrack).primary}`;
+  useSettingsStore.subscribe((state, prev) => {
+    const rpcSettingsChanged =
+      state.discordRpcEnabled !== prev.discordRpcEnabled ||
+      state.discordRpcMode !== prev.discordRpcMode ||
+      state.discordRpcStatus !== prev.discordRpcStatus ||
+      state.discordRpcShowButton !== prev.discordRpcShowButton ||
+      state.discordRpcHidePaused !== prev.discordRpcHidePaused ||
+      state.discordRpcLyrics !== prev.discordRpcLyrics;
 
-  if (trackChanged || playChanged || label !== lastLabel) {
-    cancelLyricSync();
-    lastUrn = currentTrack.urn;
-    lastLabel = label;
-    lastPlaying = isPlaying;
-    lastElapsed = Math.round(getCurrentTime());
-    schedulePresenceSync(CHANGE_DEBOUNCE_MS);
-  }
-});
+    if (!rpcSettingsChanged) return;
 
-useSettingsStore.subscribe((state, prev) => {
-  const rpcSettingsChanged =
-    state.discordRpcEnabled !== prev.discordRpcEnabled ||
-    state.discordRpcMode !== prev.discordRpcMode ||
-    state.discordRpcStatus !== prev.discordRpcStatus ||
-    state.discordRpcShowButton !== prev.discordRpcShowButton ||
-    state.discordRpcHidePaused !== prev.discordRpcHidePaused ||
-    state.discordRpcLyrics !== prev.discordRpcLyrics;
-
-  if (!rpcSettingsChanged) return;
-
-  if (!lyricsWanted()) {
-    cancelLyricSync();
-    resetDiscordLyrics();
-  }
-
-  if (!state.discordRpcEnabled) {
-    if (syncTimer) {
-      clearTimeout(syncTimer);
-      syncTimer = null;
+    if (!lyricsWanted()) {
+      cancelLyricSync();
+      resetDiscordLyrics();
     }
-    void clearPresence().finally(() => {
-      connected = false;
-      useDiscordStatusStore.setState({ status: 'idle' });
-      void invoke('discord_disconnect').catch(() => undefined);
-    });
-    return;
-  }
 
-  void updatePresence();
-});
+    if (!state.discordRpcEnabled) {
+      if (syncTimer) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+      }
+      void clearPresence().finally(() => {
+        connected = false;
+        useDiscordStatusStore.setState({ status: 'idle' });
+        void invoke('discord_disconnect').catch(() => undefined);
+      });
+      return;
+    }
 
-useTogetherStore.subscribe((state, prev) => {
-  if (state.room?.online.length !== prev.room?.online.length) {
-    schedulePresenceSync(CHANGE_DEBOUNCE_MS);
-  }
-});
-
-let lastTickAt = 0;
-
-listen<number>('audio:tick', (event) => {
-  const now = performance.now();
-  const sinceTick = (now - lastTickAt) / 1000;
-  lastTickAt = now;
-  const { currentTrack, isPlaying, playbackRate } = usePlayerStore.getState();
-  if (!currentTrack || !useSettingsStore.getState().discordRpcEnabled) return;
-
-  if (!connected) {
     void updatePresence();
-    return;
-  }
+  });
 
-  if (!isPlaying) return;
+  useTogetherStore.subscribe((state, prev) => {
+    if (state.room?.online.length !== prev.room?.online.length) {
+      schedulePresenceSync(CHANGE_DEBOUNCE_MS);
+    }
+  });
 
-  const elapsed = Math.round(event.payload);
-  const drift = Math.abs(elapsed - (lastElapsed + sinceTick * playbackRate));
+  let lastTickAt = 0;
 
-  // Re-sync Discord timestamps on manual seek / large jumps without spamming updates every second.
-  if (drift >= 2) {
-    lastElapsed = elapsed;
-    schedulePresenceSync(SEEK_DEBOUNCE_MS);
-  } else {
-    lastElapsed = elapsed;
-  }
+  listen<number>('audio:tick', (event) => {
+    const now = performance.now();
+    const sinceTick = (now - lastTickAt) / 1000;
+    lastTickAt = now;
+    const { currentTrack, isPlaying, playbackRate } = usePlayerStore.getState();
+    if (!currentTrack || !useSettingsStore.getState().discordRpcEnabled) return;
 
-  if (lyricsWanted() && currentLyric() !== lastLyric) scheduleLyricSync();
-});
+    if (!connected) {
+      void updatePresence();
+      return;
+    }
 
-setInterval(() => {
-  if (Date.now() - lastPushAt < LYRIC_MIN_INTERVAL_MS) return;
-  if (usePlayerStore.getState().currentTrack) void updatePresence();
-}, HEARTBEAT_MS);
+    if (!isPlaying) return;
+
+    const elapsed = Math.round(event.payload);
+    const drift = Math.abs(elapsed - (lastElapsed + sinceTick * playbackRate));
+
+    // Re-sync Discord timestamps on manual seek / large jumps without spamming updates every second.
+    if (drift >= 2) {
+      lastElapsed = elapsed;
+      schedulePresenceSync(SEEK_DEBOUNCE_MS);
+    } else {
+      lastElapsed = elapsed;
+    }
+
+    if (lyricsWanted() && currentLyric() !== lastLyric) scheduleLyricSync();
+  });
+
+  setInterval(() => {
+    if (Date.now() - lastPushAt < LYRIC_MIN_INTERVAL_MS) return;
+    if (usePlayerStore.getState().currentTrack) void updatePresence();
+  }, HEARTBEAT_MS);
+}

@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 mod api_download;
 mod commands;
 mod direct_download;

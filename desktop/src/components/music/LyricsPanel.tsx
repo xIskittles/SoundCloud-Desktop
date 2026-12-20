@@ -1,21 +1,22 @@
-import React, {useEffect, useRef} from 'react';
-import {getAccentCssVars} from '../../lib/apply-theme';
-import {useCoverPalette} from '../../lib/cover-palette';
-import {art} from '../../lib/formatters';
-import {useScheme} from '../../lib/scheme';
-import {activeLook} from '../../lib/themes/records';
-import {useLyricsStore} from '../../stores/lyrics';
-import {usePlayerStore} from '../../stores/player';
-import {useSettingsStore} from '../../stores/settings';
-import {useThemesStore} from '../../stores/themes';
-import {LyricsBackdrop, useArtworkColor} from './lyrics/LyricsBackdrop';
-import {LyricsHeader} from './lyrics/LyricsHeader';
-import {LyricsPane} from './lyrics/LyricsPane';
-import {LyricsVisualizer} from './lyrics/LyricsVisualizer';
-import {SplitDivider} from './lyrics/SplitDivider';
-import {TimedCommentsRail} from './lyrics/TimedComments';
-import {TrackColumn} from './lyrics/TrackColumn';
-import {PlayerVideo} from './lyrics/TrackVideo';
+import React, { useEffect, useRef } from 'react';
+import { getAccentCssVars } from '../../lib/apply-theme';
+import { useCoverPalette } from '../../lib/cover-palette';
+import { art } from '../../lib/formatters';
+import { useIsMobileLayout } from '../../lib/mobile-layout';
+import { useScheme } from '../../lib/scheme';
+import { activeLook } from '../../lib/themes/records';
+import { useLyricsStore } from '../../stores/lyrics';
+import { usePlayerStore } from '../../stores/player';
+import { useSettingsStore } from '../../stores/settings';
+import { useThemesStore } from '../../stores/themes';
+import { LyricsBackdrop, useArtworkColor } from './lyrics/LyricsBackdrop';
+import { LyricsHeader } from './lyrics/LyricsHeader';
+import { LyricsPane } from './lyrics/LyricsPane';
+import { LyricsVisualizer } from './lyrics/LyricsVisualizer';
+import { SplitDivider } from './lyrics/SplitDivider';
+import { TimedCommentsRail } from './lyrics/TimedComments';
+import { TrackColumn } from './lyrics/TrackColumn';
+import { PlayerVideo } from './lyrics/TrackVideo';
 
 /* ── Lyrics Panel (fullscreen) ────────────────────────────────
  * Thin shell: immersive backdrop (wallpaper-aware) + floating header (close is
@@ -38,6 +39,7 @@ export const LyricsPanel = React.memo(() => {
   const visualizerEnabled = useSettingsStore((s) => s.lyricsVisualizer);
   const videoBehind = useSettingsStore((s) => s.videoPlace) === 'background';
   const scheme = useScheme();
+  const isMobile = useIsMobileLayout();
   const accentColor = useSettingsStore((s) => s.accentColor);
   const coverAccent = useSettingsStore((s) => s.coverAccent);
   const palette = useCoverPalette(coverAccent);
@@ -62,52 +64,56 @@ export const LyricsPanel = React.memo(() => {
     <div
       data-ui="lyrics"
       data-scheme="dark"
+      data-mobile={isMobile ? '1' : undefined}
       style={scheme === 'white' ? (getAccentCssVars(darkAccent) as React.CSSProperties) : undefined}
       className="fixed inset-0 z-[65] flex flex-col overflow-hidden animate-fade-in-up bg-[rgb(var(--paper))]"
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.dataset.settled = '';
       }}
     >
-        <LyricsBackdrop artworkSrc={artwork500} color={artworkColor}/>
-        {videoBehind && <PlayerVideo track={track} host="player-background"/>}
-        {visualizerEnabled && <LyricsVisualizer/>}
+      <LyricsBackdrop artworkSrc={artwork500} color={artworkColor} />
+      {videoBehind && <PlayerVideo track={track} host="player-background" />}
+      {visualizerEnabled && <LyricsVisualizer />}
 
-        <LyricsHeader
-            track={track}
-            tab={tab}
-            rightPanelOpen={rightPanelOpen}
-            onSelectTab={(next) => {
-                if (rightPanelOpen && tab === next) {
-                    setRightPanelOpen(false);
-                } else {
-                    setTab(next);
-                    setRightPanelOpen(true);
-                }
-            }}
-            onTogglePanel={toggleRightPanel}
-            onClose={close}
-        />
+      <LyricsHeader
+        track={track}
+        tab={tab}
+        rightPanelOpen={rightPanelOpen}
+        onSelectTab={(next) => {
+          if (rightPanelOpen && tab === next) {
+            setRightPanelOpen(false);
+          } else {
+            setTab(next);
+            setRightPanelOpen(true);
+          }
+        }}
+        onTogglePanel={toggleRightPanel}
+        onClose={close}
+      />
 
       {rightPanelOpen ? (
         <div
           ref={splitLayoutRef}
+          data-ui="lyrics-split"
           className="relative z-10 grid flex-1 min-h-0 pt-16"
           style={{
             isolation: 'isolate',
-            gridTemplateColumns: `${splitPercent}% ${100 - splitPercent}%`,
+            gridTemplateColumns: isMobile ? '1fr' : `${splitPercent}% ${100 - splitPercent}%`,
           }}
         >
-          <div className="min-w-0 min-h-0">
+          <div data-ui="lyrics-track-col" className="min-w-0 min-h-0">
             <TrackColumn track={track} />
           </div>
 
-          <SplitDivider
-            splitRatio={splitRatio}
-            onChange={setSplitRatio}
-            layoutRef={splitLayoutRef}
-          />
+          {!isMobile && (
+            <SplitDivider
+              splitRatio={splitRatio}
+              onChange={setSplitRatio}
+              layoutRef={splitLayoutRef}
+            />
+          )}
 
-          <div className="min-w-0 min-h-0 flex flex-col relative">
+          <div data-ui="lyrics-right-col" className="min-w-0 min-h-0 flex flex-col relative">
             {tab === 'comments' ? (
               <TimedCommentsRail trackUrn={track.urn} />
             ) : (
@@ -117,7 +123,8 @@ export const LyricsPanel = React.memo(() => {
         </div>
       ) : (
         <div
-            className="relative z-10 flex-1 flex items-center justify-center min-h-0 pt-16"
+          data-ui="lyrics-focus"
+          className="relative z-10 flex-1 flex items-center justify-center min-h-0 pt-16"
           style={{ isolation: 'isolate' }}
         >
           <TrackColumn track={track} maxArt="max-w-[min(400px,44vh)]" />

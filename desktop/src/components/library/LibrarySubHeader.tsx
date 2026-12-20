@@ -34,7 +34,7 @@ export const LibrarySubHeader = memo(function LibrarySubHeader({
         <SyncStatusChip quietWhenSynced />
       </div>
       <div className="flex items-end justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3 min-w-0 max-w-full">
           <h1 className="truncate text-[26px] font-bold leading-tight tracking-tight text-ink md:text-[30px]">
             {title}
           </h1>
@@ -44,10 +44,10 @@ export const LibrarySubHeader = memo(function LibrarySubHeader({
         </div>
 
         {(onFilter || actions) && (
-          <div className="flex items-center justify-end gap-2 flex-1 min-w-min">
+          <div className="flex w-full sm:w-auto flex-wrap items-center justify-end gap-2 flex-1 min-w-0">
             {actions}
             {onFilter && (
-              <div className="relative min-w-[200px] max-w-[320px] flex-1">
+              <div className="relative w-full sm:w-auto min-w-0 sm:min-w-[200px] sm:max-w-[320px] flex-1">
                 <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
                   <SearchIcon size={15} className="text-ink-30" />
                 </div>

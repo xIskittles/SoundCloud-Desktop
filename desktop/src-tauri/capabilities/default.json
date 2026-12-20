@@ -114,6 +114,9 @@
           "path": "$APPDATA/sc-settings.json"
         },
         {
+          "path": "$APPDATA/sc-sync.json"
+        },
+        {
           "path": "$APPDATA/sc-themes.json"
         },
         {

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ClipboardPaste, Loader2, MicVocal, RotateCcw, Search } from '../../../lib/icons';
 import { isLocalUrn } from '../../../lib/local-library';
 import { getLyricsByTrack } from '../../../lib/lyrics';
+import { useIsMobileLayout } from '../../../lib/mobile-layout';
 import type { Track } from '../../../stores/player';
 import { type AttachTab, LyricsAttach } from './LyricsAttach';
 import { LyricsBar } from './LyricsBar';
@@ -20,10 +21,14 @@ function pendingPollDelay(waitedMs: number): number | false {
   return waitedMs < PENDING_FAST_WINDOW_MS ? PENDING_POLL_FAST_MS : PENDING_POLL_SLOW_MS;
 }
 
-const primaryButton =
+const primaryButtonDesktop =
   'h-9 px-4 flex items-center gap-1.5 rounded-full text-[13px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
-const quietButton =
+const primaryButtonMobile =
+  'min-h-[44px] min-w-[44px] px-4 flex items-center gap-1.5 rounded-full text-[13px] font-semibold bg-accent text-accent-contrast hover:bg-accent-hover transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
+const quietButtonDesktop =
   'h-9 px-4 flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-ink-60 bg-ink/[0.06] hover:bg-ink/[0.12] hover:text-ink transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
+const quietButtonMobile =
+  'min-h-[44px] min-w-[44px] px-4 flex items-center gap-1.5 rounded-full text-[13px] font-semibold text-ink-60 bg-ink/[0.06] hover:bg-ink/[0.12] hover:text-ink transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent/60';
 
 const LyricsMessage = ({
   title,
@@ -37,6 +42,9 @@ const LyricsMessage = ({
   onRetry?: () => void;
 }) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobileLayout();
+  const primaryButton = isMobile ? primaryButtonMobile : primaryButtonDesktop;
+  const quietButton = isMobile ? quietButtonMobile : quietButtonDesktop;
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-4 px-12 text-center">

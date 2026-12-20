@@ -2717,6 +2717,45 @@
       "notFound": "SoundCloud не нашел этот список",
       "forbidden": "SoundCloud закрыл доступ к этому списку",
       "unavailable": "SoundCloud не отдает данные"
+    },
+    "cloud": {
+      "title": "Облачная синхронизация (ПК ↔ Android)",
+      "desc": "Мгновенная двусторонняя синхронизация лайков, плейлистов, истории, очереди и позиции через Supabase",
+      "enabled": "Включить облачную синхронизацию",
+      "enabledDesc": "Синхронизация в реальном времени и буферизация изменений при отсутствии сети",
+      "url": "Supabase URL",
+      "urlDesc": "URL вашего проекта Supabase (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Supabase Anon Key",
+      "anonKeyDesc": "Публичный anon-ключ из настроек проекта Supabase → API",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "Общий ключ синхронизации",
+      "syncKeyDesc": "Введите один и тот же секретный ключ на ПК и Android для защиты данных по RLS",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "Сгенерировать",
+      "copy": "Копировать",
+      "copied": "Ключ синхронизации скопирован",
+      "show": "Показать",
+      "hide": "Скрыть",
+      "deviceName": "Имя устройства",
+      "deviceNameDesc": "Метка этого устройства для разрешения конфликтов",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "Состояние синхронизации",
+      "syncNow": "Синхронизировать",
+      "resetWatermarks": "Полная сверка",
+      "outboxCount_one": "{{count}} в очереди",
+      "outboxCount_few": "{{count}} в очереди",
+      "outboxCount_many": "{{count}} в очереди",
+      "lastSynced": "Синхронизировано в {{time}}",
+      "neverSynced": "Ещё не синхронизировано",
+      "notConfigured": "Укажите Supabase URL, Anon Key и Sync Key для подключения",
+      "stateDisabled": "Выкл.",
+      "stateIdle": "Ожидание",
+      "stateConnecting": "Подключение",
+      "stateSynced": "Синхронизировано",
+      "stateSyncing": "Синхронизация",
+      "stateOffline": "Офлайн",
+      "stateError": "Ошибка"
     }
   },
   "upload": {
@@ -3323,6 +3362,31 @@
       "eightD": "8D",
       "bass": "Бас",
       "custom": "Свои"
+    }
+  },
+  "mobile": {
+    "home": "Главная",
+    "search": "Поиск",
+    "moments": "Моменты",
+    "library": "Библиотека",
+    "settings": "Настройки",
+    "openPlayer": "Открыть плеер",
+    "closePlayer": "Закрыть плеер",
+    "swipeDownHint": "Потяните вниз, чтобы закрыть",
+    "queue": "Очередь",
+    "lyrics": "Текст",
+    "like": "Нравится",
+    "unlike": "Убрать лайк",
+    "searchPlaceholder": "Поиск треков, артистов, ссылок...",
+    "noTrack": "Ничего не играет",
+    "profile": "Профиль",
+    "more": "Ещё",
+    "route": {
+      "track": "Трек",
+      "playlist": "Плейлист",
+      "user": "Профиль",
+      "artist": "Артист",
+      "album": "Альбом"
     }
   }
 }

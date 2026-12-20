@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { useSettingsStore } from '../../stores/settings';
 import { trackedInvoke as invoke } from '../diagnostics';
+import { isAndroid } from '../platform';
 import { GLOBAL_HOTKEY_ACTIONS, type GlobalHotkeyAction, withDefaults } from './actions';
 
 export type HotkeyStatus = 'active' | 'taken' | 'invalid';
@@ -39,6 +40,7 @@ function desiredBindings() {
 }
 
 export function syncGlobalHotkeys() {
+  if (isAndroid()) return Promise.resolve();
   pending = pending.then(async () => {
     try {
       const outcomes = await invoke<HotkeyOutcome[]>('hotkeys_apply', {
@@ -57,12 +59,14 @@ export function syncGlobalHotkeys() {
 }
 
 export function suspendGlobalHotkeys(value: boolean) {
+  if (isAndroid()) return;
   if (suspended === value) return;
   suspended = value;
   void syncGlobalHotkeys();
 }
 
 export function loadHotkeyBackend() {
+  if (isAndroid()) return;
   invoke<HotkeyBackend>('hotkeys_backend')
     .then((backend) => useHotkeyRuntime.setState({ backend }))
     .catch(() => {});

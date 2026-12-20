@@ -137,10 +137,15 @@ fn write_state(path: &Path, state: &AuthState) -> std::io::Result<()> {
 }
 
 fn gate_effects(app: &AppHandle, premium: bool) {
-    if let Some(audio) = app.try_state::<crate::audio::AudioState>() {
-        audio.sound.lock().unwrap().effects.set_premium(premium);
+    #[cfg(not(target_os = "android"))]
+    {
+        if let Some(audio) = app.try_state::<crate::audio::AudioState>() {
+            audio.sound.lock().unwrap().effects.set_premium(premium);
+        }
+        crate::voice::star_changed(app, premium);
     }
-    crate::voice::star_changed(app, premium);
+    #[cfg(target_os = "android")]
+    let _ = (app, premium);
 }
 
 #[tauri::command]
@@ -187,6 +192,7 @@ pub async fn auth_set_premium(
         log_native(&app, "ERROR", format!("[auth] premium persist failed: {e}"));
     }
     app.emit(EVENT, guard.clone()).ok();
+    #[cfg(not(target_os = "android"))]
     crate::track_cache::premium_changed(&app);
     Ok(())
 }

@@ -91,7 +91,7 @@ function AlbumHeroImpl({ album, hasStar, aura, glow }: AlbumHeroProps) {
           aura={aura}
         />
 
-        <div className="flex-1 min-w-0 flex flex-col gap-5 text-center @min-[740px]:text-left">
+        <div className="w-full max-w-full flex-1 min-w-0 flex flex-col gap-5 text-center @min-[740px]:text-left">
           <div className="flex flex-wrap items-center gap-2 justify-center @min-[740px]:justify-start">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-ctrl)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-70">
               <Disc3 size={11} /> {kindLabel}
@@ -104,7 +104,7 @@ function AlbumHeroImpl({ album, hasStar, aura, glow }: AlbumHeroProps) {
           </div>
 
           <h1
-            className="text-5xl @min-[512px]:text-7xl font-black leading-[0.85] tracking-tighter wrap-break-word max-w-full"
+            className="text-3xl @min-[512px]:text-6xl @min-[740px]:text-7xl font-black leading-[0.9] tracking-tighter break-words w-full max-w-full"
             style={
               hasStar
                 ? {

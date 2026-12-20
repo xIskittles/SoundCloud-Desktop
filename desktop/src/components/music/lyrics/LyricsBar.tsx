@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loader2, Pencil, RotateCcw, User, WifiOff } from '../../../lib/icons';
 import type { LyricsResult, LyricsSource } from '../../../lib/lyrics';
+import { useIsMobileLayout } from '../../../lib/mobile-layout';
 import { removeOwnLyrics } from '../../../lib/own-lyrics';
 
 const SOURCE_LABELS: Record<LyricsSource, string> = {
@@ -14,8 +15,10 @@ const SOURCE_LABELS: Record<LyricsSource, string> = {
   none: '',
 };
 
-const barButton =
+const barButtonDesktop =
   'h-8 px-2.5 flex items-center gap-1.5 rounded-full text-[11px] font-semibold text-ink-30 hover:text-ink-80 hover:bg-[#1d1d20] transition-colors cursor-pointer outline-none disabled:cursor-default disabled:opacity-60';
+const barButtonMobile =
+  'min-h-[44px] min-w-[44px] px-3 flex items-center gap-1.5 rounded-full text-[11px] font-semibold text-ink-30 hover:text-ink-80 hover:bg-[#1d1d20] transition-colors cursor-pointer outline-none disabled:cursor-default disabled:opacity-60';
 
 const SourceMark = ({ lyrics }: { lyrics: LyricsResult }) => {
   const { t } = useTranslation();
@@ -67,6 +70,8 @@ export const LyricsBar = React.memo(
     children?: React.ReactNode;
   }) => {
     const { t } = useTranslation();
+    const isMobile = useIsMobileLayout();
+    const barButton = isMobile ? barButtonMobile : barButtonDesktop;
     const [resetting, setResetting] = useState(false);
 
     const reset = () => {
@@ -77,7 +82,11 @@ export const LyricsBar = React.memo(
     };
 
     return (
-      <div className="flex items-center justify-between gap-2 px-12 pt-3 pb-0">
+      <div
+        className={`flex items-center justify-between gap-2 ${
+          isMobile ? 'flex-wrap px-3 pt-2 pb-0' : 'px-12 pt-3 pb-0'
+        }`}
+      >
         <SourceMark lyrics={lyrics} />
         {children}
         <div className="flex items-center gap-0.5">

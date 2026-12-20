@@ -1,28 +1,42 @@
 mod app;
+#[cfg(not(target_os = "android"))]
 mod audio;
 mod auth;
+#[cfg(not(target_os = "android"))]
 mod chat;
 mod diag;
+#[cfg(not(target_os = "android"))]
 mod discord;
 mod import;
+#[cfg(not(target_os = "android"))]
 mod local_library;
 mod network;
+#[cfg(not(target_os = "android"))]
 mod obs;
+#[cfg(not(target_os = "android"))]
 mod pay_card;
 mod rt;
 mod scrobble;
 mod shared;
+#[cfg(not(target_os = "android"))]
 mod track_cache;
+#[cfg(not(target_os = "android"))]
 mod upload;
+#[cfg(not(target_os = "android"))]
 mod video_cache;
+#[cfg(not(target_os = "android"))]
 mod voice;
 
 use std::sync::Arc;
 use std::time::Duration;
-use tauri::{Emitter, Manager};
+#[cfg(not(target_os = "android"))]
+use tauri::Emitter;
+use tauri::Manager;
 
+#[cfg(not(target_os = "android"))]
 use discord::DiscordState;
 use network::server::ServerState;
+#[cfg(not(target_os = "android"))]
 use obs::ObsState;
 use scrobble::ScrobbleState;
 
@@ -34,14 +48,18 @@ pub fn run() {
     app::diagnostics::init_log_file();
     app::diagnostics::install_panic_hook();
     let _ = rustls::crypto::ring::default_provider().install_default();
-    app::render_mode::apply_before_launch();
-    app::webview_data::wipe_before_launch();
+    #[cfg(not(target_os = "android"))]
+    {
+        app::render_mode::apply_before_launch();
+        app::webview_data::wipe_before_launch();
+    }
     #[cfg(windows)]
     app::webview2::exit_if_runtime_missing();
 
     let builder = tauri::Builder::<rt::Rt>::new();
 
-    builder
+    #[cfg(not(target_os = "android"))]
+    let builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             if app::launch_flags::has_no_custom_css(&args) {
                 let _ = app.emit_to("main", "safe-mode", ());
@@ -50,14 +68,7 @@ pub fn run() {
                 app::visibility::show_main(app);
             }
         }))
-        .plugin(tauri_plugin_deep_link::init())
-        .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_http::init())
-        .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_notification::init())
         .plugin(app::hotkeys::plugin())
-        .plugin(app::navigation::plugin())
         .register_asynchronous_uri_scheme_protocol("scproxy", |_ctx, request, responder| {
             let Some(state) = network::proxy::STATE.get() else {
                 responder.respond(
@@ -71,14 +82,27 @@ pub fn run() {
             state.rt_handle.spawn(async move {
                 responder.respond(network::proxy::handle_uri(request).await);
             });
-        })
+        });
+
+    let builder = builder
+        .plugin(tauri_plugin_deep_link::init())
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_notification::init())
         .setup(move |app| {
+            #[cfg(target_os = "android")]
+            app::diagnostics::init_for_app(app.handle());
             #[cfg(windows)]
             app::webview2::exit_if_main_window_missing(app);
-            app::taskbar::attach(app);
-            app::autostart::reveal_main_window(app);
-            app::autostart::refresh_entry(app);
-            app::updater::register(app);
+            #[cfg(not(target_os = "android"))]
+            {
+                app::taskbar::attach(app);
+                app::autostart::reveal_main_window(app);
+                app::autostart::refresh_entry(app);
+                app::updater::register(app);
+            }
             app::deep_link::attach(app.handle());
 
             let cache_dir = app
@@ -90,7 +114,9 @@ pub fn run() {
                 .app_data_dir()
                 .expect("failed to resolve app data dir");
 
+            #[cfg(not(target_os = "android"))]
             let storage = Arc::new(app::storage::StorageLocation::init(&cache_dir, &data_dir));
+            #[cfg(not(target_os = "android"))]
             let audio_dirs = storage.audio_dirs();
 
             let assets_dir = cache_dir.join("assets");
@@ -99,8 +125,12 @@ pub fn run() {
             let wallpapers_dir = cache_dir.join("wallpapers");
             std::fs::create_dir_all(&wallpapers_dir).ok();
 
-            let local_covers_dir = local_library::covers_dir(&data_dir);
-            std::fs::create_dir_all(&local_covers_dir).ok();
+            #[cfg(not(target_os = "android"))]
+            let local_covers_dir = {
+                let dir = local_library::covers_dir(&data_dir);
+                std::fs::create_dir_all(&dir).ok();
+                dir
+            };
 
             let css_assets_dir = data_dir.join("css-assets");
             std::fs::create_dir_all(&css_assets_dir).ok();
@@ -111,6 +141,7 @@ pub fn run() {
             let images_dir = data_dir.join("images");
             std::fs::create_dir_all(&images_dir).ok();
 
+            #[cfg(not(target_os = "android"))]
             let video_cache = video_cache::VideoCache::init(cache_dir.join("video"));
 
             network::edge::init(data_dir.clone());
@@ -142,6 +173,7 @@ pub fn run() {
                 })
                 .ok();
 
+            #[cfg(not(target_os = "android"))]
             let (static_port, proxy_port) = rt.block_on(network::server::start_all(
                 wallpapers_dir,
                 local_covers_dir,
@@ -149,6 +181,9 @@ pub fn run() {
                 theme_files_dir,
                 video_cache.clone(),
             ));
+            #[cfg(target_os = "android")]
+            let (static_port, proxy_port) = (0u16, 0u16);
+
             let rt_handle = rt.handle().clone();
             network::dns::init(rt_handle.clone());
             network::netcheck::init(app.handle().clone(), rt_handle.clone(), data_dir.clone());
@@ -162,51 +197,61 @@ pub fn run() {
                 rt.block_on(std::future::pending::<()>());
             });
 
-            video_cache.start();
-            app.manage(video_cache);
+            #[cfg(not(target_os = "android"))]
+            {
+                video_cache.start();
+                app.manage(video_cache);
+            }
             app.manage(Arc::new(ServerState {
                 static_port,
                 proxy_port,
             }));
             app::diagnostics::mark_session_started(app.handle());
-            app::diagnostics::log_linux_render_env(app.handle());
-            app::diagnostics::start_linux_fd_monitor(app.handle());
+            #[cfg(not(target_os = "android"))]
+            {
+                app::diagnostics::log_linux_render_env(app.handle());
+                app::diagnostics::start_linux_fd_monitor(app.handle());
+            }
             network::health::start(data_dir.clone(), app.handle().clone(), rt_handle.clone());
-            app.manage(Arc::new(DiscordState::default()));
-            app.manage(Arc::new(ObsState::default()));
 
-            let ffmpeg_dir = cache_dir.join("ffmpeg");
-            std::fs::create_dir_all(&ffmpeg_dir).ok();
+            #[cfg(not(target_os = "android"))]
+            {
+                app.manage(Arc::new(DiscordState::default()));
+                app.manage(Arc::new(ObsState::default()));
 
-            let mut track_cache_state =
-                track_cache::init(audio_dirs.audio, audio_dirs.liked, audio_dirs.incoming);
-            track_cache_state.set_app_handle(app.handle().clone());
-            let recovery_state = track_cache_state.clone();
-            app.manage(track_cache_state);
-            let sweeper = storage.clone();
-            std::thread::spawn(move || sweeper.sweep_stale_roots());
-            app.manage(storage);
-            // Acquire ffmpeg (system PATH or one-time download) in the background,
-            // then sweep interrupted temps and resume transcoding raw files left
-            // by a previous crash/close.
-            rt_handle.spawn(async move {
-                recovery_state.init_ffmpeg(ffmpeg_dir).await;
-                recovery_state.recover_incoming().await;
-            });
+                let ffmpeg_dir = cache_dir.join("ffmpeg");
+                std::fs::create_dir_all(&ffmpeg_dir).ok();
 
-            let audio_state = audio::init(app.handle());
-            let analyser_buffer = audio_state.analyser_buffer.clone();
-            app.manage(audio_state);
-            app::visibility::start_watch(app.handle());
-            audio::start_tick_emitter(app.handle());
-            audio::start_media_controls(app.handle());
-            audio::start_default_output_monitor(app.handle());
-            audio::start_fft_thread(app.handle().clone(), analyser_buffer);
+                let mut track_cache_state =
+                    track_cache::init(audio_dirs.audio, audio_dirs.liked, audio_dirs.incoming);
+                track_cache_state.set_app_handle(app.handle().clone());
+                let recovery_state = track_cache_state.clone();
+                app.manage(track_cache_state);
+                let sweeper = storage.clone();
+                std::thread::spawn(move || sweeper.sweep_stale_roots());
+                app.manage(storage);
+                // Acquire ffmpeg (system PATH or one-time download) in the background,
+                // then sweep interrupted temps and resume transcoding raw files left
+                // by a previous crash/close.
+                rt_handle.spawn(async move {
+                    recovery_state.init_ffmpeg(ffmpeg_dir).await;
+                    recovery_state.recover_incoming().await;
+                });
 
-            app.manage(app::popover::TrayState::load(&data_dir));
-            app.manage(app::app_icon::AppIcon::load(&data_dir));
-            app::app_icon::restore(app.handle());
-            app::tray::setup_tray(app).expect("failed to setup tray");
+                let audio_state = audio::init(app.handle());
+                let analyser_buffer = audio_state.analyser_buffer.clone();
+                app.manage(audio_state);
+                app::visibility::start_watch(app.handle());
+                audio::start_tick_emitter(app.handle());
+                audio::start_media_controls(app.handle());
+                audio::start_default_output_monitor(app.handle());
+                audio::start_fft_thread(app.handle().clone(), analyser_buffer);
+
+                app.manage(app::popover::TrayState::load(&data_dir));
+                app.manage(app::app_icon::AppIcon::load(&data_dir));
+                app::app_icon::restore(app.handle());
+                app::tray::setup_tray(app).expect("failed to setup tray");
+            }
 
             app.manage(ScrobbleState::init(
                 data_dir.clone(),
@@ -217,21 +262,28 @@ pub fn run() {
 
             let auth_state =
                 auth::SessionStore::init(data_dir.clone(), auth_http_client, rt_handle.clone());
-            let premium = auth_state.premium_at_start();
-            app.state::<audio::AudioState>()
-                .sound
-                .lock()
-                .unwrap()
-                .effects
-                .set_premium(premium);
+            #[cfg(not(target_os = "android"))]
+            {
+                let premium = auth_state.premium_at_start();
+                app.state::<audio::AudioState>()
+                    .sound
+                    .lock()
+                    .unwrap()
+                    .effects
+                    .set_premium(premium);
+                app.manage(Arc::new(pay_card::PayCard::new(
+                    &data_dir,
+                    rt_handle.clone(),
+                )));
+            }
             app.manage(auth_state);
-            app.manage(Arc::new(pay_card::PayCard::new(
-                &data_dir,
-                rt_handle.clone(),
-            )));
 
             Ok(())
         })
+        .plugin(app::navigation::plugin());
+
+    #[cfg(not(target_os = "android"))]
+    let builder = builder
         .on_window_event(|window, event| match event {
             tauri::WindowEvent::CloseRequested { .. }
                 if window.label() == pay_card::page::LABEL => {}
@@ -442,7 +494,74 @@ pub fn run() {
             network::wallpapers::wallpaper_search,
             app::desktop_wallpaper::desktop_wallpaper_found,
             app::desktop_wallpaper::desktop_wallpaper_sync,
-        ])
+        ]);
+
+    #[cfg(target_os = "android")]
+    let builder = builder.invoke_handler(tauri::generate_handler![
+        network::server::get_server_ports,
+        app::diagnostics::diagnostics_log,
+        app::diagnostics::diagnostics_log_dir,
+        app::diagnostics::diagnostics_open_log_dir,
+        app::diagnostics::diagnostics_reveal_log,
+        app::store_files::store_flush,
+        app::launch_flags::custom_css_suppressed,
+        app::deep_link::deep_link_parse,
+        app::deep_link::deep_link_take_pending,
+        app::themes::theme_file_store,
+        app::themes::theme_files_gc,
+        app::themes::sentinel::theme_alive,
+        app::themes::sentinel::theme_sentinel_read,
+        app::themes::sentinel::theme_sentinel_write,
+        app::themes::sentinel::theme_sentinel_clear,
+        app::themes::sentinel::theme_mark_reload,
+        app::visibility::show_main_window,
+        scrobble::scrobble_status,
+        scrobble::scrobble_refresh,
+        scrobble::scrobble_disconnect,
+        scrobble::scrobble_now_playing,
+        scrobble::scrobble_submit,
+        scrobble::lastfm_auth_start,
+        scrobble::lastfm_auth_finish,
+        scrobble::lastfm_auth_cancel,
+        scrobble::listenbrainz_connect,
+        import::import_start,
+        import::import_stop,
+        import::import_detect,
+        import::import_text_preview,
+        import::import_ym_library,
+        import::import_read_list_file,
+        import::import_notify,
+        import::import_sync_pull,
+        import::import_syncable,
+        import::import_sync_load,
+        import::import_sync_store,
+        network::image_cache::maintenance::image_cache_size,
+        network::image_cache::maintenance::image_cache_clear,
+        network::image_cache::maintenance::image_cache_enforce_limit,
+        auth::auth_status,
+        auth::auth_set_session,
+        auth::auth_logout,
+        auth::auth_set_premium,
+        network::edge::edge_config,
+        network::edge::edge_note,
+        network::fetch::net_fetch,
+        network::fetch::net_fetch_cancel,
+        diag::commands::diag_error,
+        diag::commands::diag_bundle,
+        diag::commands::diag_queue_batch,
+        diag::commands::diag_queue_settle,
+        diag::commands::diag_save_file,
+        diag::commands::diag_session,
+        diag::commands::diag_set_reporting,
+        network::netcheck::net_check_run,
+        network::netcheck::net_status_verdict,
+        network::netcheck::net_check_auto,
+        network::netcheck::net_check_last,
+        network::netcheck::net_check_report_text,
+        network::wallpapers::wallpaper_search,
+    ]);
+
+    builder
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app, event| match event {

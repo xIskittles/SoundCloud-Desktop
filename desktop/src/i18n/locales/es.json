@@ -2696,6 +2696,45 @@
       "notFound": "SoundCloud no encuentra esta lista",
       "forbidden": "SoundCloud cerró el acceso a esta lista",
       "unavailable": "SoundCloud no devuelve datos"
+    },
+    "cloud": {
+      "title": "Sincronización en la nube (Escritorio ↔ Android)",
+      "desc": "Sincronización bidireccional instantánea de me gusta, listas, historial, cola y posición con Supabase",
+      "enabled": "Activar sincronización en la nube",
+      "enabledDesc": "Sincroniza en tiempo real y guarda cambios pendientes sin conexión",
+      "url": "URL de Supabase",
+      "urlDesc": "URL de tu proyecto Supabase (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Clave Anon de Supabase",
+      "anonKeyDesc": "Clave pública anon en Supabase Project Settings → API",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "Clave de sincronización compartida",
+      "syncKeyDesc": "Introduce la misma clave secreta en Escritorio y Android",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "Generar",
+      "copy": "Copiar",
+      "copied": "Clave copiada",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "deviceName": "Nombre del dispositivo",
+      "deviceNameDesc": "Etiqueta usada para identificar este dispositivo",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "Estado de sincronización",
+      "syncNow": "Sincronizar ahora",
+      "resetWatermarks": "Resincronizar todo",
+      "outboxCount_one": "{{count}} pendiente",
+      "outboxCount_other": "{{count}} pendientes",
+      "outboxCount_many": "{{count}} pendientes",
+      "lastSynced": "Última sincronización: {{time}}",
+      "neverSynced": "Aún sin sincronizar",
+      "notConfigured": "Introduce URL de Supabase, Anon Key y Sync Key",
+      "stateDisabled": "Desactivado",
+      "stateIdle": "Inactivo",
+      "stateConnecting": "Conectando",
+      "stateSynced": "Sincronizado",
+      "stateSyncing": "Sincronizando",
+      "stateOffline": "Sin conexión",
+      "stateError": "Error"
     }
   },
   "upload": {
@@ -3285,6 +3324,31 @@
       "eightD": "8D",
       "bass": "Graves",
       "custom": "Propio"
+    }
+  },
+  "mobile": {
+    "home": "Inicio",
+    "search": "Buscar",
+    "moments": "Momentos",
+    "library": "Biblioteca",
+    "settings": "Ajustes",
+    "openPlayer": "Abrir reproductor",
+    "closePlayer": "Cerrar reproductor",
+    "swipeDownHint": "Desliza hacia abajo para cerrar",
+    "queue": "Cola",
+    "lyrics": "Letra",
+    "like": "Me gusta",
+    "unlike": "Quitar me gusta",
+    "searchPlaceholder": "Buscar pistas, artistas, enlaces...",
+    "noTrack": "Nada reproduciéndose",
+    "profile": "Perfil",
+    "more": "Más",
+    "route": {
+      "track": "Pista",
+      "playlist": "Playlist",
+      "user": "Perfil",
+      "artist": "Artista",
+      "album": "Álbum"
     }
   }
 }

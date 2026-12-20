@@ -3,6 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/shallow';
 import { volume1Icon16, volume2Icon16, volumeXIcon16 } from '../../lib/icons';
+import { useIsMobileLayout } from '../../lib/mobile-layout';
 import { useWheelStep } from '../../lib/useWheelStep';
 import { clampVolume, VOLUME_MAX, VOLUME_SNAP_POINTS } from '../../lib/volume';
 import { usePlayerStore } from '../../stores/player';
@@ -41,9 +42,7 @@ const VolumeTip = React.memo(
           vertical
             ? 'left-full top-1/2 ml-2.5 -translate-y-1/2'
             : 'bottom-full left-1/2 mb-2.5 -translate-x-1/2'
-        } ${fine ? 'text-accent' : ''} ${
-          volume > 100 ? 'text-bad' : fine ? '' : 'text-ink-85'
-        }`}
+        } ${fine ? 'text-accent' : ''} ${volume > 100 ? 'text-bad' : fine ? '' : 'text-ink-85'}`}
       >
         {volume}%
         {fine && (
@@ -150,7 +149,12 @@ export const ControlVolumeBtn = React.memo(
       })),
     );
     const { t } = useTranslation();
-    const s = size === 'sm' ? 'w-9 h-9' : 'w-10 h-10';
+    const isMobile = useIsMobileLayout();
+    const s = isMobile
+      ? 'min-w-[44px] min-h-[44px] w-11 h-11'
+      : size === 'sm'
+        ? 'w-9 h-9'
+        : 'w-10 h-10';
     return (
       <button
         type="button"

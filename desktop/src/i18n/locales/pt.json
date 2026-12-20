@@ -2592,6 +2592,45 @@
       "notFound": "O SoundCloud não encontra esta lista",
       "forbidden": "O SoundCloud fechou o acesso a esta lista",
       "unavailable": "O SoundCloud não está retornando dados"
+    },
+    "cloud": {
+      "title": "Sincronização na nuvem (Desktop ↔ Android)",
+      "desc": "Sincronização bidirecional instantânea de curtidas, playlists, histórico, fila e posição via Supabase",
+      "enabled": "Ativar sincronização na nuvem",
+      "enabledDesc": "Sincroniza em tempo real e enfileira alterações enquanto estiver offline",
+      "url": "URL do Supabase",
+      "urlDesc": "URL do seu projeto Supabase (https://<project>.supabase.co)",
+      "urlPlaceholder": "https://your-project.supabase.co",
+      "anonKey": "Chave Anon do Supabase",
+      "anonKeyDesc": "Chave pública anon em Supabase Project Settings → API",
+      "anonKeyPlaceholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "syncKey": "Chave de sincronização compartilhada",
+      "syncKeyDesc": "Digite a mesma chave secreta no Desktop e no Android",
+      "syncKeyPlaceholder": "scd_...",
+      "generate": "Gerar",
+      "copy": "Copiar",
+      "copied": "Chave copiada",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "deviceName": "Nome do dispositivo",
+      "deviceNameDesc": "Identificador deste dispositivo na resolução de conflitos",
+      "deviceNamePlaceholder": "Desktop / Android",
+      "status": "Status da sincronização",
+      "syncNow": "Sincronizar agora",
+      "resetWatermarks": "Ressincronizar tudo",
+      "outboxCount_one": "{{count}} pendente",
+      "outboxCount_other": "{{count}} pendentes",
+      "outboxCount_many": "{{count}} pendentes",
+      "lastSynced": "Última sincronização às {{time}}",
+      "neverSynced": "Ainda não sincronizado",
+      "notConfigured": "Informe URL do Supabase, Anon Key e Sync Key",
+      "stateDisabled": "Desativado",
+      "stateIdle": "Ocioso",
+      "stateConnecting": "Conectando",
+      "stateSynced": "Sincronizado",
+      "stateSyncing": "Sincronizando",
+      "stateOffline": "Offline",
+      "stateError": "Erro"
     }
   },
   "upload": {
@@ -3335,6 +3374,31 @@
       "eightD": "8D",
       "bass": "Graves",
       "custom": "Próprio"
+    }
+  },
+  "mobile": {
+    "home": "Início",
+    "search": "Buscar",
+    "moments": "Momentos",
+    "library": "Biblioteca",
+    "settings": "Configurações",
+    "openPlayer": "Abrir player",
+    "closePlayer": "Fechar player",
+    "swipeDownHint": "Deslize para baixo para fechar",
+    "queue": "Fila",
+    "lyrics": "Letra",
+    "like": "Curtir",
+    "unlike": "Remover curtida",
+    "searchPlaceholder": "Buscar faixas, artistas, links...",
+    "noTrack": "Nada tocando",
+    "profile": "Perfil",
+    "more": "Mais",
+    "route": {
+      "track": "Faixa",
+      "playlist": "Playlist",
+      "user": "Perfil",
+      "artist": "Artista",
+      "album": "Álbum"
     }
   }
 }

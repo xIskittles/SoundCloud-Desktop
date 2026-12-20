@@ -39,10 +39,10 @@ function Header({
           {count === total ? total : t('playlist.findCount', { count, total })}
         </span>
       </span>
-      <div className="flex items-center gap-3">
+      <div className="flex w-full sm:w-auto flex-wrap items-center gap-2 sm:gap-3 min-w-0 max-w-full">
         {filter}
         {toolbar}
-        <Clock size={12} className="text-ink-25" />
+        <Clock size={12} className="hidden sm:block text-ink-25" />
       </div>
     </div>
   );

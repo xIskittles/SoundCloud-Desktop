@@ -2,18 +2,18 @@ import {
   type DefaultError,
   type InfiniteData,
   type QueryKey,
-  useInfiniteQuery,
   type UseInfiniteQueryResult,
+  useInfiniteQuery,
   useMutation,
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import {useCallback, useEffect, useMemo, useRef} from 'react';
-import {useAuthStore} from '../stores/auth';
-import type {Track} from '../stores/player';
-import {useSettingsStore} from '../stores/settings';
-import {api, isRefreshPending} from './api';
-import type {ApiRequestOptions} from './api-client';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useAuthStore } from '../stores/auth';
+import type { Track } from '../stores/player';
+import { useSettingsStore } from '../stores/settings';
+import { api, isRefreshPending } from './api';
+import type { ApiRequestOptions } from './api-client';
 import {
   type CollectionSync,
   type CollectionSyncInfo,
@@ -22,10 +22,10 @@ import {
   isWaiting,
   useCollectionSync,
 } from './collection-sync';
-import {type FeedFilter, useFeedFilter} from './feed-filter';
-import type {LikedSnapshot} from './liked-merge';
-import {initLikedUrns} from './likes';
-import {rememberLikedTracks, rememberTracks} from './offline-index';
+import { type FeedFilter, useFeedFilter } from './feed-filter';
+import type { LikedSnapshot } from './liked-merge';
+import { initLikedUrns } from './likes';
+import { rememberLikedTracks, rememberTracks } from './offline-index';
 import {
   addToPlaylist,
   editPlaylistTracks,
@@ -34,8 +34,19 @@ import {
   toastPlaylistEditError,
   updatePlaylistDetails,
 } from './playlist-edits';
-import {fetchRelatedTracks} from './related';
-import {waitAnchor} from './sync-wait';
+import { fetchRelatedTracks } from './related';
+import {
+  ensureSyncRuntimeStarted,
+  notifyPlaylistCreated,
+  notifyPlaylistDeleted,
+  notifyPlaylistSharing,
+} from './sync/bindings';
+import { waitAnchor } from './sync-wait';
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  queueMicrotask(() => ensureSyncRuntimeStarted());
+}
+
 import {
   deleteTrack,
   type TrackDetails,
@@ -323,6 +334,10 @@ type HistoryRow = Omit<HistoryEntry, 'trackUrn'> & { trackUrn: string | null };
 const hasTrackUrn = (row: HistoryRow): row is HistoryEntry => !!row.trackUrn;
 
 export function useHistory(limit = 50, enabled = true) {
+  useEffect(() => {
+    ensureSyncRuntimeStarted();
+  }, []);
+
   const query = useInfiniteQuery({
     queryKey: ['history'],
     queryFn: async ({ pageParam = 0 }) => {
@@ -367,6 +382,10 @@ export function useFeatured() {
 /* ── Liked tracks ──────────────────────────────────────────────── */
 
 export function useLikedTracks(limit = 30) {
+  useEffect(() => {
+    ensureSyncRuntimeStarted();
+  }, []);
+
   const query = usePagedQuery<Track>({
     queryKey: ['me', 'likes', 'tracks', limit],
     url: (page, l) => pagedUrl('/me/likes/tracks', page, l),
@@ -794,6 +813,10 @@ export function useMyLikedPlaylists(limit = 30, enabled = true) {
 }
 
 export function useMyPlaylists(limit = 30, enabled = true, autoFetchAll = false) {
+  useEffect(() => {
+    ensureSyncRuntimeStarted();
+  }, []);
+
   const query = usePagedQuery<Playlist>({
     queryKey: ['me', 'playlists', limit],
     url: (page, l) => pagedUrl('/me/playlists', page, l),
@@ -878,7 +901,7 @@ export function useCreatePlaylist() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (params: { title: string; sharing?: 'public' | 'private'; trackUrns?: string[] }) =>
-      api<{ status?: string }>('/playlists', {
+      api<{ status?: string; urn?: string; playlist?: Playlist }>('/playlists', {
         method: 'POST',
         body: JSON.stringify({
           playlist: {
@@ -890,7 +913,17 @@ export function useCreatePlaylist() {
           },
         }),
       }),
-    onSuccess: (result) => {
+    onSuccess: (result, params) => {
+      const createdUrn = result?.playlist?.urn ?? result?.urn;
+      if (createdUrn) {
+        notifyPlaylistCreated({
+          urn: createdUrn,
+          title: result.playlist?.title ?? params.title,
+          sharing: params.sharing,
+          trackUrns: params.trackUrns,
+          tracks: result.playlist?.tracks,
+        });
+      }
       const refresh = () => {
         qc.invalidateQueries({ queryKey: ['playlists-with'] });
         return qc.invalidateQueries({ queryKey: ['me', 'playlists'] });
@@ -915,6 +948,7 @@ export function useSetPlaylistSharing(playlistUrn: string | undefined) {
         body: JSON.stringify({ sharing }),
       }),
     onSuccess: (_data, sharing) => {
+      if (playlistUrn) notifyPlaylistSharing(playlistUrn, sharing);
       qc.setQueryData<Playlist>(['playlist', playlistUrn], (old) =>
         old ? { ...old, sharing } : old,
       );
@@ -991,7 +1025,8 @@ export function useDeletePlaylist() {
   return useMutation({
     mutationFn: (playlistUrn: string) =>
       api(`/playlists/${encodeURIComponent(playlistUrn)}`, { method: 'DELETE' }),
-    onSuccess: () => {
+    onSuccess: (_data, playlistUrn) => {
+      notifyPlaylistDeleted(playlistUrn);
       qc.invalidateQueries({ queryKey: ['me', 'playlists'] });
     },
   });

@@ -1348,5 +1348,54 @@
   "settings.sound": ["ses ayarları", "kalite ve seviye", "nasıl duyuluyor", "ses işleme"],
   "settings.lyricsAndComments": ["şarkı sözü ayarları", "sözler ve yorumlar", "parça yorumları"],
   "settings.cacheLikes": ["tüm beğenileri indir", "çevrimdışı beğeniler", "favorileri kaydet"],
-  "settings.cacheLimits": ["önbellek sınırı", "en fazla önbellek", "ne kadar yer kullansın"]
+  "settings.cacheLimits": ["önbellek sınırı", "en fazla önbellek", "ne kadar yer kullansın"],
+  "sync.cloud.title": [
+    "bulut eşitleme",
+    "supabase senkronizasyon",
+    "masaüstü ve android eşitle",
+    "beğeni çalma listesi sıra eşitleme",
+    "çalma konumu eşitleme"
+  ],
+  "sync.cloud.enabled": [
+    "bulut eşitlemeyi aç",
+    "senkronizasyonu kapat",
+    "cihazlar arası otomatik eşitleme",
+    "gerçek zamanlı eşitleme",
+    "eşitleme anahtarı"
+  ],
+  "sync.cloud.url": [
+    "supabase proje adresi",
+    "eşitleme sunucusu url",
+    "bulut veritabanı adresi",
+    "supabase sunucusu",
+    "sync backend url"
+  ],
+  "sync.cloud.anonKey": [
+    "supabase anon anahtarı",
+    "genel api anahtarı",
+    "supabase istemci anahtarı",
+    "bulut eşitleme anahtarı",
+    "anon key"
+  ],
+  "sync.cloud.syncKey": [
+    "paylaşılan eşitleme anahtarı",
+    "cihazları anahtarla bağla",
+    "eşitleme anahtarı oluştur",
+    "sync key kopyala",
+    "ortak gizli anahtar"
+  ],
+  "sync.cloud.deviceName": [
+    "cihaz adı",
+    "bu cihazın adı",
+    "cihazı yeniden adlandır",
+    "masaüstü veya android adı",
+    "cihaz etiketi"
+  ],
+  "sync.cloud.status": [
+    "eşitleme durumu",
+    "şimdi eşitle",
+    "çevrimdışı bekleyen değişiklikler",
+    "tam yeniden eşitleme",
+    "son eşitleme zamanı"
+  ]
 }

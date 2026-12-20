@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useDebouncedValue } from '../components/discover/useDebouncedValue';
 import { scrollMainToTop } from '../components/layout/ScrollReset';
 import { CatalogResults } from '../components/search/CatalogResults';
@@ -12,6 +12,7 @@ import { WALL_KEYFRAMES } from '../components/search/utils';
 import { VibeResults } from '../components/search/VibeResults';
 import { useTabHidden } from '../components/search/Wall';
 import { stopHoverPreview, wirePreviewGuards } from '../lib/audioPreview';
+import { useIsMobileLayout } from '../lib/mobile-layout';
 import { MIN_SEARCH_QUERY } from '../lib/search';
 import { findSoundCloudLink } from '../lib/soundcloudLink';
 import { useSearchPrefsStore } from '../stores/searchPrefs';
@@ -19,7 +20,8 @@ import { useSearchQueryStore } from '../stores/searchQuery';
 
 const DEBOUNCE_MS = 350;
 
-export function Search() {
+export const Search = React.memo(function Search() {
+  const isMobile = useIsMobileLayout();
   const q = useSearchQueryStore((s) => s.q);
   const mode = useSearchPrefsStore((s) => s.mode);
   const view = useSearchPrefsStore((s) => s.view);
@@ -50,14 +52,20 @@ export function Search() {
       data-page="search"
       className={
         moments
-          ? 'relative flex h-full w-full flex-col overflow-hidden'
-          : 'relative min-h-full w-full'
+          ? 'relative flex h-full w-full min-w-0 flex-col overflow-hidden'
+          : 'relative min-h-full w-full min-w-0 overflow-x-hidden'
       }
       data-tg-hidden={hidden ? '1' : '0'}
     >
       <style>{WALL_KEYFRAMES}</style>
       <div
-        className={moments ? 'relative flex min-h-0 flex-1 flex-col pt-3' : 'relative pt-5'}
+        className={
+          moments
+            ? 'relative flex min-h-0 flex-1 flex-col pt-3'
+            : isMobile
+              ? 'relative pt-2'
+              : 'relative pt-5'
+        }
         style={{ isolation: 'isolate' }}
       >
         {link ? (
@@ -81,4 +89,4 @@ export function Search() {
       </div>
     </div>
   );
-}
+});

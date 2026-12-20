@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 use std::convert::Infallible;
 use std::error::Error as _;
 use std::io;

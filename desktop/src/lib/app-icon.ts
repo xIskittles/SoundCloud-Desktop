@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { useSettingsStore } from '../stores/settings';
 import type { AppIconId } from './app-icons';
 import { trackedInvoke as invoke, logError } from './diagnostics';
+import { isAndroid } from './platform';
 
 type Rgb = [number, number, number];
 
@@ -72,11 +73,7 @@ function rgbaStr([r, g, b]: Rgb, a: number): string {
 }
 
 function mix(a: Rgb, b: Rgb, t: number): Rgb {
-  return [
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t,
-  ];
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
 function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
@@ -224,12 +221,13 @@ export function syncAutoAppIconColors(accent: string, bg: string): void {
   autoBg = normBg;
   autoUrlCache = buildAutoIconSvgDataUrl(autoAccent, autoBg);
   for (const listener of listeners) listener();
-  if (useSettingsStore.getState().appIcon === 'auto') {
+  if (!isAndroid() && useSettingsStore.getState().appIcon === 'auto') {
     schedulePush(220);
   }
 }
 
 export function initAppIcon() {
+  if (isAndroid()) return;
   const s = useSettingsStore.getState();
   autoAccent = s.accentColor.toLowerCase();
   autoBg = s.bgPrimary.toLowerCase();
@@ -253,13 +251,12 @@ function currentIconKey(id: AppIconId): string {
 }
 
 function push() {
+  if (isAndroid()) return;
   const id = useSettingsStore.getState().appIcon;
   const key = currentIconKey(id);
   if (key === lastPushedKey) return;
   lastPushedKey = key;
-  pushing = pushing
-    .then(() => send(id))
-    .catch((error) => logError(`[AppIcon] ${error}`));
+  pushing = pushing.then(() => send(id)).catch((error) => logError(`[AppIcon] ${error}`));
 }
 
 async function send(id: AppIconId) {

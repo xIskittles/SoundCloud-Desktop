@@ -85,6 +85,24 @@ export function optimisticToggleLike(qc: QueryClient, track: Track, nowLiked: bo
   applyLikeLocally(qc, track, nowLiked);
 }
 
+const pendingTrackInvalidations = new Set<string>();
+let trackInvalidationTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleTrackInvalidation(qc: QueryClient, urn: string) {
+  pendingTrackInvalidations.add(urn);
+  if (trackInvalidationTimer !== null) {
+    clearTimeout(trackInvalidationTimer);
+  }
+  trackInvalidationTimer = setTimeout(() => {
+    trackInvalidationTimer = null;
+    const urns = [...pendingTrackInvalidations];
+    pendingTrackInvalidations.clear();
+    for (const u of urns) {
+      void qc.invalidateQueries({ queryKey: ['track', u], exact: true });
+    }
+  }, 5000);
+}
+
 export function applyLikeLocally(qc: QueryClient, track: Track, nowLiked: boolean) {
   // Update global liked URNs
   setLikedUrn(track.urn, nowLiked);
@@ -130,11 +148,9 @@ export function applyLikeLocally(qc: QueryClient, track: Track, nowLiked: boolea
     return { ...old, user_favorite: nowLiked };
   });
 
-  // Delayed refetch for single track (eventual consistency).
+  // Delayed refetch for single track (eventual consistency, debounced across batch updates).
   // Liked tracks list is NOT invalidated — the optimistic cache update above
   // is already correct, and SC API is eventually consistent so early refetch
   // would overwrite optimistic data with stale results.
-  setTimeout(() => {
-    qc.invalidateQueries({ queryKey: ['track', track.urn], exact: true });
-  }, 5000);
+  scheduleTrackInvalidation(qc, track.urn);
 }

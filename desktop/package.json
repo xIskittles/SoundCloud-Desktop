@@ -8,6 +8,9 @@
     "build": "tsc && vite build && node scripts/move-sourcemaps.mjs",
     "preview": "vite preview",
     "tauri": "tauri",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev --config src-tauri/tauri.android.conf.json",
+    "android:build": "tauri android build --apk --config src-tauri/tauri.android.conf.json",
     "lint": "biome lint --write src/",
     "format": "biome format --write src/",
     "check": "biome check --write src/"

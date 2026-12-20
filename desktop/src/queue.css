@@ -432,8 +432,9 @@
 
 /* t93: РѕС‡РµСЂРµРґСЊ вЂ” Р’РЎР•Р“Р”Рђ РїР»Р°РІР°СЋС‰Р°СЏ РєР°РїСЃСѓР»Р°-РєР°СЂС‚РѕС‡РєР° (РІ С‚.С‡. РІ СЂРµР¶РёРјРµ beside),
    СЃ РѕС‚СЃС‚СѓРїР°РјРё РѕС‚ РІРµСЂС…Р°/РїСЂР°РІРѕРіРѕ РєСЂР°СЏ/РґРѕРєР°, РѕРґРёРЅР°РєРѕРІРѕР№ С€РёСЂРёРЅРѕР№ РЅР° РІСЃРµС… СЂР°Р·РјРµСЂР°С…. */
-.queue-panel,
-.queue-panel[data-beside] {
+@media (min-width: 768px) {
+.queue-panel:not([data-mobile="1"]),
+.queue-panel[data-beside]:not([data-mobile="1"]) {
     z-index: 45;
     top: var(--panel-top) !important;
     bottom: var(--panel-bottom) !important;
@@ -448,14 +449,15 @@
     overflow: hidden !important;
 }
 
-.queue-panel[data-beside] {
+.queue-panel[data-beside]:not([data-mobile="1"]) {
     width: 380px !important;
     max-width: calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px) !important;
 }
 
-.queue-panel:not([data-beside]) {
+.queue-panel:not([data-beside]):not([data-mobile="1"]) {
     width: min(380px, calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px)) !important;
     max-width: calc(100vw - var(--sidebar-w, 72px) - var(--queue-right, 0px) - 24px) !important;
+}
 }
 /* t95: РїСЂРё РѕС‚РєСЂС‹С‚РѕР№ РѕС‡РµСЂРµРґРё main СЂРµР°Р»СЊРЅРѕ СЂРµР·РµСЂРІРёСЂСѓРµС‚ РјРµСЃС‚Рѕ РїРѕРґ РєР°РїСЃСѓР»Сѓ
    (РїСЂР°РІРёР»Рѕ t55 РїРµСЂРµР±РёРІР°Р»РѕСЃСЊ) вЂ” РёРЅР°С‡Рµ РґРµРєР° С†РµРЅС‚СЂРёСЂСѓРµС‚СЃСЏ РїРѕ РІСЃРµР№ С€РёСЂРёРЅРµ РѕРєРЅР°

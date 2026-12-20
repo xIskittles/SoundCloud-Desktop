@@ -1,5 +1,5 @@
 import { getProxyPort, IMAGES_BASE } from './constants';
-import { isMac } from './platform';
+import { isAndroid, isMac } from './platform';
 
 const WHITELIST = [
   'localhost',
@@ -8,10 +8,29 @@ const WHITELIST = [
   'scproxy.localhost',
   new URL(IMAGES_BASE).hostname,
   'unpkg.com',
+  'supabase.co',
 ];
 const DIRECT_IMAGE_HOSTS = ['i1.sndcdn.com', 'a1.sndcdn.com'];
 const RETRY_BYPASS_CACHE_PARAM = '__scproxy_bust';
 const LOCAL_PROXY_SHARDS = 20;
+
+let syncBaseOrigin: string | null = null;
+
+export function setSyncBaseOrigin(url: string | null): void {
+  if (!url) {
+    syncBaseOrigin = null;
+    return;
+  }
+  try {
+    syncBaseOrigin = new URL(url).origin;
+  } catch {
+    syncBaseOrigin = null;
+  }
+}
+
+export function getSyncBaseOrigin(): string | null {
+  return syncBaseOrigin;
+}
 
 function withCacheBust(url: string): string {
   try {
@@ -34,7 +53,11 @@ function hashShard(value: string): number {
 
 export function isWhitelistedAssetUrl(url: string): boolean {
   try {
-    const hostname = new URL(url).hostname;
+    const parsed = new URL(url);
+    if (syncBaseOrigin && parsed.origin === syncBaseOrigin) {
+      return true;
+    }
+    const hostname = parsed.hostname;
     return WHITELIST.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`));
   } catch {
     return true;
@@ -62,10 +85,13 @@ function buildEncodedPayload(
 }
 
 export function toScproxyUrl(url: string, { bypassCache = false } = {}): string {
-  const { encoded, target } = buildEncodedPayload(url, bypassCache);
-
   const proxyPort = getProxyPort();
-  if (proxyPort && !isMac()) {
+  if (isAndroid() || !proxyPort) {
+    return bypassCache ? withCacheBust(url) : url;
+  }
+
+  const { encoded, target } = buildEncodedPayload(url, bypassCache);
+  if (!isMac()) {
     const shard = hashShard(target);
     return `http://scproxy-${shard}.localhost:${proxyPort}/p/${encoded}`;
   }
@@ -79,10 +105,13 @@ export function toScproxyUrl(url: string, { bypassCache = false } = {}): string 
  * only by an explicit user action.
  */
 export function toImageCacheUrl(url: string, { bypassCache = false } = {}): string {
-  const { encoded, target } = buildEncodedPayload(url, bypassCache);
-
   const proxyPort = getProxyPort();
-  if (proxyPort && !isMac()) {
+  if (isAndroid() || !proxyPort) {
+    return bypassCache ? withCacheBust(url) : url;
+  }
+
+  const { encoded, target } = buildEncodedPayload(url, bypassCache);
+  if (!isMac()) {
     const shard = hashShard(target);
     return `http://scproxy-${shard}.localhost:${proxyPort}/img/${encoded}`;
   }
@@ -98,8 +127,8 @@ export function proxiedAssetUrl(
   if (!url.startsWith('http') || isWhitelistedAssetUrl(url)) return url;
 
   const proxyPort = getProxyPort();
-  if (!proxyPort) {
-    return url;
+  if (isAndroid() || !proxyPort) {
+    return bypassCache ? withCacheBust(url) : url;
   }
 
   return toImageCacheUrl(url, { bypassCache });

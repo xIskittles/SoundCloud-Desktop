@@ -235,7 +235,7 @@ function ensureModuleHooks() {
       if (specifier.endsWith('/cover-palette')) {
         return { url: 'virtual:cover-palette', shortCircuit: true };
       }
-      if (specifier.endsWith('/stores/player')) {
+      if (/\/stores\/player(?:\.ts)?$/.test(specifier)) {
         return { url: 'virtual:player-store', shortCircuit: true };
       }
       if (specifier.endsWith('/lib/perf')) {
@@ -267,7 +267,7 @@ function ensureModuleHooks() {
           format: 'module',
           shortCircuit: true,
           source:
-            'export const tauriStorage = { getItem: async () => null, setItem: async () => {}, removeItem: async () => {} };',
+            'export const tauriStorage = { getItem: async () => null, setItem: async () => {}, removeItem: async () => {} }; export const createThrottledJsonStorage = () => tauriStorage;',
         };
       }
       if (url === 'virtual:empty-css') {
@@ -296,11 +296,11 @@ function ensureModuleHooks() {
         };
       }
       if (url === 'virtual:player-store') {
+        const zustandUrl = import.meta.resolve('zustand');
         return {
           format: 'module',
           shortCircuit: true,
-          source:
-            "import { create } from 'zustand'; export const usePlayerStore = create(() => ({ currentTrack: null }));",
+          source: `import { create } from ${JSON.stringify(zustandUrl)}; export const usePlayerStore = create(() => ({ currentTrack: null }));`,
         };
       }
       if (url === 'virtual:cover-palette') {
@@ -704,7 +704,9 @@ test('R2 regressions: LyricsPanel scopes dark accent vars in white scheme and us
       React.createElement(
         StrictMode,
         null,
-        React.createElement(ArtworkProbe, { url: 'https://i1.sndcdn.com/artworks-strict-large.jpg' }),
+        React.createElement(ArtworkProbe, {
+          url: 'https://i1.sndcdn.com/artworks-strict-large.jpg',
+        }),
       ),
     );
   });
@@ -774,7 +776,10 @@ test('R4 regressions: usePageCover and PageCoverBackdrop handle StrictMode, rout
       ),
     );
   });
-  assert.equal(usePageCoverStore.getState().pageCover, 'https://i1.sndcdn.com/artworks-p1-large.jpg');
+  assert.equal(
+    usePageCoverStore.getState().pageCover,
+    'https://i1.sndcdn.com/artworks-p1-large.jpg',
+  );
 
   // Switch rapidly to /artist/2 (different key: EntityRoute(artist-2) mounts while EntityRoute(playlist-1) unmounts)
   await act(async () => {
@@ -822,7 +827,9 @@ test('R4 regressions: usePageCover and PageCoverBackdrop handle StrictMode, rout
     usePlayerStore.setState({
       currentTrack: { artwork_url: 'https://i1.sndcdn.com/artworks-track-large.jpg' } as never,
     });
-    backdropRoot.render(React.createElement(StrictMode, null, React.createElement(PageCoverBackdrop)));
+    backdropRoot.render(
+      React.createElement(StrictMode, null, React.createElement(PageCoverBackdrop)),
+    );
   });
   assert.equal(calls.at(-1)?.src, 'https://i1.sndcdn.com/artworks-track-t200x200.jpg');
   await act(async () => {

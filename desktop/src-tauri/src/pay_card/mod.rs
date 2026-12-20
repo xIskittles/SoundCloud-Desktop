@@ -1,3 +1,5 @@
+#![cfg(not(target_os = "android"))]
+
 pub mod commands;
 mod http;
 pub mod page;
